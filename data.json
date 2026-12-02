@@ -1,0 +1,1691 @@
+{
+ "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
+ "schema": 1,
+ "updated_at": "2026-12-02T09:55:58+09:00",
+ "source": "lopec.kr/character/specPoint/{닉네임}",
+ "expedition": {
+  "name": "EeeJey",
+  "server": "아만",
+  "level": 337,
+  "guild": "티키웨이",
+  "verified_same_expedition": true
+ },
+ "characters": [
+  {
+   "nickname": "EeeJey",
+   "server": "아만",
+   "class": "바드",
+   "engraving": "절실한 구원",
+   "item_level": 1800.0,
+   "character_level": 70,
+   "expedition_level": 337,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1154,
+    "overall_percent": 0.46,
+    "class": 612,
+    "class_percent": 0.46
+   },
+   "current_combat_power": 9379.59,
+   "current_lopec_score": 9768.2,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "세레나데, 신앙, 조화 게이지 획득량 +6.00%",
+      "무기 공격력 +960",
+      "낙인력 +8.00%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "무기 공격력 +960",
+      "최대 생명력 +6500"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +960",
+      "최대 생명력 +6500",
+      "무기 공격력 +3.00%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "아군 공격력 강화 효과 +5.00%",
+      "무기 공격력 +960"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 공격력 강화 효과 +5.00%",
+      "무기 공격력 +960",
+      "아군 피해량 강화 효과 +7.50%"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "지능+10816",
+      "특화+87",
+      "신속+69",
+      "몬스터에게공격적중시8초동안대상의치명타피해저항을4.2%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가2.5%증가한다.",
+      "파티효과로보호효과(보호막,생명력회복,받는피해감소)가적용된대상이5초동안적에게주는피해가1.3%증가한다.해당효과는한파티당하나만적용되며,지속시간이없는보호효과에는적용되지않는다.아군공격력강화효과가3%증가한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.2",
+      "구슬동자 Lv.3",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 9379.59,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 9768.2,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 9379.59,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
+    },
+    {
+     "at": "2026-12-02T09:55:58+09:00",
+     "cp": 9379.59,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:58+09:00"
+  },
+  {
+   "nickname": "EeeJay",
+   "server": "아만",
+   "class": "바드",
+   "engraving": "절실한 구원",
+   "item_level": 1783.33,
+   "character_level": 70,
+   "expedition_level": 337,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 6135,
+    "overall_percent": 2.45,
+    "class": 2885,
+    "class_percent": 2.18
+   },
+   "current_combat_power": 8264.91,
+   "current_lopec_score": 8119.32,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +480",
+      "세레나데, 신앙, 조화 게이지 획득량 +6.00%",
+      "낙인력 +8.00%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "최대 생명력 +6500",
+      "무기 공격력 +480",
+      "무기 공격력 +3.00%"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +480",
+      "최대 생명력 +6500",
+      "무기 공격력 +3.00%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "무기 공격력 +195",
+      "아군 공격력 강화 효과 +5.00%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 공격력 강화 효과 +5.00%",
+      "아군 피해량 강화 효과 +7.50%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "신속+83",
+      "체력+5580",
+      "파티효과로보호효과(보호막,생명력회복,받는피해감소)가적용된대상이5초동안적에게주는피해가1.3%증가한다.해당효과는한파티당하나만적용되며,지속시간이없는보호효과에는적용되지않는다.아군공격력강화효과가3%증가한다.",
+      "지능+11904",
+      "몬스터에게공격적중시8초동안대상의치명타저항을2.5%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가3%증가한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.3",
+      "구슬동자 Lv.1",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 8264.91,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 8119.32,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 8264.91,
+     "lopec": 8119.32,
+     "ilvl": 1783.33
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeeJ2",
+   "server": "아만",
+   "class": "도화가",
+   "engraving": "만개",
+   "item_level": 1775.0,
+   "character_level": 70,
+   "expedition_level": 334,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 26627,
+    "overall_percent": 10.64,
+    "class": 9491,
+    "class_percent": 5.76
+   },
+   "current_combat_power": 4816.96,
+   "current_lopec_score": 5477.25,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "낙인력 +8.00%",
+      "세레나데, 신앙, 조화 게이지 획득량 +1.60%",
+      "무기 공격력 +480"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "파티원 보호막 효과 +3.50%",
+      "전투 중 생명력 회복량 +10"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "전투 중 생명력 회복량 +10",
+      "파티원 보호막 효과 +3.50%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 공격력 강화 효과 +5.00%",
+      "최대 생명력 +1300",
+      "아군 피해량 강화 효과 +4.50%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 공격력 강화 효과 +5.00%",
+      "아군 피해량 강화 효과 +4.50%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "지능+12160",
+      "몬스터에게공격적중시8초동안대상의방어력을2.5%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가3%증가한다.",
+      "체력+5020",
+      "몬스터에게공격적중시8초동안대상의치명타피해저항을4.2%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가2.5%증가한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.3",
+      "구슬동자 Lv.1",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 4816.96,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 5477.25,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 4816.96,
+     "lopec": 5477.25,
+     "ilvl": 1775.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeeeJey",
+   "server": "아만",
+   "class": "홀리나이트",
+   "engraving": "축복의 오라",
+   "item_level": 1770.0,
+   "character_level": 70,
+   "expedition_level": 334,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 29653,
+    "overall_percent": 11.85,
+    "class": 3670,
+    "class_percent": 4.6
+   },
+   "current_combat_power": 5002.54,
+   "current_lopec_score": 5299.41,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +960",
+      "세레나데, 신앙, 조화 게이지 획득량 +6.00%",
+      "낙인력 +4.80%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "파티원 회복 효과 +0.95%",
+      "최대 생명력 +3250"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "파티원 회복 효과 +0.95%",
+      "최대 생명력 +3250"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "아군 공격력 강화 효과 +1.35%",
+      "최대 생명력 +3250"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "아군 공격력 강화 효과 +1.35%",
+      "최대 생명력 +3250"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "체력+5000",
+      "신속+101",
+      "최대생명력+16800",
+      "아군공격력강화효과+4.00%",
+      "파티효과로보호효과(보호막,생명력회복,받는피해감소)가적용된대상이5초동안적에게주는피해가1.3%증가한다.해당효과는한파티당하나만적용되며,지속시간이없는보호효과에는적용되지않는다.아군공격력강화효과가3%증가한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.2",
+      "구슬동자 Lv.2",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 5002.54,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 5299.41,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 5002.54,
+     "lopec": 5299.41,
+     "ilvl": 1770.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeeZey",
+   "server": "아만",
+   "class": "바드",
+   "engraving": "절실한 구원",
+   "item_level": 1775.0,
+   "character_level": 70,
+   "expedition_level": 338,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 11817,
+    "overall_percent": 4.72,
+    "class": 5306,
+    "class_percent": 4.02
+   },
+   "current_combat_power": 6747.83,
+   "current_lopec_score": 6861.29,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "낙인력 +8.00%",
+      "공격력 +195",
+      "세레나데, 신앙, 조화 게이지 획득량 +6.00%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "파티원 회복 효과 +0.95%",
+      "무기 공격력 +960"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +3.00%",
+      "파티원 회복 효과 +0.95%",
+      "무기 공격력 +960"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +960",
+      "아군 공격력 강화 효과 +5.00%",
+      "아군 피해량 강화 효과 +4.50%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +4.50%",
+      "무기 공격력 +960",
+      "아군 공격력 강화 효과 +5.00%"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "신속+73",
+      "지능+12928",
+      "특화+107",
+      "몬스터에게공격적중시8초동안대상의치명타저항을2.1%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가2.5%증가한다.",
+      "아군피해량강화효과+9.00%"
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.2",
+      "구슬동자 Lv.2",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 6747.83,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 6861.29,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 6747.83,
+     "lopec": 6861.29,
+     "ilvl": 1775.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeeJE",
+   "server": "아만",
+   "class": "도화가",
+   "engraving": "만개",
+   "item_level": 1770.0,
+   "character_level": 70,
+   "expedition_level": 338,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 48661,
+    "overall_percent": 19.45,
+    "class": 17282,
+    "class_percent": 10.49
+   },
+   "current_combat_power": 4092.32,
+   "current_lopec_score": 4439.23,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "낙인력 +8.00%",
+      "세레나데, 신앙, 조화 게이지 획득량 +1.60%",
+      "최대 생명력 +1300"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +960",
+      "파티원 보호막 효과 +3.50%",
+      "공격력 +0.95%"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "최대 마나 +6",
+      "무기 공격력 +0.80%",
+      "파티원 보호막 효과 +3.50%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +4.50%",
+      "아군 공격력 강화 효과 +3.00%",
+      "최대 생명력 +3250"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "아군 공격력 강화 효과 +1.35%",
+      "최대 생명력 +1300"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "체력+5520",
+      "특화+83",
+      "신속+67",
+      "몬스터에게공격적중시8초동안대상의치명타저항을2.5%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가3%증가한다.",
+      "몬스터에게공격적중시8초동안대상의방어력을2.1%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가2.5%증가한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.1",
+      "구슬동자 Lv.3",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 4092.32,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 4439.23,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 4092.32,
+     "lopec": 4439.23,
+     "ilvl": 1770.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "e2je",
+   "server": "아만",
+   "class": "발키리",
+   "engraving": "해방자",
+   "item_level": 1755.0,
+   "character_level": 70,
+   "expedition_level": 336,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 55627,
+    "overall_percent": 22.24,
+    "class": 9795,
+    "class_percent": 8.45
+   },
+   "current_combat_power": 3858.0,
+   "current_lopec_score": 4234.37,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "낙인력 +8.00%",
+      "최대 마나 +6",
+      "최대 생명력 +1300"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +960",
+      "최대 생명력 +3250",
+      "파티원 보호막 효과 +3.50%"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "무기 공격력 +960",
+      "파티원 보호막 효과 +3.50%",
+      "최대 생명력 +1300"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "최대 생명력 +1300",
+      "아군 공격력 강화 효과 +1.35%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +7.50%",
+      "최대 생명력 +3250",
+      "아군 공격력 강화 효과 +1.35%"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "힘+12288",
+      "신속+117",
+      "특화+68",
+      "체력+4600",
+      "파티효과로보호효과(보호막,생명력회복,받는피해감소)가적용된대상이5초동안적에게주는피해가0.9%증가한다.해당효과는한파티당하나만적용되며,지속시간이없는보호효과에는적용되지않는다.아군공격력강화효과가2%증가한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.1",
+      "구슬동자 Lv.3",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 3858.0,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 4234.37,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 3858.0,
+     "lopec": 4234.37,
+     "ilvl": 1755.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "e2j",
+   "server": "아만",
+   "class": "발키리",
+   "engraving": "해방자",
+   "item_level": 1752.5,
+   "character_level": 70,
+   "expedition_level": 338,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 50162,
+    "overall_percent": 20.05,
+    "class": 8430,
+    "class_percent": 7.27
+   },
+   "current_combat_power": 3942.56,
+   "current_lopec_score": 4392.67,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "세레나데, 신앙, 조화 게이지 획득량 +6.00%",
+      "상태이상 공격 지속시간 +1.00%",
+      "낙인력 +4.80%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "최대 생명력 +6500",
+      "무기 공격력 +1.80%",
+      "무기 공격력 +960"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "파티원 보호막 효과 +3.50%",
+      "무기 공격력 +960",
+      "무기 공격력 +1.80%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 공격력 강화 효과 +5.00%",
+      "최대 생명력 +3250",
+      "아군 피해량 강화 효과 +4.50%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "아군 공격력 강화 효과 +5.00%",
+      "최대 생명력 +3250",
+      "아군 피해량 강화 효과 +4.50%"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "신속+91",
+      "체력+5381",
+      "특화+64",
+      "몬스터에게공격적중시8초동안대상의방어력을1.8%감소시킨다.해당효과는한파티당하나만적용된다.아군공격력강화효과가2%증가한다.",
+      "아군피해량강화효과+7.50%"
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "각성 Lv.2",
+      "구슬동자 Lv.2",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 3942.56,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 4392.67,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 3942.56,
+     "lopec": 4392.67,
+     "ilvl": 1752.5
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeeJ2E",
+   "server": "아만",
+   "class": "차원술사",
+   "engraving": "공간 검사",
+   "item_level": 1750.0,
+   "character_level": 70,
+   "expedition_level": 338,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 370371,
+    "overall_percent": 17.52,
+    "class": 17491,
+    "class_percent": 13.9
+   },
+   "current_combat_power": 4103.17,
+   "current_lopec_score": 3775.51,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "적에게 주는 피해 +1.20%",
+      "추가 피해 +1.60%",
+      "공격력 +390"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "공격력 +0.95%",
+      "무기 공격력 +1.80%",
+      "공격력 +390"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "공격력 +0.95%",
+      "무기 공격력 +1.80%",
+      "공격력 +390"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "치명타 피해 +2.40%",
+      "치명타 적중률 +0.95%",
+      "공격력 +390"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "치명타 피해 +2.40%",
+      "치명타 적중률 +0.95%",
+      "공격력 +390"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "신속+118",
+      "치명+83",
+      "치명타피해가8.4%증가한다.공격이치명타로적중시적에게주는피해가1.5%증가한다.",
+      "지능+13760",
+      "방향성공격이아닌스킬이적에게주는피해가3%증가한다.각성기는적용되지않는다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "원한 Lv.3",
+      "돌격대장 Lv.1",
+      "이동속도 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 4103.17,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 3775.51,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 4103.17,
+     "lopec": 3775.51,
+     "ilvl": 1750.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "E2Jey",
+   "server": "아만",
+   "class": "기상술사",
+   "engraving": "이슬비",
+   "item_level": 1675.0,
+   "character_level": 70,
+   "expedition_level": 336,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1094592,
+    "overall_percent": 51.77,
+    "class": 61273,
+    "class_percent": 50.24
+   },
+   "current_combat_power": 1171.5,
+   "current_lopec_score": 1101.99,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "적에게 주는 피해 +1.20%",
+      "낙인력 +4.80%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "파티원 회복 효과 +0.95%",
+      "공격력 +1.55%",
+      "최대 마나 +6"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "무기 공격력 +1.80%",
+      "파티원 보호막 효과 +2.10%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "치명타 피해 +2.40%",
+      "아군 피해량 강화 효과 +4.50%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "치명타 적중률 +0.95%",
+      "아군 공격력 강화 효과 +3.00%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "체력+3580",
+      "특화+92",
+      "치명타피해가6.8%증가한다.공격이치명타로적중시적에게주는피해가1.5%증가한다.",
+      "지능+10688"
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "아드레날린 Lv.2",
+      "원한 Lv.2",
+      "공격속도 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 1171.5,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 1101.99,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 1171.5,
+     "lopec": 1101.99,
+     "ilvl": 1675.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeJeyE",
+   "server": "아만",
+   "class": "창술사",
+   "engraving": "절정",
+   "item_level": 1666.66,
+   "character_level": 70,
+   "expedition_level": 336,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1232955,
+    "overall_percent": 58.31,
+    "class": 34221,
+    "class_percent": 51.97
+   },
+   "current_combat_power": 1135.53,
+   "current_lopec_score": 856.95,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "추가 피해 +0.70%",
+      "적에게 주는 피해 +2.00%",
+      "상태이상 공격 지속시간 +0.20%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "무기 공격력 +1.80%",
+      "공격력 +80",
+      "공격력 +1.55%"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "최대 생명력 +1300",
+      "공격력 +0.95%",
+      "상태이상 공격 지속시간 +0.20%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "상태이상 공격 지속시간 +0.20%",
+      "치명타 피해 +1.10%",
+      "치명타 적중률 +0.40%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "무기 공격력 +195",
+      "치명타 적중률 +0.40%",
+      "치명타 피해 +2.40%"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "힘+11136",
+      "물리방어력+4000",
+      "치명+72",
+      "치명타적중률+2.60%"
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "돌격대장 Lv.1",
+      "원한 Lv.2",
+      "공격속도 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 1135.53,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 856.95,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 1135.53,
+     "lopec": 856.95,
+     "ilvl": 1666.66
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "E2JeyE",
+   "server": "아만",
+   "class": "워로드",
+   "engraving": "전투 태세",
+   "item_level": 1663.66,
+   "character_level": 70,
+   "expedition_level": 336,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1200522,
+    "overall_percent": 56.78,
+    "class": 61770,
+    "class_percent": 63.07
+   },
+   "current_combat_power": 988.14,
+   "current_lopec_score": 905.73,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "최대 생명력 +1300",
+      "추가 피해 +0.70%",
+      "공격력 +80"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "무기 공격력 +195",
+      "공격력 +390",
+      "무기 공격력 +0.80%"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "공격력 +80",
+      "최대 생명력 +3250",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "치명타 피해 +2.40%",
+      "상태이상 공격 지속시간 +0.50%",
+      "치명타 적중률 +0.40%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "아군 피해량 강화 효과 +2.00%",
+      "공격력 +390",
+      "최대 마나 +15"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "최대생명력+8400",
+      "특화+91",
+      "치명타피해+5.20%",
+      "이동기및기상기재사용대기시간이8%감소한다."
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "준엄한 비상의 돌",
+     "options": [
+      "원한 Lv.2",
+      "예리한 둔기 Lv.2",
+      "공격력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 988.14,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 905.73,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 988.14,
+     "lopec": 905.73,
+     "ilvl": 1663.66
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "2EJey",
+   "server": "아만",
+   "class": "블레이드",
+   "engraving": "잔재된 기운",
+   "item_level": 1642.5,
+   "character_level": 70,
+   "expedition_level": 321,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1294081,
+    "overall_percent": 61.2,
+    "class": 62945,
+    "class_percent": 63.04
+   },
+   "current_combat_power": 792.83,
+   "current_lopec_score": 782.93,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "추가 피해 +2.60%",
+      "적에게 주는 피해 +1.20%",
+      "공격력 +390"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "공격력 +1.55%",
+      "상태이상 공격 지속시간 +0.20%",
+      "최대 생명력 +1300"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "상태이상 공격 지속시간 +0.20%",
+      "최대 생명력 +1300",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "치명타 적중률 +0.40%",
+      "상태이상 공격 지속시간 +0.50%",
+      "치명타 피해 +1.10%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "최대 마나 +30",
+      "치명타 피해 +1.10%",
+      "무기 공격력 +195"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "유물",
+     "name": null,
+     "options": [
+      "민첩+9216",
+      "시드등급이하몬스터에게받는피해량이4%감소한다.",
+      "전투자원자연회복량+8.00%",
+      "특화+58"
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "위대한 비상의 돌",
+     "options": [
+      "아드레날린 Lv.1",
+      "기습의 대가 Lv.1",
+      "방어력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 792.83,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 782.93,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 792.83,
+     "lopec": 782.93,
+     "ilvl": 1642.5
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "2EeJe2",
+   "server": "아만",
+   "class": "호크아이",
+   "engraving": "두 번째 동료",
+   "item_level": 1610.83,
+   "character_level": 70,
+   "expedition_level": 310,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1450391,
+    "overall_percent": 68.59,
+    "class": 22190,
+    "class_percent": 60.67
+   },
+   "current_combat_power": 513.87,
+   "current_lopec_score": 595.18,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "추가 피해 +0.48%",
+      "상태이상 공격 지속시간 +0.42%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "공격력 +1.09%",
+      "전투 중 생명력 회복량 +17"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "최대 생명력 +992",
+      "공격력 +24"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "치명타 피해 +0.74%",
+      "치명타 적중률 +0.66%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "치명타 피해 +1.70%",
+      "최대 마나 +6"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": []
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "준엄한 비상의 돌",
+     "options": [
+      "타격의 대가 Lv.2",
+      "원한 Lv.1",
+      "방어력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 513.87,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 595.18,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 513.87,
+     "lopec": 595.18,
+     "ilvl": 1610.83
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  },
+  {
+   "nickname": "EeJey",
+   "server": "아만",
+   "class": "건슬링어",
+   "engraving": "사냥의 시간",
+   "item_level": 1600.0,
+   "character_level": 70,
+   "expedition_level": 336,
+   "guild": "티키웨이",
+   "guild_leader": true,
+   "rank": {
+    "overall": 1559553,
+    "overall_percent": 73.76,
+    "class": 56752,
+    "class_percent": 61.94
+   },
+   "current_combat_power": 397.36,
+   "current_lopec_score": 422.45,
+   "accessories": [
+    {
+     "slot": "목걸이",
+     "key": "necklace",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "상태이상 공격 지속시간 +0.19%",
+      "낙인력 +1.48%"
+     ]
+    },
+    {
+     "slot": "귀걸이1",
+     "key": "earing1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "공격력 +0.66%",
+      "전투 중 생명력 회복량 +8"
+     ]
+    },
+    {
+     "slot": "귀걸이2",
+     "key": "earing2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "파티원 회복 효과 +0.65%"
+     ]
+    },
+    {
+     "slot": "반지1",
+     "key": "ring1",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "상태이상 공격 지속시간 +0.19%",
+      "아군 피해량 강화 효과 +3.18%"
+     ]
+    },
+    {
+     "slot": "반지2",
+     "key": "ring2",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "최대 마나 +6",
+      "전투 중 생명력 회복량 +8"
+     ]
+    },
+    {
+     "slot": "팔찌",
+     "key": "bangle",
+     "grade": "고대",
+     "name": null,
+     "options": [
+      "치명+103",
+      "특화+110"
+     ]
+    },
+    {
+     "slot": "어빌리티 스톤",
+     "key": "stone",
+     "grade": "고대",
+     "name": "준엄한 비상의 돌",
+     "options": [
+      "저주받은 인형 Lv.2",
+      "원한 Lv.2",
+      "방어력 감소 Lv.0"
+     ]
+    }
+   ],
+   "best_combat_power": 397.36,
+   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_lopec_score": 422.45,
+   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "observed": [
+    {
+     "at": "2026-12-02T09:55:20+09:00",
+     "cp": 397.36,
+     "lopec": 422.45,
+     "ilvl": 1600.0
+    }
+   ],
+   "updated_at": "2026-12-02T09:55:20+09:00"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "로아 원정대 · 레이드",
+  "short_name": "로아 원정대",
+  "description": "EeeJey 원정대 15캐릭터의 로펙·전투력 최고 기록과 주간 레이드 골드 관리",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0d15",
+  "theme_color": "#0a0d15",
+  "icons": [
+    { "src": "./icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

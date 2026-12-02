@@ -1,0 +1,1371 @@
+{
+ "schema": 1,
+ "data_basis": "2026-08-23 로케줄 보상표 · 로밸 관문별 골드 · 쿠폰닷컴 2026-09 유통/귀속 규칙 교차 확인",
+ "verified_at": "2026-12-02",
+ "reset": {
+  "weekday": 3,
+  "hour": 6,
+  "timezone": "Asia/Seoul",
+  "label": "매주 수요일 06:00"
+ },
+ "rules": {
+  "weekly_gold_raids_per_character": 3,
+  "weekly_gold_characters_per_expedition": 6,
+  "note": "같은 레이드의 여러 난이도는 한 번만 골드 획득 가능. 지평의 성당은 전액 귀속, 벨가르딘 매칭만 50% 귀속."
+ },
+ "note_gates": "관문 수와 구간 배분 중 공개되지 않은 값은 총액을 관문 수·비율로 배분한 참고값입니다. 주간 합계는 항상 공개 총액과 일치합니다.",
+ "raids": [
+  {
+   "id": "velgar",
+   "name": "죽음의 계율자 벨가르딘",
+   "short": "벨가르딘",
+   "category": "그림자",
+   "difficulties": [
+    {
+     "id": "nightmare",
+     "label": "나이트메어",
+     "entry": 1780,
+     "party": 8,
+     "tradable": 75000,
+     "bound": 0,
+     "total": 75000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 30000,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 45000,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1770,
+     "party": 8,
+     "tradable": 62000,
+     "bound": 0,
+     "total": 62000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 25000,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 37000,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1750,
+     "party": 8,
+     "tradable": 50000,
+     "bound": 0,
+     "total": 50000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 20000,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 30000,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "matching",
+     "label": "매칭",
+     "entry": 1750,
+     "party": 8,
+     "tradable": 25000,
+     "bound": 25000,
+     "total": 50000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 10000,
+       "bound": 10000
+      },
+      {
+       "n": 2,
+       "tradable": 15000,
+       "bound": 15000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serka",
+   "name": "고통의 마녀 세르카",
+   "short": "세르카",
+   "category": "그림자",
+   "difficulties": [
+    {
+     "id": "nightmare",
+     "label": "나이트메어",
+     "entry": 1740,
+     "party": 4,
+     "tradable": 54000,
+     "bound": 0,
+     "total": 54000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 22000,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 32000,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1730,
+     "party": 4,
+     "tradable": 44000,
+     "bound": 0,
+     "total": 44000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 18000,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 26000,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1710,
+     "party": 4,
+     "tradable": 16000,
+     "bound": 16000,
+     "total": 32000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 6500,
+       "bound": 6500
+      },
+      {
+       "n": 2,
+       "tradable": 9500,
+       "bound": 9500
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1710,
+     "party": 1,
+     "tradable": 16000,
+     "bound": 16000,
+     "total": 32000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 6500,
+       "bound": 6500
+      },
+      {
+       "n": 2,
+       "tradable": 9500,
+       "bound": 9500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "name": "카제로스 종막 : 최후의 날",
+   "short": "종막",
+   "category": "카제로스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1730,
+     "party": 8,
+     "tradable": 48000,
+     "bound": 0,
+     "total": 48000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 16500,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 31500,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1710,
+     "party": 8,
+     "tradable": 16000,
+     "bound": 16000,
+     "total": 32000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 5500,
+       "bound": 5500
+      },
+      {
+       "n": 2,
+       "tradable": 10500,
+       "bound": 10500
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1710,
+     "party": 1,
+     "tradable": 16000,
+     "bound": 16000,
+     "total": 32000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 5500,
+       "bound": 5500
+      },
+      {
+       "n": 2,
+       "tradable": 10500,
+       "bound": 10500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act4",
+   "name": "4막 : 파멸의 성채(아르모체)",
+   "short": "4막",
+   "category": "카제로스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1720,
+     "party": 8,
+     "tradable": 38000,
+     "bound": 0,
+     "total": 38000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 14000,
+       "bound": 0
+      },
+      {
+       "n": 2,
+       "tradable": 24000,
+       "bound": 0
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1700,
+     "party": 8,
+     "tradable": 13500,
+     "bound": 13500,
+     "total": 27000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 5000,
+       "bound": 5000
+      },
+      {
+       "n": 2,
+       "tradable": 8500,
+       "bound": 8500
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1700,
+     "party": 1,
+     "tradable": 13500,
+     "bound": 13500,
+     "total": 27000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 5000,
+       "bound": 5000
+      },
+      {
+       "n": 2,
+       "tradable": 8500,
+       "bound": 8500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act3",
+   "name": "3막 : 칠흑, 폭풍의 밤(모르둠)",
+   "short": "3막",
+   "category": "카제로스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1700,
+     "party": 8,
+     "tradable": 13500,
+     "bound": 13500,
+     "total": 27000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 2600,
+       "bound": 2600
+      },
+      {
+       "n": 2,
+       "tradable": 4500,
+       "bound": 4500
+      },
+      {
+       "n": 3,
+       "tradable": 6400,
+       "bound": 6400
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1680,
+     "party": 8,
+     "tradable": 10500,
+     "bound": 10500,
+     "total": 21000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 2000,
+       "bound": 2000
+      },
+      {
+       "n": 2,
+       "tradable": 3500,
+       "bound": 3500
+      },
+      {
+       "n": 3,
+       "tradable": 5000,
+       "bound": 5000
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1680,
+     "party": 1,
+     "tradable": 10500,
+     "bound": 10500,
+     "total": 21000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 2000,
+       "bound": 2000
+      },
+      {
+       "n": 2,
+       "tradable": 3500,
+       "bound": 3500
+      },
+      {
+       "n": 3,
+       "tradable": 5000,
+       "bound": 5000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "name": "2막 : 부유하는 악몽의 진혼곡(아브렐슈드)",
+   "short": "2막",
+   "category": "카제로스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1690,
+     "party": 8,
+     "tradable": 11500,
+     "bound": 11500,
+     "total": 23000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 3800,
+       "bound": 3800
+      },
+      {
+       "n": 2,
+       "tradable": 7700,
+       "bound": 7700
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1670,
+     "party": 8,
+     "tradable": 8250,
+     "bound": 8250,
+     "total": 16500,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 2800,
+       "bound": 2800
+      },
+      {
+       "n": 2,
+       "tradable": 5450,
+       "bound": 5450
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1670,
+     "party": 1,
+     "tradable": 8250,
+     "bound": 8250,
+     "total": 16500,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 2800,
+       "bound": 2800
+      },
+      {
+       "n": 2,
+       "tradable": 5450,
+       "bound": 5450
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1",
+   "name": "1막 : 대지를 부수는 업화의 궤적(에기르)",
+   "short": "1막",
+   "category": "카제로스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1680,
+     "party": 8,
+     "tradable": 9000,
+     "bound": 9000,
+     "total": 18000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 2700,
+       "bound": 2700
+      },
+      {
+       "n": 2,
+       "tradable": 6300,
+       "bound": 6300
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1660,
+     "party": 8,
+     "tradable": 5750,
+     "bound": 5750,
+     "total": 11500,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 1800,
+       "bound": 1800
+      },
+      {
+       "n": 2,
+       "tradable": 3950,
+       "bound": 3950
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1660,
+     "party": 1,
+     "tradable": 5750,
+     "bound": 5750,
+     "total": 11500,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 1800,
+       "bound": 1800
+      },
+      {
+       "n": 2,
+       "tradable": 3950,
+       "bound": 3950
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ekidna",
+   "name": "서막 : 에키드나",
+   "short": "에키드나",
+   "category": "카제로스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1640,
+     "party": 8,
+     "tradable": 3600,
+     "bound": 3600,
+     "total": 7200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 1800,
+       "bound": 1800
+      },
+      {
+       "n": 2,
+       "tradable": 1800,
+       "bound": 1800
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1620,
+     "party": 8,
+     "tradable": 0,
+     "bound": 6100,
+     "total": 6100,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 3000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 3100
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1620,
+     "party": 1,
+     "tradable": 0,
+     "bound": 6100,
+     "total": 6100,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 3000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 3100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cathedral",
+   "name": "지평의 성당",
+   "short": "지평의 성당",
+   "category": "어비스",
+   "difficulties": [
+    {
+     "id": "s3",
+     "label": "3단계",
+     "entry": 1750,
+     "party": 4,
+     "tradable": 0,
+     "bound": 50000,
+     "total": 50000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 25000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 25000
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "2단계",
+     "entry": 1720,
+     "party": 4,
+     "tradable": 0,
+     "bound": 40000,
+     "total": 40000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 20000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 20000
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "label": "1단계",
+     "entry": 1700,
+     "party": 4,
+     "tradable": 0,
+     "bound": 30000,
+     "total": 30000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 13500
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 16500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behemoth",
+   "name": "베히모스",
+   "short": "베히모스",
+   "category": "에픽",
+   "difficulties": [
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1680,
+     "party": 4,
+     "tradable": 3600,
+     "bound": 3600,
+     "total": 7200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 3600,
+       "bound": 3600
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamen",
+   "name": "카멘",
+   "short": "카멘",
+   "category": "군단장",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1630,
+     "party": 8,
+     "tradable": 0,
+     "bound": 13000,
+     "total": 13000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 3000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 3000
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 3500
+      },
+      {
+       "n": 4,
+       "tradable": 0,
+       "bound": 3500
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1610,
+     "party": 8,
+     "tradable": 0,
+     "bound": 6400,
+     "total": 6400,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 2000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 2000
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 2400
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1610,
+     "party": 1,
+     "tradable": 0,
+     "bound": 6400,
+     "total": 6400,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 2000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 2000
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 2400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sangatap",
+   "name": "상아탑",
+   "short": "상아탑",
+   "category": "어비스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1640,
+     "party": 4,
+     "tradable": 0,
+     "bound": 7200,
+     "total": 7200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 3600
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 3600
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1620,
+     "party": 4,
+     "tradable": 0,
+     "bound": 5200,
+     "total": 5200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 2600
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 2600
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1600,
+     "party": 1,
+     "tradable": 0,
+     "bound": 5200,
+     "total": 5200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 2600
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 2600
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kayangel",
+   "name": "카양겔",
+   "short": "카양겔",
+   "category": "어비스",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1580,
+     "party": 4,
+     "tradable": 0,
+     "bound": 4300,
+     "total": 4300,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 2100
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 2200
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1540,
+     "party": 4,
+     "tradable": 0,
+     "bound": 3300,
+     "total": 3300,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1700
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1600
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1540,
+     "party": 1,
+     "tradable": 0,
+     "bound": 3300,
+     "total": 3300,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1700
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1600
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "illiakan",
+   "name": "일리아칸",
+   "short": "일리아칸",
+   "category": "군단장",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1540,
+     "party": 8,
+     "tradable": 0,
+     "bound": 6000,
+     "total": 6000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 2000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 2000
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 2000
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1490,
+     "party": 8,
+     "tradable": 0,
+     "bound": 4700,
+     "total": 4700,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1500
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1600
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1600
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1490,
+     "party": 1,
+     "tradable": 0,
+     "bound": 4700,
+     "total": 4700,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1500
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1600
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1600
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abrelshud",
+   "name": "아브렐슈드",
+   "short": "아브렐슈드",
+   "category": "군단장",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1560,
+     "party": 8,
+     "tradable": 0,
+     "bound": 5600,
+     "total": 5600,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1400
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1400
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1400
+      },
+      {
+       "n": 4,
+       "tradable": 0,
+       "bound": 1400
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1540,
+     "party": 8,
+     "tradable": 0,
+     "bound": 4600,
+     "total": 4600,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1200
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1200
+      },
+      {
+       "n": 4,
+       "tradable": 0,
+       "bound": 1200
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1540,
+     "party": 1,
+     "tradable": 0,
+     "bound": 4600,
+     "total": 4600,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1200
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1200
+      },
+      {
+       "n": 4,
+       "tradable": 0,
+       "bound": 1200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kukuse",
+   "name": "쿠크세이튼",
+   "short": "쿠크세이튼",
+   "category": "군단장",
+   "difficulties": [
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1475,
+     "party": 8,
+     "tradable": 0,
+     "bound": 3000,
+     "total": 3000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1000
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1000
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1475,
+     "party": 1,
+     "tradable": 0,
+     "bound": 3000,
+     "total": 3000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 1000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 1000
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 1000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viakiss",
+   "name": "비아키스",
+   "short": "비아키스",
+   "category": "군단장",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1460,
+     "party": 8,
+     "tradable": 0,
+     "bound": 2400,
+     "total": 2400,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 800
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 800
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 800
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1430,
+     "party": 8,
+     "tradable": 0,
+     "bound": 1600,
+     "total": 1600,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 800
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 800
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1430,
+     "party": 1,
+     "tradable": 0,
+     "bound": 1600,
+     "total": 1600,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 800
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valtan",
+   "name": "발탄",
+   "short": "발탄",
+   "category": "군단장",
+   "difficulties": [
+    {
+     "id": "hard",
+     "label": "하드",
+     "entry": 1445,
+     "party": 8,
+     "tradable": 0,
+     "bound": 1800,
+     "total": 1800,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 600
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 600
+      },
+      {
+       "n": 3,
+       "tradable": 0,
+       "bound": 600
+      }
+     ]
+    },
+    {
+     "id": "normal",
+     "label": "노말",
+     "entry": 1415,
+     "party": 8,
+     "tradable": 0,
+     "bound": 1200,
+     "total": 1200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 600
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 600
+      }
+     ]
+    },
+    {
+     "id": "single",
+     "label": "싱글",
+     "entry": 1415,
+     "party": 1,
+     "tradable": 0,
+     "bound": 1200,
+     "total": 1200,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 600
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 600
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
