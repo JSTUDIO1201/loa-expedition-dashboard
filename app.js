@@ -513,8 +513,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           sortBtn('ilvl', '템렙순') + sortBtn('lopec', '로펙순') + sortBtn('cp', '전투력순') +
         '</div>' +
         chars.map(charCard).join('') +
-        '<div class="note">· <b>로펙·전투력</b>은 역대 최고 기록(High Water Mark)을 크게 표시하고, ' +
-          '현재 값이 더 낮으면 작게 병기합니다. 최고치는 자동 갱신 때 내려가지 않습니다.<br>' +
+        '<div class="note">· <b>로펙·전투력</b>은 역대 최고 기록(High Water Mark)을 크게, 옆 날짜는 ' +
+          '그 기록을 처음 확인한 날입니다. 현재 값이 더 낮으면 작게 병기하고, 최고치는 자동 갱신 때 내려가지 않습니다.<br>' +
           '· 악세서리는 로펙 캐릭터 페이지에서 읽은 값입니다.</div>' +
       '</div>' + tabbar();
   }
