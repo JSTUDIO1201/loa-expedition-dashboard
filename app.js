@@ -774,7 +774,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
     return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + '" data-act="ovtoggle" ' +
       'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
-      'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '" title="' + esc(title) + '">' +
+      'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
       '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
       '<span class="b"><b>' + (doneAll ? '✓ 완료' : on + '/' + gateAll) + '</b>' +
         '<span class="d">' + esc(dLabel) + '</span>' +
