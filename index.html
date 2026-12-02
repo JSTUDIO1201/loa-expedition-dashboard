@@ -616,6 +616,20 @@ button { cursor: pointer; border: none; background: none; }
 .now-btn:active { transform: scale(.94); }
 .now-btn:disabled { opacity: .55; }
 
+/* ---------- 파티 미지정 탭 (한눈에 보기) ---------- */
+.ov-row.unset-row { border-left-color: rgba(240, 165, 58, .55); }
+.ov-row.unset-row .ov-rank { background: rgba(240, 165, 58, .14); color: #f0a53a; }
+.ov-prog.unset { background: rgba(240, 165, 58, .14); color: #f0a53a; }
+
+/* 미지정 레이드 칩 = 점선 테두리로 '아직 안 정해짐'을 보여 준다 */
+.ov-chip.unset-chip {
+  background: #10151f;
+  border: 1px dashed #3a4356;
+}
+.ov-chip.unset-chip:active { transform: scale(.96); background: #1b2434; }
+.ov-chip.unset-chip .t { color: #aab4c8; }
+.ov-chip.unset-chip .b b { color: #f0a53a; }
+
 </style>
 </head>
 <body>
@@ -1601,24 +1615,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!rows.length) {
       body = '<div class="card empty">상위 ' + UNSET_CHAR_LIMIT + '캐릭터 모두 파티가 지정돼 있어요.</div>';
     } else {
-      body = rows.map(function (r) {
+      // 한눈에 보기: 캐릭터 한 줄 + 미지정 레이드 칩
+      body = rows.map(function (r, i) {
         var c = r.char;
-        return '<div class="card">' +
-          '<div class="raid-head">' +
-            '<div class="nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</div>' +
-            '<div class="meta">' + esc(c['class'] || '') + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
-            '<div class="grow"></div>' +
-            '<span class="badge b-plain" style="color:var(--gold)">미지정 ' + r.miss.length + '</span>' +
-          '</div>' +
-          '<div class="r-sub" style="margin-top:7px">로펙 ' + Core.fmtNum(c.best_lopec_score) +
-            ' · 전투력 ' + Core.fmtNum(c.best_combat_power) + '</div>' +
-          '<div class="gates" style="margin-top:9px">' + r.miss.map(function (e) {
-            return '<button class="gate" data-act="opendetail" data-char="' + esc(c.nickname) + '">' +
-              '<span class="box" style="opacity:.45">?</span>' +
-              '<span class="n">' + esc(e.raid.short) + '</span>' +
-              '<span class="g">' + Core.fmtGold(e.diff.total) + 'G</span>' +
-              '</button>';
+        return '<div class="ov-row unset-row">' +
+          '<button type="button" class="ov-top" data-act="opendetail" data-char="' + esc(c.nickname) + '" ' +
+            'aria-label="' + esc(c.nickname) + ' 레이드 상세 보기">' +
+            '<span class="ov-rank">' + (i + 1) + '</span>' +
+            '<span class="ov-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</span>' +
+            '<span class="ov-meta">' + esc(c['class'] || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
+            '<span class="ov-prog part">미지정 ' + r.miss.length + '</span>' +
+            '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
+          '</button>' +
+          '<div class="ov-chips">' + r.miss.map(function (e) {
+            return '<button type="button" class="ov-chip unset-chip" data-act="opendetail" data-char="' + esc(c.nickname) + '">' +
+              '<span class="t">' + goldDot(e.diff) + esc(e.raid.short) + '</span>' +
+              '<span class="b"><b>미지정</b>' +
+                '<span class="d">' + Core.fmtGold(e.diff.total) + 'G</span>' +
+                '<em class="m">' + esc(String(e.diff.label || '').replace('나이트메어', '나메')) + '</em>' +
+              '</span></button>';
           }).join('') + '</div>' +
+          '<div class="ov-gold">' +
+            '<span class="r">로펙 <b>' + Core.fmtNum(c.best_lopec_score) + '</b></span>' +
+            '<span class="e">전투력 <b>' + Core.fmtNum(c.best_combat_power) + '</b></span>' +
+            '<span class="d">미지정 합계 ' + Core.fmtGold(r.miss.reduce(function (a, e) { return a + e.diff.total; }, 0)) + 'G</span>' +
+          '</div>' +
         '</div>';
       }).join('');
     }
@@ -1631,9 +1652,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<div class="box violet"><div class="k">파티 스냅샷</div><div class="v" style="font-size:13px">' +
             (partyWhen() || '없음') + '</div></div>' +
         '</div>' +
+        '<div class="ov-cap"><b>' + rows.length + '캐릭</b> 미지정' +
+          '<span>레이드 <b>' + totalMiss + '건</b></span>' +
+          '<span>파티 <b>' + (partyWhen() || '없음') + '</b></span></div>' +
         '<div class="note" style="margin-top:-2px">· 로펙 최고점 상위 <b>' + UNSET_CHAR_LIMIT + '캐릭터</b> 가운데 ' +
-          '민코드에 <b>파티가 아직 안 잡힌</b> 레이드만 모았어요.<br>' +
-          '· 파티가 채워지면 자동으로 사라집니다. 항목을 누르면 그 캐릭터 상세로 갑니다.</div>' +
+          '민코드에 <b>파티가 아직 안 잡힌</b> 레이드만 모았어요. 파티가 채워지면 자동으로 사라집니다.<br>' +
+          '· 캐릭터 줄이나 레이드 칩을 누르면 그 캐릭터 상세로 갑니다.</div>' +
         body +
       '</div>' + tabbar();
   }
