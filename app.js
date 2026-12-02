@@ -142,6 +142,23 @@ var Core = (function () {
     return { done: done, all: all };
   }
 
+  /** 관문 체크 배열이 전부 완료인지 (관문 0개 레이드는 false) */
+  function allGatesDone(gates, gateTotal) {
+    var n = Math.max(0, Number(gateTotal) || 0);
+    if (!n) return false;
+    for (var i = 0; i < n; i++) { if (!(gates && gates[i])) return false; }
+    return true;
+  }
+
+  /** 원터치 전부 완료 토글 — 전부 완료면 전부 해제, 아니면(미완료·부분완료) 전부 완료 */
+  function toggleAllGates(gates, gateTotal) {
+    var n = Math.max(0, Number(gateTotal) || 0);
+    var on = !allGatesDone(gates, n);
+    var out = [];
+    for (var i = 0; i < n; i++) out[i] = on;
+    return out;
+  }
+
   /** 템렙 상위 n캐릭(주간 골드 대상) 닉네임 집합 */
   function topCharNames(characters, n) {
     var byIlvl = (characters || []).slice().sort(function (a, b) {
@@ -227,6 +244,8 @@ var Core = (function () {
     planGold: planGold,
     planPotential: planPotential,
     gateCount: gateCount,
+    allGatesDone: allGatesDone,
+    toggleAllGates: toggleAllGates,
     topCharNames: topCharNames,
     planStatus: planStatus,
     totalGold: totalGold,
@@ -375,13 +394,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return (state.clears[nick] && state.clears[nick][raidId]) || null;
   }
 
-  function setClear(nick, raidId, diffId, gateIndex) {
+  /** 해당 레이드·난이도의 관문 체크 배열을 통째로 저장 */
+  function setClearGates(nick, raidId, diffId, gates) {
     state.clears[nick] = state.clears[nick] || {};
     var cur = state.clears[nick][raidId];
     if (!cur || cur.diff !== diffId) cur = { diff: diffId, gates: [] };
-    cur.gates[gateIndex] = !cur.gates[gateIndex];
+    cur.gates = (gates || []).slice();
     state.clears[nick][raidId] = cur;
     saveStore();
+  }
+
+  function setClear(nick, raidId, diffId, gateIndex) {
+    var cur = clearEntry(nick, raidId);
+    var gates = (cur && cur.diff === diffId ? (cur.gates || []) : []).slice();
+    gates[gateIndex] = !gates[gateIndex];
+    setClearGates(nick, raidId, diffId, gates);
   }
 
   function charByName(nick) {
@@ -734,38 +761,44 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<i class="ov-dot ' + cls + '"></i>';
   }
 
-  /** 전체 한눈에 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드) */
-  function ovChip(entry) {
+  /** 전체 한눈에 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드)
+   *  버튼 자체가 원터치 완료 토글: 미완료/부분완료 → 전부 완료, 전부 완료 → 전부 해제
+   */
+  function ovChip(nick, entry) {
     var d = entry.diff;
     var gateAll = (d.gates || []).length;
     var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
-    var doneAll = gateAll > 0 && on >= gateAll;
+    var doneAll = Core.allGatesDone(entry.gates, gateAll);
     var mode = entry.mode && entry.mode !== '공팟' ? entry.mode : '';
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
-    return '<span class="ov-chip' + (doneAll ? ' done' : '') + '">' +
+    var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
+    return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + '" data-act="ovtoggle" ' +
+      'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
+      'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '" title="' + esc(title) + '">' +
       '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
-      '<span class="b"><b>' + (doneAll ? '완료 ✓' : on + '/' + gateAll) + '</b>' +
+      '<span class="b"><b>' + (doneAll ? '✓ 완료' : on + '/' + gateAll) + '</b>' +
         '<span class="d">' + esc(dLabel) + '</span>' +
         (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
-      '</span></span>';
+      '</span></button>';
   }
 
-  /** 전체 한눈에 — 캐릭 1행 (행을 탭하면 그 캐릭의 캐릭별 상세로) */
+  /** 전체 한눈에 — 캐릭 1행 (헤더를 탭하면 그 캐릭의 캐릭별 상세로, 칩은 각자 토글) */
   function ovRow(c, idx, isTop, plan, st) {
     var prog, progCls = '';
     if (st.totalRaids === 0) { prog = '레이드 없음'; }
     else if (st.clearedRaids >= st.totalRaids) { prog = '완료 ✓'; progCls = ' done'; }
     else { prog = st.clearedRaids + '/' + st.totalRaids + ' 완료'; progCls = st.done > 0 ? ' part' : ''; }
-    var chips = plan.map(ovChip).join('') ||
+    var chips = plan.map(function (e) { return ovChip(c.nickname, e); }).join('') ||
       '<span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span>';
-    return '<div class="ov-row' + (isTop ? ' top6' : '') + '" data-act="openchar" data-char="' +
-        esc(c.nickname) + '" role="button" tabindex="0" aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
-      '<div class="ov-top">' +
+    return '<div class="ov-row' + (isTop ? ' top6' : '') + '">' +
+      '<button type="button" class="ov-top" data-act="openchar" data-char="' + esc(c.nickname) + '" ' +
+        'aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
         '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
         '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
         '<span class="ov-meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
         '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
-      '</div>' +
+        '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
+      '</button>' +
       '<div class="ov-chips">' + chips + '</div>' +
       '<div class="ov-gold">' +
         '<span class="r">남은 <b>' + Core.fmtGold(st.remain.total) + '</b>G</span>' +
@@ -798,7 +831,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
       '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
         ' <em class="m">고정</em> <em class="m">솔로</em>' +
-        '<span class="hint">행을 탭하면 캐릭별 상세로</span></div>' +
+        '<span class="hint">칩 = 완료 토글 · 닉네임 = 상세</span></div>' +
       rows;
   }
 
@@ -1191,6 +1224,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       saveStore(); render(); return;
     }
 
+    // 전체 한눈에 레이드 칩 = 원터치 전부 완료 토글 (행 헤더 클릭과 분리)
+    if (act === 'ovtoggle') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      var oNick = el.getAttribute('data-char');
+      var oRaid = el.getAttribute('data-raid');
+      var oDiff = el.getAttribute('data-diff');
+      var oPlan = planFor(oNick);
+      var oEntry = oPlan.filter(function (x) { return x.raid.id === oRaid; })[0];
+      if (!oEntry) return;
+      if (oEntry.diff.id !== oDiff) {
+        // 난이도·모드가 바뀌어 칩이 그린 뒤 상태가 달라졌으면 바로 다시 누르게 안내
+        toast('난이도가 바뀌었어요. 한 번 더 눌러 주세요');
+        render();
+        return;
+      }
+      var oGateAll = (oEntry.diff.gates || []).length;
+      var oWasDone = Core.allGatesDone(oEntry.gates, oGateAll);
+      setClearGates(oNick, oRaid, oDiff, Core.toggleAllGates(oEntry.gates, oGateAll));
+      render();
+      toast((oWasDone ? '완료 해제 · ' : '전부 완료 · ') + oEntry.raid.short);
+      return;
+    }
+
     if (act === 'gate') {
       var gNick = el.getAttribute('data-char');
       var gRaid = el.getAttribute('data-raid');
@@ -1295,16 +1351,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
   });
 
-  // 엔터로 검색
+  // 엔터로 검색 (캐릭 헤더·칩은 실제 <button> 이라 기본 동작이 처리)
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter' && ev.target && ev.target.getAttribute &&
-        ev.target.getAttribute('data-act') === 'openchar') {
-      ev.preventDefault();
-      state.selChar = ev.target.getAttribute('data-char');
-      state.view = 'detail';
-      saveStore(); render(); window.scrollTo(0, 0);
-      return;
-    }
     if (ev.key === 'Enter' && ev.target && ev.target.id === 'q') {
       ev.preventDefault();
       state.lastQuery = ev.target.value.trim();

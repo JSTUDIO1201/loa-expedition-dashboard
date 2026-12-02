@@ -374,14 +374,24 @@ button { cursor: pointer; border: none; background: none; }
   background: linear-gradient(180deg, var(--card) 0%, #121723 100%);
   border: 1px solid var(--line); border-left: 3px solid #2a3547;
   border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
-  cursor: pointer; user-select: none; -webkit-user-select: none;
-  transition: background .12s;
+  user-select: none; -webkit-user-select: none;
 }
-.ov-row:active { background: #18202f; }
 .ov-row.top6 { border-left-color: rgba(246, 199, 91, .65); }
 .ov-row.top6 .ov-rank { background: rgba(246, 199, 91, .16); color: var(--gold); }
 
-.ov-top { display: flex; align-items: center; gap: 6px; }
+/* 헤더 = 캐릭별 상세로 가는 버튼 (레이드 칩과 탭 영역 분리) */
+.ov-top {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; min-height: 30px; padding: 0;
+  background: none; border: 0; border-radius: 8px;
+  text-align: left; color: inherit;
+  transition: opacity .12s;
+}
+.ov-top:active { opacity: .62; }
+.ov-go {
+  flex: 0 0 auto; font-size: 9.5px; font-weight: 700;
+  color: #5f6b81; white-space: nowrap;
+}
 .ov-rank {
   width: 19px; height: 19px; flex: 0 0 19px;
   border-radius: 6px; display: grid; place-items: center;
@@ -390,7 +400,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .ov-nm {
   font-size: 14px; font-weight: 800; letter-spacing: -.2px;
-  max-width: 48%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 42%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .ov-meta {
   font-size: 11px; color: var(--dim2); flex: 1; min-width: 0;
@@ -404,18 +414,28 @@ button { cursor: pointer; border: none; background: none; }
 .ov-prog.part { background: var(--gold-soft); color: var(--gold); }
 .ov-prog.done { background: var(--mint-soft); color: var(--mint); }
 
-.ov-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+.ov-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+/* 레이드 칩 = 원터치 완료 토글 버튼 */
 .ov-chip {
-  background: #10151f; border: 1px solid #1f2937; border-radius: 9px;
-  padding: 5px 6px; min-width: 0;
+  display: block; width: 100%; min-width: 0; min-height: 40px;
+  padding: 6px 7px; text-align: left; color: inherit;
+  background: #10151f; border: 1px solid #1f2937; border-radius: 10px;
+  transition: background .12s, border-color .12s, transform .1s;
 }
-.ov-chip.done { background: #13241e; border-color: #2a5c47; }
-.ov-chip.none { grid-column: 1 / -1; }
+.ov-chip:active { transform: scale(.96); background: #1b2434; }
+.ov-chip.done {
+  background: rgba(79, 214, 164, .11);
+  border-color: rgba(79, 214, 164, .55);
+  box-shadow: inset 0 0 0 1px rgba(79, 214, 164, .10);
+}
+.ov-chip.done:active { background: rgba(79, 214, 164, .2); }
+.ov-chip.none { grid-column: 1 / -1; min-height: 0; }
 .ov-chip .t {
   display: flex; align-items: center;
   font-size: 11px; font-weight: 700; color: #cfdaee;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.ov-chip.done .t { color: var(--mint); }
 .ov-chip .t .ov-dot { margin-right: 4px; }
 .ov-chip .b {
   display: flex; align-items: center; gap: 3px; margin-top: 2px;
