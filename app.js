@@ -639,23 +639,58 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function lopecUrl(n) { return 'https://lopec.kr/character/specPoint/' + encodeURIComponent(n); }
   function loawaUrl(n) { return 'https://loawa.com/char/' + encodeURIComponent(n); }
 
-  function tooltipOptions(html) {
-    var txt = String(html || '')
+  function stripHtml(s) {
+    return String(s || '')
       .replace(/<br\s*\/?>/gi, '\n')
       .replace(/<\/(div|p|span|li|tr)>/gi, '\n')
       .replace(/<[^>]*>/g, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  }
+
+  function tooltipOptions(raw) {
+    try {
+      var obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      if (obj && typeof obj === 'object') {
+        var out = [];
+        var fallback = [];
+        Object.keys(obj).forEach(function (k) {
+          var v = obj[k];
+          if (!v || typeof v !== 'object') return;
+          if (v.type === 'ItemPartBox' && v.value) {
+            var title = stripHtml(v.value.Element_000 || '').trim();
+            var body = stripHtml(v.value.Element_001 || '');
+            var lines = body.split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+            if (/연마 효과|팔찌 효과/.test(title)) {
+              lines.forEach(function (l) { if (out.indexOf(l) < 0) out.push(l); });
+            } else if (/기본 효과|세공 단계/.test(title)) {
+              lines.forEach(function (l) { if (fallback.indexOf(l) < 0) fallback.push(l); });
+            }
+          } else if (v.type === 'IndentStringGroup' && v.value && v.value.Element_000 && v.value.Element_000.contentStr) {
+            var cs = v.value.Element_000.contentStr;
+            Object.keys(cs).forEach(function (ck) {
+              var c = cs[ck] && cs[ck].contentStr;
+              if (!c) return;
+              stripHtml(c).split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean).forEach(function (l) {
+                if (out.indexOf(l) < 0) out.push(l);
+              });
+            });
+          }
+        });
+        return (out.length ? out : fallback).slice(0, 6);
+      }
+    } catch (e) {}
+    var txt = stripHtml(raw);
     var lines = txt.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
-    var out = [];
+    var res = [];
     lines.forEach(function (l) {
-      if (out.length >= 6) return;
+      if (res.length >= 6) return;
       if (/^(아이템 레벨|품질|거래|분해|획득 시|장착 시|티어|제작|고대|유물|전설|영웅|희귀|일반)\b/.test(l)) return;
       if (!/[0-9]/.test(l)) return;
-      if (out.indexOf(l) >= 0) return;
-      out.push(l);
+      if (res.indexOf(l) >= 0) return;
+      res.push(l);
     });
-    return out;
+    return res;
   }
 
   function toNum(v) {
