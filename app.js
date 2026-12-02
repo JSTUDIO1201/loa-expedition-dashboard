@@ -713,7 +713,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     render();
     try {
       var res = await fetch(API_BASE + '/armories/characters/' + encodeURIComponent(name), {
-        headers: { authorization: 'bearer ' + state.apiKey, accept: 'application/json' }
+        headers: { authorization: 'bearer ' + state.apiKey }
       });
       if (!res.ok) {
         var msg = res.status === 401 || res.status === 403
@@ -737,7 +737,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var sib = [];
       try {
         var r2 = await fetch(API_BASE + '/characters/' + encodeURIComponent(name) + '/siblings', {
-          headers: { authorization: 'bearer ' + state.apiKey, accept: 'application/json' }
+          headers: { authorization: 'bearer ' + state.apiKey }
         });
         if (r2.ok) sib = await r2.json() || [];
       } catch (e) { sib = []; }
