@@ -717,6 +717,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       }
       var j = await res.json();
       var parsed = parseArmory(j);
+      if (!parsed.nickname) {
+        state.status = { kind: 'err', msg: '응답 형식이 예상과 달라요. API 키/닉네임을 확인하거나 아래 로펙 링크를 이용해 주세요.' };
+        state.searching = false;
+        render(); return;
+      }
       var sib = [];
       try {
         var r2 = await fetch(API_BASE + '/characters/' + encodeURIComponent(name) + '/siblings', {
