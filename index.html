@@ -629,6 +629,9 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.unset-chip:active { transform: scale(.96); background: #1b2434; }
 .ov-chip.unset-chip .t { color: #aab4c8; }
 .ov-chip.unset-chip .b b { color: #f0a53a; }
+.ov-chip.unset-chip.done { background: rgba(79,214,164,.11); border: 1px solid rgba(79,214,164,.55); }
+.ov-chip.unset-chip.done .t { color: var(--mint); }
+.ov-chip.unset-chip.done .b b { color: var(--mint); }
 
 </style>
 </head>
@@ -1373,7 +1376,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   function renderRoster() {
-    var chars = Core.sortChars(state.data.characters, state.sort.key, state.sort.dir);
+    var chars = rosterOrder(state.data.characters);
     var n = chars.length;
     var sumLopec = chars.reduce(function (a, c) { return a + (Number(c.best_lopec_score) || 0); }, 0);
     var bestLopec = Math.max.apply(null, chars.map(function (c) { return Number(c.best_lopec_score) || 0; }));
@@ -1404,8 +1407,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 레이드 탭 ---------------- */
+  // 원정대 탭과 같은 정렬을 쓴다 (사용자가 탭 사이에서 순서가 달라 헷갈리지 않게)
+  function rosterOrder(chars) {
+    return Core.sortChars(chars, state.sort.key, state.sort.dir);
+  }
+
   function charStrip() {
-    var chars = Core.sortChars(state.data.characters, 'ilvl', -1);
+    var chars = rosterOrder(state.data.characters);
     return '<div class="charstrip">' + chars.map(function (c) {
       var p = Core.gateCount(planFor(c.nickname));
       var cls = p.all === 0 ? 'none' : (p.done >= p.all ? '' : 'part');
@@ -1542,7 +1550,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   /** 전체 한눈에 보기 본문 — 15캐릭을 한 줄씩 */
   function raidOverview() {
-    var chars = Core.sortChars(state.data.characters, 'ilvl', -1);
+    var chars = rosterOrder(state.data.characters);
     var top6 = Core.topCharNames(chars, 6);
     var acc = { cleared: 0, raids: 0, done: 0, gates: 0 };
     var rows = chars.map(function (c, i) {
@@ -1599,12 +1607,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var UNSET_CHAR_LIMIT = 9;
 
   function unsetRows() {
-    var chars = Core.sortChars(state.data.characters, 'lopec', -1).slice(0, UNSET_CHAR_LIMIT);
+    // 대상은 로펙 최고점 상위 9명, 보이는 순서는 원정대 탭과 같게
+    var top = Core.sortChars(state.data.characters, 'lopec', -1).slice(0, UNSET_CHAR_LIMIT);
+    var keep = {};
+    top.forEach(function (c) { keep[c.nickname] = true; });
+    var chars = rosterOrder(state.data.characters).filter(function (c) { return keep[c.nickname]; });
     return chars.map(function (c) {
       var plan = planFor(c.nickname);
       var miss = plan.filter(function (e) { return !partyFor(c.nickname, e.raid.id); });
       return { char: c, miss: miss };
     }).filter(function (r) { return r.miss.length; });
+  }
+
+  /** 파티 미지정 칩 — 레이드 탭 칩과 똑같이 눌러서 관문 전체 완료/해제 */
+  function unsetChip(nick, entry) {
+    var d = entry.diff;
+    var gateAll = (d.gates || []).length;
+    var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
+    var doneAll = Core.allGatesDone(entry.gates, gateAll);
+    var dLabel = String(d.label || '').replace('나이트메어', '나메');
+    var title = entry.raid.short + ' ' + d.label +
+      (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
+    return '<button type="button" class="ov-chip unset-chip' + (doneAll ? ' done' : '') + '" ' +
+      'data-act="ovtoggle" data-char="' + esc(nick) + '" ' +
+      'data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
+      'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
+      '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
+      '<span class="b">' +
+        '<b>' + (doneAll ? '✓ 완료' : (on ? on + '/' + gateAll : '미지정')) + '</b>' +
+        '<span class="d">' + Core.fmtGold(d.total) + 'G</span>' +
+        '<em class="m">' + esc(dLabel) + '</em>' +
+      '</span></button>';
   }
 
   function renderUnset() {
@@ -1628,12 +1661,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
           '</button>' +
           '<div class="ov-chips">' + r.miss.map(function (e) {
-            return '<button type="button" class="ov-chip unset-chip" data-act="opendetail" data-char="' + esc(c.nickname) + '">' +
-              '<span class="t">' + goldDot(e.diff) + esc(e.raid.short) + '</span>' +
-              '<span class="b"><b>미지정</b>' +
-                '<span class="d">' + Core.fmtGold(e.diff.total) + 'G</span>' +
-                '<em class="m">' + esc(String(e.diff.label || '').replace('나이트메어', '나메')) + '</em>' +
-              '</span></button>';
+            return unsetChip(c.nickname, e);
           }).join('') + '</div>' +
           '<div class="ov-gold">' +
             '<span class="r">로펙 <b>' + Core.fmtNum(c.best_lopec_score) + '</b></span>' +
