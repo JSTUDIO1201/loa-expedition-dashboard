@@ -994,6 +994,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           view: state.view
         }));
       } catch (e) { /* private mode */ }
+      try { syncPush(); } catch (e) {}
     }, 150);
   }
 
@@ -1019,7 +1020,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-
   function kstParts(ts) {
     var t = new Date(ts + KST);
     return {
@@ -1082,6 +1082,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var cur = state.clears[nick][raidId];
     if (!cur || cur.diff !== diffId) cur = { diff: diffId, gates: [] };
     cur.gates = (gates || []).slice();
+    cur.manual = true;
+    cur.autoDone = false;
     state.clears[nick][raidId] = cur;
     saveStore();
   }
@@ -1091,6 +1093,108 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var gates = (cur && cur.diff === diffId ? (cur.gates || []) : []).slice();
     gates[gateIndex] = !gates[gateIndex];
     setClearGates(nick, raidId, diffId, gates);
+    state.clears[nick][raidId].manual = true;   // 직접 누른 칸은 자동 반영 제외
+    state.clears[nick][raidId].autoDone = false;
+    saveStore();
+  }
+
+  // 민코드 완료 파티를 이번 주 관문 전체 완료로 반영한다.
+  // 사용자가 직접 만진 칸(clearEntry.manual)은 건드리지 않는다.
+  function applyPartyDone() {
+    if (!state.data || !state.party) return 0;
+    var changed = 0;
+    state.data.characters.forEach(function (c) {
+      var plan = planFor(c.nickname);
+      plan.forEach(function (entry) {
+        var raidId = entry.raid.id, diffId = entry.diff.id;
+        var on = partyDone(c.nickname, raidId);
+        // 민코드 난이도가 이 카드의 난이도와 다르면 완료로 치지 않는다
+        var pm = modeToDiff((partyFor(c.nickname, raidId) || {}).m);
+        if (pm && pm !== diffId) on = false;
+        var cur = clearEntry(c.nickname, raidId);
+        if (cur && cur.manual) return;
+        var gates = (cur && cur.diff === diffId ? (cur.gates || []) : []);
+        var n = (entry.diff.gates || []).length;
+        var allOn = true;
+        for (var i = 0; i < n; i++) { if (!gates[i]) { allOn = false; break; } }
+        if (on && !allOn) {
+          var full = [];
+          for (var j = 0; j < n; j++) full[j] = true;
+          state.clears[c.nickname] = state.clears[c.nickname] || {};
+          state.clears[c.nickname][raidId] = { diff: diffId, gates: full, manual: false, autoDone: true };
+          changed++;
+        } else if (!on && cur && cur.autoDone) {
+          state.clears[c.nickname][raidId] = { diff: diffId, gates: [], manual: false, autoDone: false };
+          changed++;
+        }
+      });
+    });
+    if (changed) saveStore();
+    return changed;
+  }
+
+  /* ---------------- 기기 간 동기화 ----------------
+     localStorage 가 원본. 클라우드에 사본을 두고 더 최근 것을 받아 덮는다. */
+  var SYNC_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2389b72715c0f';
+  var SYNC_AT = 'loa.dashboard.syncAt';
+  var syncTimer = null, syncRunning = false;
+
+  function syncPayload() {
+    var out = { v: 1, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {} };
+    Object.keys(state.clears || {}).forEach(function (n) {
+      var r = {};
+      Object.keys(state.clears[n]).forEach(function (k) {
+        var e = state.clears[n][k] || {};
+        var any = (e.gates || []).some(Boolean);
+        if (!any && !e.manual && !e.autoDone) return;   // 빈 칸은 싣지 않는다
+        r[k] = { diff: e.diff, gates: e.gates || [], manual: !!e.manual, autoDone: !!e.autoDone };
+      });
+      if (Object.keys(r).length) out.clears[n] = r;
+    });
+    Object.keys(state.settings || {}).forEach(function (n) {
+      out.settings[n] = state.settings[n];
+    });
+    return out;
+  }
+
+  function syncApply(p) {
+    if (!p || p.week !== state.week) return false;
+    state.clears = p.clears || {};
+    state.settings = p.settings || {};
+    return true;
+  }
+
+  function syncPull() {
+    return fetch(SYNC_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (o) {
+        var remote = o && o.data;
+        if (!remote || !remote.savedAt) return false;
+        var mine = '';
+        try { mine = localStorage.getItem(SYNC_AT) || ''; } catch (e) {}
+        if (remote.savedAt <= mine) return false;
+        if (!syncApply(remote)) return false;
+        try { localStorage.setItem(SYNC_AT, remote.savedAt); } catch (e) {}
+        saveStore();
+        return true;
+      })
+      .catch(function () { return false; });
+  }
+
+  function syncPush() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      if (syncRunning) return;
+      syncRunning = true;
+      var p = syncPayload();
+      fetch(SYNC_URL, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'loa-dashboard-state', data: p })
+      }).then(function (r) {
+        if (r.ok) { try { localStorage.setItem(SYNC_AT, p.savedAt); } catch (e) {} }
+        syncRunning = false;
+      }).catch(function () { syncRunning = false; });
+    }, 1800);
   }
 
   function charByName(nick) {
@@ -1148,6 +1252,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return (e.p > 0) ? e : null;
   }
 
+  // 민코드에서 COMPLETED 도장이 찍힌 파티인지 (my-loa/party.txt 의 done 필드)
+  // 민코드 모드 코드 → 대시보드 난이도 id
+  function modeToDiff(mode) {
+    var m = String(mode || '').toUpperCase();
+    if (m === 'NIGHTMARE') return 'nightmare';
+    if (m === 'HARD') return 'hard';
+    if (m === 'NORMAL') return 'normal';
+    if (m === 'THIRD') return 's3';
+    return '';
+  }
+
+  function partyDone(nick, raidId) {
+    var e = partyFor(nick, raidId);
+    if (!e) return false;
+    if (!state.party || !state.party.done) return false;
+    var g = null;
+    Object.keys(PARTY_RAID).forEach(function (k) { if (PARTY_RAID[k] === raidId) g = k; });
+    if (!g) return false;
+    var arr = state.party.done[g];
+    if (!arr || !arr.length) return false;
+    for (var i = 0; i < arr.length; i++) { if (Number(arr[i]) === Number(e.p)) return true; }
+    return false;
+  }
+
   function partyLabel(nick, raidId) {
     var e = partyFor(nick, raidId);
     return e ? (e.p + '파티') : '';
@@ -1168,6 +1296,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .then(function (res) {
         state.data = res[0];
         state.raids = res[1];
+        applyPartyDone();
         if (!state.selChar || !charByName(state.selChar)) {
           var best = Core.sortChars(state.data.characters, 'ilvl', -1);
           state.selChar = best.length ? best[0].nickname : null;
@@ -1682,10 +1811,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '</div>' +
         '<div class="ov-cap"><b>' + rows.length + '캐릭</b> 미지정' +
           '<span>레이드 <b>' + totalMiss + '건</b></span>' +
-          '<span>파티 <b>' + (partyWhen() || '없음') + '</b></span></div>' +
+          '<span>파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b></span></div>' +
         '<div class="note" style="margin-top:-2px">· 로펙 최고점 상위 <b>' + UNSET_CHAR_LIMIT + '캐릭터</b> 가운데 ' +
           '민코드에 <b>파티가 아직 안 잡힌</b> 레이드만 모았어요. 파티가 채워지면 자동으로 사라집니다.<br>' +
-          '· 캐릭터 줄이나 레이드 칩을 누르면 그 캐릭터 상세로 갑니다.</div>' +
+          '· <b>레이드 칩을 누르면 관문 전체 완료</b>가 켜지고 꺼집니다. 캐릭터 줄(닉네임)을 누르면 그 캐릭터 상세로 갑니다.</div>' +
         body +
       '</div>' + tabbar();
   }
@@ -2212,6 +2341,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   /* ---------------- 시작 ---------------- */
   initState();
+  syncPull().then(function (changed) {
+    if (changed) { applyPartyDone(); render(); }
+  });
   loadData(false);
 
   // 앱을 켜 둔 채 초기화 시각(수 06:00)을 넘기면 체크만 리셋
