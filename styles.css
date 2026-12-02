@@ -179,7 +179,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .char.top1 .rank { background: rgba(246, 199, 91, .16); color: var(--gold); }
 .char .who { flex: 1; min-width: 0; }
-.char .name { font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; }
+.char .name { font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; display: flex; align-items: center; }
 .char .meta { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
 .char .ilvl {
   font-size: 13.5px; font-weight: 800; color: #dbe6ff;
@@ -328,6 +328,118 @@ button { cursor: pointer; border: none; background: none; }
 }
 .progress-line i { display: block; height: 100%; background: linear-gradient(90deg, #3fbf92, #6ee7b7); }
 
+/* ---------- 보기 전환 (전체 한눈에 / 캐릭별 상세) ---------- */
+.viewseg {
+  display: flex; gap: 3px; padding: 3px;
+  background: #10151f; border: 1px solid #1f2937;
+  border-radius: 12px; margin-bottom: 9px;
+}
+.viewseg button {
+  flex: 1; padding: 8px 6px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 700; color: var(--dim);
+}
+.viewseg button.on { background: #2b3852; color: #fff; }
+
+/* ---------- 전체 한눈에 ---------- */
+.ov-cap {
+  display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+  padding: 1px 3px 6px; font-size: 11.5px; color: var(--dim);
+}
+.ov-cap b { color: var(--txt); font-weight: 800; }
+.ov-cap span { color: var(--dim2); }
+.ov-cap span b { color: #cbd5e1; font-weight: 700; }
+
+.ov-legend {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  padding: 0 3px 9px; font-size: 10.5px; color: var(--dim2);
+}
+.ov-legend .hint { margin-left: auto; color: #5c6779; }
+
+.ov-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  margin-right: 4px; vertical-align: 1px; background: #4b5566; flex: 0 0 6px;
+}
+.ov-dot.trade { background: var(--gold); }
+.ov-dot.bind { background: var(--violet); }
+.ov-dot.mixed { background: linear-gradient(90deg, var(--gold) 50%, var(--violet) 50%); }
+
+.ov-legend em.m, .ov-chip em.m {
+  font-style: normal; font-size: 9px; font-weight: 800;
+  padding: 1px 4px; border-radius: 5px;
+  background: #2a3550; color: #bcd0f0;
+}
+.ov-legend em.m { margin-left: 3px; }
+
+.ov-row {
+  background: linear-gradient(180deg, var(--card) 0%, #121723 100%);
+  border: 1px solid var(--line); border-left: 3px solid #2a3547;
+  border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: background .12s;
+}
+.ov-row:active { background: #18202f; }
+.ov-row.top6 { border-left-color: rgba(246, 199, 91, .65); }
+.ov-row.top6 .ov-rank { background: rgba(246, 199, 91, .16); color: var(--gold); }
+
+.ov-top { display: flex; align-items: center; gap: 6px; }
+.ov-rank {
+  width: 19px; height: 19px; flex: 0 0 19px;
+  border-radius: 6px; display: grid; place-items: center;
+  font-size: 10.5px; font-weight: 800;
+  background: #202a3c; color: var(--dim);
+}
+.ov-nm {
+  font-size: 14px; font-weight: 800; letter-spacing: -.2px;
+  max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ov-meta {
+  font-size: 11px; color: var(--dim2); flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ov-prog {
+  flex: 0 0 auto;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
+  background: #1f2839; color: var(--dim); white-space: nowrap;
+}
+.ov-prog.part { background: var(--gold-soft); color: var(--gold); }
+.ov-prog.done { background: var(--mint-soft); color: var(--mint); }
+
+.ov-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+.ov-chip {
+  background: #10151f; border: 1px solid #1f2937; border-radius: 9px;
+  padding: 5px 6px; min-width: 0;
+}
+.ov-chip.done { background: #13241e; border-color: #2a5c47; }
+.ov-chip.none { grid-column: 1 / -1; }
+.ov-chip .t {
+  display: flex; align-items: center;
+  font-size: 11px; font-weight: 700; color: #cfdaee;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ov-chip .t .ov-dot { margin-right: 4px; }
+.ov-chip .b {
+  display: flex; align-items: center; gap: 3px; margin-top: 2px;
+  font-size: 9.5px; color: var(--dim2); white-space: nowrap; overflow: hidden;
+}
+.ov-chip .b b { font-size: 10px; font-weight: 800; color: #dbe6ff; font-variant-numeric: tabular-nums; }
+.ov-chip.done .b b { color: var(--mint); }
+.ov-chip .b .d { overflow: hidden; text-overflow: ellipsis; }
+.ov-chip.none .t { color: var(--dim2); font-weight: 600; font-size: 10.5px; }
+
+.ov-gold {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  margin-top: 7px; font-size: 10.5px; color: var(--dim2);
+}
+.ov-gold .r b { color: var(--gold); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ov-gold .e b { color: var(--mint); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ov-gold .d { margin-left: auto; }
+
+.ov-sep {
+  display: flex; align-items: center; gap: 8px;
+  margin: 4px 0 10px; font-size: 10px; color: var(--dim2);
+}
+.ov-sep::before, .ov-sep::after { content: ''; flex: 1; height: 1px; background: #232d3d; }
+
 .note {
   font-size: 11px; color: var(--dim2); line-height: 1.6;
   padding: 0 3px 12px;
@@ -379,7 +491,35 @@ button { cursor: pointer; border: none; background: none; }
 .fav .st { color: var(--gold); font-size: 15px; }
 
 .res-head { display: flex; align-items: center; gap: 10px; }
-.res-head .nm { flex: 1; font-size: 17px; font-weight: 800; }
+.res-head .nm { flex: 1; font-size: 17px; font-weight: 800; display: flex; align-items: center; }
+
+/* ---------- 직업 심볼 배지 ---------- */
+.cicon {
+  display: inline-grid; place-items: center;
+  width: 20px; height: 20px; flex: 0 0 20px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .09);
+  color: #cbd5e1;
+  vertical-align: -5px;
+}
+.cicon svg { width: 13px; height: 13px; display: block; }
+.cicon.sm { width: 16px; height: 16px; flex-basis: 16px; border-radius: 5px; vertical-align: -4px; }
+.cicon.sm svg { width: 10.5px; height: 10.5px; }
+.cicon.lg { width: 23px; height: 23px; flex-basis: 23px; border-radius: 7px; vertical-align: -6px; }
+.cicon.lg svg { width: 14.5px; height: 14.5px; }
+.char .name .cicon { margin-right: 7px; }
+.res-head .nm .cicon { margin-right: 7px; }
+.charstrip .cicon { margin-right: 5px; vertical-align: -3px; }
+.ov-nm .cicon { margin-right: 5px; vertical-align: -3.5px; }
+
+/* 계열 색 (전사/무도가/헌터/마법사/암살자/스페셜리스트) */
+.cicon.fam-warrior { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
+.cicon.fam-fighter { color: #ffc857; background: rgba(255, 200, 87, .13); border-color: rgba(255, 200, 87, .30); }
+.cicon.fam-hunter { color: #6ee7a8; background: rgba(110, 231, 168, .13); border-color: rgba(110, 231, 168, .30); }
+.cicon.fam-mage { color: #b9a2ff; background: rgba(167, 139, 250, .14); border-color: rgba(167, 139, 250, .32); }
+.cicon.fam-assassin { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
+.cicon.fam-specialist { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */

@@ -142,15 +142,45 @@ var Core = (function () {
     return { done: done, all: all };
   }
 
+  /** 템렙 상위 n캐릭(주간 골드 대상) 닉네임 집합 */
+  function topCharNames(characters, n) {
+    var byIlvl = (characters || []).slice().sort(function (a, b) {
+      return (b.item_level || 0) - (a.item_level || 0);
+    });
+    var out = {};
+    byIlvl.slice(0, n || 6).forEach(function (c) { out[c.nickname] = true; });
+    return out;
+  }
+
+  /** 캐릭 1명 계획 요약 (전체 한눈에 보기용)
+   *  - clearedRaids/totalRaids = 레이드 단위 완료 수
+   *  - done/all = 관문 단위 체크 수
+   *  - remain = 계획 골드 − 체크한 관문 골드
+   */
+  function planStatus(plan) {
+    var done = 0, all = 0, cleared = 0, raids = 0;
+    (plan || []).forEach(function (e) {
+      var gateAll = (e.diff.gates || []).length;
+      var on = (e.gates || []).slice(0, gateAll).filter(Boolean).length;
+      raids += 1;
+      all += gateAll;
+      done += on;
+      if (gateAll > 0 && on >= gateAll) cleared += 1;
+    });
+    var pot = planPotential(plan);
+    var earn = planGold(plan);
+    return {
+      totalRaids: raids, clearedRaids: cleared, done: done, all: all,
+      potential: pot, earned: earn,
+      remain: { tradable: pot.tradable - earn.tradable, bound: pot.bound - earn.bound, total: pot.total - earn.total }
+    };
+  }
+
   /** 원정대 주간 골드 합계 (계획 = 전부 클리어 시 / 획득 = 체크한 관문) */
   function totalGold(characters, raids, settingOf, clearOf) {
     var empty = function () { return { tradable: 0, bound: 0, total: 0 }; };
     var out = { potential: empty(), earned: empty(), top6: { potential: empty(), earned: empty() } };
-    var byIlvl = (characters || []).slice().sort(function (a, b) {
-      return (b.item_level || 0) - (a.item_level || 0);
-    });
-    var top6names = {};
-    byIlvl.slice(0, 6).forEach(function (c) { top6names[c.nickname] = true; });
+    var top6names = topCharNames(characters, 6);
     (characters || []).forEach(function (c) {
       var plan = planForChar(c, raids, function (raidId) {
         return settingOf(c.nickname, raidId);
@@ -197,6 +227,8 @@ var Core = (function () {
     planGold: planGold,
     planPotential: planPotential,
     gateCount: gateCount,
+    topCharNames: topCharNames,
+    planStatus: planStatus,
     totalGold: totalGold,
     sortChars: sortChars
   };
@@ -223,6 +255,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     week: '',
     sort: { key: 'lopec', dir: -1 },
     selChar: null,
+    view: 'all',    // 레이드 탭 보기: 'all' = 전체 한눈에, 'detail' = 캐릭별 상세
     openAcc: {},
     apiKey: '',
     favorites: [],
@@ -256,7 +289,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           favorites: state.favorites,
           sort: state.sort,
           tab: state.tab,
-          selChar: state.selChar
+          selChar: state.selChar,
+          view: state.view
         }));
       } catch (e) { /* private mode */ }
     }, 150);
@@ -270,6 +304,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (s.sort && s.sort.key) state.sort = s.sort;
     if (s.tab) state.tab = s.tab;
     if (s.selChar) state.selChar = s.selChar;
+    if (s.view === 'detail' || s.view === 'all') state.view = s.view;
 
     state.week = Core.weekKeyAt(Date.now());
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
@@ -391,6 +426,99 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .then(function () { if (btn) btn.classList.remove('spin'); });
   }
 
+  /* ---------------- 직업 심볼 (인라인 SVG 배지) ---------------- */
+  var CLASS_META = {
+    // 전사
+    '버서커': ['warrior', 'axe'],
+    '디스트로이어': ['warrior', 'hammer'],
+    '워로드': ['warrior', 'shield'],
+    '홀리나이트': ['warrior', 'holybook'],
+    '슬레이어': ['warrior', 'greatsword'],
+    // 무도가
+    '배틀마스터': ['fighter', 'flame'],
+    '인파이터': ['fighter', 'fist'],
+    '기공사': ['fighter', 'ki'],
+    '창술사': ['fighter', 'spear'],
+    '스트라이커': ['fighter', 'bolt'],
+    '브레이커': ['fighter', 'gauntlet'],
+    // 헌터
+    '데빌헌터': ['hunter', 'rifle'],
+    '블래스터': ['hunter', 'cannon'],
+    '호크아이': ['hunter', 'bow'],
+    '스카우터': ['hunter', 'drone'],
+    '건슬링어': ['hunter', 'pistols'],
+    // 마법사
+    '바드': ['mage', 'harp'],
+    '서머너': ['mage', 'summon'],
+    '아르카나': ['mage', 'card'],
+    '소서리스': ['mage', 'staff'],
+    // 암살자
+    '블레이드': ['assassin', 'twinblade'],
+    '데모닉': ['assassin', 'claw'],
+    '리퍼': ['assassin', 'scythe'],
+    // 스페셜리스트
+    '도화가': ['specialist', 'brush'],
+    '기상술사': ['specialist', 'umbrella'],
+    '차원술사': ['specialist', 'compass'],
+    '발키리': ['specialist', 'wingedsword']
+  };
+
+  var FAM_LABEL = {
+    warrior: '전사', fighter: '무도가', hunter: '헌터',
+    mage: '마법사', assassin: '암살자', specialist: '스페셜리스트'
+  };
+
+  /* 24x24 뷰박스 · 선 위주 (stroke=currentColor) */
+  var ICON_SVG = {
+    // 전사
+    axe: '<path d="M6.4 20.6 13.4 8.4"/><path d="M12.6 2.8 20.6 6 16.4 11.8 12 8.6z"/>',
+    hammer: '<path d="M11.4 9.6 4.4 20.6"/><path d="M12.6 3 21 11.4 17 15.4 8.6 7z"/>',
+    shield: '<path d="M12 3 5.6 5.6v5.1c0 4.2 2.8 7.6 6.4 8.8 3.6-1.2 6.4-4.6 6.4-8.8V5.6z"/><path d="M7.4 10.9h9.2"/>',
+    holybook: '<rect x="5.4" y="4.4" width="13.2" height="15.2" rx="1.6"/><path d="M9 4.4v15.2"/><path d="M13.6 8.2v6.4"/><path d="M10.8 11.4h5.6"/>',
+    greatsword: '<path d="M9.8 3.2h4.4v8.4H9.8z"/><path d="M6.8 11.6h10.4"/><path d="M12 11.6v4.2"/><path d="M10.1 18.8h3.8"/>',
+    // 무도가
+    flame: '<path d="M12 20.8c-3.7 0-6.3-2.4-6.3-5.4 0-2.2 1.3-3.2 1.3-5 0-1-.6-1.6-.6-2.6 0-1.6 1.3-2.8 3-2.8 1.1 0 1.9.5 2.5 1.3.6-.8 1.4-1.3 2.5-1.3 1.7 0 3 1.2 3 2.8 0 1-.6 1.6-.6 2.6 0 1.8 1.3 2.8 1.3 5 0 3-2.6 5.4-6.1 5.4z"/><path d="M12 17.2c-1.2 0-2-.8-2-1.9 0-1.1 1-1.7 2-3.3 1 1.6 2 2.2 2 3.3 0 1.1-.8 1.9-2 1.9z"/>',
+    fist: '<rect x="5.4" y="9" width="13.2" height="9" rx="4.2"/><path d="M9.3 9V7.8a1.6 1.6 0 0 1 3.2 0V9"/><path d="M12.5 9V7.4a1.6 1.6 0 0 1 3.2 0V9"/>',
+    ki: '<circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.3M12 18.3v2.3M3.4 12h2.3M18.3 12h2.3M6.3 6.3l1.6 1.6M16.1 16.1l1.6 1.6M17.7 6.3l-1.6 1.6M7.9 16.1l-1.6 1.6"/>',
+    spear: '<path d="M4 20.6 13.2 11.4"/><path d="M12.6 5.8 19.4 5.2 16.2 12 13.6 9.4z"/>',
+    bolt: '<path d="M13.4 2.8 6.6 13.2h4.2L9.6 21.2 17.4 10.4h-4.3z"/>',
+    gauntlet: '<path d="M6 8.4h8.6a3 3 0 0 1 3 3v3.4a5 5 0 0 1-5 5H9.6A3.6 3.6 0 0 1 6 16.2z"/><path d="M6 12.2h11.6"/><path d="M9.4 8.4V5.8"/>',
+    // 헌터
+    rifle: '<path d="M2.8 16.2h8.4l3.6-3.4"/><path d="M10.6 16.2 8.2 20.4"/><path d="M13.4 12.6 20.6 9"/><path d="M4.6 16.2v2.6"/>',
+    cannon: '<rect x="3.4" y="9.6" width="11" height="5.4" rx="1.6"/><circle cx="17.4" cy="12.3" r="2.6"/><path d="M7 15v3.4"/><path d="M4.4 18.8h6.8"/>',
+    bow: '<path d="M6.6 3.4c5.6 2 8 5.4 8 8.6s-2.4 6.6-8 8.6"/><path d="M6.6 3.4v17.2"/><path d="M9.4 12h10"/><path d="M16.6 9.2 19.4 12l-2.8 2.8"/>',
+    drone: '<circle cx="8.8" cy="13.4" r="3.2"/><circle cx="17" cy="8.2" r="2"/><path d="M11 11.4 15 9.6"/><path d="M5.2 19.6h13.4"/><path d="M8.8 16.6v3"/>',
+    pistols: '<path d="M3 6.4h8v2.6H3z"/><path d="M8.6 9 7.2 13H5.4l1.4-4"/><path d="M21 17.6h-8v-2.6h8z"/><path d="M15.4 15 16.8 11h1.8l-1.4 4"/>',
+    // 마법사
+    harp: '<path d="M5.4 3.4v10.8a6.6 6.6 0 0 0 13.2 0V3.4"/><path d="M9 4.2v10.1a3 3 0 0 0 6 0V4.2"/><path d="M12 4v14.6"/>',
+    summon: '<circle cx="12" cy="12" r="8.2"/><path d="M12 5.4 18.2 16.4H5.8z"/>',
+    card: '<rect x="7" y="4.6" width="8" height="11.6" rx="1.4" transform="rotate(-9 11 10.4)"/><rect x="8.8" y="7.6" width="8" height="11.6" rx="1.4" transform="rotate(9 12.8 13.4)"/><path d="M11.2 9.6v3M9.7 11.1h3"/>',
+    staff: '<path d="M7.4 20.8 13.6 8.6"/><circle cx="15.8" cy="6" r="2.8"/><path d="M15.8 2.6v-.01"/>',
+    // 암살자
+    twinblade: '<path d="M4 4 14.6 14.6"/><path d="M20 4 9.4 14.6"/><path d="M7.4 18.6 10.6 15.4"/><path d="M16.6 18.6 13.4 15.4"/>',
+    claw: '<path d="M5.6 18.6c2.8-1 4.2-3.6 4.2-7.4"/><path d="M10.6 19.4c2.9-1.4 4.4-4.2 4.4-8.2"/><path d="M15.7 18.6c2.9-1.2 4.3-4 4.3-7.8"/>',
+    scythe: '<path d="M5.4 19.8 12.2 7.6"/><path d="M12.2 7.6c3.4-3.4 8-3 9.4.6-3.2-.4-6.2 1-8 3.4"/>',
+    // 스페셜리스트
+    brush: '<path d="M18.2 3.4 9.6 12"/><path d="M9.6 12 6.4 20.6 15 17.4z"/><path d="M9.2 15.8 6.6 16.8"/>',
+    umbrella: '<path d="M2.8 12.4a9.2 9.2 0 0 1 18.4 0z"/><path d="M12 3.4v9"/><path d="M12 12.4v6a2.2 2.2 0 0 0 4.4 0"/>',
+    compass: '<path d="M12 2.6 13.9 9.4 20.8 11.3 13.9 13.2 12 20 10.1 13.2 3.2 11.3 10.1 9.4z"/><circle cx="12" cy="11.3" r="1.4"/>',
+    wingedsword: '<path d="M12 3.2v9.4"/><path d="M9.2 12.6h5.6"/><path d="M12 12.6v4.6"/><path d="M10.4 17.2h3.2"/><path d="M8 6.2C5.8 7.6 4.6 9.8 4.6 12.4"/><path d="M16 6.2c2.2 1.4 3.4 3.6 3.4 6.2"/>',
+    // 기본
+    sword: '<path d="M12 3.4v10"/><path d="M8.6 13.4h6.8"/><path d="M12 13.4v4"/><path d="M10.2 17.4h3.6"/>'
+  };
+
+  /** 직업 심볼 배지 (size: 'sm' | 생략 | 'lg') */
+  function classBadge(cls, size) {
+    var meta = (cls && CLASS_META[cls]) || null;
+    var fam = meta ? meta[0] : '';
+    var key = meta ? meta[1] : 'sword';
+    var label = (cls ? cls : '직업') + (fam ? ' · ' + FAM_LABEL[fam] : '');
+    return '<span class="cicon' + (size ? ' ' + size : '') + (fam ? ' fam-' + fam : '') + '"' +
+      ' role="img" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"' +
+      ' stroke-linecap="round" stroke-linejoin="round">' + ICON_SVG[key] + '</svg></span>';
+  }
+
   /* ---------------- 공통 조각 ---------------- */
   function topbar() {
     var updated = state.data && state.data.updated_at ? fmtDateTime(state.data.updated_at) : '-';
@@ -471,7 +599,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<div class="card char ' + (idx === 0 ? 'top1' : '') + '">' +
       '<div class="head">' +
         '<div class="rank">' + (idx + 1) + '</div>' +
-        '<div class="who"><div class="name">' + esc(c.nickname) + '</div>' +
+        '<div class="who"><div class="name">' + classBadge(c.class, 'lg') + esc(c.nickname) + '</div>' +
           '<div class="meta">' + esc(c.server || '') + ' · ' + esc(c.class || '') +
           (rank ? ' · 전체 ' + Core.fmtGold(rank) + '위' + (pct ? ' (' + pct + '%)' : '') : '') +
           '</div></div>' +
@@ -527,7 +655,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var cls = p.all === 0 ? 'none' : (p.done >= p.all ? '' : 'part');
       var mark = p.all === 0 ? '' : (p.done >= p.all ? '●' : (p.done > 0 ? '◐' : '○'));
       return '<button data-act="selchar" data-char="' + esc(c.nickname) + '" class="' +
-        (state.selChar === c.nickname ? 'on' : '') + '">' + esc(c.nickname) +
+        (state.selChar === c.nickname ? 'on' : '') + '">' + classBadge(c.class, 'sm') + esc(c.nickname) +
         '<span class="dot ' + cls + '">' + mark + '</span></button>';
     }).join('') + '</div>';
   }
@@ -590,33 +718,100 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>';
   }
 
-  function renderRaid() {
-    if (!state.selChar) return topbar() + '<div class="wrap empty">캐릭터가 없습니다.</div>' + tabbar();
+  /** 상단 보기 전환: 전체 한눈에 / 캐릭별 상세 */
+  function viewSeg() {
+    var v = state.view === 'detail' ? 'detail' : 'all';
+    var btn = function (id, label) {
+      return '<button data-act="view" data-view="' + id + '" class="' + (v === id ? 'on' : '') + '">' +
+        label + '</button>';
+    };
+    return '<div class="seg viewseg">' + btn('all', '전체 한눈에') + btn('detail', '캐릭별 상세') + '</div>';
+  }
+
+  /** 유통/귀속/혼합 색점 */
+  function goldDot(d) {
+    var cls = (d.tradable && d.bound) ? 'mixed' : (d.bound ? 'bind' : (d.tradable ? 'trade' : 'none'));
+    return '<i class="ov-dot ' + cls + '"></i>';
+  }
+
+  /** 전체 한눈에 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드) */
+  function ovChip(entry) {
+    var d = entry.diff;
+    var gateAll = (d.gates || []).length;
+    var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
+    var doneAll = gateAll > 0 && on >= gateAll;
+    var mode = entry.mode && entry.mode !== '공팟' ? entry.mode : '';
+    return '<span class="ov-chip' + (doneAll ? ' done' : '') + '">' +
+      '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
+      '<span class="b"><b>' + (doneAll ? '완료 ✓' : on + '/' + gateAll) + '</b>' +
+        '<span class="d">' + esc(d.label) + '</span>' +
+        (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
+      '</span></span>';
+  }
+
+  /** 전체 한눈에 — 캐릭 1행 (행을 탭하면 그 캐릭의 캐릭별 상세로) */
+  function ovRow(c, idx, isTop, plan, st) {
+    var prog, progCls = '';
+    if (st.totalRaids === 0) { prog = '레이드 없음'; }
+    else if (st.clearedRaids >= st.totalRaids) { prog = '완료 ✓'; progCls = ' done'; }
+    else { prog = st.clearedRaids + '/' + st.totalRaids + ' 완료'; progCls = st.done > 0 ? ' part' : ''; }
+    var chips = plan.map(ovChip).join('') ||
+      '<span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span>';
+    return '<div class="ov-row' + (isTop ? ' top6' : '') + '" data-act="openchar" data-char="' +
+        esc(c.nickname) + '" role="button" tabindex="0" aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
+      '<div class="ov-top">' +
+        '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
+        '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
+        '<span class="ov-meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
+        '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
+      '</div>' +
+      '<div class="ov-chips">' + chips + '</div>' +
+      '<div class="ov-gold">' +
+        '<span class="r">남은 <b>' + Core.fmtGold(st.remain.total) + '</b>G</span>' +
+        '<span class="e">획득 <b>' + Core.fmtGold(st.earned.total) + '</b>G</span>' +
+        '<span class="d">유통 ' + Core.fmtGold(st.potential.tradable) + ' · 귀속 ' +
+          Core.fmtGold(st.potential.bound) + '</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /** 전체 한눈에 보기 본문 — 15캐릭을 한 줄씩 */
+  function raidOverview() {
+    var chars = Core.sortChars(state.data.characters, 'ilvl', -1);
+    var top6 = Core.topCharNames(chars, 6);
+    var acc = { cleared: 0, raids: 0, done: 0, gates: 0 };
+    var rows = chars.map(function (c, i) {
+      var plan = planFor(c.nickname);
+      var st = Core.planStatus(plan);
+      acc.cleared += st.clearedRaids; acc.raids += st.totalRaids;
+      acc.done += st.done; acc.gates += st.all;
+      var row = ovRow(c, i, !!top6[c.nickname], plan, st);
+      if (i === 5 && chars.length > 6) {
+        row += '<div class="ov-sep">상위 6캐릭 · 주간 골드 대상 / 나머지 ' + (chars.length - 6) + '캐릭</div>';
+      }
+      return row;
+    }).join('');
+
+    return '<div class="ov-cap"><b>' + chars.length + '캐릭</b> 한눈에' +
+        '<span>레이드 <b>' + acc.cleared + '/' + acc.raids + '</b></span>' +
+        '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
+      '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
+        ' <em class="m">고정</em> <em class="m">솔로</em>' +
+        '<span class="hint">행을 탭하면 캐릭별 상세로</span></div>' +
+      rows;
+  }
+
+  /** 캐릭별 상세 보기 본문 (기존 화면 그대로) */
+  function raidDetail() {
+    if (!state.selChar || !charByName(state.selChar)) {
+      return '<div class="empty">캐릭터를 선택해 주세요.</div>';
+    }
     var c = charByName(state.selChar);
     var plan = planFor(state.selChar);
-    var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry);
     var p = Core.gateCount(plan);
     var pct = p.all ? Math.round(p.done / p.all * 100) : 0;
-    var next = Core.nextResetAt(Date.now());
 
-    var box = function (cls, label, pot, earn, unit) {
-      return '<div class="box ' + cls + '"><div class="k">' + label + '</div>' +
-        '<div class="v">' + Core.fmtGold(pot) + '<small>' + (unit || 'G') + '</small></div>' +
-        '<div class="s">획득 ' + Core.fmtGold(earn) + 'G</div></div>';
-    };
-
-    return topbar() +
-      '<div class="wrap">' +
-        '<div class="summary">' +
-          box('gold', '주간 유통 골드', totals.potential.tradable, totals.earned.tradable) +
-          box('violet', '주간 귀속 골드', totals.potential.bound, totals.earned.bound) +
-          box('', '계획 합계 (15캐릭)', totals.potential.total, totals.earned.total) +
-          box('', '상위 6캐릭', totals.top6.potential.total, totals.top6.earned.total) +
-        '</div>' +
-        '<div class="note" style="margin-top:-4px">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
-          remainText(next - Date.now()) + ')<br>' +
-          '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.</div>' +
-        charStrip() +
+    return charStrip() +
         '<div class="card">' +
           '<div class="raid-head">' +
             '<div class="nm">' + esc(c.nickname) + '</div>' +
@@ -631,7 +826,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         plan.map(function (e) { return raidCard(state.selChar, e); }).join('') +
         '<div class="note">· 캐릭터당 <b>주 3회</b>, 원정대 <b>6캐릭터</b>까지만 골드를 받습니다(게임 규칙).<br>' +
           '· 아이템 레벨에 맞춰 골드가 큰 상위 3종을 자동 매칭했습니다. 난이도는 직접 바꿀 수 있어요.<br>' +
-          '· 관문 수·구간 배분이 공개되지 않은 레이드는 총액을 비율로 배분한 참고값입니다(합계는 공개 총액과 일치).</div>' +
+          '· 관문 수·구간 배분이 공개되지 않은 레이드는 총액을 비율로 배분한 참고값입니다(합계는 공개 총액과 일치).</div>';
+  }
+
+  function renderRaid() {
+    var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry);
+    var next = Core.nextResetAt(Date.now());
+
+    var box = function (cls, label, pot, earn, unit) {
+      return '<div class="box ' + cls + '"><div class="k">' + label + '</div>' +
+        '<div class="v">' + Core.fmtGold(pot) + '<small>' + (unit || 'G') + '</small></div>' +
+        '<div class="s">획득 ' + Core.fmtGold(earn) + 'G</div></div>';
+    };
+
+    var body = (state.view === 'detail') ? raidDetail() : raidOverview();
+
+    return topbar() +
+      '<div class="wrap">' +
+        '<div class="summary">' +
+          box('gold', '주간 유통 골드', totals.potential.tradable, totals.earned.tradable) +
+          box('violet', '주간 귀속 골드', totals.potential.bound, totals.earned.bound) +
+          box('', '계획 합계 (15캐릭)', totals.potential.total, totals.earned.total) +
+          box('', '상위 6캐릭', totals.top6.potential.total, totals.top6.earned.total) +
+        '</div>' +
+        viewSeg() +
+        '<div class="note" style="margin-top:-2px">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
+          remainText(next - Date.now()) + ')<br>' +
+          '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.</div>' +
+        body +
       '</div>' + tabbar();
   }
 
@@ -648,42 +870,62 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   }
 
+  /** 툴팁 문자열 → 읽을 만한 한 줄들 (JSON 키·따옴표·중괄호 노출 차단) */
+  function cleanLines(text) {
+    return String(text || '')
+      .split('\n')
+      .map(function (s) { return s.replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) {
+        if (!s) return false;
+        if (/Element_\d+/.test(s)) return false;                    // JSON 키 원문
+        if (/^["'\{\}\[\],:]+$/.test(s)) return false;              // 기호만 있는 줄
+        if (/^["']?\w+["']?\s*:/.test(s) && /[\{\[]/.test(s)) return false; // {"type": …}
+        if (/^<\/?[a-z]/i.test(s)) return false;                   // 남은 태그
+        return true;
+      });
+  }
+
+  /** 로스트아크 Open API 장비 Tooltip(JSON 문자열 또는 HTML) → 연마·팔찌·기본 효과 줄만 */
   function tooltipOptions(raw) {
+    var out = [], fallback = [];
     try {
       var obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
       if (obj && typeof obj === 'object') {
-        var out = [];
-        var fallback = [];
         Object.keys(obj).forEach(function (k) {
           var v = obj[k];
           if (!v || typeof v !== 'object') return;
           if (v.type === 'ItemPartBox' && v.value) {
             var title = stripHtml(v.value.Element_000 || '').trim();
-            var body = stripHtml(v.value.Element_001 || '');
-            var lines = body.split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
-            if (/연마 효과|팔찌 효과/.test(title)) {
-              lines.forEach(function (l) { if (out.indexOf(l) < 0) out.push(l); });
-            } else if (/기본 효과|세공 단계/.test(title)) {
-              lines.forEach(function (l) { if (fallback.indexOf(l) < 0) fallback.push(l); });
+            var lines = cleanLines(stripHtml(v.value.Element_001 || ''));
+            var isEffect = /연마 효과|팔찌 효과|각성 효과|전투 특성/.test(title);
+            var isBase = /기본 효과|세공 단계|어빌리티|스톤/.test(title);
+            if (isEffect || isBase) {
+              var dst = isEffect ? out : fallback;
+              lines.forEach(function (l) {
+                if (/^(아이템 레벨|품질|거래|분해|획득 시|장착 시)/.test(l)) return;
+                if (dst.indexOf(l) < 0) dst.push(l);
+              });
             }
           } else if (v.type === 'IndentStringGroup' && v.value && v.value.Element_000 && v.value.Element_000.contentStr) {
             var cs = v.value.Element_000.contentStr;
             Object.keys(cs).forEach(function (ck) {
               var c = cs[ck] && cs[ck].contentStr;
               if (!c) return;
-              stripHtml(c).split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean).forEach(function (l) {
+              cleanLines(stripHtml(c)).forEach(function (l) {
                 if (out.indexOf(l) < 0) out.push(l);
               });
             });
           }
         });
-        return (out.length ? out : fallback).slice(0, 6);
       }
-    } catch (e) {}
-    var txt = stripHtml(raw);
-    var lines = txt.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    } catch (e) { out = []; fallback = []; }
+    var merged = [];
+    fallback.concat(out).forEach(function (l) { if (merged.indexOf(l) < 0) merged.push(l); });
+    if (merged.length) return merged.slice(0, 6);
+
+    // JSON 이 아니거나 못 읽은 경우: 태그만 걷어낸 텍스트에서 숫자 있는 줄만
     var res = [];
-    lines.forEach(function (l) {
+    cleanLines(stripHtml(raw)).forEach(function (l) {
       if (res.length >= 6) return;
       if (/^(아이템 레벨|품질|거래|분해|획득 시|장착 시|티어|제작|고대|유물|전설|영웅|희귀|일반)\b/.test(l)) return;
       if (!/[0-9]/.test(l)) return;
@@ -702,9 +944,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function parseArmory(j) {
     var p = j.ArmoryProfile || {};
     var eq = (j.ArmoryEquipment || []).filter(function (e) {
-      return ['목걸이', '귀걸이', '반지', '팔찌'].indexOf(e.Type) >= 0;
+      return ['목걸이', '귀걸이', '반지', '팔찌', '어빌리티 스톤'].indexOf(e.Type) >= 0;
     });
-    var slots = { '목걸이': '목걸이', '귀걸이': '귀걸이', '반지': '반지', '팔찌': '팔찌' };
+    var slots = { '목걸이': '목걸이', '귀걸이': '귀걸이', '반지': '반지', '팔찌': '팔찌', '어빌리티 스톤': '스톤' };
     var count = {};
     var accessories = eq.map(function (e) {
       count[e.Type] = (count[e.Type] || 0) + 1;
@@ -800,12 +1042,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var fav = state.favorites.filter(function (f) { return f.nickname === r.nickname; })[0];
     var sib = (r.siblings || []).map(function (s) {
       return '<div class="acc-row"><div class="slot">' + esc(s.class) + '</div>' +
-        '<div class="body"><span style="font-size:12px;color:#dbe6ff">' + esc(s.nickname) + '</span>' +
+        '<div class="body"><span style="font-size:12px;color:#dbe6ff">' + classBadge(s.class, 'sm') + esc(s.nickname) + '</span>' +
         '<span style="font-size:11px;color:var(--dim)"> · ' + Core.fmtNum(s.ilvl) + '</span></div></div>';
     }).join('');
 
     return '<div class="card">' +
-      '<div class="res-head"><div class="nm">' + esc(r.nickname) + '</div>' +
+      '<div class="res-head"><div class="nm">' + classBadge(r.class) + esc(r.nickname) + '</div>' +
         '<button class="st" data-act="fav" data-nick="' + esc(r.nickname) + '" aria-label="즐겨찾기">' +
         (fav ? '★' : '☆') + '</button></div>' +
       '<div class="r-sub">' + esc(r.server) + ' · ' + esc(r.class) +
@@ -932,6 +1174,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       render(); return;
     }
 
+    if (act === 'view') {
+      state.view = el.getAttribute('data-view') === 'detail' ? 'detail' : 'all';
+      saveStore(); render(); window.scrollTo(0, 0); return;
+    }
+
+    if (act === 'openchar') {
+      state.selChar = el.getAttribute('data-char');
+      state.view = 'detail';
+      saveStore(); render(); window.scrollTo(0, 0); return;
+    }
+
     if (act === 'selchar') {
       state.selChar = el.getAttribute('data-char');
       saveStore(); render(); return;
@@ -1043,6 +1296,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   // 엔터로 검색
   document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target && ev.target.getAttribute &&
+        ev.target.getAttribute('data-act') === 'openchar') {
+      ev.preventDefault();
+      state.selChar = ev.target.getAttribute('data-char');
+      state.view = 'detail';
+      saveStore(); render(); window.scrollTo(0, 0);
+      return;
+    }
     if (ev.key === 'Enter' && ev.target && ev.target.id === 'q') {
       ev.preventDefault();
       state.lastQuery = ev.target.value.trim();
