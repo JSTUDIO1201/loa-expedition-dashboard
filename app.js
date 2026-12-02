@@ -741,10 +741,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
     var doneAll = gateAll > 0 && on >= gateAll;
     var mode = entry.mode && entry.mode !== '공팟' ? entry.mode : '';
+    var dLabel = String(d.label || '').replace('나이트메어', '나메');
     return '<span class="ov-chip' + (doneAll ? ' done' : '') + '">' +
       '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
       '<span class="b"><b>' + (doneAll ? '완료 ✓' : on + '/' + gateAll) + '</b>' +
-        '<span class="d">' + esc(d.label) + '</span>' +
+        '<span class="d">' + esc(dLabel) + '</span>' +
         (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
       '</span></span>';
   }

@@ -390,7 +390,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .ov-nm {
   font-size: 14px; font-weight: 800; letter-spacing: -.2px;
-  max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 48%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .ov-meta {
   font-size: 11px; color: var(--dim2); flex: 1; min-width: 0;
@@ -503,11 +503,11 @@ button { cursor: pointer; border: none; background: none; }
   color: #cbd5e1;
   vertical-align: -5px;
 }
-.cicon svg { width: 13px; height: 13px; display: block; }
-.cicon.sm { width: 16px; height: 16px; flex-basis: 16px; border-radius: 5px; vertical-align: -4px; }
-.cicon.sm svg { width: 10.5px; height: 10.5px; }
+.cicon svg { width: 14px; height: 14px; display: block; }
+.cicon.sm { width: 17px; height: 17px; flex-basis: 17px; border-radius: 5px; vertical-align: -4px; }
+.cicon.sm svg { width: 11.5px; height: 11.5px; }
 .cicon.lg { width: 23px; height: 23px; flex-basis: 23px; border-radius: 7px; vertical-align: -6px; }
-.cicon.lg svg { width: 14.5px; height: 14.5px; }
+.cicon.lg svg { width: 15.5px; height: 15.5px; }
 .char .name .cicon { margin-right: 7px; }
 .res-head .nm .cicon { margin-right: 7px; }
 .charstrip .cicon { margin-right: 5px; vertical-align: -3px; }
