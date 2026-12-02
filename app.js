@@ -425,16 +425,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 원정대 탭 ---------------- */
-  function metricBlock(label, best, cur, cls, atKey, stale) {
-    var isLower = cur !== null && cur !== undefined && best !== null && best !== undefined &&
-      Number(cur) < Number(best) - 0.001;
+  function metricBlock(label, best, cur, cls, bestAt, stale) {
+    // 표시 잡음(0.1% 미만, 1점 미만)은 '현재 = 최고' 로 본다
+    var isLower = false;
+    if (cur !== null && cur !== undefined && best !== null && best !== undefined) {
+      var gap = Number(best) - Number(cur);
+      isLower = gap > Math.max(1, Number(best) * 0.001);
+    }
+    var when = '';
+    if (bestAt) {
+      var t = Date.parse(bestAt);
+      if (!isNaN(t)) {
+        var p = kstParts(t);
+        when = ' ' + p.m + '/' + p.d;
+      }
+    }
     var tag = stale
       ? '<span class="badge b-plain tag-stale">갱신 실패</span>'
-      : '<span class="tag-best">최고</span>';
+      : '<span class="tag-best">최고' + when + '</span>';
     return '<div class="metric ' + cls + '">' +
       '<div class="k">' + label + ' ' + tag + '</div>' +
       '<div class="v">' + Core.fmtNum(best) + '</div>' +
-      '<div class="cur">' + (isLower ? '현재 ' + Core.fmtNum(cur) : '현재 = 최고') + '</div>' +
+      '<div class="cur">' + (isLower ? '현재 <b>' + Core.fmtNum(cur) + '</b>' : '현재 = 최고') + '</div>' +
       '</div>';
   }
 
@@ -467,8 +479,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' +
       (c.engraving ? '<span class="engrave">' + esc(c.engraving) + '</span>' : '') +
       '<div class="metrics">' +
-        metricBlock('로펙', c.best_lopec_score, c.current_lopec_score, 'lopec', 'best_lopec_score_at', c.stale) +
-        metricBlock('전투력', c.best_combat_power, c.current_combat_power, 'cp', 'best_combat_power_at', c.stale) +
+        metricBlock('로펙', c.best_lopec_score, c.current_lopec_score, 'lopec', c.best_lopec_score_at, c.stale) +
+        metricBlock('전투력', c.best_combat_power, c.current_combat_power, 'cp', c.best_combat_power_at, c.stale) +
       '</div>' +
       '<button class="acc-toggle" data-act="acc" data-char="' + esc(c.nickname) + '">' +
         '악세서리 ' + (c.accessories || []).length + '종 ' + (open ? '접기 ▴' : '보기 ▾') + '</button>' +
