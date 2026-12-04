@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
  "schema": 1,
- "updated_at": "2026-12-04T15:21:47+09:00",
+ "updated_at": "2026-12-05T07:19:22+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -22,10 +22,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1170,
+    "overall": 1169,
     "overall_percent": 0.47,
-    "class": 619,
-    "class_percent": 0.47
+    "class": 617,
+    "class_percent": 0.46
    },
    "current_combat_power": 6371.72,
    "current_lopec_score": 9768.2,
@@ -198,9 +198,15 @@
      "cp": 6371.72,
      "lopec": 9768.2,
      "ilvl": 1800.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 6371.72,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeeJay",
@@ -213,9 +219,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 6163,
+    "overall": 6171,
     "overall_percent": 2.46,
-    "class": 2892,
+    "class": 2893,
     "class_percent": 2.18
    },
    "current_combat_power": 5631.88,
@@ -359,9 +365,15 @@
      "cp": 5631.88,
      "lopec": 8119.32,
      "ilvl": 1783.33
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 5631.88,
+     "lopec": 8119.32,
+     "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeeJ2",
@@ -374,10 +386,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 26729,
-    "overall_percent": 10.65,
-    "class": 9555,
-    "class_percent": 5.77
+    "overall": 26722,
+    "overall_percent": 10.66,
+    "class": 9547,
+    "class_percent": 5.76
    },
    "current_combat_power": 4817.04,
    "current_lopec_score": 5477.25,
@@ -519,9 +531,15 @@
      "cp": 4817.04,
      "lopec": 5477.25,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 4817.04,
+     "lopec": 5477.25,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeeeJey",
@@ -534,9 +552,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 29764,
-    "overall_percent": 11.86,
-    "class": 3661,
+    "overall": 29782,
+    "overall_percent": 11.88,
+    "class": 3662,
     "class_percent": 4.56
    },
    "current_combat_power": 4686.71,
@@ -680,9 +698,15 @@
      "cp": 4686.71,
      "lopec": 5299.41,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 4686.71,
+     "lopec": 5299.41,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeeZey",
@@ -695,9 +719,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 11869,
+    "overall": 11859,
     "overall_percent": 4.73,
-    "class": 5327,
+    "class": 5324,
     "class_percent": 4.01
    },
    "current_combat_power": 4622.25,
@@ -841,9 +865,15 @@
      "cp": 4622.25,
      "lopec": 6861.29,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 4622.25,
+     "lopec": 6861.29,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeeJE",
@@ -856,9 +886,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 48854,
-    "overall_percent": 19.47,
-    "class": 17358,
+    "overall": 48902,
+    "overall_percent": 19.5,
+    "class": 17361,
     "class_percent": 10.48
    },
    "current_combat_power": 4092.32,
@@ -1002,9 +1032,15 @@
      "cp": 4092.32,
      "lopec": 4439.23,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 4092.32,
+     "lopec": 4439.23,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "e2je",
@@ -1017,9 +1053,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 55805,
-    "overall_percent": 22.25,
-    "class": 9812,
+    "overall": 55832,
+    "overall_percent": 22.27,
+    "class": 9821,
     "class_percent": 8.44
    },
    "current_combat_power": 3843.4,
@@ -1163,9 +1199,15 @@
      "cp": 3843.4,
      "lopec": 4234.37,
      "ilvl": 1757.5
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 3843.4,
+     "lopec": 4234.37,
+     "ilvl": 1757.5
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "e2j",
@@ -1178,10 +1220,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 50359,
-    "overall_percent": 20.07,
-    "class": 8449,
-    "class_percent": 7.27
+    "overall": 50414,
+    "overall_percent": 20.11,
+    "class": 8474,
+    "class_percent": 7.28
    },
    "current_combat_power": 3942.55,
    "current_lopec_score": 4392.67,
@@ -1324,9 +1366,15 @@
      "cp": 3942.55,
      "lopec": 4392.67,
      "ilvl": 1752.5
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 3942.55,
+     "lopec": 4392.67,
+     "ilvl": 1752.5
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeeJ2E",
@@ -1339,13 +1387,13 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 371532,
+    "overall": 372007,
     "overall_percent": 17.48,
-    "class": 17626,
-    "class_percent": 13.93
+    "class": 17685,
+    "class_percent": 13.96
    },
-   "current_combat_power": 4103.17,
-   "current_lopec_score": 3775.51,
+   "current_combat_power": 4125.89,
+   "current_lopec_score": 3780.87,
    "accessories": [
     {
      "slot": "목걸이",
@@ -1427,10 +1475,10 @@
      ]
     }
    ],
-   "best_combat_power": 4103.17,
-   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
-   "best_lopec_score": 3775.51,
-   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "best_combat_power": 4125.89,
+   "best_combat_power_at": "2026-12-05T07:19:22+09:00",
+   "best_lopec_score": 3780.87,
+   "best_lopec_score_at": "2026-12-05T07:19:22+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -1485,9 +1533,15 @@
      "cp": 4103.17,
      "lopec": 3775.51,
      "ilvl": 1750.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 4125.89,
+     "lopec": 3780.87,
+     "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "E2Jey",
@@ -1500,10 +1554,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1096959,
-    "overall_percent": 51.61,
-    "class": 61411,
-    "class_percent": 50.08
+    "overall": 1097656,
+    "overall_percent": 51.59,
+    "class": 61439,
+    "class_percent": 50.05
    },
    "current_combat_power": 1171.5,
    "current_lopec_score": 1101.99,
@@ -1645,9 +1699,15 @@
      "cp": 1171.5,
      "lopec": 1101.99,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 1171.5,
+     "lopec": 1101.99,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeJeyE",
@@ -1660,10 +1720,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1235877,
-    "overall_percent": 58.15,
-    "class": 34286,
-    "class_percent": 51.81
+    "overall": 1236632,
+    "overall_percent": 58.12,
+    "class": 34297,
+    "class_percent": 51.78
    },
    "current_combat_power": 1135.53,
    "current_lopec_score": 856.95,
@@ -1805,9 +1865,15 @@
      "cp": 1135.53,
      "lopec": 856.95,
      "ilvl": 1666.66
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 1135.53,
+     "lopec": 856.95,
+     "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "E2JeyE",
@@ -1820,10 +1886,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1203316,
-    "overall_percent": 56.61,
-    "class": 61881,
-    "class_percent": 62.91
+    "overall": 1204051,
+    "overall_percent": 56.59,
+    "class": 61901,
+    "class_percent": 62.89
    },
    "current_combat_power": 988.14,
    "current_lopec_score": 905.73,
@@ -1965,9 +2031,15 @@
      "cp": 988.14,
      "lopec": 905.73,
      "ilvl": 1663.66
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 988.14,
+     "lopec": 905.73,
+     "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "2EJey",
@@ -1980,10 +2052,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1261871,
-    "overall_percent": 59.37,
-    "class": 61340,
-    "class_percent": 61.17
+    "overall": 1262648,
+    "overall_percent": 59.34,
+    "class": 61363,
+    "class_percent": 61.15
    },
    "current_combat_power": 844.25,
    "current_lopec_score": 823.2,
@@ -2125,9 +2197,15 @@
      "cp": 844.25,
      "lopec": 823.2,
      "ilvl": 1642.5
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 844.25,
+     "lopec": 823.2,
+     "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "2EeJe2",
@@ -2140,10 +2218,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1443184,
-    "overall_percent": 67.9,
-    "class": 22075,
-    "class_percent": 60.03
+    "overall": 1444150,
+    "overall_percent": 67.88,
+    "class": 22083,
+    "class_percent": 60.0
    },
    "current_combat_power": 554.25,
    "current_lopec_score": 610.7,
@@ -2275,9 +2353,15 @@
      "cp": 554.25,
      "lopec": 610.7,
      "ilvl": 1610.83
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 554.25,
+     "lopec": 610.7,
+     "ilvl": 1610.83
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   },
   {
    "nickname": "EeJey",
@@ -2290,10 +2374,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1564622,
-    "overall_percent": 73.61,
-    "class": 56924,
-    "class_percent": 61.77
+    "overall": 1565754,
+    "overall_percent": 73.59,
+    "class": 56952,
+    "class_percent": 61.73
    },
    "current_combat_power": 397.36,
    "current_lopec_score": 422.45,
@@ -2427,9 +2511,15 @@
      "cp": 397.36,
      "lopec": 422.45,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-05T07:19:22+09:00",
+     "cp": 397.36,
+     "lopec": 422.45,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-04T15:21:47+09:00"
+   "updated_at": "2026-12-05T07:19:22+09:00"
   }
  ]
 }
