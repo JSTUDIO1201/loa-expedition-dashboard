@@ -484,6 +484,31 @@ button { cursor: pointer; border: none; background: none; }
 }
 .note b { color: var(--dim); font-weight: 700; }
 
+/* 민코드 파티 탭 */
+.praid { margin-bottom: 14px; }
+.praid-h { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; padding: 2px 3px 8px; }
+.praid-h .pn { font-size: 14px; font-weight: 800; color: var(--txt); }
+.praid-h .pc { font-size: 11px; font-weight: 700; color: var(--dim2); }
+.pcards { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.pcard { position: relative; overflow: hidden; background: var(--card);
+  border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; }
+.pcard.done { border-color: rgba(167, 139, 250, .4); background: var(--bg2); }
+.pcard.done .pmem, .pcard.done .pcard-top { opacity: .55; }
+.pcard-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+.pnum { font-size: 11px; font-weight: 900; color: var(--gold);
+  background: var(--gold-soft); border: 1px solid rgba(246, 199, 91, .3);
+  border-radius: 6px; padding: 1px 7px; }
+.pstamp { font-size: 9.5px; font-weight: 900; color: var(--rose);
+  letter-spacing: .06em; border: 1.5px solid var(--rose); border-radius: 4px;
+  padding: 0 4px; transform: rotate(-6deg); margin-left: auto; }
+.pmem { display: flex; flex-wrap: wrap; gap: 5px; }
+.pmem span { font-size: 11.5px; color: var(--txt); background: var(--card2);
+  border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.pmem span.me { color: #1a1400; background: var(--gold); font-weight: 800; }
+.pmem span.none { color: var(--dim2); background: transparent;
+  border: 1px dashed var(--line); }
+
 .empty {
   text-align: center; color: var(--dim); font-size: 13px;
   padding: 26px 10px; line-height: 1.7;
@@ -1020,6 +1045,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+
   function kstParts(ts) {
     var t = new Date(ts + KST);
     return {
@@ -1425,7 +1451,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   function tabbar() {
-    var tabs = [['roster', '🛡', '원정대'], ['raid', '⚔', '레이드'], ['unset', '⚑', '파티 미지정'], ['search', '🔎', '검색']];
+    var tabs = [['roster', '🛡', '원정대'], ['raid', '⚔', '레이드'], ['unset', '⚑', '파티 미지정'], ['party', '👥', '민코드 파티'], ['search', '🔎', '검색']];
     return '<nav class="tabbar">' + tabs.map(function (t) {
       return '<button data-act="tab" data-tab="' + t[0] + '" class="' + (state.tab === t[0] ? 'on' : '') + '">' +
         '<span class="ic">' + t[1] + '</span>' + t[2] + '</button>';
@@ -1819,8 +1845,89 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' + tabbar();
   }
 
-  function renderRaid() {
-    var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry);
+  /* ---------------- 민코드 파티 탭 ---------------- */
+  // party.txt 의 assign 을 레이드별·파티번호별로 묶어 그대로 보여 준다.
+  var PARTY_TAB_ORDER = ['serca', 'sanctuary', 'bel', 'end', 'a4', 'a3'];
+  var PARTY_TAB_NAME = { serca: '세르카', sanctuary: '지평의 성당', bel: '벨가르딘',
+                         end: '종막', a4: '4막', a3: '3막' };
+
+  function renderParty() {
+    var party = state.party;
+    var assign = (party && party.assign) || {};
+    var doneMap = (party && party.done) || {};
+    var mine = {};
+    (state.data.characters || []).forEach(function (c) { mine[c.nickname] = true; });
+
+    var byRaid = {};
+    Object.keys(assign).forEach(function (nick) {
+      var a = assign[nick];
+      if (!a || typeof a !== 'object') return;
+      Object.keys(a).forEach(function (g) {
+        var e = a[g];
+        if (!e) return;
+        var p = (typeof e === 'number') ? e : e.p;
+        if (!p) return;
+        if (!byRaid[g]) byRaid[g] = {};
+        if (!byRaid[g][p]) byRaid[g][p] = [];
+        byRaid[g][p].push(nick);
+      });
+    });
+
+    var blocks = '';
+    var anyRaid = false;
+    var totalParties = 0, totalDone = 0;
+    PARTY_TAB_ORDER.forEach(function (g) {
+      var parties = byRaid[g];
+      if (!parties) return;
+      anyRaid = true;
+      var nums = Object.keys(parties).map(Number).sort(function (a, b) { return a - b; });
+      var doneArr = doneMap[g] || [];
+      var doneCount = nums.filter(function (n) { return doneArr.indexOf(n) >= 0; }).length;
+      totalParties += nums.length; totalDone += doneCount;
+
+      blocks += '<div class="praid">' +
+        '<div class="praid-h"><span class="pn">' + esc(PARTY_TAB_NAME[g] || g) + '</span>' +
+          '<span class="pc">' + nums.length + '파티 · 완료 ' + doneCount + '/' + nums.length + '</span></div>' +
+        '<div class="pcards">' +
+        nums.map(function (n) {
+          var isDone = doneArr.indexOf(n) >= 0;
+          var mem = parties[n].length
+            ? parties[n].map(function (nick) {
+                return '<span' + (mine[nick] ? ' class="me"' : '') + '>' + esc(nick) + '</span>';
+              }).join('')
+            : '<span class="none">아직 비어 있음</span>';
+          return '<div class="pcard' + (isDone ? ' done' : '') + '">' +
+            '<div class="pcard-top"><span class="pnum">' + n + '파티</span>' +
+              (isDone ? '<span class="pstamp">COMPLETED</span>' : '') + '</div>' +
+            '<div class="pmem">' + mem + '</div></div>';
+        }).join('') +
+        '</div></div>';
+    });
+
+    var body;
+    if (!anyRaid) {
+      body = '<div class="card empty">민코드 파티 정보가 아직 없어요.<br>' +
+        '<b>지금</b>이나 <b>↻</b> 를 눌러 최신 파티를 받아 오세요.</div>';
+    } else {
+      body = blocks +
+        '<div class="note">· 민코드 사이트의 파티 배정을 그대로 보여 줍니다. <b>노란 이름</b>은 이 원정대 캐릭터예요.<br>' +
+        '· 빨간 <b>COMPLETED</b> 는 민코드에서 숙제 완료로 찍힌 파티입니다.<br>' +
+        '· 파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b> — 갱신할 때마다 이 탭도 함께 새로 받습니다.</div>';
+    }
+
+    return topbar() +
+      '<div class="wrap">' +
+        '<div class="summary">' +
+          '<div class="box"><div class="k">파티</div><div class="v">' + totalParties + '<small>개</small></div></div>' +
+          '<div class="box violet"><div class="k">완료</div><div class="v">' + totalDone + '<small>개</small></div></div>' +
+          '<div class="box"><div class="k">파티 스냅샷</div><div class="v" style="font-size:13px">' +
+            (partyWhen() || '없음') + '</div></div>' +
+        '</div>' +
+        body +
+      '</div>' + tabbar();
+  }
+
+  function renderRaid() {    var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry);
     var next = Core.nextResetAt(Date.now());
 
     var box = function (cls, label, pot, earn, unit) {
@@ -2126,6 +2233,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var html;
     if (state.tab === 'raid') html = renderRaid();
     else if (state.tab === 'unset') html = renderUnset();
+    else if (state.tab === 'party') html = renderParty();
     else if (state.tab === 'search') html = renderSearch();
     else html = renderRoster();
     root.innerHTML = html;
