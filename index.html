@@ -1304,6 +1304,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }, 1200);
   }
 
+
+  /* ---- 실시간 수신 (Firebase SSE) ----
+     다른 기기에서 칸이 바뀌면 서버가 바로 밀어 준다. 45초 기다리지 않는다. */
+  var linkES = null, linkESRetry = null;
+
+  function linkApplyRemote(payload) {
+    if (!payload || !payload.cells || payload.week !== state.week) return 0;
+    var cur = linkReadShared();
+    var merged = linkMerge(cur ? cur.cells : null, payload);
+    var p = { week: state.week, savedAt: payload.savedAt || new Date().toISOString(), cells: merged };
+    try { localStorage.setItem(LINK_KEY, JSON.stringify(p)); } catch (e) {}
+    try { localStorage.setItem(LINK_AT, p.savedAt); } catch (e) {}
+    return linkApply(p);
+  }
+
+  function linkListenCloud() {
+    if (linkES || typeof EventSource === 'undefined') return;
+    try { linkES = new EventSource(LINK_CLOUD); } catch (e) { return; }
+    linkES.addEventListener('put', function (ev) {
+      var o = null;
+      try { o = JSON.parse(ev.data); } catch (e) { return; }
+      if (linkApplyRemote(o && o.data)) { saveStore(); render(); }
+    });
+    linkES.onerror = function () {
+      try { linkES.close(); } catch (e) {}
+      linkES = null;
+      clearTimeout(linkESRetry);
+      linkESRetry = setTimeout(linkListenCloud, 5000);
+    };
+  }
+
   // 클라우드에서 다른 기기가 바꾼 칸을 받아 온다
   function linkPullCloud() {
     return fetch(LINK_CLOUD + '?t=' + Date.now(), { cache: 'no-store' })
@@ -2655,6 +2686,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   loadData(false).then(function () {
     if (linkPullShared()) render();
     linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
+    linkListenCloud();
   });
   // 다른 탭(다른 앱)에서 바뀌면 바로 받는다
   window.addEventListener('storage', function (ev) {
@@ -2673,6 +2705,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (checkWeekRollover()) render();
     linkPullShared();
     linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
+    linkListenCloud();
   });
 
   window.LOA = state; // 디버그용
