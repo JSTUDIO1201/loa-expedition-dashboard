@@ -1283,11 +1283,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     clearTimeout(linkTimer);
     linkTimer = setTimeout(function () {
       if (linkRunning) return;
-      var cur = linkReadShared();
-      if (!cur) return;
-      var body = JSON.stringify({ v: 1, week: cur.week, savedAt: cur.savedAt, cells: cur.cells });
       linkRunning = true;
-      fetch(LINK_CLOUD, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body })
+      // 올리기 전에 클라우드를 먼저 받아 칸 단위로 합친다 (다른 기기 칸을 지우지 않게)
+      fetch(LINK_CLOUD + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (remote) {
+          var cur = linkReadShared();
+          var mine = cur ? cur.cells : null;
+          var merged = (remote && remote.week === state.week)
+            ? linkMerge(mine, remote)
+            : linkMerge(mine, null);
+          var savedAt = new Date().toISOString();
+          var p = { week: state.week, savedAt: savedAt, cells: merged };
+          try { localStorage.setItem(LINK_KEY, JSON.stringify(p)); } catch (e) {}
+          var body = JSON.stringify({ v: 1, week: state.week, savedAt: savedAt, cells: merged });
+          return fetch(LINK_CLOUD, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body });
+        })
         .then(function () { linkRunning = false; })
         .catch(function () { linkRunning = false; });
     }, 1200);
