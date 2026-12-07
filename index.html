@@ -1168,8 +1168,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
      그래서 서버 없이 같은 폰 안에서 바로 주고받는다.
      칸 하나하나를 '마지막에 바뀐 시각(at)'으로 견줘 더 최근 것만 이긴다. */
   var LINK_KEY = 'loa_link_cells_v1';
-  var LINK_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a25082b04c2572';
-  var LINK_AT = 'loa.linkAt';
+  var LINK_CLOUD = 'https://loa-sync-default-rtdb.asia-southeast1.firebasedatabase.app/loa.json';
+  var LINK_AT = 'loa_link_at';
   var linkTimer = null, linkRunning = false;
 
   function linkModeOut(m) {
@@ -1178,8 +1178,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '';
   }
   function linkModeIn(m) {
-    if (m === 'solo') return '솔로';
-    if (m === 'party') return '고정';
+    if (m === 'solo' || m === '솔로') return '솔로';
+    if (m === 'party' || m === '고정') return '고정';
     return '공팟';
   }
 
@@ -1210,20 +1210,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     (state.data ? state.data.characters : []).forEach(function (c) {
       var got = p.cells[c.nickname];
       if (!got) return;
-      planFor(c.nickname).forEach(function (entry) {
-        var raidId = entry.raid.id;
+      var plan = planFor(c.nickname);
+      var byId = {};
+      plan.forEach(function (e) { byId[e.raid.id] = e; });
+      Object.keys(got).forEach(function (raidId) {
         var cell = got[raidId];
         if (!cell || !cell.at) return;
+        var entry = byId[raidId];
+        if (!entry) return;
         var cur = clearEntry(c.nickname, raidId);
         if (cell.at <= ((cur && cur.linkAt) || '')) return;
-        if (cell.df && cell.df !== entry.diff.id) return;
-        var nGates = (entry.diff.gates || []).length;
+        var diffId = cell.df || entry.diff.id;
+        var diff = null;
+        (entry.raid.difficulties || []).forEach(function (x) { if (x.id === diffId) diff = x; });
+        if (!diff) return;
+        var nGates = (diff.gates || []).length;
         var gates = [];
         for (var i = 0; i < nGates; i++) gates[i] = !!cell.d;
         state.clears[c.nickname] = state.clears[c.nickname] || {};
         state.clears[c.nickname][raidId] = {
-          diff: cell.df || entry.diff.id, gates: gates, manual: true, autoDone: false, linkAt: cell.at
+          diff: diffId, gates: gates, manual: true, autoDone: false, linkAt: cell.at
         };
+        if (cell.df) setSetting(c.nickname, raidId, { diff: cell.df });
         if (cell.m !== undefined) setSetting(c.nickname, raidId, { mode: linkModeIn(cell.m) });
         n++;
       });
@@ -1270,24 +1278,38 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return n;
   }
 
-  // 다른 기기까지 넘기려는 보조 수단. 실패해도 이 폰 동기화에는 영향 없다.
+  // 다른 기기와 주고받는 클라우드 저장소 (Firebase Realtime Database)
   function linkPushCloud() {
     clearTimeout(linkTimer);
     linkTimer = setTimeout(function () {
       if (linkRunning) return;
-      var cells = linkCells();
-      var keys = Object.keys(cells);
-      if (keys.length > 12) keys = keys.slice(0, 12);
-      var slim = {};
-      keys.forEach(function (k) { slim[k] = cells[k]; });
-      var body = JSON.stringify({ name: 'loa-link-state',
-        data: { v: 1, week: state.week, savedAt: new Date().toISOString(), cells: slim } });
-      if (body.length > 900) return;
+      var cur = linkReadShared();
+      if (!cur) return;
+      var body = JSON.stringify({ v: 1, week: cur.week, savedAt: cur.savedAt, cells: cur.cells });
       linkRunning = true;
-      fetch(LINK_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body })
+      fetch(LINK_CLOUD, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body })
         .then(function () { linkRunning = false; })
         .catch(function () { linkRunning = false; });
-    }, 1800);
+    }, 1200);
+  }
+
+  // 클라우드에서 다른 기기가 바꾼 칸을 받아 온다
+  function linkPullCloud() {
+    return fetch(LINK_CLOUD + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (o) {
+        if (!o || !o.savedAt || !o.cells) return 0;
+        if (o.week !== state.week) return 0;
+        var mine = '';
+        try { mine = localStorage.getItem(LINK_AT) || ''; } catch (e) {}
+        if (String(o.savedAt) <= String(mine)) return 0;
+        try { localStorage.setItem(LINK_AT, o.savedAt); } catch (e) {}
+        var cur = linkReadShared();
+        var p = { week: o.week, savedAt: o.savedAt, cells: linkMerge(cur ? cur.cells : null, o) };
+        try { localStorage.setItem(LINK_KEY, JSON.stringify(p)); } catch (e) {}
+        return linkApply(p);
+      })
+      .catch(function () { return 0; });
   }
 
   function touchLink(nick, raidId) {
@@ -1301,7 +1323,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   /* ---------------- 기기 간 동기화 ----------------
      localStorage 가 원본. 클라우드에 사본을 두고 더 최근 것을 받아 덮는다. */
-  var SYNC_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2389b72715c0f';
+  var SYNC_URL = 'https://loa-sync-default-rtdb.asia-southeast1.firebasedatabase.app/dashboard.json';
   var SYNC_AT = 'loa.dashboard.syncAt';
   var syncTimer = null, syncRunning = false;
 
@@ -1313,7 +1335,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         var e = state.clears[n][k] || {};
         var any = (e.gates || []).some(Boolean);
         if (!any && !e.manual && !e.autoDone) return;   // 빈 칸은 싣지 않는다
-        r[k] = { diff: e.diff, gates: e.gates || [], manual: !!e.manual, autoDone: !!e.autoDone };
+        r[k] = { diff: e.diff, gates: e.gates || [], manual: !!e.manual, autoDone: !!e.autoDone, linkAt: e.linkAt || '' };
       });
       if (Object.keys(r).length) out.clears[n] = r;
     });
@@ -1325,16 +1347,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function syncApply(p) {
     if (!p || p.week !== state.week) return false;
-    state.clears = p.clears || {};
-    state.settings = p.settings || {};
-    return true;
+    var changed = false;
+    // 관문 체크는 칸마다 linkAt 을 견줘 더 최근 것만 받는다
+    Object.keys(p.clears || {}).forEach(function (n) {
+      var raids = p.clears[n] || {};
+      Object.keys(raids).forEach(function (k) {
+        var src = raids[k] || {};
+        var cur = clearEntry(n, k);
+        var at = src.linkAt || '';
+        if (cur && cur.linkAt && at && String(at) <= String(cur.linkAt)) return;
+        state.clears[n] = state.clears[n] || {};
+        state.clears[n][k] = {
+          diff: src.diff, gates: src.gates || [], manual: !!src.manual,
+          autoDone: !!src.autoDone, linkAt: at || (cur && cur.linkAt) || ''
+        };
+        changed = true;
+      });
+    });
+    Object.keys(p.settings || {}).forEach(function (n) {
+      state.settings[n] = Object.assign({}, state.settings[n] || {}, p.settings[n]);
+      changed = true;
+    });
+    return changed;
   }
 
   function syncPull() {
     return fetch(SYNC_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (o) {
-        var remote = o && o.data;
+      .then(function (remote) {
         if (!remote || !remote.savedAt) return false;
         var mine = '';
         try { mine = localStorage.getItem(SYNC_AT) || ''; } catch (e) {}
@@ -1352,14 +1392,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     syncTimer = setTimeout(function () {
       if (syncRunning) return;
       syncRunning = true;
-      var p = syncPayload();
-      fetch(SYNC_URL, {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'loa-dashboard-state', data: p })
-      }).then(function (r) {
-        if (r.ok) { try { localStorage.setItem(SYNC_AT, p.savedAt); } catch (e) {} }
-        syncRunning = false;
-      }).catch(function () { syncRunning = false; });
+      // 올리기 전에 먼저 받아 합친다 (다른 기기 칸을 지우지 않게)
+      fetch(SYNC_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (remote) {
+          if (remote && remote.savedAt) syncApply(remote);
+          var p = syncPayload();
+          return fetch(SYNC_URL, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(p)
+          }).then(function (r) {
+            if (r.ok) { try { localStorage.setItem(SYNC_AT, p.savedAt); } catch (e) {} }
+            syncRunning = false;
+          });
+        })
+        .catch(function () { syncRunning = false; });
     }, 1800);
   }
 
@@ -2596,6 +2643,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   });
   loadData(false).then(function () {
     if (linkPullShared()) render();
+    linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
   });
   // 다른 탭(다른 앱)에서 바뀌면 바로 받는다
   window.addEventListener('storage', function (ev) {
@@ -2605,23 +2653,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   // 다른 기기에서 바꾼 것도 받아 온다 (실패해도 이 폰 동기화는 그대로)
   setInterval(function () {
     linkPullShared();
-    fetch(LINK_URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (o) {
-        var remote = o && o.data;
-        if (!remote || !remote.savedAt) return;
-        var mine = '';
-        try { mine = localStorage.getItem(LINK_AT) || ''; } catch (e) {}
-        if (remote.savedAt <= mine) return;
-        if (linkApply(remote)) { saveStore(); render(); }
-        try { localStorage.setItem(LINK_AT, remote.savedAt); } catch (e) {}
-      })
-      .catch(function () {});
-  }, 60000);
+    linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
+  }, 45000);
 
   // 앱을 켜 둔 채 초기화 시각(수 06:00)을 넘기면 체크만 리셋
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && checkWeekRollover()) render();
+    if (document.hidden) return;
+    if (checkWeekRollover()) render();
+    linkPullShared();
+    linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
   });
 
   window.LOA = state; // 디버그용
