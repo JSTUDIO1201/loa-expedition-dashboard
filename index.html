@@ -1020,7 +1020,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         }));
       } catch (e) { /* private mode */ }
       try { syncPush(); } catch (e) {}
-      try { linkPush(); } catch (e) {}
+      try { linkWriteShared(); linkPushCloud(); } catch (e) {}
     }, 150);
   }
 
@@ -1164,14 +1164,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 두 사이트 연동 ----------------
-     my-loa(원정대)와 이 대시보드가 같은 저장소를 함께 쓴다.
-     칸 하나하나를 '마지막에 바뀐 시각'으로 견줘 더 최근 것만 이긴다.
-     형식: { v:1, week:"2026-12-02", savedAt:ISO, cells:{ 닉네임:{ 레이드id:{d:0|1, m:'', df:'nightmare', at:ISO} } } } */
+     my-loa 와 이 대시보드는 같은 주소(jstudio1201.github.io)라 브라우저 localStorage 를 함께 쓴다.
+     그래서 서버 없이 같은 폰 안에서 바로 주고받는다.
+     칸 하나하나를 '마지막에 바뀐 시각(at)'으로 견줘 더 최근 것만 이긴다. */
+  var LINK_KEY = 'loa_link_cells_v1';
   var LINK_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a25082b04c2572';
   var LINK_AT = 'loa.linkAt';
   var linkTimer = null, linkRunning = false;
 
-  // 대시보드 모드 이름 ↔ 원정대 앱 모드 코드
   function linkModeOut(m) {
     if (m === '솔로') return 'solo';
     if (m === '고정') return 'party';
@@ -1183,21 +1183,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '공팟';
   }
 
+  // 사용자가 직접 바꾼 칸만 싣는다
   function linkCells() {
     var cells = {};
     Object.keys(state.clears || {}).forEach(function (nick) {
       var raids = state.clears[nick] || {};
       Object.keys(raids).forEach(function (raidId) {
         var e = raids[raidId] || {};
+        if (!e.linkAt) return;
         var st = setting(nick, raidId);
-        var anyGate = (e.gates || []).some(Boolean);
-        if (!anyGate && !st.mode && !e.linkAt) return;
         cells[nick] = cells[nick] || {};
         cells[nick][raidId] = {
-          d: anyGate ? 1 : 0,
+          d: (e.gates || []).some(Boolean) ? 1 : 0,
           m: linkModeOut(st.mode || ''),
           df: e.diff || st.diff || '',
-          at: e.linkAt || new Date(0).toISOString()
+          at: e.linkAt
         };
       });
     });
@@ -1215,46 +1215,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         var cell = got[raidId];
         if (!cell || !cell.at) return;
         var cur = clearEntry(c.nickname, raidId);
-        var mine = (cur && cur.linkAt) || '';
-        if (cell.at <= mine) return;                 // 내 것이 더 최신
-        // 난이도가 다르면 이 카드에는 반영하지 않는다 (다른 난이도 관문 수가 다르다)
+        if (cell.at <= ((cur && cur.linkAt) || '')) return;
         if (cell.df && cell.df !== entry.diff.id) return;
-        var diffId = cell.df || entry.diff.id;
         var nGates = (entry.diff.gates || []).length;
         var gates = [];
         for (var i = 0; i < nGates; i++) gates[i] = !!cell.d;
         state.clears[c.nickname] = state.clears[c.nickname] || {};
         state.clears[c.nickname][raidId] = {
-          diff: diffId, gates: gates, manual: true, autoDone: false, linkAt: cell.at
+          diff: cell.df || entry.diff.id, gates: gates, manual: true, autoDone: false, linkAt: cell.at
         };
-        if (cell.m !== undefined) {
-          setSetting(c.nickname, raidId, { mode: linkModeIn(cell.m) });
-        }
+        if (cell.m !== undefined) setSetting(c.nickname, raidId, { mode: linkModeIn(cell.m) });
         n++;
       });
     });
     return n;
   }
 
-  function linkPull() {
-    return fetch(LINK_URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (o) {
-        var remote = o && o.data;
-        if (!remote || !remote.savedAt) return false;
-        var mine = '';
-        try { mine = localStorage.getItem(LINK_AT) || ''; } catch (e) {}
-        if (remote.savedAt <= mine) return false;
-        var n = linkApply(remote);
-        try { localStorage.setItem(LINK_AT, remote.savedAt); } catch (e) {}
-        if (n) saveStore();
-        return n > 0;
-      })
-      .catch(function () { return false; });
-  }
-
-  // 올리기 전에 원격을 먼저 읽어 칸 단위로 합친다.
-  // 그래야 한쪽에서 올릴 때 다른 쪽이 남긴 칸을 지우지 않는다.
   function linkMerge(mine, remote) {
     var out = {};
     function putAll(src) {
@@ -1275,31 +1251,45 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return out;
   }
 
-  function linkPush() {
+  function linkReadShared() {
+    try { var raw = localStorage.getItem(LINK_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+
+  function linkWriteShared() {
+    var cur = linkReadShared();
+    var p = { week: state.week, savedAt: new Date().toISOString(), cells: linkMerge(linkCells(), cur) };
+    try { localStorage.setItem(LINK_KEY, JSON.stringify(p)); } catch (e) {}
+    return p;
+  }
+
+  function linkPullShared() {
+    var p = linkReadShared();
+    if (!p) return 0;
+    var n = linkApply(p);
+    if (n) saveStore();
+    return n;
+  }
+
+  // 다른 기기까지 넘기려는 보조 수단. 실패해도 이 폰 동기화에는 영향 없다.
+  function linkPushCloud() {
     clearTimeout(linkTimer);
     linkTimer = setTimeout(function () {
       if (linkRunning) return;
+      var cells = linkCells();
+      var keys = Object.keys(cells);
+      if (keys.length > 12) keys = keys.slice(0, 12);
+      var slim = {};
+      keys.forEach(function (k) { slim[k] = cells[k]; });
+      var body = JSON.stringify({ name: 'loa-link-state',
+        data: { v: 1, week: state.week, savedAt: new Date().toISOString(), cells: slim } });
+      if (body.length > 900) return;
       linkRunning = true;
-      var mine = linkCells();
-      fetch(LINK_URL + '?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; })
-        .then(function (o) {
-          var merged = linkMerge(mine, o && o.data);
-          var p = { v: 1, week: state.week, savedAt: new Date().toISOString(), cells: merged };
-          return fetch(LINK_URL, {
-            method: 'PUT', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: 'loa-link-state', data: p })
-          }).then(function (r) {
-            if (r.ok) { try { localStorage.setItem(LINK_AT, p.savedAt); } catch (e) {} }
-          });
-        })
-        .catch(function () {})
-        .then(function () { linkRunning = false; });
+      fetch(LINK_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: body })
+        .then(function () { linkRunning = false; })
+        .catch(function () { linkRunning = false; });
     }, 1800);
   }
 
-  // 이 칸을 '내가 마지막으로 바꿨다'고 표시한다
   function touchLink(nick, raidId) {
     var cur = clearEntry(nick, raidId);
     if (!cur) {
@@ -2605,11 +2595,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (changed) { applyPartyDone(); render(); }
   });
   loadData(false).then(function () {
-    linkPull().then(function (changed) { if (changed) render(); });
+    if (linkPullShared()) render();
   });
-  // 1분마다 두 사이트 공용 저장소를 조용히 확인한다 (다른 화면에서 체크한 것을 받아 온다)
+  // 다른 탭(다른 앱)에서 바뀌면 바로 받는다
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== LINK_KEY) return;
+    if (linkPullShared()) render();
+  });
+  // 다른 기기에서 바꾼 것도 받아 온다 (실패해도 이 폰 동기화는 그대로)
   setInterval(function () {
-    linkPull().then(function (changed) { if (changed) render(); });
+    linkPullShared();
+    fetch(LINK_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (o) {
+        var remote = o && o.data;
+        if (!remote || !remote.savedAt) return;
+        var mine = '';
+        try { mine = localStorage.getItem(LINK_AT) || ''; } catch (e) {}
+        if (remote.savedAt <= mine) return;
+        if (linkApply(remote)) { saveStore(); render(); }
+        try { localStorage.setItem(LINK_AT, remote.savedAt); } catch (e) {}
+      })
+      .catch(function () {});
   }, 60000);
 
   // 앱을 켜 둔 채 초기화 시각(수 06:00)을 넘기면 체크만 리셋
