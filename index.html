@@ -693,6 +693,12 @@ var Core = (function () {
     return wed.toISOString().slice(0, 10);
   }
 
+  /** 이번 주차가 시작된 시각(수요일 06:00 KST)의 epoch ms */
+  function weekStartMs(ts) {
+    var wk = weekKeyAt(ts || Date.now());
+    return Date.parse(wk + 'T06:00:00+09:00');
+  }
+
   /** 다음 초기화 시각(수요일 06:00 KST)의 epoch ms */
   function nextResetAt(ts) {
     var kst = new Date(ts + KST);
@@ -936,6 +942,7 @@ var Core = (function () {
 
   return {
     weekKeyAt: weekKeyAt,
+    weekStartMs: weekStartMs,
     nextResetAt: nextResetAt,
     weeksBetween: weeksBetween,
     fmtNum: fmtNum,
@@ -1141,6 +1148,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         if (pm && pm !== diffId) on = false;
         var cur = clearEntry(c.nickname, raidId);
         if (cur && cur.manual) return;
+        // 솔로로 도는 레이드는 민코드 공대 완료 도장을 받지 않는다
+        var sm = (state.settings[c.nickname] || {})[raidId] || {};
+        if (sm.mode === '솔로') {
+          if (cur && cur.autoDone) {
+            state.clears[c.nickname][raidId] = { diff: diffId, gates: [], manual: false, autoDone: false,
+              linkAt: cur.linkAt || '' };
+            changed++;
+          }
+          return;
+        }
         var gates = (cur && cur.diff === diffId ? (cur.gates || []) : []);
         var n = (entry.diff.gates || []).length;
         var allOn = true;
@@ -1518,10 +1535,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '';
   }
 
+  // 파티 스냅샷이 이번 주차 것인지. 지난 주에 찍힌 COMPLETED 도장을 이번 주에 쓰지 않는다.
+  function partyFresh() {
+    if (!state.party || !state.party.updated) return false;
+    var t = Date.parse(state.party.updated);
+    if (isNaN(t)) return false;
+    return t >= Core.weekStartMs(Date.now());
+  }
+
   function partyDone(nick, raidId) {
     var e = partyFor(nick, raidId);
     if (!e) return false;
     if (!state.party || !state.party.done) return false;
+    if (!partyFresh()) return false;
     var g = null;
     Object.keys(PARTY_RAID).forEach(function (k) { if (PARTY_RAID[k] === raidId) g = k; });
     if (!g) return false;
