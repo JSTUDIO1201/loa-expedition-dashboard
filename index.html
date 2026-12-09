@@ -37,7 +37,10 @@
   --safe-t: env(safe-area-inset-top, 0px);
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* 아이폰 더블탭 확대가 첫 탭을 삼키던 문제 — 확대·지연 제거 (2026-12-10) */
+html { touch-action: manipulation; }
+button, select, input, a, label { touch-action: manipulation; }
 
 html, body {
   margin: 0;
@@ -2539,6 +2542,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return false;
   }
 
+  // 같은 곳을 짧은 사이에 두 번 눌렀을 때 두 번째를 무시한다.
+  // 아이폰이 더블탭으로 보고 두 번 발화시키면 완료 체크가 켜졌다 바로 꺼져
+  // 두세 번 눌러야 하는 문제가 있었다 (2026-12-10).
+  // 누른 요소가 그 사이 다시 그려져 사라지면, 브라우저가 같은 좌표에 '유령 클릭'을
+  // 한 번 더 보낸다. 그래서 다른 칸이 같이 눌렸다 풀리고 두세 번 눌러야 했다 (2026-12-10).
+  // 누르기 시작한 요소가 이미 문서에 없으면 그 클릭은 버린다.
+  var _pdEl = null, _pdAt = 0;
+  document.addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    _pdEl = (t && t.closest) ? t.closest('button,a,select,input,label,[data-act]') : null;
+    _pdAt = Date.now();
+  }, true);
+  document.addEventListener('click', function (ev) {
+    if (_pdEl && !document.contains(_pdEl) && (Date.now() - _pdAt) < 900) {
+      ev.stopPropagation(); ev.preventDefault();
+    }
+  }, true);
+
+  var _tapKey = '', _tapAt = 0;
+  function tapOnce(key) {
+    var now = Date.now();
+    if (key === _tapKey && (now - _tapAt) < 320) return false;
+    _tapKey = key; _tapAt = now;
+    return true;
+  }
+
   /* ---------------- 렌더 ---------------- */
   function render() {
     if (!state.data || !state.raids) return;
@@ -2564,6 +2593,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!el) return;
     checkWeekRollover();   // 초기화 시각을 넘긴 채 누른 칸도 이번 주 칸에 기록되게
     var act = el.getAttribute('data-act');
+    if (!tapOnce(act + '|' + (el.getAttribute('data-char') || '') + '|' +
+                 (el.getAttribute('data-raid') || '') + '|' +
+                 (el.getAttribute('data-diff') || '') + '|' +
+                 (el.getAttribute('data-gate') || '') + '|' +
+                 (el.getAttribute('data-tab') || ''))) return;
 
     if (act === 'tab') {
       state.tab = el.getAttribute('data-tab');
