@@ -1140,6 +1140,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!cur || cur.diff !== diffId) cur = { diff: diffId, gates: [] };
     cur.gates = (gates || []).slice();
     cur.manual = true;
+    cur.sig = doneSig();   // 이 시점의 완료 파티 목록을 기억
     cur.autoDone = false;
     cur.linkAt = new Date().toISOString();
     state.clears[nick][raidId] = cur;
@@ -1153,6 +1154,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     setClearGates(nick, raidId, diffId, gates);
     state.clears[nick][raidId].manual = true;   // 직접 누른 칸은 자동 반영 제외
     state.clears[nick][raidId].autoDone = false;
+    state.clears[nick][raidId].sig = doneSig();  // 이 시점의 완료 파티 목록을 기억
     saveStore();
   }
 
@@ -1170,7 +1172,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         var pm = modeToDiff((partyFor(c.nickname, raidId) || {}).m);
         if (pm && pm !== diffId) on = false;
         var cur = clearEntry(c.nickname, raidId);
-        if (cur && cur.manual) return;
+        if (cur && cur.manual) {
+          // 사용자가 직접 누른 칸은 그대로 둔다.
+          // 단 그 뒤로 민코드 '완료 파티 목록'이 바뀌었고 이 파티가 지금 완료로 찍혀 있으면,
+          // 그 칸은 지금 사실과 어긋난 표시이므로 자동 완료를 따른다.
+          // (오늘 아침 직접 눌러 둔 칸이 남아 자동 체크를 막던 문제 — 2026-12-09)
+          if (cur.sig === doneSig()) return;
+          if (!on) return;
+          // 스냅샷이 내가 누른 시각보다 나중 것이어야 한다. 그렇지 않으면 내가 더 최근에 누른 것이다.
+          var pat = Date.parse((state.party && state.party.updated) || '');
+          var lat = Date.parse((cur && cur.linkAt) || '');
+          if (isNaN(pat) || (!isNaN(lat) && pat <= lat)) return;
+          cur.manual = false; cur.autoDone = false; cur.gates = [];
+        }
         // 솔로로 도는 레이드는 민코드 공대 완료 도장을 받지 않는다
         var sm = (state.settings[c.nickname] || {})[raidId] || {};
         if (sm.mode === '솔로') {
@@ -1269,7 +1283,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         for (var i = 0; i < nGates; i++) gates[i] = !!cell.d;
         state.clears[c.nickname] = state.clears[c.nickname] || {};
         state.clears[c.nickname][raidId] = {
-          diff: diffId, gates: gates, manual: true, autoDone: false, linkAt: cell.at
+          diff: diffId, gates: gates, manual: true, autoDone: false, linkAt: cell.at, sig: doneSig()
         };
         if (cell.df) setSetting(c.nickname, raidId, { diff: cell.df });
         if (cell.m !== undefined) setSetting(c.nickname, raidId, { mode: linkModeIn(cell.m) });
@@ -1288,6 +1302,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         Object.keys(raids).forEach(function (rid) {
           var cell = raids[rid];
           if (!cell) return;
+          // 지난 주에 찍힌 칸은 이번 주에 쓰지 않는다.
+          // (주간 초기화 뒤에도 남아 '사용자가 직접 누른 칸'으로 되살아나
+          //  민코드 자동 완료를 막던 원인 — 2026-12-09)
+          var at = Date.parse(cell.at || '');
+          if (isNaN(at) || at < Core.weekStartMs(Date.now())) return;
           out[nick] = out[nick] || {};
           var cur = out[nick][rid];
           if (!cur || String(cell.at || '') > String(cur.at || '')) out[nick][rid] = cell;
@@ -1565,6 +1584,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (m === 'NORMAL') return 'normal';
     if (m === 'THIRD') return 's3';
     return '';
+  }
+
+  // 민코드 완료 파티 목록의 지문. 사용자가 칸을 직접 누를 때 이 값을 함께 적어 두고,
+  // 그 뒤 목록이 바뀌었는지로 '내 표시를 계속 지킬지'를 가린다.
+  function doneSig() {
+    try { return JSON.stringify((state.party && state.party.done) || {}); } catch (e) { return ''; }
   }
 
   // 파티 스냅샷이 이번 주차 것인지. 지난 주에 찍힌 COMPLETED 도장을 이번 주에 쓰지 않는다.
