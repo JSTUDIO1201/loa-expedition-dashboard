@@ -438,7 +438,7 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
 /* 레이드 칩 = 원터치 완료 토글 버튼 */
 .ov-chip {
-  display: block; width: 100%; min-width: 0; min-height: 40px;
+  display: block; width: 100%; min-width: 0; min-height: 40px; height: 52px;
   padding: 6px 7px; text-align: left; color: inherit;
   background: #10151f; border: 1px solid #1f2937; border-radius: 10px;
   transition: background .12s, border-color .12s, transform .1s;
@@ -2548,16 +2548,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   // 누른 요소가 그 사이 다시 그려져 사라지면, 브라우저가 같은 좌표에 '유령 클릭'을
   // 한 번 더 보낸다. 그래서 다른 칸이 같이 눌렸다 풀리고 두세 번 눌러야 했다 (2026-12-10).
   // 누르기 시작한 요소가 이미 문서에 없으면 그 클릭은 버린다.
+  // 손가락을 댄 곳과 클릭이 도착한 곳이 다르면 그 클릭은 버린다.
+  // 한 번 누르면 화면을 다시 그려서, 브라우저가 같은 좌표로 보내는 두 번째 클릭이
+  // 새로 그려진 옆 칸에 떨어져 '다른 게 같이 눌렸다 풀리는' 문제가 있었다 (2026-12-10).
   var _pdEl = null, _pdAt = 0;
-  document.addEventListener('pointerdown', function (ev) {
+  function _sel(ev) {
     var t = ev.target;
-    _pdEl = (t && t.closest) ? t.closest('button,a,select,input,label,[data-act]') : null;
-    _pdAt = Date.now();
+    if (!t || !t.closest) return null;
+    return t.closest('button,a,select,input,label,[data-act]');
+  }
+  document.addEventListener('pointerdown', function (ev) {
+    _pdEl = _sel(ev); _pdAt = Date.now();
   }, true);
   document.addEventListener('click', function (ev) {
-    if (_pdEl && !document.contains(_pdEl) && (Date.now() - _pdAt) < 900) {
-      ev.stopPropagation(); ev.preventDefault();
-    }
+    var now = _sel(ev);
+    var stray = (_pdEl && now && _pdEl !== now && (Date.now() - _pdAt) < 1200);
+    var gone = (_pdEl && !document.contains(_pdEl) && (Date.now() - _pdAt) < 1200);
+    _pdEl = null;
+    if (stray || gone) { ev.stopPropagation(); ev.preventDefault(); }
   }, true);
 
   var _tapKey = '', _tapAt = 0;
@@ -2838,5 +2846,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 })();
 
 </script>
+<div style="position:fixed;left:6px;bottom:calc(4px + env(safe-area-inset-bottom));font-size:8px;letter-spacing:.4px;color:#4d5670;opacity:.75;pointer-events:none;z-index:5">v1210b</div>
 </body>
 </html>
