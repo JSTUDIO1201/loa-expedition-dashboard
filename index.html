@@ -1045,6 +1045,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
     if (s.week !== state.week || !s.clears) state.clears = {};
     else state.clears = s.clears;
+    fixEeeZeyModeOnce();
+  }
+
+  /* 한 번만 도는 데이터 정리 (2026-12-09)
+     EeeZey 세르카에 남아 있던 '고정'(민코드 공대에서 넘어온 값)을 기본값 '공팟'으로 되돌린다.
+     한 번 지나면 표시가 남아 다시 돌지 않으므로, 이후에 직접 고른 값은 건드리지 않는다. */
+  var FIX_EEZEY_KEY = 'loa.fix.eezey-mode.20261209';
+  function fixEeeZeyModeOnce() {
+    try { if (localStorage.getItem(FIX_EEZEY_KEY)) return; } catch (e) { return; }
+    var s = state.settings['EeeZey'];
+    var changed = false;
+    if (s) {
+      Object.keys(s).forEach(function (raidId) {
+        if (s[raidId] && s[raidId].mode === '고정') {
+          s[raidId].mode = '공팟';
+          s[raidId].at = new Date().toISOString();
+          changed = true;
+        }
+      });
+    }
+    try { localStorage.setItem(FIX_EEZEY_KEY, '1'); } catch (e) {}
+    if (changed) saveStore();
   }
 
   /* ---------------- 유틸 ---------------- */
@@ -1102,7 +1124,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function setSetting(nick, raidId, patch) {
     state.settings[nick] = state.settings[nick] || {};
-    state.settings[nick][raidId] = Object.assign({}, state.settings[nick][raidId] || {}, patch);
+    state.settings[nick][raidId] = Object.assign({}, state.settings[nick][raidId] || {}, patch,
+      { at: new Date().toISOString() });   // 기기 간 병합에서 '마지막에 바꾼 쪽'을 가리는 표
     saveStore();
   }
 
@@ -1424,8 +1447,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
     });
     Object.keys(p.settings || {}).forEach(function (n) {
-      state.settings[n] = Object.assign({}, state.settings[n] || {}, p.settings[n]);
-      changed = true;
+      var src = p.settings[n] || {};
+      var mine = state.settings[n] || {};
+      var out = {};
+      Object.keys(mine).forEach(function (k) { out[k] = mine[k]; });
+      Object.keys(src).forEach(function (k) {
+        var r = src[k] || {}, c = mine[k] || {};
+        if (String(r.at || '') < String(c.at || '')) return;   // 이 폰에서 더 최근에 바꾼 칸
+        out[k] = Object.assign({}, c, r);
+        changed = true;
+      });
+      state.settings[n] = out;
     });
     return changed;
   }
@@ -1538,6 +1570,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   // 파티 스냅샷이 이번 주차 것인지. 지난 주에 찍힌 COMPLETED 도장을 이번 주에 쓰지 않는다.
   function partyFresh() {
     if (!state.party || !state.party.updated) return false;
+    if (state.party.week && state.party.week !== state.week) return false;  // 스냅샷에 주차가 적혀 있으면 그것부터 본다
     var t = Date.parse(state.party.updated);
     if (isNaN(t)) return false;
     return t >= Core.weekStartMs(Date.now());
@@ -2504,6 +2537,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-act]');
     if (!el) return;
+    checkWeekRollover();   // 초기화 시각을 넘긴 채 누른 칸도 이번 주 칸에 기록되게
     var act = el.getAttribute('data-act');
 
     if (act === 'tab') {
@@ -2679,6 +2713,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   document.addEventListener('input', function (ev) {
     var el = ev.target;
     if (el && el.getAttribute && el.getAttribute('data-act') === 'memo') {
+      checkWeekRollover();
       var nick = el.getAttribute('data-char');
       var raidId = el.getAttribute('data-raid');
       setSetting(nick, raidId, { memo: el.value });
@@ -2688,6 +2723,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   document.addEventListener('change', function (ev) {
     var el = ev.target;
     if (el && el.getAttribute && el.getAttribute('data-act') === 'diff') {
+      checkWeekRollover();
       var nick = el.getAttribute('data-char');
       var raidId = el.getAttribute('data-raid');
       setSetting(nick, raidId, { diff: el.value });
@@ -2724,6 +2760,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     linkPullShared();
     linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
   }, 45000);
+
+  // 30초마다 주차 경계 확인 — 앱을 켜 둔 채 수 06:00 을 넘겨도 체크가 스스로 풀린다
+  setInterval(function () {
+    if (checkWeekRollover()) { render(); toast('이번 주 레이드로 초기화했어요'); }
+  }, 30000);
 
   // 앱을 켜 둔 채 초기화 시각(수 06:00)을 넘기면 체크만 리셋
   document.addEventListener('visibilitychange', function () {
