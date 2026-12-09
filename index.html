@@ -1760,7 +1760,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="logo">⚔</div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
-            (pw ? ' · 파티 ' + esc(pw) : '') + '</p></div>' +
+            (pw ? ' · 파티 ' + esc(pw) : '') +
+            ' <b style="color:#8b86ff;font-size:9px">v1210c</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2551,21 +2552,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   // 손가락을 댄 곳과 클릭이 도착한 곳이 다르면 그 클릭은 버린다.
   // 한 번 누르면 화면을 다시 그려서, 브라우저가 같은 좌표로 보내는 두 번째 클릭이
   // 새로 그려진 옆 칸에 떨어져 '다른 게 같이 눌렸다 풀리는' 문제가 있었다 (2026-12-10).
-  var _pdEl = null, _pdAt = 0;
+  // 한 번 누르면 화면을 통째로 다시 그린다. 그러면 브라우저가 'pointerdown 없이'
+  // 클릭을 한 번 더 보내는데, 그게 새로 그려진 옆 칸에 떨어져 같이 눌렸다 풀린다.
+  // 그래서 '짝이 되는 pointerdown 이 없는 클릭'은 버린다 (2026-12-10).
+  var _pdSeq = 0, _clickSeq = 0, _pdEl = null, _pdAt = 0, _renderedAt = 0;
   function _sel(ev) {
     var t = ev.target;
     if (!t || !t.closest) return null;
     return t.closest('button,a,select,input,label,[data-act]');
   }
   document.addEventListener('pointerdown', function (ev) {
-    _pdEl = _sel(ev); _pdAt = Date.now();
+    _pdSeq++; _pdEl = _sel(ev); _pdAt = Date.now();
   }, true);
   document.addEventListener('click', function (ev) {
+    // 스크립트가 부른 click()(isTrusted=false)은 막지 않는다.
+    var orphan = ev.isTrusted !== false && (_pdSeq === _clickSeq) && (Date.now() - _renderedAt < 400);
     var now = _sel(ev);
     var stray = (_pdEl && now && _pdEl !== now && (Date.now() - _pdAt) < 1200);
     var gone = (_pdEl && !document.contains(_pdEl) && (Date.now() - _pdAt) < 1200);
-    _pdEl = null;
-    if (stray || gone) { ev.stopPropagation(); ev.preventDefault(); }
+    _clickSeq = _pdSeq; _pdEl = null;
+    if (orphan || stray || gone) { ev.stopPropagation(); ev.preventDefault(); }
   }, true);
 
   var _tapKey = '', _tapAt = 0;
@@ -2578,6 +2584,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   /* ---------------- 렌더 ---------------- */
   function render() {
+    _renderedAt = Date.now();
     if (!state.data || !state.raids) return;
     checkWeekRollover();
     var html;
@@ -2846,6 +2853,5 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 })();
 
 </script>
-<div style="position:fixed;left:6px;bottom:calc(4px + env(safe-area-inset-bottom));font-size:8px;letter-spacing:.4px;color:#4d5670;opacity:.75;pointer-events:none;z-index:5">v1210b</div>
 </body>
 </html>
