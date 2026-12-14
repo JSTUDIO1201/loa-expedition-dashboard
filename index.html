@@ -759,11 +759,15 @@ var Core = (function () {
    *  - 3종 선택은 '기본 난이도'(모드 무관, 가장 높은 입장 난이도) 골드로 정해
    *    솔로/고정 토글을 바꿔도 목록이 흔들리지 않게 한다.
    *  - 각 레이드의 실제 난이도는 저장된 override > 모드 자동 순으로 정한다.
+   *  - 화면에 보이는 순서는 raids 배열 순서(최신 레이드가 앞)를 따른다.
+   *    어떤 3종을 잡을지는 골드순 그대로 두고, 보여 주는 순서만 최신순으로 돌린다.
    */
   function planForChar(char, raids, settingOf, clearOf) {
     var ilvl = Number(char && char.item_level) || 0;
     var ranked = [];
-    (raids || []).forEach(function (raid) {
+    var order = {};
+    (raids || []).forEach(function (raid, i) {
+      if (order[raid.id] === undefined) order[raid.id] = i;
       var base = autoDiff(raid, ilvl, '공팟');
       if (!base) return;
       var st = (settingOf && settingOf(raid.id)) || {};
@@ -783,7 +787,14 @@ var Core = (function () {
     ranked.sort(function (a, b) {
       return (b.rank - a.rank) || (b.rankEntry - a.rankEntry) || (b.diff.tradable - a.diff.tradable);
     });
-    return ranked.slice(0, 3);
+    // 골드 상위 3종은 그대로 뽑고(주간 골드 계산 불변), 표시 순서만
+    // raids.json 배열 순서 = 최신 레이드 우선으로 다시 맞춘다.
+    var idxOf = function (id) {
+      return order.hasOwnProperty(id) ? order[id] : Number.MAX_VALUE;
+    };
+    return ranked.slice(0, 3).sort(function (a, b) {
+      return idxOf(a.raid.id) - idxOf(b.raid.id);
+    });
   }
 
   /** 체크된 관문의 획득 골드 */

@@ -108,6 +108,77 @@
    ]
   },
   {
+   "id": "cathedral",
+   "name": "지평의 성당",
+   "short": "지평의 성당",
+   "category": "어비스",
+   "difficulties": [
+    {
+     "id": "s3",
+     "label": "3단계",
+     "entry": 1750,
+     "party": 4,
+     "tradable": 0,
+     "bound": 50000,
+     "total": 50000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 25000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 25000
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "2단계",
+     "entry": 1720,
+     "party": 4,
+     "tradable": 0,
+     "bound": 40000,
+     "total": 40000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 20000
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 20000
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "label": "1단계",
+     "entry": 1700,
+     "party": 4,
+     "tradable": 0,
+     "bound": 30000,
+     "total": 30000,
+     "gates": [
+      {
+       "n": 1,
+       "tradable": 0,
+       "bound": 13500
+      },
+      {
+       "n": 2,
+       "tradable": 0,
+       "bound": 16500
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "serka",
    "name": "고통의 마녀 세르카",
    "short": "세르카",
@@ -635,77 +706,6 @@
        "n": 2,
        "tradable": 0,
        "bound": 3100
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cathedral",
-   "name": "지평의 성당",
-   "short": "지평의 성당",
-   "category": "어비스",
-   "difficulties": [
-    {
-     "id": "s3",
-     "label": "3단계",
-     "entry": 1750,
-     "party": 4,
-     "tradable": 0,
-     "bound": 50000,
-     "total": 50000,
-     "gates": [
-      {
-       "n": 1,
-       "tradable": 0,
-       "bound": 25000
-      },
-      {
-       "n": 2,
-       "tradable": 0,
-       "bound": 25000
-      }
-     ]
-    },
-    {
-     "id": "s2",
-     "label": "2단계",
-     "entry": 1720,
-     "party": 4,
-     "tradable": 0,
-     "bound": 40000,
-     "total": 40000,
-     "gates": [
-      {
-       "n": 1,
-       "tradable": 0,
-       "bound": 20000
-      },
-      {
-       "n": 2,
-       "tradable": 0,
-       "bound": 20000
-      }
-     ]
-    },
-    {
-     "id": "s1",
-     "label": "1단계",
-     "entry": 1700,
-     "party": 4,
-     "tradable": 0,
-     "bound": 30000,
-     "total": 30000,
-     "gates": [
-      {
-       "n": 1,
-       "tradable": 0,
-       "bound": 13500
-      },
-      {
-       "n": 2,
-       "tradable": 0,
-       "bound": 16500
       }
      ]
     }
