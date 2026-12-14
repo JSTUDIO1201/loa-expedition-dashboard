@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
  "schema": 1,
- "updated_at": "2026-12-14T23:19:41+09:00",
+ "updated_at": "2026-12-15T01:16:28+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -342,9 +342,15 @@
      "cp": 6372.98,
      "lopec": 9768.2,
      "ilvl": 1800.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 6372.98,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeeJay",
@@ -647,9 +653,15 @@
      "cp": 5631.9,
      "lopec": 8119.32,
      "ilvl": 1783.33
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 5631.9,
+     "lopec": 8119.32,
+     "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeeJ2",
@@ -668,7 +680,7 @@
     "class_percent": 5.52
    },
    "current_combat_power": 4874.68,
-   "current_lopec_score": 5573.56,
+   "current_lopec_score": 6229.61,
    "accessories": [
     {
      "slot": "목걸이",
@@ -751,8 +763,8 @@
    ],
    "best_combat_power": 4874.68,
    "best_combat_power_at": "2026-12-05T15:16:36+09:00",
-   "best_lopec_score": 5573.56,
-   "best_lopec_score_at": "2026-12-05T15:16:36+09:00",
+   "best_lopec_score": 6229.61,
+   "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -951,9 +963,15 @@
      "cp": 4874.68,
      "lopec": 5573.56,
      "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 4874.68,
+     "lopec": 6229.61,
+     "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeeeJey",
@@ -971,8 +989,8 @@
     "class": 3750,
     "class_percent": 4.65
    },
-   "current_combat_power": 4686.71,
-   "current_lopec_score": 5299.41,
+   "current_combat_power": 5289.54,
+   "current_lopec_score": 5553.4,
    "accessories": [
     {
      "slot": "목걸이",
@@ -1054,10 +1072,10 @@
      ]
     }
    ],
-   "best_combat_power": 5002.54,
-   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
-   "best_lopec_score": 5299.41,
-   "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
+   "best_combat_power": 5289.54,
+   "best_combat_power_at": "2026-12-15T01:16:28+09:00",
+   "best_lopec_score": 5553.4,
+   "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -1256,9 +1274,15 @@
      "cp": 4686.71,
      "lopec": 5299.41,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 5289.54,
+     "lopec": 5553.4,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeeZey",
@@ -1561,9 +1585,15 @@
      "cp": 4622.26,
      "lopec": 6861.29,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 4622.26,
+     "lopec": 6861.29,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeeJE",
@@ -1582,7 +1612,7 @@
     "class_percent": 9.91
    },
    "current_combat_power": 4163.06,
-   "current_lopec_score": 4550.23,
+   "current_lopec_score": 5062.43,
    "accessories": [
     {
      "slot": "목걸이",
@@ -1666,8 +1696,8 @@
    ],
    "best_combat_power": 4163.07,
    "best_combat_power_at": "2026-12-09T15:19:32+09:00",
-   "best_lopec_score": 4550.23,
-   "best_lopec_score_at": "2026-12-05T15:16:36+09:00",
+   "best_lopec_score": 5062.43,
+   "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -1866,9 +1896,15 @@
      "cp": 4163.06,
      "lopec": 4550.23,
      "ilvl": 1770.83
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 4163.06,
+     "lopec": 5062.43,
+     "ilvl": 1770.83
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "e2je",
@@ -1887,7 +1923,7 @@
     "class_percent": 8.55
    },
    "current_combat_power": 3858.1,
-   "current_lopec_score": 4236.7,
+   "current_lopec_score": 4467.44,
    "accessories": [
     {
      "slot": "목걸이",
@@ -1971,8 +2007,8 @@
    ],
    "best_combat_power": 3858.1,
    "best_combat_power_at": "2026-12-06T07:19:37+09:00",
-   "best_lopec_score": 4236.7,
-   "best_lopec_score_at": "2026-12-06T07:19:37+09:00",
+   "best_lopec_score": 4467.44,
+   "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -2171,9 +2207,15 @@
      "cp": 3858.1,
      "lopec": 4236.7,
      "ilvl": 1759.16
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 3858.1,
+     "lopec": 4467.44,
+     "ilvl": 1759.16
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "e2j",
@@ -2192,7 +2234,7 @@
     "class_percent": 6.52
    },
    "current_combat_power": 4027.55,
-   "current_lopec_score": 4526.87,
+   "current_lopec_score": 4780.44,
    "accessories": [
     {
      "slot": "목걸이",
@@ -2276,8 +2318,8 @@
    ],
    "best_combat_power": 4027.55,
    "best_combat_power_at": "2026-12-10T07:16:43+09:00",
-   "best_lopec_score": 4526.87,
-   "best_lopec_score_at": "2026-12-06T07:19:37+09:00",
+   "best_lopec_score": 4780.44,
+   "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -2476,9 +2518,15 @@
      "cp": 4027.55,
      "lopec": 4526.87,
      "ilvl": 1758.33
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 4027.55,
+     "lopec": 4780.44,
+     "ilvl": 1758.33
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeeJ2E",
@@ -2496,8 +2544,8 @@
     "class": 18156,
     "class_percent": 14.26
    },
-   "current_combat_power": 4125.91,
-   "current_lopec_score": 3780.87,
+   "current_combat_power": 4183.19,
+   "current_lopec_score": 3832.73,
    "accessories": [
     {
      "slot": "목걸이",
@@ -2579,10 +2627,10 @@
      ]
     }
    ],
-   "best_combat_power": 4125.91,
-   "best_combat_power_at": "2026-12-09T15:19:32+09:00",
-   "best_lopec_score": 3780.87,
-   "best_lopec_score_at": "2026-12-05T07:19:22+09:00",
+   "best_combat_power": 4183.19,
+   "best_combat_power_at": "2026-12-15T01:16:28+09:00",
+   "best_lopec_score": 3832.73,
+   "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
      "at": "2026-12-02T09:55:20+09:00",
@@ -2781,9 +2829,15 @@
      "cp": 4125.91,
      "lopec": 3780.87,
      "ilvl": 1750.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 4183.19,
+     "lopec": 3832.73,
+     "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "E2Jey",
@@ -3085,9 +3139,15 @@
      "cp": 1171.5,
      "lopec": 1101.99,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 1171.5,
+     "lopec": 1101.99,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeJeyE",
@@ -3389,9 +3449,15 @@
      "cp": 1135.53,
      "lopec": 856.95,
      "ilvl": 1666.66
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 1135.53,
+     "lopec": 856.95,
+     "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "E2JeyE",
@@ -3693,9 +3759,15 @@
      "cp": 988.14,
      "lopec": 905.73,
      "ilvl": 1663.66
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 988.14,
+     "lopec": 905.73,
+     "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "2EJey",
@@ -3997,9 +4069,15 @@
      "cp": 844.25,
      "lopec": 823.2,
      "ilvl": 1642.5
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 844.25,
+     "lopec": 823.2,
+     "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "2EeJe2",
@@ -4291,9 +4369,15 @@
      "cp": 554.25,
      "lopec": 610.7,
      "ilvl": 1610.83
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 554.25,
+     "lopec": 610.7,
+     "ilvl": 1610.83
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   },
   {
    "nickname": "EeJey",
@@ -4587,9 +4671,15 @@
      "cp": 397.36,
      "lopec": 422.45,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-15T01:16:28+09:00",
+     "cp": 397.36,
+     "lopec": 422.45,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-14T23:19:41+09:00"
+   "updated_at": "2026-12-15T01:16:28+09:00"
   }
  ]
 }
