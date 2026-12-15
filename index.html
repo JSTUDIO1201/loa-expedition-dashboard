@@ -1349,6 +1349,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     synParty2: [],      // 8인 모드 2파티
     synMode: '4',       // '4' 4인 · '8' 8인(1·2파티)
     synActive: 1,       // 8인 모드에서 담을 파티 (1 | 2)
+    synV: 2,            // 파티 저장 형식 (2 = 자리 4칸·서폿 4번 자리)
     openAcc: {},
     apiKey: '',
     favorites: [],
@@ -1396,7 +1397,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           synParty: state.synParty,
           synParty2: state.synParty2,
           synMode: state.synMode,
-          synActive: state.synActive
+          synActive: state.synActive,
+          synV: state.synV
         }));
       } catch (e) { /* private mode */ }
       try { syncPush(); } catch (e) {}
@@ -1424,6 +1426,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (Array.isArray(s.synParty2)) state.synParty2 = s.synParty2.slice(0, 4);
     if (s.synMode === '8' || s.synMode === '4') state.synMode = s.synMode;
     if (Number(s.synActive) === 2) state.synActive = 2;
+    if (s.synV !== 2) synNormalizeParties();   // 예전 저장값은 서폿을 4번 자리로 다시 앉힌다
 
     state.week = Core.weekKeyAt(Date.now());
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
@@ -3429,6 +3432,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     synPartySaveStore(from.n, A);
     synPartySaveStore(to.n, Bp);
     return true;
+  }
+
+  /** 예전 저장값(자리 구분 없이 담긴 파티)은 서폿을 4번 자리로 다시 앉힌다 */
+  function synNormalizeParties() {
+    [1, 2].forEach(function (no) {
+      var raw = (synPartyStore(no) || []);
+      if (!raw.length) return;
+      var keep = raw.filter(Boolean).slice();
+      synPartySaveStore(no, []);
+      keep.forEach(function (k) { synAddPick(no, k); });
+    });
   }
 
   /** 채운 파티가 괜찮은지 — 황금(초록) · 무난(노랑) · 비추천(빨강) · 아직 채우는 중 */
