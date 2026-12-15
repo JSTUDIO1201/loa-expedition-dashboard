@@ -605,7 +605,7 @@ button { cursor: pointer; border: none; background: none; }
 
 /* 종족 칩 — 직업 옆에 작게 */
 .race {
-  display: inline-block; margin-left: 4px; padding: 0 4px;
+  display: inline-block; margin-left: 5px; padding: 0 4px;
   font-size: 9.5px; font-weight: 700; line-height: 14px; border-radius: 4px;
   letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
 }
@@ -619,7 +619,7 @@ button { cursor: pointer; border: none; background: none; }
 
 /* 시너지 배지 — 종족 칩(찬 칸)과 구분되게 테두리만 */
 .syn {
-  display: inline-block; margin-left: 3px; padding: 0 4px;
+  display: inline-block; margin-left: 4px; padding: 0 4px;
   font-size: 9px; font-weight: 800; line-height: 13px; border-radius: 4px;
   letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
   background: rgba(255, 255, 255, .03); border: 1px solid currentColor;
@@ -641,6 +641,11 @@ button { cursor: pointer; border: none; background: none; }
 .syn-cleanse { color: #d4f58f; }
 .syn-reduce { color: #a8b6d0; }
 .syn-none { font-size: 10px; color: var(--dim2); }
+/* 줄 안의 가운뎃점 — 배지·직업·템렙과 붙어 답답하지 않게 양옆을 띄운다 (2026-12-16) */
+.sep {
+  display: inline-block; margin: 0 6px;
+  color: var(--dim2); font-weight: 700; opacity: .85;
+}
 
 /* 시너지 탭 */
 .synfilter {
@@ -712,7 +717,7 @@ button { cursor: pointer; border: none; background: none; }
   background: #121824; border: 1px solid #1f2937; color: var(--dim);
   font-size: 10.5px; font-weight: 800; }
 .pslots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
-.pslot { position: relative; min-width: 0; height: 40px; padding: 0 15px 0 5px;
+.pslot { position: relative; min-width: 0; height: 46px; padding: 0 14px 0 6px;
   display: flex; align-items: center; justify-content: center; gap: 3px;
   border-radius: 10px; border: 1px dashed #2b3444; background: #10151f;
   color: var(--dim2); }
@@ -720,8 +725,16 @@ button { cursor: pointer; border: none; background: none; }
 .pslot .pc-nm { max-width: 100%; font-size: 10.5px; font-weight: 800; letter-spacing: -.2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pslot.on .pc-nm { font-size: 11px; }
+.pslot .pcn { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; line-height: 1.2; }
+.pslot .pc-st { max-width: 100%; font-size: 8.5px; font-weight: 800; color: var(--dim2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pslot .pc-st.sup { color: #7ee0b0; }
+.pslot .pc-st.dps { color: #ffa8c0; }
 .pslot .cicon { flex: 0 0 auto; }
-.pslot .pc-x { position: absolute; top: 1px; right: 3px; font-size: 10px; font-weight: 900; color: #7c889c; }
+.pslot .pc-x { position: absolute; top: -3px; right: -3px; width: 16px; height: 16px;
+  display: grid; place-items: center; border-radius: 50%; padding: 0;
+  background: #24303f; border: 1px solid #33415a; color: #9fb0c8;
+  font-size: 10px; font-weight: 900; line-height: 1; }
 .pslot.empty .pc-nm { font-size: 9.5px; font-weight: 700; }
 .psynres { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 9px; min-height: 16px; }
 .psynres .ps-none, .ps-none { font-size: 10.5px; font-weight: 600; color: var(--dim2); }
@@ -738,6 +751,8 @@ button { cursor: pointer; border: none; background: none; }
 .syn-add { padding: 2px 8px; border-radius: 999px; background: #121824; border: 1px solid #2b3a52;
   color: #9fb2cc; font-size: 10px; font-weight: 900; letter-spacing: -.1px; white-space: nowrap; }
 .syn-add.on { background: rgba(246, 199, 91, .14); border-color: rgba(246, 199, 91, .45); color: var(--gold); }
+/* 각인(스타일)이 갈리는 직업 — 시너지 줄마다 붙는 + 파티 버튼 */
+.syn-add.row { margin-left: auto; padding: 2px 9px; align-self: center; }
 
 /* 민코드 파티 카드의 시너지 요약 */
 .psyn { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 7px;
@@ -746,6 +761,53 @@ button { cursor: pointer; border: none; background: none; }
 .psyn .syn { margin-left: 0; }
 .psyn-warn { font-size: 9.5px; font-weight: 900; color: #ff9a9a; }
 .psyn-tail { margin-left: auto; font-size: 9.5px; font-weight: 700; color: var(--dim2); }
+
+/* 4인 · 8인 파티 묶음 — 파티마다 독립 계산 · 판정 색 */
+.pmodeseg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px;
+  background: #10151f; border: 1px solid #1f2937; }
+.pmodeseg button { padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 900; color: var(--dim2); }
+.pmodeseg button.on { background: #26324a; color: #fff; }
+.pgroups { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+.pgroup { border: 1px solid #26303f; border-radius: 13px; padding: 9px 10px 10px;
+  background: linear-gradient(180deg, #11161f 0%, #0e1320 100%); transition: border-color .15s, background .15s; }
+.pgroup.v-best { border-color: rgba(79, 214, 164, .55);
+  background: linear-gradient(180deg, rgba(79, 214, 164, .10) 0%, rgba(79, 214, 164, .02) 100%); }
+.pgroup.v-ok { border-color: rgba(246, 199, 91, .50);
+  background: linear-gradient(180deg, rgba(246, 199, 91, .09) 0%, rgba(246, 199, 91, .02) 100%); }
+.pgroup.v-bad { border-color: rgba(255, 128, 147, .55);
+  background: linear-gradient(180deg, rgba(255, 128, 147, .10) 0%, rgba(255, 128, 147, .02) 100%); }
+.pgroup-h { display: flex; align-items: center; gap: 6px; }
+.ptag { padding: 3px 9px; border-radius: 999px; background: #121824; border: 1px solid #2b3a52;
+  font-size: 10.5px; font-weight: 800; color: var(--dim); white-space: nowrap; }
+.ptag.static { border-style: dashed; }
+.ptag.on { background: #26324a; border-color: #4a5e85; color: #fff; }
+.ptag .ptag-on { margin-left: 4px; font-size: 9px; font-weight: 800; color: var(--gold); }
+.pverdict { margin-left: auto; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 900;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pverdict.v-best { color: #08130d; background: linear-gradient(180deg, #7ff0b6, #3fbf87); }
+.pverdict.v-ok { color: #1d1607; background: linear-gradient(180deg, #ffd479, #e0a92f); }
+.pverdict.v-bad { color: #240d12; background: linear-gradient(180deg, #ffa0ae, #e0546b); }
+.pverdict.v-fill { color: var(--dim2); background: #161d2a; border: 1px solid #2b3a52; }
+.pgroup-h .pcnt { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: var(--dim2); }
+.pgroup .pslots { margin-top: 7px; }
+.pgroup .pslot { cursor: pointer; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; transition: transform .12s, border-color .15s, box-shadow .15s; }
+.pgroup .pslot.empty { border-color: #232d3d; color: #55617a; }
+/* 4번 자리 = 서폿 자리 */
+.pslot[data-idx="3"] { border-color: #2c3a50; }
+.pslot.on[data-idx="3"] { border-color: rgba(79, 214, 164, .45); }
+/* 꾸 누르면 들린 표시 · 옮겨 놓을 자리 표시 */
+.pslot.lift { transform: scale(1.05); border-color: var(--gold); border-style: solid;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .55); z-index: 4; background: #1d2740; }
+.pslot.dragover { border-color: var(--gold); background: rgba(246, 199, 91, .12); }
+.phint { margin-top: 5px; font-size: 9.5px; font-weight: 700; color: #55617a; }
+.pgold { margin-top: 8px; padding: 8px 10px; border-radius: 11px; text-align: center;
+  font-size: 11.5px; font-weight: 900; color: #08130d;
+  background: linear-gradient(90deg, #7ff0b6, #f6c75b); }
+
+/* 벳지 간격이 벌어진 만큼 늘어난 줄은 살짝 줄간격을 준다 */
+.sep.lead { margin: 0 5px 0 0; }
+.ov-lvl .sep, .hw-meta .sep { margin: 0 6px; }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */
@@ -788,6 +850,41 @@ button { cursor: pointer; border: none; background: none; }
 @media (min-width: 560px) {
   #app { max-width: 560px; margin: 0 auto; }
   .tabbar { max-width: 560px; margin: 0 auto; }
+}
+
+/* ---------- 태블릿 · 넓은 화면 ----------
+   아이패드 세로(744)·가로(1133)와 데스크톱에서 좌우가 비어 보이지 않게
+   폭을 넓히고, 요약은 4칸 한 줄 · 카드 목록은 2열로 채운다.
+   폰 폭(<680px)은 지금까지의 1열 레이아웃 그대로 (2026-12-16) */
+@media (min-width: 680px) {
+  #app { max-width: 1080px; }
+  .topbar { padding-left: 22px; padding-right: 22px; }
+  .tabbar { max-width: 1080px; }
+  .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 16px 22px 12px;
+  }
+  /* 기본은 한 줄 전체 — 목록 카드만 2열에 앉힌다 */
+  .wrap > * { grid-column: 1 / -1; min-width: 0; margin-bottom: 0; }
+  .wrap > .card.char,
+  .wrap > .card.rd-card,
+  .wrap > .hw-row,
+  .wrap > .ov-row,
+  .wrap > .card.raid,
+  .wrap > .card.syn-card { grid-column: span 1; }
+  .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .summary.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgroups.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sortbar { top: calc(62px + var(--safe-t)); }
+}
+@media (min-width: 960px) {
+  .wrap { padding: 18px 24px 14px; column-gap: 14px; }
 }
 
 /* 탭이 5개(원정대·숙제·레이드·시너지·검색) — 좁은 폰에서는 글자를 조금 줄인다 */
@@ -1248,7 +1345,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     view: 'all',    // 레이드 탭 안 보기: 'all' 한눈에 · 'detail' 캐릭별 · 'unset' 파티 미지정 · 'party' 민코드 파티
     synFilter: 'all',   // 시너지 탭 종류 필터
     synQuery: '',       // 시너지 탭 검색어 (탭을 옮겨도 유지)
-    synParty: [],       // 시너지 탭 4인 파티 조합기 (직업 이름 최대 4개)
+    synParty: [],       // 시너지 조합기 1파티 — 자리 4개(빈 자리는 null), '직업|스타일' 키
+    synParty2: [],      // 8인 모드 2파티
+    synMode: '4',       // '4' 4인 · '8' 8인(1·2파티)
+    synActive: 1,       // 8인 모드에서 담을 파티 (1 | 2)
     openAcc: {},
     apiKey: '',
     favorites: [],
@@ -1293,7 +1393,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           view: state.view,
           synFilter: state.synFilter,
           synQuery: state.synQuery,
-          synParty: state.synParty
+          synParty: state.synParty,
+          synParty2: state.synParty2,
+          synMode: state.synMode,
+          synActive: state.synActive
         }));
       } catch (e) { /* private mode */ }
       try { syncPush(); } catch (e) {}
@@ -1318,6 +1421,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (s.synFilter) state.synFilter = s.synFilter;
     if (typeof s.synQuery === 'string') state.synQuery = s.synQuery;
     if (Array.isArray(s.synParty)) state.synParty = s.synParty.slice(0, 4);
+    if (Array.isArray(s.synParty2)) state.synParty2 = s.synParty2.slice(0, 4);
+    if (s.synMode === '8' || s.synMode === '4') state.synMode = s.synMode;
+    if (Number(s.synActive) === 2) state.synActive = 2;
 
     state.week = Core.weekKeyAt(Date.now());
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
@@ -2144,7 +2250,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /* 직업별 시너지: s = [스타일 이름, [[종류, 수치], …]] — 스타일이 여럿이면 각인별로 갈린다 */
   var SYN_DATA = {
     '버서커': { s: [['광기 · 광전사의 비기', [['dmg', '6%']]]], m: ['dmg'] },
-    '디스트로이어': { s: [['기본', [['armor', '12%'], ['util', '무력화 20%']]]], m: ['armor'] },
+    '디스트로이어': { s: [['분노의 망치 · 중력 수련', [['armor', '12%'], ['util', '무력화 20%']]]], m: ['armor'] },
     '워로드': { s: [['고독한 기사', [['dmg', '4%'], ['back', '5%']]],
                     ['전투 태세', [['armor', '12%'], ['back', '5%']]]], m: ['back'] },
     '홀리나이트': { s: [['축복의 오라 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
@@ -2155,14 +2261,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                                        ['aden', '피증 (해방)'], ['speed', '8%']]],
                     ['빛의 기사 (딜러)', [['critdmg', '8%']]]], m: ['brand', 'atk', 'aden', 'speed'] },
     '배틀마스터': { s: [['초심 · 오의 강화', [['crit', '10%'], ['util', '공속 8% · 이속 16%']]]], m: ['crit'] },
-    '인파이터': { s: [['기본', [['dmg', '6%'], ['util', '무력화 20%']]]], m: ['dmg'] },
+    '인파이터': { s: [['극의: 체술 · 충격 단련', [['dmg', '6%'], ['util', '무력화 20%']]]], m: ['dmg'] },
     '기공사': { s: [['세맥타통 · 역천지체', [['atk', '6%'], ['util', '내공 방출 채용 시 받피감 25%']]]], m: ['atk'] },
     '창술사': { s: [['절제 · 절정', [['critdmg', '8%']]]], m: ['critdmg'] },
     '스트라이커': { s: [['오의난무 · 일격필살', [['crit', '10%'], ['util', '공속 8%']]]], m: ['crit'] },
     '브레이커': { s: [['권왕파천무 · 수라의 길', [['dmg', '6%']]]], m: ['dmg'] },
     '데빌헌터': { s: [['전술 탄환 · 핸드거너', [['crit', '10%']]]], m: ['crit'] },
     '블래스터': { s: [['포격 강화 · 화력 강화', [['armor', '12%'], ['util', '무력화 20%']]]], m: ['armor'] },
-    '호크아이': { s: [['공통', [['dmg', '6%']]],
+    '호크아이': { s: [['죽음의 습격', [['dmg', '6%']]],
                    ['두 번째 동료', [['dmg', '6%'], ['util', '이속 8%']]]], m: ['dmg'] },
     '스카우터': { s: [['진화의 유산 · 아르데타인의 기술', [['atk', '6%']]]], m: ['atk'] },
     '건슬링어': { s: [['피스메이커 · 사냥의 시간', [['crit', '10%']]]], m: ['crit'] },
@@ -2178,20 +2284,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '도화가': { s: [['만개 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
                                    ['aden', '피증 (저달)'], ['speed', ''], ['mana', '회복'], ['cleanse', '']]],
                    ['회귀', [['armor', '12%'], ['util', '받피감 · 공속 · 마회']]]], m: ['brand', 'atk', 'aden', 'cleanse'] },
-    '기상술사': { s: [['공통', [['crit', '10%']]],
-                    ['질풍노도', [['crit', '10%'], ['util', '공속·이속 12%']]],
+    '기상술사': { s: [['질풍노도', [['crit', '10%'], ['util', '공속·이속 12%']]],
                     ['이슬비', [['crit', '10%'], ['util', '적 공깍 10%']]]], m: ['crit'] },
     '차원술사': { s: [['시간 관리자 · 공간 검사', [['armor', '12%']]]], m: ['armor'] },
     '환수사': { s: [['야천 · 환수 각성', [['armor', '12%']]]], m: ['armor'] },
     '가디언나이트': { s: [['업화의 계승자 · 드레드 로어', [['dmg', '6%']]]], m: ['dmg'] }
   };
 
-  /* 직업각인으로 시너지가 갈리는 클래스 — 아이덴티티(각인)로 줄 배지를 고른다 */
+  /* 직업각인 이름 → 시너지 종류 — 캐릭터 배지·검색이 이 표를 쓴다.
+     시너지가 갈리는 직업(6종)은 캐릭터 배지에 보여 줄 4개를 손으로 고르고,
+     나머지 30직업 각인은 SYN_DATA 한 곳에서 만들어 둔다 (2026-12-16) */
   var SYN_BY_ENGRAVE = {
     '해방자': ['brand', 'atk', 'aden', 'speed'], '빛의 기사': ['critdmg'],
     '축복의 오라': ['brand', 'atk', 'aden', 'reduce'], '심판자': ['critdmg'],
     '만개': ['brand', 'atk', 'aden', 'cleanse'], '회귀': ['armor']
   };
+  (function () {
+    Object.keys(SYN_DATA).forEach(function (cls) {
+      (SYN_DATA[cls].s || []).forEach(function (st) {
+        var types = [];
+        (st[1] || []).forEach(function (t) { if (t[0] !== 'sup' && types.indexOf(t[0]) < 0) types.push(t[0]); });
+        synStyleBase(st[0]).split('·').forEach(function (nm) {
+          var key = nm.trim();
+          if (key && key !== '공통' && !SYN_BY_ENGRAVE[key]) SYN_BY_ENGRAVE[key] = types.slice();
+        });
+      });
+    });
+  })();
 
   function synOf(cls) { return (cls && SYN_DATA[cls]) || null; }
   function synTypes(cls) {
@@ -2224,6 +2343,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function synChips(cls, engraving, max) {
     return synPick(cls, engraving, max).map(synChip).join('');
   }
+  /** 줄 안의 가운뎃점 — 배지 옆에서 붙어 보이지 않게 CSS(.sep)로 좌우 여백을 준다 */
+  function sep() { return '<span class="sep">·</span>'; }
 
   /* 24x24 뷰박스 · 선 위주 (stroke=currentColor) */
   var ICON_SVG = {
@@ -2373,7 +2494,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216k</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216l</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2449,8 +2570,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="head">' +
         '<div class="rank">' + (idx + 1) + '</div>' +
         '<div class="who"><div class="name">' + classBadge(c.class, 'lg') + esc(c.nickname) + '</div>' +
-          '<div class="meta">' + esc(c.server || '') + ' · ' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) +
-          (rank ? ' · 전체 ' + Core.fmtGold(rank) + '위' + (pct ? ' (' + pct + '%)' : '') : '') +
+          '<div class="meta">' + esc(c.server || '') + sep() + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) +
+          (rank ? sep() + '전체 ' + Core.fmtGold(rank) + '위' + (pct ? ' (' + pct + '%)' : '') : '') +
           '</div></div>' +
         '<div class="ilvl">' + Core.fmtNum(c.item_level) + '</div>' +
       '</div>' +
@@ -2555,7 +2676,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="hw-who">' +
         '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</div>' +
         '<div class="hw-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</span>' +
-          '<span class="ov-lvl"> · ' + Core.fmtNum(c.item_level) + '</span></div>' +
+          '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></div>' +
       '</div>' +
       '<div class="hw-btns">' + HW_ITEMS.map(function (it) {
         return hwBtn(c, it[0]);
@@ -2773,7 +2894,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
           '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
           '<span class="ov-meta"><span class="ov-cls">' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) + '</span>' +
-            '<span class="ov-lvl"> · ' + Core.fmtNum(c.item_level) + '</span></span>' +
+            '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></span>' +
           '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
           '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
         '</button>' +
@@ -2837,11 +2958,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var picked = raidCharOn(c.nickname);
 
     return charStrip() +
-        '<div class="card' + (picked ? '' : ' off') + '">' +
+        '<div class="card rd-card' + (picked ? '' : ' off') + '">' +
           '<div class="raid-head">' +
             chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
             '<div class="nm">' + esc(c.nickname) + '</div>' +
-            '<div class="meta">' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
+            '<div class="meta">' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) + sep() + Core.fmtNum(c.item_level) + '</div>' +
             '<div class="grow"></div>' +
             '<span class="badge b-mint">' + p.done + '/' + p.all + ' 관문</span>' +
           '</div>' +
@@ -2914,7 +3035,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             '<span class="ov-rank">' + (i + 1) + '</span>' +
             '<span class="ov-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</span>' +
             '<span class="ov-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</span>' +
-              '<span class="ov-lvl"> · ' + Core.fmtNum(c.item_level) + '</span></span>' +
+              '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></span>' +
             '<span class="ov-prog part">미지정 ' + r.miss.length + '</span>' +
             '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
           '</button>' +
@@ -2930,7 +3051,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       }).join('');
     }
 
-    return '<div class="summary">' +
+    return '<div class="summary three">' +
           '<div class="box"><div class="k">대상 캐릭</div><div class="v">' + UNSET_CHAR_LIMIT + '<small>명</small></div></div>' +
           '<div class="box"><div class="k">파티 미지정</div><div class="v">' + totalMiss + '<small>건</small></div></div>' +
           '<div class="box violet"><div class="k">파티 스냅샷</div><div class="v" style="font-size:13px">' +
@@ -2964,7 +3085,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         synLabel(t) + (n > 1 ? ' ×' + n : '') + '</span>';
     }).join('');
     var warn = c.dups.length
-      ? '<span class="psyn-warn">' + c.dups.map(synLabel).join('·') + ' 중복</span>' : '';
+      ? '<span class="psyn-warn">' + c.dups.map(synLabel).join(' · ') + ' 중복</span>' : '';
     var tail = known.length < all.length ? '<span class="psyn-tail">아는 ' + known.length + '명 기준</span>' : '';
     return '<div class="psyn">' + chips + warn + tail + '</div>';
   }
@@ -3033,7 +3154,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '· 파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b> — 갱신할 때마다 이 탭도 함께 새로 받습니다.</div>';
     }
 
-    return '<div class="summary">' +
+    return '<div class="summary three">' +
           '<div class="box"><div class="k">파티</div><div class="v">' + totalParties + '<small>개</small></div></div>' +
           '<div class="box violet"><div class="k">완료</div><div class="v">' + totalDone + '<small>개</small></div></div>' +
           '<div class="box"><div class="k">파티 스냅샷</div><div class="v" style="font-size:13px">' +
@@ -3086,27 +3207,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /* ---------------- 시너지 탭 (30직업 도감) ---------------- */
   var RACE_ORDER = ['shushaire', 'anich', 'ardetain', 'sylin', 'delian', 'yoz', 'lazenith'];
 
-  /** 직업 한 장 — 스타일(각인) 별 시너지 */
+  /** 직업 한 장 — 스타일(각인) 별 시너지 / 각인별 + 파티 버튼 */
   function synCard(cls, mineN) {
     var d = SYN_DATA[cls];
-    var rows = (d.s || []).map(function (st) {
+    var styles = d.s || [];
+    var multi = styles.length > 1;
+    var no = synActiveNo();
+    var slots = synPartySlotKeys(no);
+    var addBtn = function (key, label, on, style) {
+      return '<button type="button" class="syn-add' + (style ? ' row' : '') + (on ? ' on' : '') + '" data-act="synadd"' +
+        ' data-cls="' + esc(cls) + '"' + (style ? ' data-style="' + esc(style) + '"' : '') +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' +
+        esc(label + (on ? ' 파티에서 빼기' : ' 파티에 담기')) + '">' + (on ? '− 파티' : '+ 파티') + '</button>';
+    };
+    var rows = styles.map(function (st) {
       var tags = (st[1] || []).map(function (t) {
         var ty = SYN_TYPE[t[0]] || { name: t[0] };
         return '<span class="syn syn-' + t[0] + '">' + ty.name + (t[1] ? ' ' + t[1] : '') + '</span>';
       }).join('');
       if (!tags) tags = '<span class="syn-none">시너지 없음</span>';
+      var btn = '';
+      if (multi) {
+        var rk = synEntryKey(cls, st[0]);
+        btn = addBtn(rk, cls + ' (' + (synStyleBase(st[0]) || st[0]) + ')', slots.indexOf(rk) >= 0, st[0]);
+      }
       return '<div class="syn-row"><span class="syn-style">' + esc(st[0]) + '</span>' +
-        '<span class="syn-badges">' + tags + '</span></div>';
+        '<span class="syn-badges">' + tags + '</span>' + btn + '</div>';
     }).join('');
-    var inP = (state.synParty || []).indexOf(cls) >= 0;
+    var inP = false;
+    slots.forEach(function (k) { var p = synPickOf(k); if (p && p.cls === cls) inP = true; });
     return '<div class="card syn-card">' +
       '<div class="syn-head">' + classBadge(cls, 'lg') +
         '<div class="syn-nm">' + esc(cls) + raceChip(cls) + '</div>' +
         '<span class="syn-tools">' +
           (mineN ? '<span class="syn-mine">내 캐릭 ' + mineN + '</span>' : '') +
-          '<button type="button" class="syn-add' + (inP ? ' on' : '') + '" data-act="synadd" data-cls="' +
-            esc(cls) + '" aria-pressed="' + (inP ? 'true' : 'false') + '" aria-label="' +
-            esc(cls) + (inP ? ' 파티에서 빼기' : ' 파티에 담기') + '">' + (inP ? '− 파티' : '+ 파티') + '</button>' +
+          (multi ? '' : addBtn(synEntryKey(cls, ''), cls, inP, '')) +
         '</span>' +
       '</div>' + rows + '</div>';
   }
@@ -3122,24 +3257,76 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function synLabel(t) { return (SYN_TYPE[t] || { name: t }).name; }
 
+  /* ───── 담긴 자리(직업 · 각인 스타일) ─────
+     시너지가 각인따라 갈리는 직업은 '발키리|빛의 기사 (딜러)' 처럼 스타일까지 담는다.
+     예전 저장값(직업 이름만)은 그대로 읽어 클래스 대표 시너지로 본다. */
+  /** '해방자 (서폿)' → '해방자' */
+  function synStyleBase(name) { return String(name || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+  /** '해방자 (서폿)' → '서폿' (표기가 없으면 빈 문자열) */
+  function synStyleRole(name) {
+    var m = String(name || '').match(/\(([^)]*)\)\s*$/);
+    return m ? m[1] : '';
+  }
+  /** 직업 + 스타일 → 저장 키 */
+  function synEntryKey(cls, style) { return style ? cls + '|' + style : cls; }
+  /** 저장 키 → { key, cls, style, label, base, role } (모르는 직업·스타일이면 null) */
+  function synPickOf(key) {
+    var k = String(key == null ? '' : key);
+    var at = k.indexOf('|');
+    var cls = at < 0 ? k : k.slice(0, at);
+    var style = at < 0 ? '' : k.slice(at + 1);
+    var d = synOf(cls);
+    if (!d) return null;
+    if (style && !(d.s || []).some(function (st) { return st[0] === style; })) style = '';
+    return {
+      key: synEntryKey(cls, style), cls: cls, style: style,
+      label: style ? cls + ' (' + synStyleBase(style) + ')' : cls,
+      base: style ? synStyleBase(style) : '',
+      role: style ? synStyleRole(style) : ''
+    };
+  }
+  /** 담긴 자리의 시너지 종류 — 스타일을 골랐으면 그 줄 기준, 아니면 직업 대표 */
+  function synPickTypes(p) {
+    if (!p) return [];
+    if (p.style) {
+      var d = synOf(p.cls);
+      var st = (d && (d.s || []).filter(function (x) { return x[0] === p.style; })[0]) || null;
+      if (st) {
+        var out = [];
+        (st[1] || []).forEach(function (t) { if (out.indexOf(t[0]) < 0) out.push(t[0]); });
+        return out;
+      }
+    }
+    return synTypes(p.cls);
+  }
+  /** 담긴 자리 목록 → 직업 집합 (추천에서 이미 담은 직업을 빼는 데 쓴다) */
+  function synPickedClasses(keys) {
+    var set = {};
+    (keys || []).forEach(function (k) { var p = synPickOf(k); if (p) set[p.cls] = 1; });
+    return set;
+  }
+
   /** 담은 직업들 → 활성 시너지(byType·order) · 서폿 수 · 중복 종류 */
-  function synPartyCalc(classes) {
+  /** 담긴 자리들 → 활성 시너지(byType·order) · 서폿 수 · 중복 종류 (한 파티 4인 기준) */
+  function synPartyCalc(keys) {
     var byType = {}, order = [];
-    (classes || []).forEach(function (cls) {
-      synTypes(cls).forEach(function (t) {
+    var list = (keys || []).map(synPickOf).filter(Boolean);
+    list.forEach(function (p) {
+      synPickTypes(p).forEach(function (t) {
         if (!byType[t]) { byType[t] = []; order.push(t); }
-        if (byType[t].indexOf(cls) < 0) byType[t].push(cls);
+        if (byType[t].indexOf(p.label) < 0) byType[t].push(p.label);
       });
     });
     order.sort(function (a, b) { return SYN_PRIORITY.indexOf(a) - SYN_PRIORITY.indexOf(b); });
-    var sups = (classes || []).filter(function (cls) { return synTypes(cls).indexOf('sup') >= 0; }).length;
+    var sups = list.filter(function (p) { return synPickTypes(p).indexOf('sup') >= 0; }).length;
     var dups = order.filter(function (t) { return SYN_NOSTACK[t] && byType[t].length > 1; });
-    return { order: order, byType: byType, sups: sups, dups: dups };
+    return { order: order, byType: byType, sups: sups, dups: dups, picks: list };
   }
 
   /** 빈자리 추천 — 없는 종류를 우선순위대로 (예: 치적(배틀마스터)) */
   function synSuggest(classes) {
     var c = synPartyCalc(classes);
+    var have = synPickedClasses(classes);
     var out = [];
     SYN_PRIORITY.forEach(function (t) {
       if (out.length >= 2 || c.byType[t]) return;
@@ -3148,7 +3335,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
     return out.map(function (t) {
       var pool = OFFICIAL_CLASSES.filter(function (cls) {
-        return (classes || []).indexOf(cls) < 0 && synTypes(cls).indexOf(t) >= 0;
+        return !have[cls] && synTypes(cls).indexOf(t) >= 0;
       });
       // 그 시너지가 대표인 직업을 먼저 보여 준다 (예: 치적 → 배틀마스터)
       var ex = pool.filter(function (cls) {
@@ -3159,42 +3346,153 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
   }
 
-  /** 파티에 담긴 직업 (없는 직업은 버리고 4자리까지만) */
-  function synPartyPicks() {
-    return (state.synParty || []).filter(function (cls) { return !!SYN_DATA[cls]; }).slice(0, SYN_PARTY_MAX);
+  /* ───── 4인 / 8인 파티 조합기 ─────
+     로아 시너지는 4인 파티 단위로 걸리므로 8인은 1파티·2파티를 따로 계산한다.
+     state.synParty = 1파티, state.synParty2 = 2파티, 담는 곳은 state.synActive. */
+  function synTwoParty() { return state.synMode === '8'; }
+  function synPartyStore(no) { return no === 2 ? state.synParty2 : state.synParty; }
+  function synPartySaveStore(no, list) { if (no === 2) state.synParty2 = list; else state.synParty = list; }
+  function synActiveNo() { return (synTwoParty() && Number(state.synActive) === 2) ? 2 : 1; }
+
+  /** 한 파티에 담긴 자리 (모르는 직업·스타일은 버리고 4자리까지만) */
+  function synPartyPicks(no) {
+    return synPartySlotKeys(no).filter(Boolean);
   }
 
-  function synPartyPanel() {
-    var picks = synPartyPicks();
+  /** 자리 4칸 그대로 — 빈 자리는 null (서폿은 4번 자리에 고정해 담는다) */
+  function synPartySlotKeys(no) {
+    var n = no === 1 || no === 2 ? no : synActiveNo();
+    var raw = (synPartyStore(n) || []).slice(0, SYN_PARTY_MAX);
+    var out = [];
+    for (var i = 0; i < SYN_PARTY_MAX; i++) {
+      var p = synPickOf(raw[i]);
+      out.push(p ? p.key : null);
+    }
+    return out;
+  }
+
+  /** 서폿 자리인가 — 스타일 표기가 '(서폿)' 이거나 시너지에 서폿이 들어 있으면 */
+  function synIsSupport(p) {
+    if (!p) return false;
+    if (p.role === '서폿') return true;
+    if (p.role) return false;
+    return synPickTypes(p).indexOf('sup') >= 0;
+  }
+
+  /** 한 파티에 담기 — 서폿은 4번 자리, 딜러는 1→2→3번 자리부터 */
+  function synAddPick(no, key) {
+    var p = synPickOf(key);
+    if (!p) return { ok: false, why: 'unknown' };
+    var slots = synPartySlotKeys(no).slice();
+    if (slots.indexOf(p.key) >= 0) return { ok: false, why: 'dup' };
+    if (slots.filter(Boolean).length >= SYN_PARTY_MAX) return { ok: false, why: 'full' };
+    var at = -1;
+    if (synIsSupport(p)) {
+      if (!slots[3]) at = 3;
+      else if (!synIsSupport(synPickOf(slots[3]))) {
+        // 4번에 딜러가 있으면 1~3번 빈 자리로 옴기고 서폿이 4번을 차지한다
+        var f = -1;
+        for (var i = 0; i < 3; i++) { if (!slots[i]) { f = i; break; } }
+        if (f >= 0) { slots[f] = slots[3]; at = 3; }
+        else at = -1;
+      } else {
+        // 이미 4번이 서폿이면 두 번째 서폿은 1~3번 빈 자리로
+        for (var j = 0; j < 3; j++) { if (!slots[j]) { at = j; break; } }
+      }
+    } else {
+      for (var k = 0; k < 3; k++) { if (!slots[k]) { at = k; break; } }
+      if (at < 0 && !slots[3]) at = 3;
+    }
+    if (at < 0) return { ok: false, why: 'full' };
+    slots[at] = p.key;
+    synPartySaveStore(no, slots);
+    return { ok: true, at: at, pick: p };
+  }
+
+  /** 자리 주기 — 같은 파티 안에서 맞바꾸거나(빈 자리면 그냥 이동) 다른 파티와도 맞바꾼다 */
+  function synMoveSlot(from, to) {
+    if (!from || !to) return false;
+    var A = synPartySlotKeys(from.n).slice();
+    if (!A[from.idx]) return false;
+    if (from.n === to.n) {
+      if (from.idx === to.idx) return false;
+      var keep = A[to.idx] || null;
+      A[to.idx] = A[from.idx];
+      A[from.idx] = keep;
+      synPartySaveStore(from.n, A);
+      return true;
+    }
+    var Bp = synPartySlotKeys(to.n).slice();
+    var back = Bp[to.idx] || null;
+    Bp[to.idx] = A[from.idx];
+    A[from.idx] = back;
+    synPartySaveStore(from.n, A);
+    synPartySaveStore(to.n, Bp);
+    return true;
+  }
+
+  /** 채운 파티가 괜찮은지 — 황금(초록) · 무난(노랑) · 비추천(빨강) · 아직 채우는 중 */
+  function synVerdict(c, n) {
+    var dups = c.dups.length;
+    var kinds = c.order.filter(function (t) { return t !== 'sup'; }).length;
+    var bad = { key: 'bad', cls: 'v-bad', mark: '❌' };
+    if (!n) return { key: 'fill', cls: 'v-fill', mark: '·', text: '자리를 채워 보세요' };
+    if (n >= 2 && c.sups === 0) return { key: 'bad', cls: bad.cls, mark: bad.mark, text: '비추천 — 서폿 없음' };
+    if (c.sups >= 2) return { key: 'bad', cls: bad.cls, mark: bad.mark, text: '비추천 — 서폿 ' + c.sups + '명(딜로스)' };
+    if (dups >= 2) return { key: 'bad', cls: bad.cls, mark: bad.mark, text: '비추천 — 시너지 ' + dups + '쌍 중복' };
+    if (dups === 1) return { key: 'ok', cls: 'v-ok', mark: '⚠️', text: '무난 — ' + synLabel(c.dups[0]) + ' 1개 중복' };
+    if (n >= SYN_PARTY_MAX) {
+      if (kinds >= 3) return { key: 'best', cls: 'v-best', mark: '✨', text: '황금 조합 — 서폿 1 · 중복 없음' };
+      return { key: 'ok', cls: 'v-ok', mark: '⚠️', text: '무난 — 시너지 종류가 ' + kinds + '가지뿐' };
+    }
+    return { key: 'fill', cls: 'v-fill', mark: '➕', text: (SYN_PARTY_MAX - n) + '자리 남음 — 서폿 1 + 딜러 3' };
+  }
+
+  /** 파티 하나의 슬롯 4칸 — 4번 자리(인덱스 3)는 서폿 자리 */
+  function synSlotsHtml(no, keys) {
+    var out = '';
+    for (var i = 0; i < SYN_PARTY_MAX; i++) {
+      var p = keys[i] ? synPickOf(keys[i]) : null;
+      var supSeat = i === SYN_PARTY_MAX - 1;
+      var slotAttr = ' data-slot="' + no + ':' + i + '"';
+      if (p) {
+        var roleCls = synIsSupport(p) ? ' sup' : (p.role ? ' dps' : '');
+        out += '<div class="pslot on" data-act="synpick" data-n="' + no + '" data-idx="' + i + '"' + slotAttr +
+          ' aria-label="' + esc(no + '파티 ' + (i + 1) + '번 ' + p.label + ' · 꾹 눌러 옮기기') + '">' +
+          classBadge(p.cls, 'sm') +
+          '<span class="pcn"><span class="pc-nm">' + esc(p.cls) + '</span>' +
+            (p.base ? '<span class="pc-st' + roleCls + '">' + esc(p.base) + '</span>' : '') + '</span>' +
+          '<button type="button" class="pc-x" data-act="synslot" data-n="' + no + '" data-idx="' + i + '" ' +
+            'aria-label="' + esc(p.label + ' 빼기') + '">×</button></div>';
+      } else {
+        out += '<div class="pslot empty" data-act="synpick" data-n="' + no + '" data-idx="' + i + '"' + slotAttr +
+          ' aria-label="' + esc(no + '파티 ' + (i + 1) + '번 ' + (supSeat ? '서폿 자리' : '빈 자리')) +
+          (synTwoParty() ? ' · 누르면 이 파티에 담기' : '') + '">' +
+          '<span class="pc-nm">' + (supSeat ? '서폿 자리' : '빈 자리') + '</span></div>';
+      }
+    }
+    return out;
+  }
+
+  /** 파티 하나의 시너지 칩 · 경고 · 빈자리 추천 */
+  function synPartyResultHtml(no, picks) {
     var c = synPartyCalc(picks);
     var empty = SYN_PARTY_MAX - picks.length;
-
-    var slots = '';
-    for (var i = 0; i < SYN_PARTY_MAX; i++) {
-      var cls = picks[i];
-      slots += cls
-        ? '<button type="button" class="pslot on" data-act="synslot" data-idx="' + i + '" ' +
-            'aria-label="' + esc(cls) + ' 파티에서 빼기">' +
-            classBadge(cls, 'sm') + '<span class="pc-nm">' + esc(cls) + '</span>' +
-            '<span class="pc-x" aria-hidden="true">×</span></button>'
-        : '<div class="pslot empty" aria-label="' + (i + 1) + '번째 빈 자리"><span class="pc-nm">빈 자리</span></div>';
-    }
-
     var chips = c.order.length
       ? c.order.map(function (t) {
           var n = c.byType[t].length;
           return '<span class="syn syn-' + t + (c.dups.indexOf(t) >= 0 ? ' dup' : '') + '">' +
             synLabel(t) + (n > 1 ? ' ×' + n : '') + '</span>';
         }).join('')
-      : '<span class="ps-none">직업을 담으면 시너지가 여기에 모여요</span>';
+      : '<span class="ps-none">' + (synTwoParty() ? no + '파티에 ' : '') + '직업을 담으면 시너지가 여기에 모여요</span>';
 
     var warns = c.dups.map(function (t) {
-      return '<div class="pwarn">· <b>' + synLabel(t) + ' 중복</b> — 같은 종류 시너지는 중첩되지 않아요 (' +
+      return '<div class="pwarn"><span class="sep lead">·</span><b>' + synLabel(t) + ' 중복</b> — 같은 종류 시너지는 중첩되지 않아요 (' +
         c.byType[t].join(' · ') + ')</div>';
     }).join('');
     if (picks.length) {
-      if (!c.sups) warns += '<div class="pwarn">· <b>서폿이 없어요</b> — 한 자리는 서폿을 추천해요</div>';
-      else if (c.sups >= 2) warns += '<div class="pwarn">· <b>서폿 ' + c.sups + '명</b> — 서폿은 1명이 좋아요 (2명이면 딜로스)</div>';
+      if (!c.sups) warns += '<div class="pwarn"><span class="sep lead">·</span><b>서폿이 없어요</b> — 한 자리는 서폿을 추천해요</div>';
+      else if (c.sups >= 2) warns += '<div class="pwarn"><span class="sep lead">·</span><b>서폿 ' + c.sups + '명</b> — 서폿은 1명이 좋아요 (2명이면 딜로스)</div>';
     }
 
     var rec;
@@ -3208,19 +3506,56 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         : '남은 ' + empty + '자리: 아무 직업이나 좋아요';
     }
 
+    return '<div class="psynres">' + chips + '</div>' + warns + '<div class="prec">' + rec + '</div>';
+  }
+
+  function synPartyPanel() {
+    var two = synTwoParty();
+    var active = synActiveNo();
+    var nos = two ? [1, 2] : [1];
+    var greens = 0;
+
+    var groups = nos.map(function (no) {
+      var keys = synPartySlotKeys(no);
+      var picks = keys.filter(Boolean);
+      var v = synVerdict(synPartyCalc(picks), picks.length);
+      if (v.key === 'best') greens++;
+      var tag = two
+        ? '<button type="button" class="ptag' + (no === active ? ' on' : '') + '" data-act="synpick" data-n="' + no + '" ' +
+            'aria-pressed="' + (no === active ? 'true' : 'false') + '" aria-label="' + no + '파티에 담기">' + no + '파티' +
+            (no === active ? '<span class="ptag-on">담는 중</span>' : '') + '</button>'
+        : '<span class="ptag static">파티</span>';
+      return '<div class="pgroup ' + v.cls + '">' +
+        '<div class="pgroup-h">' + tag +
+          '<span class="pverdict ' + v.cls + '">' + v.mark + ' ' + esc(v.text) + '</span>' +
+          '<span class="pcnt">' + picks.length + '/' + SYN_PARTY_MAX + '</span>' +
+        '</div>' +
+        '<div class="pslots">' + synSlotsHtml(no, keys) + '</div>' +
+        '<div class="phint">꾹 눌러서 순서 바꾸기 · × 로 빼기</div>' +
+        synPartyResultHtml(no, picks) +
+      '</div>';
+    }).join('');
+
+    var banner = (two && greens === 2)
+      ? '<div class="pgold">🏆 8인 조합 완료 — 1파티 · 2파티 모두 황금 조합</div>' : '';
+
     return '<div class="card synbuild">' +
-      '<div class="synbuild-h"><b>4인 파티 시너지</b>' +
-        '<span class="pcnt">' + picks.length + '/' + SYN_PARTY_MAX + '</span>' +
+      '<div class="synbuild-h"><b>' + (two ? '8인 파티 시너지' : '4인 파티 시너지') + '</b>' +
+        '<span class="pmodeseg">' +
+          '<button type="button" class="' + (two ? '' : 'on') + '" data-act="synmode" data-mode="4" ' +
+            'aria-pressed="' + (two ? 'false' : 'true') + '" aria-label="4인 파티로 보기">4인</button>' +
+          '<button type="button" class="' + (two ? 'on' : '') + '" data-act="synmode" data-mode="8" ' +
+            'aria-pressed="' + (two ? 'true' : 'false') + '" aria-label="8인 파티(1·2파티)로 보기">8인</button>' +
+        '</span>' +
         '<button type="button" class="mini" data-act="synreset" aria-label="파티 비우기">초기화</button></div>' +
-      '<div class="pslots">' + slots + '</div>' +
-      '<div class="psynres">' + chips + '</div>' +
-      warns +
-      '<div class="prec">' + rec + '</div>' +
+      '<div class="pgroups' + (two ? ' two' : '') + '">' + groups + '</div>' +
+      banner +
       '<details class="synguide"><summary>시너지 팀 짜기 핵심</summary>' +
-        '<div class="note">· <b>서폿 1 + 딜러 3</b> — 서폿은 낙인·공증·아덴으로 파티 딜을 올려요.<br>' +
-        '· <b>같은 종류는 겹쳐도 그대로</b>(합연산) — 방깎만 예외로 겹칠수록 좋아요.<br>' +
-        '· <b>서로 다른 종류</b>를 섞어야 곱연산으로 올라가요. (치적 + 방깎 + 피증 …)<br>' +
-        '· 백헤드·치피는 그 딜러에게 맞을 때만 값이 커요.</div>' +
+        '<div class="note"><span class="sep lead">·</span><b>서폿 1 + 딜러 3</b> — 서폿은 낙인·공증·아덴으로 파티 딜을 올려요.<br>' +
+        '<span class="sep lead">·</span><b>같은 종류는 겹쳐도 그대로</b>(합연산) — 방깎만 예외로 겹칠수록 좋아요.<br>' +
+        '<span class="sep lead">·</span><b>서로 다른 종류</b>를 섞어야 곱연산으로 올라가요. (치적 + 방깎 + 피증 …)<br>' +
+        '<span class="sep lead">·</span>백헤드·치피는 그 딜러에게 맞을 때만 값이 커요.<br>' +
+        '<span class="sep lead">·</span>8인은 <b>1파티·2파티</b>를 따로 계산해요. 담을 파티를 누르고 직업을 담으면 그 파티로 들어가요.</div>' +
       '</details>' +
     '</div>';
   }
@@ -3300,9 +3635,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>';
     }
 
-    var note = '<div class="note" style="margin-top:6px">· 기준 <b>2026년 7월 시너지표</b>(다로아 · 인벤 정리)와 직업별 아이덴티티 설명입니다.<br>' +
-      '· 직업각인·트라이포드에 따라 갈리는 시너지는 <b>스타일 이름</b>으로 구분해 두었어요. (예: 발키리 빛의 기사 = 치피, 해방자 = 서폿·낙인)' +
-      '<br>· 서폿은 <b>낙인(피증 10%) · 공증 · 아덴</b>에 고유 유틸(공이속·마나·정화·피감)까지 표기했어요.</div>';
+    var note = '<div class="note" style="margin-top:6px"><span class="sep lead">·</span>기준 <b>2026년 7월 시너지표</b>(다로아 · 인벤 정리)와 직업별 아이덴티티 설명입니다.<br>' +
+      '<span class="sep lead">·</span>30직업 모두 <b>직업각인 두 가지</b>를 적어 두었어요. 시너지가 갈리는 직업은 <b>각인 줄마다 + 파티</b> 버튼이 붙어요. (예: 발키리 빛의 기사 = 치피, 해방자 = 서폿·낙인)' +
+      '<br><span class="sep lead">·</span>서폿은 <b>낙인(피증 10%) · 공증 · 아덴</b>에 고유 유틸(공이속·마나·정화·피감)까지 표기했어요.<br>' +
+      '<span class="sep lead">·</span>파티 <b>4번 자리</b>는 서폿 자리예요 — 서폿을 담으면 4번에, 딜러는 1→2→3번부터 들어가요.</div>';
 
     return {
       n: shown.length,
@@ -3334,7 +3670,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     return topbar() +
       '<div class="wrap">' +
-        '<div class="summary">' +
+        '<div class="summary two">' +
           '<div class="box"><div class="k">직업</div><div class="v">' + allN + '<small>종</small></div>' +
             '<div class="s">내 원정대 ' + mineN + '캐릭</div></div>' +
           '<div class="box violet"><div class="k">지금 보기</div><div class="v"><span id="syn-n">' + v.n + '</span><small>종</small></div>' +
@@ -3545,9 +3881,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="res-head"><div class="nm">' + classBadge(r.class) + esc(r.nickname) + '</div>' +
         '<button class="st" data-act="fav" data-nick="' + esc(r.nickname) + '" aria-label="즐겨찾기">' +
         (fav ? '★' : '☆') + '</button></div>' +
-      '<div class="r-sub">' + esc(r.server) + ' · ' + esc(r.class) + raceChip(r.class) +
-        (r.expedition_level ? ' · 원정대 Lv.' + r.expedition_level : '') +
-        (r.guild ? ' · ' + esc(r.guild) : '') + '</div>' +
+      '<div class="r-sub">' + esc(r.server) + sep() + esc(r.class) + raceChip(r.class) +
+        (r.expedition_level ? sep() + '원정대 Lv.' + r.expedition_level : '') +
+        (r.guild ? sep() + esc(r.guild) : '') + '</div>' +
       '<div class="metrics">' +
         '<div class="metric cp"><div class="k">인게임 전투력</div><div class="v">' +
           Core.fmtNum(r.current_combat_power) + '</div></div>' +
@@ -3600,8 +3936,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           (favs.length ? favs.map(function (f) {
             return '<div class="fav">' +
               '<div class="nm"><b>' + esc(f.nickname) + '</b>' +
-                '<span>' + esc(f.server || '') + (f.class ? ' · ' + esc(f.class) + raceChip(f.class) : '') +
-                (f.item_level ? ' · ' + Core.fmtNum(f.item_level) : '') + '</span></div>' +
+                '<span>' + esc(f.server || '') + (f.class ? sep() + esc(f.class) + raceChip(f.class) : '') +
+                (f.item_level ? sep() + Core.fmtNum(f.item_level) : '') + '</span></div>' +
               '<button class="btn-ghost" data-act="fav-view" data-nick="' + esc(f.nickname) + '">보기</button>' +
               '<a class="btn-ghost" href="' + lopecUrl(f.nickname) + '" target="_blank" rel="noopener">로펙</a>' +
               '<button class="st" data-act="fav-del" data-nick="' + esc(f.nickname) + '" aria-label="삭제">★</button>' +
@@ -3778,45 +4114,79 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
 
-    // 시너지 탭: 직업 카드의 + 파티 / − 파티 (4자리까지)
+    // 시너지 탭: 직업 카드의 + 파티 / − 파티 (각인 스타일까지 골라 담는다)
     if (act === 'synadd') {
       var ac = el.getAttribute('data-cls') || '';
-      if (!SYN_DATA[ac]) return;
-      var list = synPartyPicks();
-      var at = list.indexOf(ac);
+      var as = el.getAttribute('data-style') || '';
+      var pk = synPickOf(synEntryKey(ac, as));
+      if (!pk) return;
+      var no = synActiveNo();
+      var slotsNow = synPartySlotKeys(no);
+      var at = slotsNow.indexOf(pk.key);
       if (at >= 0) {
-        list.splice(at, 1);
-        toast(ac + ' 파티에서 뺐어요');
-      } else if (list.length >= SYN_PARTY_MAX) {
-        toast('4자리가 다 찼어요. 하나 빼고 담아 주세요');
+        slotsNow[at] = null;
+        synPartySaveStore(no, slotsNow);
+        state.synActive = no;
+        saveStore(); render();
+        toast(pk.label + ' 파티에서 뺐어요');
         return;
-      } else {
-        list.push(ac);
-        var pv = synPartyCalc(list);
-        toast(ac + ' 담았어요' + (pv.sups ? '' : ' · 서폿 자리가 비었어요'));
       }
-      state.synParty = list;
-      saveStore(); render(); return;
-    }
-
-    // 시너지 탭: 담긴 자리를 누르면 뺀다
-    if (act === 'synslot') {
-      var si = Number(el.getAttribute('data-idx'));
-      var pl = synPartyPicks();
-      if (!(si >= 0 && si < pl.length)) return;
-      var gone = pl.splice(si, 1)[0];
-      state.synParty = pl;
+      var put = synAddPick(no, pk.key);
+      if (!put.ok) {
+        toast(put.why === 'full' ? '4자리가 다 찼어요. 하나 빼고 담아 주세요' : '이미 담겨 있어요');
+        return;
+      }
+      var pv = synPartyCalc(synPartyPicks(no));
+      state.synActive = no;
       saveStore(); render();
-      toast(gone + ' 파티에서 뺐어요');
+      toast(pk.label + ' ' + (synTwoParty() ? no + '파티에' : '파티에') + ' 담았어요' +
+        (pv.sups ? '' : ' · 서폿 자리가 비었어요'));
       return;
     }
 
-    // 시너지 탭: 조합기 비우기
-    if (act === 'synreset') {
-      if (!synPartyPicks().length) { toast('담긴 직업이 없어요'); return; }
-      state.synParty = [];
+    // 시너지 탭: 담을 파티 고르기 (8인 모드)
+    if (act === 'synpick') {
+      var pn = Number(el.getAttribute('data-n')) === 2 ? 2 : 1;
+      if (!synTwoParty()) return;
+      if (synActiveNo() === pn) return;
+      state.synActive = pn;
       saveStore(); render();
-      toast('파티를 비웠어요');
+      toast(pn + '파티에 담을게요');
+      return;
+    }
+
+    // 시너지 탭: 4인 ↔ 8인(1·2파티)
+    if (act === 'synmode') {
+      var md = el.getAttribute('data-mode') === '8' ? '8' : '4';
+      if (state.synMode === md) return;
+      state.synMode = md;
+      state.synActive = 1;
+      saveStore(); render();
+      toast(md === '8' ? '8인 — 1파티·2파티를 따로 계산해요' : '4인 파티로 볼게요');
+      return;
+    }
+
+    // 시너지 탭: 슬롯의 × 를 누르면 그 자리를 뺀다
+    if (act === 'synslot') {
+      var sNo = Number(el.getAttribute('data-n')) === 2 ? 2 : synActiveNo();
+      var si = Number(el.getAttribute('data-idx'));
+      var keysNow = synPartySlotKeys(sNo);
+      if (!(si >= 0 && si < SYN_PARTY_MAX) || !keysNow[si]) return;
+      var gone = synPickOf(keysNow[si]);
+      keysNow[si] = null;
+      synPartySaveStore(sNo, keysNow);
+      saveStore(); render();
+      toast((gone ? gone.label : '직업') + ' 파티에서 뺐어요');
+      return;
+    }
+
+    // 시너지 탭: 조합기 비우기 (보고 있는 파티)
+    if (act === 'synreset') {
+      var rNo = synActiveNo();
+      if (!synPartyPicks(rNo).length) { toast('담긴 직업이 없어요'); return; }
+      synPartySaveStore(rNo, []);
+      saveStore(); render();
+      toast((synTwoParty() ? rNo + '파티를 ' : '파티를 ') + '비웠어요');
       return;
     }
 
@@ -3997,6 +4367,57 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
   });
 
+  // ── 시너지 조합기 슬롯: 꾹 누르면(250~300ms) 들고 옮기는 모드 (2026-12-16) ──
+  // 짧은 탭은 파티 고르기, 빼기는 × 버튼 — 실수로 지워지지 않게 따로 둔다.
+  var SYN_HOLD_MS = 280;
+  var _synHold = { t: 0, from: null, el: null };
+  function synSlotOf(target) {
+    var s = target && target.closest ? target.closest('[data-slot]') : null;
+    if (!s) return null;
+    var v = String(s.getAttribute('data-slot') || '');
+    var parts = v.split(':');
+    var n = Number(parts[0]) === 2 ? 2 : 1;
+    var idx = Number(parts[1]);
+    if (!(idx >= 0 && idx < SYN_PARTY_MAX)) return null;
+    return { n: n, idx: idx, el: s };
+  }
+  function synHoldClear() {
+    if (_synHold.t) { clearTimeout(_synHold.t); _synHold.t = 0; }
+    if (_synHold.el && _synHold.el.classList) _synHold.el.classList.remove('lift');
+    var any = document.querySelectorAll ? document.querySelectorAll('.pslot.dragover') : [];
+    for (var i = 0; i < any.length; i++) any[i].classList.remove('dragover');
+    _synHold.from = null; _synHold.el = null;
+  }
+  document.addEventListener('pointerdown', function (ev) {
+    var s = synSlotOf(ev.target);
+    if (!s || !s.el.getAttribute) return;
+    if (s.el.classList && s.el.classList.contains('empty')) return;
+    _synHold.from = { n: s.n, idx: s.idx };
+    _synHold.el = s.el;
+    if (_synHold.t) clearTimeout(_synHold.t);
+    _synHold.t = setTimeout(function () {
+      _synHold.t = 0;
+      if (_synHold.el && _synHold.el.classList) _synHold.el.classList.add('lift');
+    }, SYN_HOLD_MS);
+  }, true);
+  document.addEventListener('pointerup', function (ev) {
+    var lifted = !!(_synHold.t === 0 && _synHold.from);
+    var from = _synHold.from;
+    if (_synHold.t) { clearTimeout(_synHold.t); _synHold.t = 0; }
+    if (!from) return;
+    if (!lifted) { synHoldClear(); return; }   // 짧은 탭이면 그대로 클릭에 맡긴다
+    var to = synSlotOf(ev.target);
+    if (to && synMoveSlot(from, to)) {
+      lockTaps(420);
+      synHoldClear();
+      saveStore(); render();
+      toast('자리를 바꿨어요');
+      return;
+    }
+    synHoldClear();
+  }, true);
+  document.addEventListener('pointercancel', function () { synHoldClear(); }, true);
+
   // 메모 입력 (즉시 상태 반영 → 렌더/저장은 디바운스)
   document.addEventListener('input', function (ev) {
     var el = ev.target;
@@ -4090,7 +4511,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   window.LOA = state;             // 디버그용
   window.LOA_BADGE = classBadge;  // 점검용 — 직업 엠블럼 배지 마크업
-  window.LOA_SYN = { view: synView, calc: synPartyCalc, suggest: synSuggest, hay: synHay };  // 점검용 — 시너지 검색·파티 계산
+  window.LOA_SYN = { view: synView, calc: synPartyCalc, suggest: synSuggest, hay: synHay,
+                     picks: synPartyPicks, slots: synPartySlotKeys, add: synAddPick,
+                     move: synMoveSlot, verdict: synVerdict, pick: synPickOf };  // 점검용 — 시너지 파티 계산
 })();
 
 </script>
