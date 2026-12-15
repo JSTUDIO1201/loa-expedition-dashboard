@@ -791,7 +791,8 @@ button { cursor: pointer; border: none; background: none; }
 .pgroup-h .pcnt { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: var(--dim2); }
 .pgroup .pslots { margin-top: 7px; }
 .pgroup .pslot { cursor: pointer; -webkit-user-select: none; user-select: none;
-  -webkit-touch-callout: none; transition: transform .12s, border-color .15s, box-shadow .15s; }
+  touch-action: none; -webkit-touch-callout: none;
+  transition: transform .12s, border-color .15s, box-shadow .15s; }
 .pgroup .pslot.empty { border-color: #232d3d; color: #55617a; }
 /* 4번 자리 = 서폿 자리 */
 .pslot[data-idx="3"] { border-color: #2c3a50; }
@@ -4431,7 +4432,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (_synHold.t) { clearTimeout(_synHold.t); _synHold.t = 0; }
     if (!from) return;
     if (!lifted) { synHoldClear(); return; }   // 짧은 탭이면 그대로 클릭에 맡긴다
-    var to = synSlotOf(ev.target);
+    // 손가락은 pointerup 이 처음 댄 자리로 오므로(암묵 캡처) 놓은 지점의 칸을 직접 찾는다
+    var drop = ev.target;
+    if (document.elementFromPoint && ev.clientX != null && ev.clientY != null) {
+      var pt = document.elementFromPoint(ev.clientX, ev.clientY);
+      if (pt) drop = pt;
+    }
+    var to = synSlotOf(drop);
     if (to && synMoveSlot(from, to)) {
       lockTaps(420);
       synHoldClear();
@@ -4440,6 +4447,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
     synHoldClear();
+  }, true);
+  document.addEventListener('pointermove', function (ev) {
+    // 들고 있는 동안 손가락 아래 칸을 표시해 준다
+    if (!(_synHold.t === 0 && _synHold.from)) return;
+    var marked = document.querySelectorAll ? document.querySelectorAll('.pslot.dragover') : [];
+    for (var i = 0; i < marked.length; i++) marked[i].classList.remove('dragover');
+    var pt = document.elementFromPoint ? document.elementFromPoint(ev.clientX, ev.clientY) : null;
+    var t = synSlotOf(pt);
+    if (t && t.el.classList) t.el.classList.add('dragover');
   }, true);
   document.addEventListener('pointercancel', function () { synHoldClear(); }, true);
 
