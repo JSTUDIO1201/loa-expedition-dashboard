@@ -571,10 +571,14 @@ button { cursor: pointer; border: none; background: none; }
   vertical-align: -5px;
 }
 .cicon svg { width: 14px; height: 14px; display: block; }
+/* 공식 직업 엠블럼(실루엣 PNG) — 선 아이콘보다 조금 크게 앉혀야 같은 크기로 보인다 */
+.cicon img { width: 15px; height: 15px; display: block; object-fit: contain; }
 .cicon.sm { width: 17px; height: 17px; flex-basis: 17px; border-radius: 5px; vertical-align: -4px; }
 .cicon.sm svg { width: 11.5px; height: 11.5px; }
+.cicon.sm img { width: 12px; height: 12px; }
 .cicon.lg { width: 23px; height: 23px; flex-basis: 23px; border-radius: 7px; vertical-align: -6px; }
 .cicon.lg svg { width: 15.5px; height: 15.5px; }
+.cicon.lg img { width: 17px; height: 17px; }
 .char .name .cicon { margin-right: 7px; }
 .res-head .nm .cicon { margin-right: 7px; }
 .charstrip .cicon { margin-right: 5px; vertical-align: -3px; }
@@ -587,6 +591,7 @@ button { cursor: pointer; border: none; background: none; }
 .cicon.fam-mage { color: #b9a2ff; background: rgba(167, 139, 250, .14); border-color: rgba(167, 139, 250, .32); }
 .cicon.fam-assassin { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
 .cicon.fam-specialist { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
+.cicon.fam-guardian { color: #a8b6d4; background: rgba(168, 182, 212, .13); border-color: rgba(168, 182, 212, .30); }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */
@@ -1910,16 +1915,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '블레이드': ['assassin', 'twinblade'],
     '데모닉': ['assassin', 'claw'],
     '리퍼': ['assassin', 'scythe'],
+    '소울이터': ['assassin', 'soulorb'],
     // 스페셜리스트
     '도화가': ['specialist', 'brush'],
     '기상술사': ['specialist', 'umbrella'],
     '차원술사': ['specialist', 'compass'],
-    '발키리': ['specialist', 'wingedsword']
+    '발키리': ['specialist', 'wingedsword'],
+    '환수사': ['specialist', 'scroll'],
+    // 가디언나이트 (뿌리 클래스 없이 따로 나온 클래스)
+    '가디언나이트': ['guardian', 'halberd']
   };
 
   var FAM_LABEL = {
     warrior: '전사', fighter: '무도가', hunter: '헌터',
-    mage: '마법사', assassin: '암살자', specialist: '스페셜리스트'
+    mage: '마법사', assassin: '암살자', specialist: '스페셜리스트',
+    guardian: '가디언나이트'
   };
 
   /* 24x24 뷰박스 · 선 위주 (stroke=currentColor) */
@@ -1952,25 +1962,96 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     twinblade: '<path d="M4 4 14.6 14.6"/><path d="M20 4 9.4 14.6"/><path d="M7.4 18.6 10.6 15.4"/><path d="M16.6 18.6 13.4 15.4"/>',
     claw: '<path d="M5.6 18.6c2.8-1 4.2-3.6 4.2-7.4"/><path d="M10.6 19.4c2.9-1.4 4.4-4.2 4.4-8.2"/><path d="M15.7 18.6c2.9-1.2 4.3-4 4.3-7.8"/>',
     scythe: '<path d="M5.4 19.8 12.2 7.6"/><path d="M12.2 7.6c3.4-3.4 8-3 9.4.6-3.2-.4-6.2 1-8 3.4"/>',
+    soulorb: '<circle cx="12" cy="10.2" r="3.2"/><path d="M9.3 13.1c-2 1.4-3 3.4-3 5.9"/><path d="M14.7 13.1c2 1.4 3 3.4 3 5.9"/><path d="M12 13.4v6.4"/>',
     // 스페셜리스트
     brush: '<path d="M18.2 3.4 9.6 12"/><path d="M9.6 12 6.4 20.6 15 17.4z"/><path d="M9.2 15.8 6.6 16.8"/>',
     umbrella: '<path d="M2.8 12.4a9.2 9.2 0 0 1 18.4 0z"/><path d="M12 3.4v9"/><path d="M12 12.4v6a2.2 2.2 0 0 0 4.4 0"/>',
     compass: '<path d="M12 2.6 13.9 9.4 20.8 11.3 13.9 13.2 12 20 10.1 13.2 3.2 11.3 10.1 9.4z"/><circle cx="12" cy="11.3" r="1.4"/>',
     wingedsword: '<path d="M12 3.2v9.4"/><path d="M9.2 12.6h5.6"/><path d="M12 12.6v4.6"/><path d="M10.4 17.2h3.2"/><path d="M8 6.2C5.8 7.6 4.6 9.8 4.6 12.4"/><path d="M16 6.2c2.2 1.4 3.4 3.6 3.4 6.2"/>',
+    scroll: '<rect x="6.6" y="4.6" width="10.8" height="14.8" rx="1.4"/><path d="M6.6 8.4h10.8"/><path d="M6.6 15.6h10.8"/><path d="M9.4 12h5.2"/>',
+    halberd: '<path d="M11.2 20.8V6.2"/><path d="M11.2 3.2c3.4 0 6.2 1.2 7.6 3.2-2.2.9-4.8 1.2-7.6 1.2z"/><path d="M11.2 6.9c-2.4 0-4.4.5-5.8 1.5 1.6 1.1 3.6 1.6 5.8 1.6"/>',
     // 기본
     sword: '<path d="M12 3.4v10"/><path d="M8.6 13.4h6.8"/><path d="M12 13.4v4"/><path d="M10.2 17.4h3.6"/>'
   };
+
+  /* ---------------- 공식 직업 엠블럼 (다크 테마용 실버) ----------------
+     로아 공식 직업 엠블럼 30종(은진 님이 받은 원본 PNG)을 어두운 배경에 눈에 안 거슬리는
+     실버(#dfe7f4)로 바꿔 Firebase RTDB(emblems.json)에 올려 두고, 앱이 켜질 때 바른다.
+       · localStorage 사본 → 두 번째부터는 네트워크 없이 즉시 뜬다
+       · Firebase 가 막히면 같은 GitHub Pages 의 emblems.json 으로 한 번 더
+       · 그래도 없으면 위의 선 SVG 아이콘 그대로 (배지가 비지 않는다) */
+  var EMBLEM_URL = 'https://loa-sync-default-rtdb.asia-southeast1.firebasedatabase.app/emblems.json';
+  var EMBLEM_LOCAL = './emblems.json';
+  var EMBLEM_KEY = 'loa.emblems.v1';
+  var EMBLEMS = {};        // { '바드': 'data:image/png;base64,...' }
+  var emblemRun = null;
+
+  function emblemURI(cls) { return (cls && EMBLEMS[cls]) || ''; }
+
+  /** 응답에서 {직업: data URI} 만 꺼내 담는다. 새로 담거나 값이 달라진 개수를 돈다. */
+  function emblemAdopt(o) {
+    var map = (o && typeof o.map === 'object' && o.map) ? o.map : o;
+    if (!map || typeof map !== 'object') return 0;
+    var n = 0;
+    for (var k in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+      var v = map[k];
+      if (typeof v === 'string' && v.indexOf('data:image/') === 0 && EMBLEMS[k] !== v) {
+        EMBLEMS[k] = v; n++;
+      }
+    }
+    return n;
+  }
+
+  function emblemCacheLoad() {
+    try {
+      var raw = localStorage.getItem(EMBLEM_KEY);
+      if (!raw) return 0;
+      return emblemAdopt(JSON.parse(raw));
+    } catch (e) { return 0; }
+  }
+
+  function emblemCacheSave() {
+    try {
+      localStorage.setItem(EMBLEM_KEY, JSON.stringify({ at: new Date().toISOString(), map: EMBLEMS }));
+    } catch (e) { /* private mode · 용량 초과 */ }
+  }
+
+  /** 한 번만 돈다. 새로 받은 엠블럼 개수를 돌려준다(0이면 그릴 것도 없음) */
+  function loadEmblems() {
+    if (emblemRun) return emblemRun;
+    if (typeof fetch !== 'function') return Promise.resolve(0);
+    function get(url) {
+      return fetch(url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('emblems ' + r.status);
+        return r.json();
+      });
+    }
+    emblemRun = get(EMBLEM_URL)
+      .catch(function () { return get(EMBLEM_LOCAL); })
+      .then(function (o) {
+        var n = emblemAdopt(o);
+        if (n) emblemCacheSave();
+        return n;
+      })
+      .catch(function () { return 0; });
+    return emblemRun;
+  }
 
   /** 직업 심볼 배지 (size: 'sm' | 생략 | 'lg') */
   function classBadge(cls, size) {
     var meta = (cls && CLASS_META[cls]) || null;
     var fam = meta ? meta[0] : '';
     var key = meta ? meta[1] : 'sword';
-    var label = (cls ? cls : '직업') + (fam ? ' · ' + FAM_LABEL[fam] : '');
+    var src = emblemURI(cls);
+    var famLabel = fam ? (FAM_LABEL[fam] || '') : '';
+    var label = (cls ? cls : '직업') + (famLabel && famLabel !== cls ? ' · ' + famLabel : '');
+    var inner = src
+      ? '<img src="' + esc(src) + '" alt="" width="15" height="15" decoding="async">'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"' +
+        ' stroke-linecap="round" stroke-linejoin="round">' + ICON_SVG[key] + '</svg>';
     return '<span class="cicon' + (size ? ' ' + size : '') + (fam ? ' fam-' + fam : '') + '"' +
-      ' role="img" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"' +
-      ' stroke-linecap="round" stroke-linejoin="round">' + ICON_SVG[key] + '</svg></span>';
+      ' role="img" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + inner + '</span>';
   }
 
   /* ---------------- 공통 조각 ---------------- */
@@ -1988,7 +2069,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216e</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216f</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3283,6 +3364,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   });
 
   /* ---------------- 시작 ---------------- */
+  emblemCacheLoad();
   initState();
   syncPull().then(function (changed) {
     if (changed) { applyPartyDone(); render(); }
@@ -3292,6 +3374,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
     linkListenCloud();
   });
+  // 공식 직업 엠블럼은 따로 받아 온 뒤 한 번 더 그린다 (기다리지 않고 먼저 선 아이콘으로 뜬다)
+  loadEmblems().then(function (n) { if (n) render(); });
   // 다른 탭(다른 앱)에서 바뀌면 바로 받는다
   window.addEventListener('storage', function (ev) {
     if (ev.key !== LINK_KEY) return;
@@ -3317,7 +3401,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     linkListenCloud();
   });
 
-  window.LOA = state; // 디버그용
+  window.LOA = state;             // 디버그용
+  window.LOA_BADGE = classBadge;  // 점검용 — 직업 엠블럼 배지 마크업
 })();
 
 </script>
