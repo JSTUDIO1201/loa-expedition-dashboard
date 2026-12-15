@@ -717,6 +717,33 @@ button { cursor: pointer; border: none; background: none; }
 .hw-filter { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; padding: 0 2px; }
 .hw-filter .cnt { margin-left: auto; font-size: 11px; color: var(--dim2); }
 
+/* ---------- 캐릭터 체크박스 (숙제·레이드 통계 대상) ---------- */
+.chk {
+  flex: 0 0 auto; width: 22px; height: 22px; padding: 0; margin: 0;
+  display: grid; place-items: center;
+  border-radius: 7px; background: #10151f; border: 1px solid #2b3547;
+  color: transparent; font-size: 11px; font-weight: 900; line-height: 1;
+  transition: transform .12s, background .15s, border-color .15s, color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.chk.on { background: rgba(79, 214, 164, .16); border-color: rgba(79, 214, 164, .62); color: var(--mint); }
+.chk:active { transform: scale(.9); }
+.hw-all {
+  flex: 0 0 auto; padding: 5px 8px; border-radius: 8px;
+  background: #10151f; border: 1px solid #2b3547; color: var(--dim2);
+  font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+.hw-all:active { transform: scale(.95); }
+
+/* 체크를 풀은 행은 내용만 흐리게 — 체크박스는 또렷하게 남긴다 */
+.hw-row.off { background: #0f131c; border-color: #222b3a; }
+.hw-row.off .hw-who, .hw-row.off .hw-btns { opacity: .42; }
+.ov-row.off { background: #0f131c; border-color: #222b3a; }
+.ov-row.off .ov-top, .ov-row.off .ov-chips { opacity: .42; }
+.ov-head { display: flex; align-items: center; gap: 7px; }
+.ov-head .ov-top { flex: 1 1 auto; width: auto; min-width: 0; }
+.charstrip button.off { opacity: .5; }
+
 </style>
 </head>
 <body>
@@ -963,12 +990,15 @@ var Core = (function () {
     };
   }
 
-  /** 원정대 주간 골드 합계 (계획 = 전부 클리어 시 / 획득 = 체크한 관문) */
-  function totalGold(characters, raids, settingOf, clearOf) {
+  /** 원정대 주간 골드 합계 (계획 = 전부 클리어 시 / 획득 = 체크한 관문)
+   *  onlyNicks 를 주면 그 캐릭만 합산한다(상단 통계에서 체크된 캐릭).
+   *  단 유통/귀속 판정 기준(상위 6캐릭)은 항상 원정대 전체 템렙 기준이다. */
+  function totalGold(characters, raids, settingOf, clearOf, onlyNicks) {
     var empty = function () { return { tradable: 0, bound: 0, total: 0 }; };
     var out = { potential: empty(), earned: empty(), top6: { potential: empty(), earned: empty() } };
     var top6names = topCharNames(characters, 6);
     (characters || []).forEach(function (c) {
+      if (onlyNicks && !onlyNicks[c.nickname]) return;
       var plan = planForChar(c, raids, function (raidId) {
         return settingOf(c.nickname, raidId);
       }, function (raidId) {
@@ -1064,6 +1094,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     settings: {},   // { nick: { raidId: {mode, memo, diff} } }
     clears: {},     // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
     homework: {},   // { nick: { nap|cheon|hal: {v:bool, at:iso} } }  (현재 주차만)
+    hwChars: {},    // { nick: {v:bool, at:iso} }  숙제 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
+    raidChars: {},  // { nick: {v:bool, at:iso} }  레이드 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
     hwFilter: 'all' // 숙제 탭 보기: 'all' = 전체, 'left' = 남은 것만
   };
 
@@ -1085,6 +1117,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           settings: state.settings,
           clears: state.clears,
           homework: state.homework,
+          hwChars: state.hwChars,
+          raidChars: state.raidChars,
           week: state.week,
           apiKey: state.apiKey,
           favorites: state.favorites,
@@ -1116,6 +1150,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 숙제 체크도 레이드 체크와 같은 규칙 — 이번 주차 것만 남기고, 주차가 바뀌면 비운다
     if (s.week !== state.week || !s.homework) state.homework = {};
     else state.homework = s.homework;
+    // 통계에 넣을 캐릭터 선택은 주차와 무관 — 수요일 초기화에서 건드리지 않는다
+    state.hwChars = s.hwChars || {};
+    state.raidChars = s.raidChars || {};
     state.hwFilter = 'all';
     fixEeeZeyModeOnce();
   }
@@ -1500,8 +1537,84 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var SYNC_AT = 'loa.dashboard.syncAt';
   var syncTimer = null, syncRunning = false;
 
+  /* ---------------- 통계 대상 캐릭터 체크 ----------------
+     숙제 탭·레이드 탭 각각 어떤 캐릭터를 통계에 넣을지 고른다.
+     저장값이 없으면 체크(true) — 처음 열었을 때 통계가 0으로 번지 않는다.
+     주차와 무관하게 남으므로 수요일 06:00 초기화에서 건드리지 않는다. */
+  function pickOn(map, nick) {
+    var e = map && map[nick];
+    if (!e || typeof e.v !== 'boolean') return true;
+    return e.v;
+  }
+
+  function setPick(map, nick, val) {
+    map[nick] = { v: !!val, at: new Date().toISOString() };
+  }
+
+  /** 캐릭 1명 체크 — 화면과 저장을 한 번에 (탭은 'hw' | 'raid') */
+  function togglePick(tab, nick) {
+    var map = tab === 'hw' ? state.hwChars : state.raidChars;
+    var on = !pickOn(map, nick);
+    setPick(map, nick, on);
+    saveStore();
+    render();
+    toast(nick + (on ? ' 통계에 포함' : ' 통계에서 뺌'));
+    return on;
+  }
+
+  /** 탭의 캐릭 전부 체크 / 전부 해제 */
+  function togglePickAll(tab) {
+    var map = tab === 'hw' ? state.hwChars : state.raidChars;
+    var chars = (state.data && state.data.characters) || [];
+    var allOn = chars.length > 0 && chars.every(function (c) { return pickOn(map, c.nickname); });
+    chars.forEach(function (c) { setPick(map, c.nickname, !allOn); });
+    saveStore();
+    render();
+    toast(!allOn ? '통계 대상 ' + chars.length + '캐릭 전부 포함' : '통계 대상 전부 제외');
+    return !allOn;
+  }
+
+  /** 체크된 캐릭만 (data.json 순서) */
+  function pickedChars(tab) {
+    var map = tab === 'hw' ? state.hwChars : state.raidChars;
+    return ((state.data && state.data.characters) || []).filter(function (c) {
+      return pickOn(map, c.nickname);
+    });
+  }
+
+  function pickCount(tab) { return pickedChars(tab).length; }
+
+  function hwCharOn(nick) { return pickOn(state.hwChars, nick); }
+  function raidCharOn(nick) { return pickOn(state.raidChars, nick); }
+
+  /** 클라우드에 실을 형태 — 바꾼 시각(at)이 있는 칸만 */
+  function pickPayload(map) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (n) {
+      var e = map[n] || {};
+      if (typeof e.v !== 'boolean' || !e.at) return;
+      out[n] = { v: !!e.v, at: e.at };
+    });
+    return out;
+  }
+
+  /** 클라우드 값을 캐릭마다 at 이 더 최근인 쪽만 받아 온다 */
+  function pickMerge(map, remote) {
+    var changed = false;
+    Object.keys(remote || {}).forEach(function (n) {
+      var src = remote[n] || {};
+      if (typeof src.v !== 'boolean' || !src.at) return;
+      var cur = map[n];
+      if (cur && cur.at && String(src.at) <= String(cur.at)) return;
+      map[n] = { v: !!src.v, at: src.at };
+      changed = true;
+    });
+    return changed;
+  }
+
   function syncPayload() {
-    var out = { v: 2, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {}, homework: {} };
+    var out = { v: 3, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {}, homework: {},
+                hwChars: pickPayload(state.hwChars), raidChars: pickPayload(state.raidChars) };
     Object.keys(state.clears || {}).forEach(function (n) {
       var r = {};
       Object.keys(state.clears[n]).forEach(function (k) {
@@ -1573,6 +1686,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         changed = true;
       });
     });
+    // 통계 대상 캐릭터 체크 — 주차와 무관하게 캐릭마다 at 이 더 최근인 쪽을 따른다
+    if (pickMerge(state.hwChars, p.hwChars)) changed = true;
+    if (pickMerge(state.raidChars, p.raidChars)) changed = true;
     return changed;
   }
 
@@ -1853,7 +1969,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216b</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216c</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2019,9 +2135,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<span class="bx">✓</span>' + esc(label) + '</button>';
   }
 
+  /** 캐릭터 체크박스 (숙제·레이드 공용) — 이름 옆에서 통계 포함/제외 */
+  function chkBtn(act, nick, on, label) {
+    return '<button type="button" class="chk' + (on ? ' on' : '') + '" data-act="' + act + '" ' +
+      'data-char="' + esc(nick) + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" ' +
+      'aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(label) + '">✓</button>';
+  }
+
   /** 숙제 탭 — 캐릭 한 행 (원정대 data.json 순서 그대로) */
   function hwRow(c) {
-    return '<div class="hw-row">' +
+    var on = hwCharOn(c.nickname);
+    return '<div class="hw-row' + (on ? '' : ' off') + '">' +
+      chkBtn('hwchar', c.nickname, on, c.nickname + ' 숙제 통계 ' + (on ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
       '<div class="hw-who">' +
         '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</div>' +
         '<div class="hw-meta">' + esc(c['class'] || '') + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
@@ -2032,9 +2157,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '</div>';
   }
 
-  /** 상단 요약 칸 — 누르면 그 숙제를 전 캐릭터 체크/해제 */
+  /** 상단 요약 칸 — 누르면 그 숙제를 체크된 캐릭터 전부 체크/해제 */
   function hwSummaryBox(key) {
-    var chars = state.data.characters;
+    var chars = pickedChars('hw');
     var n = chars.length;
     var k = hwCount(key, chars);
     var all = n > 0 && k >= n;
@@ -2043,7 +2168,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       'aria-label="' + esc(hwItem(key) + ' ' + n + '캐릭 ' + (all ? '전부 해제' : '전부 체크')) + '">' +
       '<div class="k">' + esc(hwItem(key)) + '</div>' +
       '<div class="v">' + k + '<small>/' + n + '</small></div>' +
-      '<div class="s">' + (all ? '전부 완료 ✓' : (n - k) + '캐릭 남음') + '</div>' +
+      '<div class="s">' + (n === 0 ? '대상 캐릭 없음' : (all ? '전부 완료 ✓' : (n - k) + '캐릭 남음')) + '</div>' +
     '</button>';
   }
 
@@ -2054,20 +2179,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   function renderHomework() {
-    var chars = state.data.characters;   // data.json 순서 유지
+    var allChars = state.data.characters;   // data.json 순서 유지 (화면에는 15명 모두)
+    var chars = pickedChars('hw');           // 통계 대상 (이름 옆 체크박스가 켜진 캐릭)
     var next = Core.nextResetAt(Date.now());
     var left = state.hwFilter === 'left';
     var shown = left ? chars.filter(function (c) {
       return HW_ITEMS.some(function (it) { return !hwDone(c.nickname, it[0]); });
-    }) : chars;
+    }) : allChars;
     var doneChars = chars.filter(function (c) {
       return HW_ITEMS.every(function (it) { return hwDone(c.nickname, it[0]); });
     }).length;
+    var allOn = allChars.length > 0 && chars.length >= allChars.length;
 
     var body = shown.map(hwRow).join('') ||
-      '<div class="card empty">' + (chars.length
-        ? '이번 주 숙제를 다 끝냈어요 🎉'
-        : '캐릭터 정보가 없어요. 지금 갱신을 눌러 주세요.') + '</div>';
+      '<div class="card empty">' + (!allChars.length
+        ? '캐릭터 정보가 없어요. 지금 갱신을 눌러 주세요.'
+        : (!chars.length
+          ? '통계에 넣을 캐릭터를 이름 앞 체크박스로 골라 주세요.'
+          : '이번 주 숙제를 다 끝냈어요 🎉')) + '</div>';
 
     return topbar() +
       '<div class="wrap">' +
@@ -2075,16 +2204,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           return hwSummaryBox(it[0]);
         }).join('') + '</div>' +
         '<div class="ov-cap"><b>주간 숙제</b> 천상 · 지옥 · 할모시' +
+          '<span>대상 <b>' + chars.length + '/' + allChars.length + '캐릭</b></span>' +
           '<span><b>' + weekLabel(state.week) + '</b></span>' +
           '<span>수요일 06:00 초기화 (<b>' + remainText(next - Date.now()) + '</b>)</span></div>' +
         '<div class="hw-filter">' +
           '<div class="seg viewseg">' + hwFilterBtn('all', '전체') + hwFilterBtn('left', '남은 것만') + '</div>' +
+          '<button type="button" class="hw-all" data-act="hwcharall" aria-pressed="' + (allOn ? 'true' : 'false') + '">' +
+            (allOn ? '캐릭 전체 해제' : '캐릭 전체 선택') + '</button>' +
           '<span class="cnt">' + doneChars + '/' + chars.length + '캐릭 완료</span>' +
         '</div>' +
         body +
         '<div class="note">· 캐릭터마다 <b>천상 · 지옥 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
-          '· 위 <b>천상/지옥/할모시 요약</b>을 누르면 그 숙제를 ' + chars.length + '캐릭 전부 체크하거나 해제합니다.<br>' +
-          '· 레이드 체크와 같이 <b>수요일 06:00</b> 에 새 주차로 넘어가고, 체크는 이번 주차에만 남습니다.</div>' +
+          '· 이름 앞 <b>체크박스</b>는 그 캐릭을 통계에 넣을지 고르는 칸입니다. 체크를 풀어도 적어 둔 칸은 그대로 남고, 위 요약(천상/지옥/할모시)과 완료 수에서만 빠집니다.<br>' +
+          '· 이 체크는 <b>수요일 초기화와 무관</b>하게 계속 남습니다(레이드 탭 체크와 따로 저장).<br>' +
+          '· 레이드 체크와 같이 <b>수요일 06:00</b> 에 새 주차로 넘어가고, 숙제 칸 체크는 이번 주차에만 남습니다.</div>' +
       '</div>' + tabbar();
   }
 
@@ -2101,7 +2234,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var cls = p.all === 0 ? 'none' : (p.done >= p.all ? '' : 'part');
       var mark = p.all === 0 ? '' : (p.done >= p.all ? '●' : (p.done > 0 ? '◐' : '○'));
       return '<button data-act="selchar" data-char="' + esc(c.nickname) + '" class="' +
-        (state.selChar === c.nickname ? 'on' : '') + '">' + classBadge(c.class, 'sm') + esc(c.nickname) +
+        (state.selChar === c.nickname ? 'on' : '') + (raidCharOn(c.nickname) ? '' : ' off') + '">' +
+        classBadge(c.class, 'sm') + esc(c.nickname) +
         '<span class="dot ' + cls + '">' + mark + '</span></button>';
     }).join('') + '</div>';
   }
@@ -2213,20 +2347,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /** 전체 한눈에 — 캐릭 1행 (헤더를 탭하면 그 캐릭의 캐릭별 상세로, 칩은 각자 토글) */
   function ovRow(c, idx, isTop, plan, st) {
     var prog, progCls = '';
+    var picked = raidCharOn(c.nickname);
     if (st.totalRaids === 0) { prog = '레이드 없음'; }
     else if (st.clearedRaids >= st.totalRaids) { prog = '완료 ✓'; progCls = ' done'; }
     else { prog = st.clearedRaids + '/' + st.totalRaids + ' 완료'; progCls = st.done > 0 ? ' part' : ''; }
     var chips = plan.map(function (e) { return ovChip(c.nickname, e, isTop); }).join('') ||
       '<span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span>';
-    return '<div class="ov-row' + (isTop ? ' top6' : '') + '">' +
-      '<button type="button" class="ov-top" data-act="openchar" data-char="' + esc(c.nickname) + '" ' +
-        'aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
-        '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
-        '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
-        '<span class="ov-meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
-        '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
-        '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
-      '</button>' +
+    return '<div class="ov-row' + (isTop ? ' top6' : '') + (picked ? '' : ' off') + '">' +
+      '<div class="ov-head">' +
+        chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
+        '<button type="button" class="ov-top" data-act="openchar" data-char="' + esc(c.nickname) + '" ' +
+          'aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
+          '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
+          '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
+          '<span class="ov-meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
+          '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
+          '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
+        '</button>' +
+      '</div>' +
       '<div class="ov-chips">' + chips + '</div>' +
       '<div class="ov-gold">' +
         '<span class="r">남은 <b>' + Core.fmtGold(st.remain.total) + '</b>G</span>' +
@@ -2234,30 +2372,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         (isTop
           ? '<span class="d">유통 ' + Core.fmtGold(st.potential.tradable) + ' · 귀속 ' + Core.fmtGold(st.potential.bound) + '</span>'
           : '<span class="d">전액 귀속 ' + Core.fmtGold(st.potential.total) + '</span>') +
+        (picked ? '' : '<span class="d">통계 제외</span>') +
       '</div>' +
     '</div>';
   }
 
-  /** 전체 한눈에 보기 본문 — 15캐릭을 한 줄씩 */
+  /** 전체 한눈에 보기 본문 — 15캐릭을 한 줄씩 (상단 집계는 체크된 캐릭만) */
   function raidOverview() {
     var chars = rosterOrder(state.data.characters);
     var top6 = Core.topCharNames(chars, 6);
     // 정렬을 바꿔 상위 6캐릭이 위에 모였을 때만 구분선을 넣는다 (엉뚱한 자리에 그리지 않게)
     var top6First = chars.length > 6 && chars.slice(0, 6).every(function (c) { return !!top6[c.nickname]; });
-    var acc = { cleared: 0, raids: 0, done: 0, gates: 0 };
+    var acc = { cleared: 0, raids: 0, done: 0, gates: 0, picked: 0 };
     var rows = chars.map(function (c, i) {
       var plan = planFor(c.nickname);
       var st = Core.planStatus(plan);
-      acc.cleared += st.clearedRaids; acc.raids += st.totalRaids;
-      acc.done += st.done; acc.gates += st.all;
+      if (raidCharOn(c.nickname)) {
+        acc.picked += 1;
+        acc.cleared += st.clearedRaids; acc.raids += st.totalRaids;
+        acc.done += st.done; acc.gates += st.all;
+      }
       var row = ovRow(c, i, !!top6[c.nickname], plan, st);
       if (i === 5 && top6First) {
         row += '<div class="ov-sep">상위 6캐릭 · 유통/귀속 / 나머지 ' + (chars.length - 6) + '캐릭 · 전액 귀속</div>';
       }
       return row;
     }).join('');
+    var allOn = chars.length > 0 && acc.picked >= chars.length;
 
-    return '<div class="ov-cap"><b>' + chars.length + '캐릭</b> 한눈에' +
+    return '<div class="ov-cap"><b>' + acc.picked + '/' + chars.length + '캐릭</b> 한눈에' +
+        '<button type="button" class="hw-all" data-act="raidcharall" aria-pressed="' + (allOn ? 'true' : 'false') + '">' +
+          (allOn ? '캐릭 전체 해제' : '캐릭 전체 선택') + '</button>' +
         '<span>레이드 <b>' + acc.cleared + '/' + acc.raids + '</b></span>' +
         '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
       '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
@@ -2276,10 +2421,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var plan = planFor(state.selChar);
     var p = Core.gateCount(plan);
     var pct = p.all ? Math.round(p.done / p.all * 100) : 0;
+    var picked = raidCharOn(c.nickname);
 
     return charStrip() +
-        '<div class="card">' +
+        '<div class="card' + (picked ? '' : ' off') + '">' +
           '<div class="raid-head">' +
+            chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
             '<div class="nm">' + esc(c.nickname) + '</div>' +
             '<div class="meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
             '<div class="grow"></div>' +
@@ -2287,11 +2434,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '</div>' +
           '<div class="progress-line"><i style="width:' + pct + '%"></i></div>' +
           '<div class="r-sub" style="margin-top:7px">로펙 ' + Core.fmtNum(c.best_lopec_score) +
-            ' · 전투력 ' + Core.fmtNum(c.best_combat_power) + '</div>' +
+            ' · 전투력 ' + Core.fmtNum(c.best_combat_power) +
+            (picked ? '' : ' · <b>통계 제외</b>') + '</div>' +
         '</div>' +
         plan.map(function (e) { return raidCard(state.selChar, e); }).join('') +
         '<div class="note">· 캐릭터당 <b>주 3회</b>, 원정대 <b>6캐릭터</b>까지만 골드를 받습니다(게임 규칙).<br>' +
-          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다.<br>' +
+          '· 이름 옆 <b>체크박스</b>는 이 캐릭을 레이드 탭 통계에 넣을지 고르는 칸입니다(수요일 초기화와 무관, 숙제 탭과 따로 저장).<br>' +
+          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
           '· 아이템 레벨에 맞춰 골드가 큰 상위 3종을 자동 매칭했습니다. 난이도는 직접 바꿀 수 있어요.<br>' +
           '· 관문 수·구간 배분이 공개되지 않은 레이드는 총액을 비율로 배분한 참고값입니다(합계는 공개 총액과 일치).</div>';
   }
@@ -2468,7 +2617,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' + tabbar();
   }
 
-  function renderRaid() {    var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry);
+  function renderRaid() {
+    var picked = pickedChars('raid');
+    var pickedMap = {};
+    picked.forEach(function (c) { pickedMap[c.nickname] = true; });
+    var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry, pickedMap);
     var next = Core.nextResetAt(Date.now());
 
     var box = function (cls, label, pot, earn, unit) {
@@ -2484,13 +2637,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="summary">' +
           box('gold', '주간 유통 골드', totals.potential.tradable, totals.earned.tradable) +
           box('violet', '주간 귀속 골드', totals.potential.bound, totals.earned.bound) +
-          box('', '계획 합계 (15캐릭)', totals.potential.total, totals.earned.total) +
+          box('', '계획 합계 (' + picked.length + '캐릭)', totals.potential.total, totals.earned.total) +
           box('', '상위 6캐릭', totals.top6.potential.total, totals.top6.earned.total) +
         '</div>' +
         viewSeg() +
         '<div class="note" style="margin-top:-2px">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
           remainText(next - Date.now()) + ')<br>' +
-          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다.<br>' +
+          '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
+          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
           '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.</div>' +
         body +
       '</div>' + tabbar();
@@ -2915,17 +3069,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
 
-    // 숙제 탭: 요약 칸 탭 = 그 숙제를 전 캐릭터 체크/해제
+    // 숙제 탭: 요약 칸 탭 = 그 숙제를 체크된 캐릭터 전부 체크/해제
     if (act === 'hwitem') {
       var iKey = el.getAttribute('data-item');
       if (!HW_LABEL[iKey] || !state.data) return;
-      var iChars = state.data.characters;
+      var iChars = pickedChars('hw');
+      if (!iChars.length) { toast('통계에 넣을 캐릭을 먼저 체크해 주세요'); return; }
       var iOn = !(iChars.length && hwCount(iKey, iChars) >= iChars.length);
       lockTaps(300);
       iChars.forEach(function (c) { setHomework(c.nickname, iKey, iOn); });
       saveStore();
       render();
-      toast(hwItem(iKey) + (iOn ? ' 전부 완료 · ' + iChars.length + '캐릭' : ' 전부 해제'));
+      toast(hwItem(iKey) + (iOn ? ' 전부 완료 · ' + iChars.length + '캐릭' : ' 전부 해제 · ' + iChars.length + '캐릭'));
+      return;
+    }
+
+    // 캐릭터 체크박스 = 통계 대상 넣기/빼기 (숙제 탭·레이드 탭 따로 저장)
+    if (act === 'hwchar' || act === 'raidchar') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      lockTaps(220);
+      togglePick(act === 'hwchar' ? 'hw' : 'raid', el.getAttribute('data-char'));
+      return;
+    }
+    if (act === 'hwcharall' || act === 'raidcharall') {
+      lockTaps(320);
+      togglePickAll(act === 'hwcharall' ? 'hw' : 'raid');
       return;
     }
 
