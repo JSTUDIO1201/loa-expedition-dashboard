@@ -3017,9 +3017,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return topbar() +
       '<div class="wrap">' +
         '<div class="summary">' +
-          '<div class="box"><div class="k">직업</div><div class="v">' + all.length + '<small>종</small></div></div>' +
-          '<div class="box violet"><div class="k">지금 보기</div><div class="v">' + shown.length + '<small>종</small></div></div>' +
-          '<div class="box"><div class="k">내 원정대</div><div class="v">' + mineN + '<small>캐릭</small></div></div>' +
+          '<div class="box"><div class="k">직업</div><div class="v">' + all.length + '<small>종</small></div>' +
+            '<div class="s">내 원정대 ' + mineN + '캐릭</div></div>' +
+          '<div class="box violet"><div class="k">지금 보기</div><div class="v">' + shown.length + '<small>종</small></div>' +
+            '<div class="s">' + (f === 'all' ? '전체' : (SYN_FILTERS.filter(function (x) { return x[0] === f; })[0] || ['', ''])[1]) + ' 기준</div></div>' +
         '</div>' +
         filters +
         '<div class="note" style="margin-top:6px">· 기준 <b>2026년 7월 시너지표</b>(다로아 · 인벤 정리)와 직업별 아이덴티티 설명입니다.<br>' +
