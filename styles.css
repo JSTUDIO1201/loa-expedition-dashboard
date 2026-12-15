@@ -694,15 +694,15 @@ button { cursor: pointer; border: none; background: none; }
   background: #121824; border: 1px solid #1f2937; color: var(--dim);
   font-size: 10.5px; font-weight: 800; }
 .pslots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
-.pslot { position: relative; min-width: 0; height: 46px; padding: 5px 4px 4px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+.pslot { position: relative; min-width: 0; height: 40px; padding: 0 15px 0 5px;
+  display: flex; align-items: center; justify-content: center; gap: 3px;
   border-radius: 10px; border: 1px dashed #2b3444; background: #10151f;
   color: var(--dim2); }
 .pslot.on { border-style: solid; border-color: #3a4a66; background: #16202e; color: var(--txt); }
 .pslot .pc-nm { max-width: 100%; font-size: 10.5px; font-weight: 800; letter-spacing: -.2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pslot.on .pc-nm { font-size: 11px; }
-.pslot .race { margin-left: 0; transform: scale(.92); }
+.pslot .cicon { flex: 0 0 auto; }
 .pslot .pc-x { position: absolute; top: 1px; right: 3px; font-size: 10px; font-weight: 900; color: #7c889c; }
 .pslot.empty .pc-nm { font-size: 9.5px; font-weight: 700; }
 .psynres { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 9px; min-height: 16px; }
