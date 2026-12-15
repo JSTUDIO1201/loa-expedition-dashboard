@@ -339,6 +339,12 @@ button { cursor: pointer; border: none; background: none; }
   font-size: 12.5px; font-weight: 700; color: var(--dim);
 }
 .viewseg button.on { background: #2b3852; color: #fff; }
+/* 레이드 하위 탭 4개 — 좁은 폰에서는 2×2 로 */
+.viewseg button { font-size: 11.5px; padding: 7px 4px; }
+@media (max-width: 430px) {
+  .viewseg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .viewseg button { font-size: 11px; padding: 7px 2px; }
+}
 
 /* ---------- 전체 한눈에 ---------- */
 .ov-cap {
@@ -554,6 +560,48 @@ button { cursor: pointer; border: none; background: none; }
 .race-delian { color: #ffbccb; background: rgba(255, 143, 171, .20); }
 .race-yoz { color: #a4ecf8; background: rgba(94, 211, 232, .20); }
 .race-lazenith { color: #f0e4c4; background: rgba(216, 200, 158, .20); }
+
+/* 시너지 배지 — 종족 칩(찬 칸)과 구분되게 테두리만 */
+.syn {
+  display: inline-block; margin-left: 3px; padding: 0 4px;
+  font-size: 9px; font-weight: 800; line-height: 13px; border-radius: 4px;
+  letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
+  background: rgba(255, 255, 255, .03); border: 1px solid currentColor;
+  opacity: .92;
+}
+.syn-sup { color: #7ee0b0; }
+.syn-crit { color: #ffd479; }
+.syn-critdmg { color: #ffa8c0; }
+.syn-dmg { color: #ffb08a; }
+.syn-armor { color: #c9b6ff; }
+.syn-back { color: #9fd0ff; }
+.syn-atk { color: #8fd6ff; }
+.syn-util { color: #b8c4d8; }
+.syn-none { font-size: 10px; color: var(--dim2); }
+
+/* 시너지 탭 */
+.synfilter { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 2px 0; }
+.synfilter button {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 9px; border-radius: 999px;
+  background: #121824; border: 1px solid #1f2937;
+  font-size: 11.5px; font-weight: 700; color: var(--dim);
+}
+.synfilter button .n { font-size: 9.5px; font-weight: 800; color: #6f7c92; }
+.synfilter button.on { background: #2b3852; border-color: #3a4a66; color: #fff; }
+.synfilter button.on .n { color: #a9b9d6; }
+.syn-race { display: flex; align-items: center; gap: 7px; margin: 14px 2px 6px; }
+.syn-race .c { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
+.syn-card { padding: 11px 12px; }
+.syn-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.syn-nm { font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+.syn-mine {
+  margin-left: auto; font-size: 9.5px; font-weight: 800; color: #9fe3c4;
+  background: rgba(110, 231, 168, .12); border-radius: 5px; padding: 1px 6px;
+}
+.syn-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-top: 7px; }
+.syn-style { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
+.syn-badges { display: inline-flex; flex-wrap: wrap; gap: 3px; }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */
