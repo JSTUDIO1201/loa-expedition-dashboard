@@ -880,11 +880,22 @@ button { cursor: pointer; border: none; background: none; }
   .summary.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pgroups.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sortbar { top: calc(62px + var(--safe-t)); }
+  /* 시너지 탭 목록은 #syn-body 안에 있어 따로 2열로 앉힌다 */
+  #syn-body {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px; row-gap: 10px; align-items: start;
+  }
+  #syn-body > * { grid-column: 1 / -1; min-width: 0; margin-bottom: 0; }
+  #syn-body > .card.syn-card { grid-column: span 1; }
+}
+@media (min-width: 900px) {
+  /* 8인 1·2파티는 넓은 화면에서만 나란히 (아이패드 세로 744 에서는 위아래) */
+  .pgroups.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 960px) {
   .wrap { padding: 18px 24px 14px; column-gap: 14px; }
+  #syn-body { column-gap: 14px; }
 }
 
 /* 탭이 5개(원정대·숙제·레이드·시너지·검색) — 좁은 폰에서는 글자를 조금 줄인다 */
