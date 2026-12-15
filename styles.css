@@ -183,7 +183,7 @@ button { cursor: pointer; border: none; background: none; }
 .char.top1 .rank { background: rgba(246, 199, 91, .16); color: var(--gold); }
 .char .who { flex: 1; min-width: 0; }
 .char .name { font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; display: flex; align-items: center; }
-.char .meta { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+.char .meta { font-size: 11.5px; color: var(--dim); margin-top: 2px; line-height: 1.55; }
 .char .ilvl {
   font-size: 13.5px; font-weight: 800; color: #dbe6ff;
   font-variant-numeric: tabular-nums;
@@ -625,7 +625,7 @@ button { cursor: pointer; border: none; background: none; }
 .syn-none { font-size: 10px; color: var(--dim2); }
 /* 줄 안의 가운뎃점 — 배지·직업·템렙과 붙어 답답하지 않게 양옆을 띄운다 (2026-12-16) */
 .sep {
-  display: inline-block; margin: 0 6px;
+  display: inline-block; margin: 0 7px;
   color: var(--dim2); font-weight: 700; opacity: .85;
 }
 
