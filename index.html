@@ -3450,7 +3450,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var dups = c.dups.length;
     var kinds = c.order.filter(function (t) { return t !== 'sup'; }).length;
     var bad = { key: 'bad', cls: 'v-bad', mark: '❌' };
-    if (!n) return { key: 'fill', cls: 'v-fill', mark: '·', text: '자리를 채워 보세요' };
+    if (!n) return { key: 'fill', cls: 'v-fill', mark: '', text: '자리를 채워 보세요' };
     if (n >= 2 && c.sups === 0) return { key: 'bad', cls: bad.cls, mark: bad.mark, text: '비추천 — 서폿 없음' };
     if (c.sups >= 2) return { key: 'bad', cls: bad.cls, mark: bad.mark, text: '비추천 — 서폿 ' + c.sups + '명(딜로스)' };
     if (dups >= 2) return { key: 'bad', cls: bad.cls, mark: bad.mark, text: '비추천 — 시너지 ' + dups + '쌍 중복' };
@@ -3541,7 +3541,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         : '<span class="ptag static">파티</span>';
       return '<div class="pgroup ' + v.cls + '">' +
         '<div class="pgroup-h">' + tag +
-          '<span class="pverdict ' + v.cls + '">' + v.mark + ' ' + esc(v.text) + '</span>' +
+          '<span class="pverdict ' + v.cls + '">' + (v.mark ? v.mark + ' ' : '') + esc(v.text) + '</span>' +
           '<span class="pcnt">' + picks.length + '/' + SYN_PARTY_MAX + '</span>' +
         '</div>' +
         '<div class="pslots">' + synSlotsHtml(no, keys) + '</div>' +
