@@ -546,14 +546,14 @@ button { cursor: pointer; border: none; background: none; }
 /* 종족 칩 — 직업 옆에 작게 */
 .race {
   display: inline-block; margin-left: 4px; padding: 0 4px;
-  font-size: 9px; font-weight: 700; line-height: 13px; border-radius: 4px;
+  font-size: 9.5px; font-weight: 700; line-height: 14px; border-radius: 4px;
   letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
 }
-.race-human { color: #ffb691; background: rgba(255, 154, 107, .15); }
-.race-sylin { color: #c8b4ff; background: rgba(185, 162, 255, .15); }
-.race-delian { color: #ffa5bb; background: rgba(255, 143, 171, .15); }
-.race-yoz { color: #84e0f1; background: rgba(94, 211, 232, .15); }
-.race-lazenith { color: #e6d8b0; background: rgba(216, 200, 158, .15); }
+.race-human { color: #ffc6ab; background: rgba(255, 154, 107, .20); }
+.race-sylin { color: #d8caff; background: rgba(185, 162, 255, .20); }
+.race-delian { color: #ffbccb; background: rgba(255, 143, 171, .20); }
+.race-yoz { color: #a4ecf8; background: rgba(94, 211, 232, .20); }
+.race-lazenith { color: #f0e4c4; background: rgba(216, 200, 158, .20); }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */
