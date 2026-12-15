@@ -594,8 +594,10 @@ button { cursor: pointer; border: none; background: none; }
 .charstrip .cicon { margin-right: 5px; vertical-align: -3px; }
 .ov-nm .cicon { margin-right: 5px; vertical-align: -3.5px; }
 
-/* 종족 색 (인간 / 실린 / 데런 / 요즈 / 라제니스) */
-.cicon.race-human { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
+/* 출신지·종족 색 — 슈샤이어 / 애니츠 / 아르데타인 / 실린 / 데런 / 요즈 / 라제니스 */
+.cicon.race-shushaire { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
+.cicon.race-anich { color: #ffc857; background: rgba(255, 200, 87, .13); border-color: rgba(255, 200, 87, .30); }
+.cicon.race-ardetain { color: #6ee7a8; background: rgba(110, 231, 168, .13); border-color: rgba(110, 231, 168, .30); }
 .cicon.race-sylin { color: #b9a2ff; background: rgba(185, 162, 255, .14); border-color: rgba(185, 162, 255, .32); }
 .cicon.race-delian { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
 .cicon.race-yoz { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
@@ -607,7 +609,9 @@ button { cursor: pointer; border: none; background: none; }
   font-size: 9.5px; font-weight: 700; line-height: 14px; border-radius: 4px;
   letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
 }
-.race-human { color: #ffc6ab; background: rgba(255, 154, 107, .20); }
+.race-shushaire { color: #ffc6ab; background: rgba(255, 154, 107, .20); }
+.race-anich { color: #ffe3a8; background: rgba(255, 200, 87, .20); }
+.race-ardetain { color: #b8f6d3; background: rgba(110, 231, 168, .20); }
 .race-sylin { color: #d8caff; background: rgba(185, 162, 255, .20); }
 .race-delian { color: #ffbccb; background: rgba(255, 143, 171, .20); }
 .race-yoz { color: #a4ecf8; background: rgba(94, 211, 232, .20); }
@@ -629,6 +633,13 @@ button { cursor: pointer; border: none; background: none; }
 .syn-back { color: #9fd0ff; }
 .syn-atk { color: #8fd6ff; }
 .syn-util { color: #b8c4d8; }
+/* 서폿이 실제로 주는 시너지 — 낙인 · 아덴 · 유틸 */
+.syn-brand { color: #ff9aa8; }
+.syn-aden { color: #c3a6ff; }
+.syn-speed { color: #8fe0d0; }
+.syn-mana { color: #9ec4ff; }
+.syn-cleanse { color: #d4f58f; }
+.syn-reduce { color: #a8b6d0; }
 .syn-none { font-size: 10px; color: var(--dim2); }
 
 /* 시너지 탭 */
@@ -662,6 +673,79 @@ button { cursor: pointer; border: none; background: none; }
 }
 .syn-style { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
 .syn-badges { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+
+/* 시너지 검색창 — 탭 위쪽, 입력하는 동안에는 목록만 다시 그린다 */
+.synsearch {
+  position: relative; display: flex; align-items: center;
+  margin: 9px 2px 0; padding: 0;
+}
+.synsearch input {
+  width: 100%; min-width: 0; padding: 10px 38px 10px 12px;
+  background: #121824; border: 1px solid #1f2937; border-radius: 11px;
+  color: var(--txt); font-size: 12.5px; font-weight: 600;
+  -webkit-appearance: none; appearance: none;
+}
+.synsearch input::placeholder { color: #6b7689; font-weight: 600; }
+.synsearch input:focus { outline: none; border-color: #3a4a66; background: #16202e; }
+.synsearch input::-webkit-search-cancel-button,
+.synsearch input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.synsearch .clr {
+  position: absolute; right: 6px; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: #26303f; color: #c3cddd;
+  font-size: 14px; font-weight: 700; line-height: 1;
+}
+.syn-empty-wrap .btn-clr {
+  margin-top: 9px; padding: 6px 12px; border-radius: 999px;
+  background: #1c2534; border: 1px solid #2f3c50; color: #cfd8e8;
+  font-size: 11.5px; font-weight: 800;
+}
+
+/* 4인 파티 시너지 조합기 */
+.synbuild { padding: 11px 12px 10px; margin-top: 8px; }
+.synbuild-h { display: flex; align-items: center; gap: 7px; }
+.synbuild-h b { font-size: 12.5px; font-weight: 800; letter-spacing: -.1px; }
+.synbuild-h .pcnt { font-size: 10px; font-weight: 900; color: var(--gold);
+  background: var(--gold-soft); border: 1px solid rgba(246, 199, 91, .28);
+  border-radius: 5px; padding: 0 5px; }
+.synbuild-h .mini { margin-left: auto; padding: 3px 9px; border-radius: 999px;
+  background: #121824; border: 1px solid #1f2937; color: var(--dim);
+  font-size: 10.5px; font-weight: 800; }
+.pslots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.pslot { position: relative; min-width: 0; height: 46px; padding: 5px 4px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border-radius: 10px; border: 1px dashed #2b3444; background: #10151f;
+  color: var(--dim2); }
+.pslot.on { border-style: solid; border-color: #3a4a66; background: #16202e; color: var(--txt); }
+.pslot .pc-nm { max-width: 100%; font-size: 10.5px; font-weight: 800; letter-spacing: -.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pslot.on .pc-nm { font-size: 11px; }
+.pslot .race { margin-left: 0; transform: scale(.92); }
+.pslot .pc-x { position: absolute; top: 1px; right: 3px; font-size: 10px; font-weight: 900; color: #7c889c; }
+.pslot.empty .pc-nm { font-size: 9.5px; font-weight: 700; }
+.psynres { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 9px; min-height: 16px; }
+.psynres .ps-none, .ps-none { font-size: 10.5px; font-weight: 600; color: var(--dim2); }
+.pwarn { margin-top: 6px; font-size: 10.5px; font-weight: 700; line-height: 1.45; color: #ffb3b3; }
+.pwarn b { color: #ff8f8f; }
+.prec { margin-top: 6px; font-size: 11px; font-weight: 700; line-height: 1.45; color: #cfd8e8; }
+.prec b { color: var(--gold); }
+.syn.dup { border-style: dashed; opacity: 1; }
+.synguide { margin-top: 9px; border-top: 1px solid rgba(255, 255, 255, .05); padding-top: 7px; }
+.synguide summary { font-size: 10.5px; font-weight: 800; color: var(--dim); cursor: pointer; }
+.synguide .note { margin-top: 6px; }
+.syn-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
+.syn-tools .syn-mine { margin-left: 0; }
+.syn-add { padding: 2px 8px; border-radius: 999px; background: #121824; border: 1px solid #2b3a52;
+  color: #9fb2cc; font-size: 10px; font-weight: 900; letter-spacing: -.1px; white-space: nowrap; }
+.syn-add.on { background: rgba(246, 199, 91, .14); border-color: rgba(246, 199, 91, .45); color: var(--gold); }
+
+/* 민코드 파티 카드의 시너지 요약 */
+.psyn { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 7px;
+  padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, .06); }
+.psyn.none { border-top: 0; padding-top: 0; font-size: 10.5px; color: var(--dim2); }
+.psyn .syn { margin-left: 0; }
+.psyn-warn { font-size: 9.5px; font-weight: 900; color: #ff9a9a; }
+.psyn-tail { margin-left: auto; font-size: 9.5px; font-weight: 700; color: var(--dim2); }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */
@@ -1163,6 +1247,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     selChar: null,
     view: 'all',    // 레이드 탭 안 보기: 'all' 한눈에 · 'detail' 캐릭별 · 'unset' 파티 미지정 · 'party' 민코드 파티
     synFilter: 'all',   // 시너지 탭 종류 필터
+    synQuery: '',       // 시너지 탭 검색어 (탭을 옮겨도 유지)
+    synParty: [],       // 시너지 탭 4인 파티 조합기 (직업 이름 최대 4개)
     openAcc: {},
     apiKey: '',
     favorites: [],
@@ -1205,7 +1291,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           tab: state.tab,
           selChar: state.selChar,
           view: state.view,
-          synFilter: state.synFilter
+          synFilter: state.synFilter,
+          synQuery: state.synQuery,
+          synParty: state.synParty
         }));
       } catch (e) { /* private mode */ }
       try { syncPush(); } catch (e) {}
@@ -1228,6 +1316,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (s.selChar) state.selChar = s.selChar;
     if (['all', 'detail', 'unset', 'party'].indexOf(s.view) >= 0) state.view = s.view;
     if (s.synFilter) state.synFilter = s.synFilter;
+    if (typeof s.synQuery === 'string') state.synQuery = s.synQuery;
+    if (Array.isArray(s.synParty)) state.synParty = s.synParty.slice(0, 4);
 
     state.week = Core.weekKeyAt(Date.now());
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
@@ -1967,28 +2057,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 직업 심볼 (인라인 SVG 배지) ---------------- */
-  /* 직업 → [종족, 아이콘] · 종족은 로스트아크 공식 5종족 */
+  /* 직업 → [출신지(종족), 아이콘] · 인간은 슈샤이어 · 애니츠 · 아르데타인으로 나뉜다 */
   var CLASS_META = {
-    // 인간 · 전사
-    '버서커': ['human', 'axe'],
-    '디스트로이어': ['human', 'hammer'],
-    '워로드': ['human', 'shield'],
-    '홀리나이트': ['human', 'holybook'],
-    '슬레이어': ['human', 'greatsword'],
-    '발키리': ['human', 'wingedsword'],
-    // 인간 · 무도가
-    '배틀마스터': ['human', 'flame'],
-    '인파이터': ['human', 'fist'],
-    '기공사': ['human', 'ki'],
-    '창술사': ['human', 'spear'],
-    '스트라이커': ['human', 'bolt'],
-    '브레이커': ['human', 'gauntlet'],
-    // 인간 · 헌터
-    '데빌헌터': ['human', 'rifle'],
-    '블래스터': ['human', 'cannon'],
-    '호크아이': ['human', 'bow'],
-    '스카우터': ['human', 'drone'],
-    '건슬링어': ['human', 'pistols'],
+    // 슈샤이어 · 전사
+    '버서커': ['shushaire', 'axe'],
+    '디스트로이어': ['shushaire', 'hammer'],
+    '워로드': ['shushaire', 'shield'],
+    '홀리나이트': ['shushaire', 'holybook'],
+    '슬레이어': ['shushaire', 'greatsword'],
+    '발키리': ['shushaire', 'wingedsword'],
+    // 애니츠 · 무도가
+    '배틀마스터': ['anich', 'flame'],
+    '인파이터': ['anich', 'fist'],
+    '기공사': ['anich', 'ki'],
+    '창술사': ['anich', 'spear'],
+    '스트라이커': ['anich', 'bolt'],
+    '브레이커': ['anich', 'gauntlet'],
+    // 아르데타인 · 헌터
+    '데빌헌터': ['ardetain', 'rifle'],
+    '블래스터': ['ardetain', 'cannon'],
+    '호크아이': ['ardetain', 'bow'],
+    '스카우터': ['ardetain', 'drone'],
+    '건슬링어': ['ardetain', 'pistols'],
     // 실린 · 마법사
     '바드': ['sylin', 'harp'],
     '서머너': ['sylin', 'summon'],
@@ -2009,8 +2099,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   };
 
   var RACE_LABEL = {
-    human: '인간', sylin: '실린', delian: '데런',
-    yoz: '요즈', lazenith: '라제니스'
+    shushaire: '슈샤이어', anich: '애니츠', ardetain: '아르데타인',
+    sylin: '실린', delian: '데런', yoz: '요즈', lazenith: '라제니스'
   };
 
   /* 직업 30종 공식 순서 (시너지 탭·테스트 공용) */
@@ -2035,7 +2125,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     armor:   { name: '방깍',     color: '#c9b6ff' },
     back:    { name: '백헤드',   color: '#9fd0ff' },
     atk:     { name: '공증',     color: '#8fd6ff' },
-    util:    { name: '기타',     color: '#b8c4d8' }
+    util:    { name: '기타',     color: '#b8c4d8' },
+    // 서폿이 실제로 거는 것 — 낙인 · 아덴 · 고유 유틸
+    brand:   { name: '낙인',     color: '#ff9aa8' },
+    aden:    { name: '아덴',     color: '#c3a6ff' },
+    speed:   { name: '공이속',   color: '#8fe0d0' },
+    mana:    { name: '마나',     color: '#9ec4ff' },
+    cleanse: { name: '정화',     color: '#d4f58f' },
+    reduce:  { name: '피감',     color: '#a8b6d0' }
   };
 
   /* 시너지 탭 필터 — 화면에 보일 순서 */
@@ -2050,11 +2147,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '디스트로이어': { s: [['기본', [['armor', '12%'], ['util', '무력화 20%']]]], m: ['armor'] },
     '워로드': { s: [['고독한 기사', [['dmg', '4%'], ['back', '5%']]],
                     ['전투 태세', [['armor', '12%'], ['back', '5%']]]], m: ['back'] },
-    '홀리나이트': { s: [['축복의 오라 (서폿)', [['sup', ''], ['dmg', '낙인 10%']]],
-                        ['심판자 (딜러)', [['critdmg', '8%']]]], m: ['sup'] },
+    '홀리나이트': { s: [['축복의 오라 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
+                                              ['aden', '피증 (축오)'], ['mana', '회복'], ['cleanse', ''], ['reduce', '']]],
+                        ['심판자 (딜러)', [['critdmg', '8%']]]], m: ['brand', 'atk', 'aden', 'reduce'] },
     '슬레이어': { s: [['처단자 · 포식자', [['dmg', '6%']]]], m: ['dmg'] },
-    '발키리': { s: [['해방자 (서폿)', [['sup', ''], ['dmg', '낙인 10%'], ['util', '이속 8%']]],
-                    ['빛의 기사 (딜러)', [['critdmg', '8%']]]], m: ['sup', 'critdmg'] },
+    '발키리': { s: [['해방자 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
+                                       ['aden', '피증 (해방)'], ['speed', '8%']]],
+                    ['빛의 기사 (딜러)', [['critdmg', '8%']]]], m: ['brand', 'atk', 'aden', 'speed'] },
     '배틀마스터': { s: [['초심 · 오의 강화', [['crit', '10%'], ['util', '공속 8% · 이속 16%']]]], m: ['crit'] },
     '인파이터': { s: [['기본', [['dmg', '6%'], ['util', '무력화 20%']]]], m: ['dmg'] },
     '기공사': { s: [['세맥타통 · 역천지체', [['atk', '6%'], ['util', '내공 방출 채용 시 받피감 25%']]]], m: ['atk'] },
@@ -2067,7 +2166,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                    ['두 번째 동료', [['dmg', '6%'], ['util', '이속 8%']]]], m: ['dmg'] },
     '스카우터': { s: [['진화의 유산 · 아르데타인의 기술', [['atk', '6%']]]], m: ['atk'] },
     '건슬링어': { s: [['피스메이커 · 사냥의 시간', [['crit', '10%']]]], m: ['crit'] },
-    '바드': { s: [['진실된 용맹 · 절실한 구원 (서폿)', [['sup', ''], ['dmg', '낙인 10%'], ['armor', '12%']]]], m: ['sup'] },
+    '바드': { s: [['진실된 용맹 · 절실한 구원 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
+                                                     ['aden', '피증 (용맹)'], ['speed', ''], ['mana', '회복']]]], m: ['brand', 'atk', 'aden', 'speed'] },
     '서머너': { s: [['넘치는 교감 · 상급 소환사', [['armor', '12%'], ['util', '마나회복 40% (트포)']]]], m: ['armor'] },
     '아르카나': { s: [['황후의 은총 · 황제의 칙령', [['crit', '10%']]]], m: ['crit'] },
     '소서리스': { s: [['점화 · 환류', [['dmg', '6%']]]], m: ['dmg'] },
@@ -2075,8 +2175,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '데모닉': { s: [['멈출 수 없는 충동 · 완벽한 억제', [['dmg', '6%']]]], m: ['dmg'] },
     '리퍼': { s: [['달의 소리 · 갈증', [['armor', '12%']]]], m: ['armor'] },
     '소울이터': { s: [['만월의 집행자 · 그믐의 경계', [['dmg', '6%']]]], m: ['dmg'] },
-    '도화가': { s: [['만개 (서폿)', [['sup', ''], ['dmg', '낙인 10%']]],
-                   ['회귀', [['armor', '12%'], ['util', '받피감 · 공속 · 마회']]]], m: ['sup'] },
+    '도화가': { s: [['만개 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
+                                   ['aden', '피증 (저달)'], ['speed', ''], ['mana', '회복'], ['cleanse', '']]],
+                   ['회귀', [['armor', '12%'], ['util', '받피감 · 공속 · 마회']]]], m: ['brand', 'atk', 'aden', 'cleanse'] },
     '기상술사': { s: [['공통', [['crit', '10%']]],
                     ['질풍노도', [['crit', '10%'], ['util', '공속·이속 12%']]],
                     ['이슬비', [['crit', '10%'], ['util', '적 공깍 10%']]]], m: ['crit'] },
@@ -2087,9 +2188,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   /* 직업각인으로 시너지가 갈리는 클래스 — 아이덴티티(각인)로 줄 배지를 고른다 */
   var SYN_BY_ENGRAVE = {
-    '해방자': ['sup'], '빛의 기사': ['critdmg'],
-    '축복의 오라': ['sup'], '심판자': ['critdmg'],
-    '만개': ['sup'], '회귀': ['armor']
+    '해방자': ['brand', 'atk', 'aden', 'speed'], '빛의 기사': ['critdmg'],
+    '축복의 오라': ['brand', 'atk', 'aden', 'reduce'], '심판자': ['critdmg'],
+    '만개': ['brand', 'atk', 'aden', 'cleanse'], '회귀': ['armor']
   };
 
   function synOf(cls) { return (cls && SYN_DATA[cls]) || null; }
@@ -2106,13 +2207,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (filter === 'etc') return types.indexOf('atk') >= 0 || types.indexOf('util') >= 0;
     return types.indexOf(filter) >= 0;
   }
-  /** 캐릭터 줄에 불는 시너지 종류 — 아이덴티티(각인)가 있으면 그 갈래를 쓴다 */
+  /** 캐릭터 줄에 불는 시너지 종류 — 아이덴티티(각인)가 있으면 그 갈래를 쓴다
+     max 기본 4: 딜러는 1~2개라 그대로, 서폿은 낙인·공증·아덴·고유 유틸까지 보인다 */
   function synPick(cls, engraving, max) {
     var picked = (engraving && SYN_BY_ENGRAVE[engraving]) ? SYN_BY_ENGRAVE[engraving].slice() : null;
     var d = synOf(cls);
     if (!picked) picked = d ? d.m.slice() : [];
     // 아이덴티티 갈래가 있는 클래스인데 각인을 모르면 클래스 대표를 그대로
-    return picked.slice(0, max || 2);
+    return picked.slice(0, max || 4);
   }
   function synChip(type) {
     var t = SYN_TYPE[type];
@@ -2271,7 +2373,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216i</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216k</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2849,6 +2951,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var PARTY_TAB_NAME = { serca: '세르카', sanctuary: '지평의 성당', bel: '벨가르딘',
                          end: '종막', a4: '4막', a3: '3막' };
 
+  /** 민코드 파티 카드용 시너지 요약 — 이 브라우저가 아는 캐릭(내 원정대)만으로 계산한다 */
+  function partySynLine(nicks) {
+    var all = (nicks || []);
+    var known = all.map(function (n) { var c = charByName(n); return c && c.class; })
+      .filter(function (cls) { return cls && SYN_DATA[cls]; });
+    if (!known.length) return '<div class="psyn none">시너지 — 아는 캐릭이 없어요</div>';
+    var c = synPartyCalc(known);
+    var chips = c.order.map(function (t) {
+      var n = c.byType[t].length;
+      return '<span class="syn syn-' + t + (c.dups.indexOf(t) >= 0 ? ' dup' : '') + '">' +
+        synLabel(t) + (n > 1 ? ' ×' + n : '') + '</span>';
+    }).join('');
+    var warn = c.dups.length
+      ? '<span class="psyn-warn">' + c.dups.map(synLabel).join('·') + ' 중복</span>' : '';
+    var tail = known.length < all.length ? '<span class="psyn-tail">아는 ' + known.length + '명 기준</span>' : '';
+    return '<div class="psyn">' + chips + warn + tail + '</div>';
+  }
+
   function renderParty() {
     var party = state.party;
     var assign = (party && party.assign) || {};
@@ -2897,7 +3017,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           return '<div class="pcard' + (isDone ? ' done' : '') + '">' +
             '<div class="pcard-top"><span class="pnum">' + n + '파티</span>' +
               (isDone ? '<span class="pstamp">COMPLETED</span>' : '') + '</div>' +
-            '<div class="pmem">' + mem + '</div></div>';
+            '<div class="pmem">' + mem + '</div>' + partySynLine(parties[n]) + '</div>';
         }).join('') +
         '</div></div>';
     });
@@ -2964,7 +3084,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 시너지 탭 (30직업 도감) ---------------- */
-  var RACE_ORDER = ['human', 'sylin', 'delian', 'yoz', 'lazenith'];
+  var RACE_ORDER = ['shushaire', 'anich', 'ardetain', 'sylin', 'delian', 'yoz', 'lazenith'];
 
   /** 직업 한 장 — 스타일(각인) 별 시너지 */
   function synCard(cls, mineN) {
@@ -2978,15 +3098,176 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return '<div class="syn-row"><span class="syn-style">' + esc(st[0]) + '</span>' +
         '<span class="syn-badges">' + tags + '</span></div>';
     }).join('');
+    var inP = (state.synParty || []).indexOf(cls) >= 0;
     return '<div class="card syn-card">' +
       '<div class="syn-head">' + classBadge(cls, 'lg') +
         '<div class="syn-nm">' + esc(cls) + raceChip(cls) + '</div>' +
-        (mineN ? '<span class="syn-mine">내 캐릭 ' + mineN + '</span>' : '') +
+        '<span class="syn-tools">' +
+          (mineN ? '<span class="syn-mine">내 캐릭 ' + mineN + '</span>' : '') +
+          '<button type="button" class="syn-add' + (inP ? ' on' : '') + '" data-act="synadd" data-cls="' +
+            esc(cls) + '" aria-pressed="' + (inP ? 'true' : 'false') + '" aria-label="' +
+            esc(cls) + (inP ? ' 파티에서 빼기' : ' 파티에 담기') + '">' + (inP ? '− 파티' : '+ 파티') + '</button>' +
+        '</span>' +
       '</div>' + rows + '</div>';
   }
 
-  function renderSynergy() {
-    var f = state.synFilter || 'all';
+  /* ---------------- 시너지 탭 (30직업 도감 + 4인 파티 조합기) ----------------
+     파티 시너지 계산은 전부 이 브라우저 안에서만 한다 — 인터넷이 없어도 그대로 돌아간다. */
+  var SYN_PARTY_MAX = 4;
+  /** 활성 시너지·추천을 보여 줄 순서 */
+  var SYN_PRIORITY = ['sup', 'brand', 'aden', 'atk', 'crit', 'critdmg', 'dmg', 'armor', 'back',
+                      'speed', 'mana', 'cleanse', 'reduce', 'util'];
+  /** 겹쳐도 값이 그대로인 종류 (방깎은 겹칠수록 좋고, 유틸·서폿 역할은 경고하지 않는다) */
+  var SYN_NOSTACK = { brand: 1, aden: 1, atk: 1, crit: 1, critdmg: 1, dmg: 1, back: 1 };
+
+  function synLabel(t) { return (SYN_TYPE[t] || { name: t }).name; }
+
+  /** 담은 직업들 → 활성 시너지(byType·order) · 서폿 수 · 중복 종류 */
+  function synPartyCalc(classes) {
+    var byType = {}, order = [];
+    (classes || []).forEach(function (cls) {
+      synTypes(cls).forEach(function (t) {
+        if (!byType[t]) { byType[t] = []; order.push(t); }
+        if (byType[t].indexOf(cls) < 0) byType[t].push(cls);
+      });
+    });
+    order.sort(function (a, b) { return SYN_PRIORITY.indexOf(a) - SYN_PRIORITY.indexOf(b); });
+    var sups = (classes || []).filter(function (cls) { return synTypes(cls).indexOf('sup') >= 0; }).length;
+    var dups = order.filter(function (t) { return SYN_NOSTACK[t] && byType[t].length > 1; });
+    return { order: order, byType: byType, sups: sups, dups: dups };
+  }
+
+  /** 빈자리 추천 — 없는 종류를 우선순위대로 (예: 치적(배틀마스터)) */
+  function synSuggest(classes) {
+    var c = synPartyCalc(classes);
+    var out = [];
+    SYN_PRIORITY.forEach(function (t) {
+      if (out.length >= 2 || c.byType[t]) return;
+      if (t === 'speed' || t === 'mana' || t === 'cleanse' || t === 'reduce' || t === 'util') return;
+      out.push(t);
+    });
+    return out.map(function (t) {
+      var pool = OFFICIAL_CLASSES.filter(function (cls) {
+        return (classes || []).indexOf(cls) < 0 && synTypes(cls).indexOf(t) >= 0;
+      });
+      // 그 시너지가 대표인 직업을 먼저 보여 준다 (예: 치적 → 배틀마스터)
+      var ex = pool.filter(function (cls) {
+        var d = synOf(cls);
+        return d && d.m.indexOf(t) >= 0;
+      })[0] || pool[0];
+      return synLabel(t) + (ex ? '(' + ex + ')' : '');
+    });
+  }
+
+  /** 파티에 담긴 직업 (없는 직업은 버리고 4자리까지만) */
+  function synPartyPicks() {
+    return (state.synParty || []).filter(function (cls) { return !!SYN_DATA[cls]; }).slice(0, SYN_PARTY_MAX);
+  }
+
+  function synPartyPanel() {
+    var picks = synPartyPicks();
+    var c = synPartyCalc(picks);
+    var empty = SYN_PARTY_MAX - picks.length;
+
+    var slots = '';
+    for (var i = 0; i < SYN_PARTY_MAX; i++) {
+      var cls = picks[i];
+      slots += cls
+        ? '<button type="button" class="pslot on" data-act="synslot" data-idx="' + i + '" ' +
+            'aria-label="' + esc(cls) + ' 파티에서 빼기">' +
+            '<span class="pc-nm">' + esc(cls) + '</span>' + raceChip(cls) +
+            '<span class="pc-x" aria-hidden="true">×</span></button>'
+        : '<div class="pslot empty" aria-label="' + (i + 1) + '번째 빈 자리"><span class="pc-nm">빈 자리</span></div>';
+    }
+
+    var chips = c.order.length
+      ? c.order.map(function (t) {
+          var n = c.byType[t].length;
+          return '<span class="syn syn-' + t + (c.dups.indexOf(t) >= 0 ? ' dup' : '') + '">' +
+            synLabel(t) + (n > 1 ? ' ×' + n : '') + '</span>';
+        }).join('')
+      : '<span class="ps-none">직업을 담으면 시너지가 여기에 모여요</span>';
+
+    var warns = c.dups.map(function (t) {
+      return '<div class="pwarn">· <b>' + synLabel(t) + ' 중복</b> — 같은 종류 시너지는 중첩되지 않아요 (' +
+        c.byType[t].join(' · ') + ')</div>';
+    }).join('');
+    if (picks.length) {
+      if (!c.sups) warns += '<div class="pwarn">· <b>서폿이 없어요</b> — 한 자리는 서폿을 추천해요</div>';
+      else if (c.sups >= 2) warns += '<div class="pwarn">· <b>서폿 ' + c.sups + '명</b> — 서폿은 1명이 좋아요 (2명이면 딜로스)</div>';
+    }
+
+    var rec;
+    if (!picks.length) rec = '4자리를 채워 보세요 — <b>서폿 1 + 딜러 3</b>이 기본이에요.';
+    else if (!empty) rec = '파티가 다 찼어요. 시너지가 겹치면 한 명을 바꿔 보세요.';
+    else if (!c.sups) rec = '남은 ' + empty + '자리: <b>서폿</b> 추천';
+    else {
+      var sug = synSuggest(picks);
+      rec = sug.length
+        ? '남은 ' + empty + '자리: <b>' + sug.join(' 또는 ') + '</b> 추천'
+        : '남은 ' + empty + '자리: 아무 직업이나 좋아요';
+    }
+
+    return '<div class="card synbuild">' +
+      '<div class="synbuild-h"><b>4인 파티 시너지</b>' +
+        '<span class="pcnt">' + picks.length + '/' + SYN_PARTY_MAX + '</span>' +
+        '<button type="button" class="mini" data-act="synreset" aria-label="파티 비우기">초기화</button></div>' +
+      '<div class="pslots">' + slots + '</div>' +
+      '<div class="psynres">' + chips + '</div>' +
+      warns +
+      '<div class="prec">' + rec + '</div>' +
+      '<details class="synguide"><summary>시너지 팀 짜기 핵심</summary>' +
+        '<div class="note">· <b>서폿 1 + 딜러 3</b> — 서폿은 낙인·공증·아덴으로 파티 딜을 올려요.<br>' +
+        '· <b>같은 종류는 겹쳐도 그대로</b>(합연산) — 방깎만 예외로 겹칠수록 좋아요.<br>' +
+        '· <b>서로 다른 종류</b>를 섞어야 곱연산으로 올라가요. (치적 + 방깎 + 피증 …)<br>' +
+        '· 백헤드·치피는 그 딜러에게 맞을 때만 값이 커요.</div>' +
+      '</details>' +
+    '</div>';
+  }
+
+  /* 시너지 검색 — 직업명·출신지·각인(스타일)·시너지 태그 글자를 모두 훑는다 */
+  var SYN_HAY = {};
+  function synHay(cls) {
+    if (SYN_HAY[cls]) return SYN_HAY[cls];
+    var parts = [cls, raceName(cls), raceKey(cls)];
+    var d = synOf(cls);
+    if (d) {
+      d.s.forEach(function (st) {
+        parts.push(st[0]);
+        (st[1] || []).forEach(function (t) {
+          parts.push(synLabel(t[0]));
+          if (t[1]) parts.push(t[1]);
+        });
+      });
+    }
+    return (SYN_HAY[cls] = parts.join(' ').toLowerCase());
+  }
+  /** 검색어는 띄어쓰기로 나눈 토큰이 모두 들어 있어야 한다 (예: "바드 치적") */
+  function synQueryHit(cls, q) {
+    q = String(q || '').trim();
+    if (!q) return true;
+    var hay = synHay(cls);
+    var toks = q.toLowerCase().split(/\s+/);
+    for (var i = 0; i < toks.length; i++) {
+      if (toks[i] && hay.indexOf(toks[i]) < 0) return false;
+    }
+    return true;
+  }
+  function synFilterLabel(f) {
+    if (!f || f === 'all') return '전체';
+    var it = SYN_FILTERS.filter(function (x) { return x[0] === f; })[0];
+    return it ? it[1] : '전체';
+  }
+  function synShownList(f, q) {
+    return OFFICIAL_CLASSES.filter(function (cls) {
+      return !!SYN_DATA[cls] && synMatch(cls, f) && synQueryHit(cls, q);
+    });
+  }
+
+  /** 검색·필터가 적용된 목록 부분 — render 와 synPatch 가 같은 함수를 쓴다 */
+  function synView(q, f) {
+    q = String(q || '').trim();
+    f = f || 'all';
     var mine = {};
     (state.data.characters || []).forEach(function (c) {
       if (!c.class) return;
@@ -2994,10 +3275,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
 
     var all = OFFICIAL_CLASSES.filter(function (cls) { return !!SYN_DATA[cls]; });
-    var shown = all.filter(function (cls) { return synMatch(cls, f); });
+    var shown = synShownList(f, q);
 
     var filters = '<div class="synfilter">' + SYN_FILTERS.map(function (it) {
-      var n = all.filter(function (cls) { return synMatch(cls, it[0]); }).length;
+      var n = all.filter(function (cls) { return synMatch(cls, it[0]) && synQueryHit(cls, q); }).length;
       return '<button data-act="synfilter" data-filter="' + it[0] + '" class="' + (f === it[0] ? 'on' : '') + '" ' +
         'aria-pressed="' + (f === it[0] ? 'true' : 'false') + '">' + it[1] +
         '<span class="n">' + n + '</span></button>';
@@ -3011,21 +3292,63 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<span class="c">' + list.length + '직업</span></div>' +
         list.map(function (cls) { return synCard(cls, mine[cls] || 0); }).join('');
     });
-    if (!groups) groups = '<div class="card empty">해당 시너지를 가진 직업이 없어요.</div>';
+    if (!groups) {
+      groups = '<div class="card empty syn-empty-wrap">' +
+        (q ? '‘' + esc(q) + '’ 검색 결과가 없어요.' : '해당 시너지를 가진 직업이 없어요.') +
+        (q ? '<br><span class="ps-none">직업명 · 출신지(슈샤이어·애니츠·아르데타인) · 각인 · 시너지로 찾아보세요.</span>' +
+             '<br><button type="button" class="btn-clr" data-act="synclear">검색어 지우기</button>' : '') +
+      '</div>';
+    }
 
+    var note = '<div class="note" style="margin-top:6px">· 기준 <b>2026년 7월 시너지표</b>(다로아 · 인벤 정리)와 직업별 아이덴티티 설명입니다.<br>' +
+      '· 직업각인·트라이포드에 따라 갈리는 시너지는 <b>스타일 이름</b>으로 구분해 두었어요. (예: 발키리 빛의 기사 = 치피, 해방자 = 서폿·낙인)' +
+      '<br>· 서폿은 <b>낙인(피증 10%) · 공증 · 아덴</b>에 고유 유틸(공이속·마나·정화·피감)까지 표기했어요.</div>';
+
+    return {
+      n: shown.length,
+      sub: synFilterLabel(f) + ' 기준' + (q ? ' · ‘' + esc(q) + '’ 검색' : ''),
+      body: filters + note + groups
+    };
+  }
+
+  /** 검색창에 글자를 넣을 때 — 입력칸은 그대로 두고 목록·카운트만 다시 그린다 */
+  function synPatch() {
+    var q = String(state.synQuery || '').trim();
+    var v = synView(q, state.synFilter || 'all');
+    var n = document.getElementById('syn-n');
+    if (n) n.innerHTML = String(v.n);
+    var s = document.getElementById('syn-sub');
+    if (s) s.innerHTML = v.sub;
+    var b = document.getElementById('syn-body');
+    if (b) b.innerHTML = v.body;
+    var c = document.getElementById('syn-clear');
+    if (c && c.style) c.style.display = q ? '' : 'none';
+  }
+
+  function renderSynergy() {
+    var q = String(state.synQuery || '').trim();
+    var f = state.synFilter || 'all';
+    var v = synView(q, f);
     var mineN = (state.data.characters || []).length;
+    var allN = OFFICIAL_CLASSES.filter(function (cls) { return !!SYN_DATA[cls]; }).length;
+
     return topbar() +
       '<div class="wrap">' +
         '<div class="summary">' +
-          '<div class="box"><div class="k">직업</div><div class="v">' + all.length + '<small>종</small></div>' +
+          '<div class="box"><div class="k">직업</div><div class="v">' + allN + '<small>종</small></div>' +
             '<div class="s">내 원정대 ' + mineN + '캐릭</div></div>' +
-          '<div class="box violet"><div class="k">지금 보기</div><div class="v">' + shown.length + '<small>종</small></div>' +
-            '<div class="s">' + (f === 'all' ? '전체' : (SYN_FILTERS.filter(function (x) { return x[0] === f; })[0] || ['', ''])[1]) + ' 기준</div></div>' +
+          '<div class="box violet"><div class="k">지금 보기</div><div class="v"><span id="syn-n">' + v.n + '</span><small>종</small></div>' +
+            '<div class="s" id="syn-sub">' + v.sub + '</div></div>' +
         '</div>' +
-        filters +
-        '<div class="note" style="margin-top:6px">· 기준 <b>2026년 7월 시너지표</b>(다로아 · 인벤 정리)와 직업별 아이덴티티 설명입니다.<br>' +
-          '· 직업각인·트라이포드에 따라 갈리는 시너지는 <b>스타일 이름</b>으로 구분해 두었어요. (예: 발키리 빛의 기사 = 치피, 해방자 = 서폿·낙인)</div>' +
-        groups +
+        '<div class="synsearch">' +
+          '<input id="syn-q" type="search" value="' + esc(state.synQuery || '') + '" ' +
+            'placeholder="직업명·종족·각인·시너지 검색 (예: 바드, 치적, 요즈)" ' +
+            'autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="시너지 검색">' +
+          '<button type="button" class="clr" id="syn-clear" data-act="synclear" aria-label="검색어 지우기"' +
+            (q ? '' : ' style="display:none"') + '>×</button>' +
+        '</div>' +
+        synPartyPanel() +
+        '<div id="syn-body">' + v.body + '</div>' +
       '</div>' + tabbar();
   }
 
@@ -3391,7 +3714,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                  (el.getAttribute('data-item') || '') + '|' +
                  (el.getAttribute('data-tab') || '') + '|' +
                  (el.getAttribute('data-view') || '') + '|' +
-                 (el.getAttribute('data-filter') || ''))) return;
+                 (el.getAttribute('data-filter') || '') + '|' +
+                 (el.getAttribute('data-cls') || '') + '|' +
+                 (el.getAttribute('data-idx') || ''))) return;
 
     if (act === 'tab') {
       state.tab = el.getAttribute('data-tab');
@@ -3441,6 +3766,58 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var sf = el.getAttribute('data-filter') || 'all';
       state.synFilter = sf;
       saveStore(); render(); return;
+    }
+
+    // 시너지 탭: 검색어 지우기 (× 버튼·빈 결과 안내 둘 다)
+    if (act === 'synclear') {
+      state.synQuery = '';
+      var sq = document.getElementById('syn-q');
+      if (sq) sq.value = '';
+      saveStore(); synPatch();
+      if (sq && sq.focus) { try { sq.focus(); } catch (e) {} }
+      return;
+    }
+
+    // 시너지 탭: 직업 카드의 + 파티 / − 파티 (4자리까지)
+    if (act === 'synadd') {
+      var ac = el.getAttribute('data-cls') || '';
+      if (!SYN_DATA[ac]) return;
+      var list = synPartyPicks();
+      var at = list.indexOf(ac);
+      if (at >= 0) {
+        list.splice(at, 1);
+        toast(ac + ' 파티에서 뺐어요');
+      } else if (list.length >= SYN_PARTY_MAX) {
+        toast('4자리가 다 찼어요. 하나 빼고 담아 주세요');
+        return;
+      } else {
+        list.push(ac);
+        var pv = synPartyCalc(list);
+        toast(ac + ' 담았어요' + (pv.sups ? '' : ' · 서폿 자리가 비었어요'));
+      }
+      state.synParty = list;
+      saveStore(); render(); return;
+    }
+
+    // 시너지 탭: 담긴 자리를 누르면 뺀다
+    if (act === 'synslot') {
+      var si = Number(el.getAttribute('data-idx'));
+      var pl = synPartyPicks();
+      if (!(si >= 0 && si < pl.length)) return;
+      var gone = pl.splice(si, 1)[0];
+      state.synParty = pl;
+      saveStore(); render();
+      toast(gone + ' 파티에서 뺐어요');
+      return;
+    }
+
+    // 시너지 탭: 조합기 비우기
+    if (act === 'synreset') {
+      if (!synPartyPicks().length) { toast('담긴 직업이 없어요'); return; }
+      state.synParty = [];
+      saveStore(); render();
+      toast('파티를 비웠어요');
+      return;
     }
 
     // 숙제 탭: 캐릭 × 숙제 칸 원터치 완료 토글
@@ -3623,6 +4000,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   // 메모 입력 (즉시 상태 반영 → 렌더/저장은 디바운스)
   document.addEventListener('input', function (ev) {
     var el = ev.target;
+    if (el && el.id === 'syn-q') {
+      state.synQuery = el.value;
+      saveStore();
+      synPatch();
+      return;
+    }
     if (el && el.getAttribute && el.getAttribute('data-act') === 'memo') {
       checkWeekRollover();
       var nick = el.getAttribute('data-char');
@@ -3644,6 +4027,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   // 엔터로 검색 (캐릭 헤더·칩은 실제 <button> 이라 기본 동작이 처리)
   document.addEventListener('keydown', function (ev) {
+    if (ev.target && ev.target.id === 'syn-q' && ev.key === 'Escape') {
+      ev.preventDefault();
+      state.synQuery = '';
+      if (ev.target.value !== undefined) ev.target.value = '';
+      saveStore(); synPatch();
+      return;
+    }
     if (ev.key === 'Enter' && ev.target && ev.target.id === 'q') {
       ev.preventDefault();
       state.lastQuery = ev.target.value.trim();
@@ -3652,6 +4042,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   });
 
   /* ---------------- 시작 ---------------- */
+  // 오프라인 시동 — 인터넷이 끊겨도 대시보드·시너지 도감·조합기가 열린다.
+  // 서비스 워커가 없거나 등록이 막혀도(사생활 모드·http) 앱은 그대로 돌아간다.
+  try {
+    if (typeof navigator !== 'undefined' && navigator && navigator.serviceWorker &&
+        typeof location !== 'undefined' && location && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* 등록 실패는 조용히 넘긴다 */ });
+    }
+  } catch (e) { /* 서비스 워커 없는 환경 */ }
+
   emblemCacheLoad();
   initState();
   syncPull().then(function (changed) {
@@ -3691,6 +4090,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   window.LOA = state;             // 디버그용
   window.LOA_BADGE = classBadge;  // 점검용 — 직업 엠블럼 배지 마크업
+  window.LOA_SYN = { view: synView, calc: synPartyCalc, suggest: synSuggest, hay: synHay };  // 점검용 — 시너지 검색·파티 계산
 })();
 
 </script>
