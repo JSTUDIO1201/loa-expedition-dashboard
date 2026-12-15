@@ -671,7 +671,7 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.unset-chip.done .t { color: var(--mint); }
 .ov-chip.unset-chip.done .b b { color: var(--mint); }
 
-/* ---------- 숙제 탭 (낙원 · 천상 · 할모시) ---------- */
+/* ---------- 숙제 탭 (천상 · 지옥 · 할모시) ---------- */
 .summary.hw3 { grid-template-columns: repeat(3, 1fr); }
 .summary.hw3 .box { padding: 10px 10px; }
 .summary.hw3 .v { font-size: 17px; }
@@ -906,8 +906,8 @@ var Core = (function () {
     return out;
   }
 
-  /** 2026-12-23 부터는 모든 캐릭터가 골드를 받는다.
-   *  상위 6캐릭만 유통/귀속으로 나뉘고, 나머지는 어떤 레이드든 전액 귀속. */
+  /** 골드 규칙 — 날짜와 상관없이 항상 같다.
+   *  템렙 상위 6캐릭만 유통/귀속으로 나뉘고, 나머지(7~15위)는 어떤 레이드든 전액 귀속. */
   function kstParts(ts) {
     var t = new Date(ts + KST);
     return {
@@ -916,21 +916,17 @@ var Core = (function () {
     };
   }
 
-  var GOLD_ALL_FROM = '2026-12-23';
-  function isAllGoldEra(now) {
-    var t = now === undefined ? Date.now() : now;
-    var p = kstParts(t);
-    var key = p.y + '-' + ('0' + p.m).slice(-2) + '-' + ('0' + p.d).slice(-2);
-    return key >= GOLD_ALL_FROM;
-  }
-  /** 골드를 유통/귀속으로 나눠 받는 캐릭인가 (상위 6캐릭만) */
-  function splitGoldChar(nick, topNames) {
-    if (!isAllGoldEra()) return !!topNames[nick];
-    return !!topNames[nick];
-  }
-  /** 전액 귀속으로 바꾼다 (12/23 이후 상위 6캐릭 밖) */
+  /** 전액 귀속으로 바꾼다 (상위 6캐릭 밖 캐릭) */
   function toBoundOnly(g) {
     return { tradable: 0, bound: (g.tradable || 0) + (g.bound || 0), total: (g.tradable || 0) + (g.bound || 0) };
+  }
+  /** 골드를 유통/귀속으로 나눠 받는 캐릭인가 (상위 6캐릭만) */
+  function isSplitChar(nick, topNames) {
+    return !!(topNames && topNames[nick]);
+  }
+  /** 캐릭 골드를 지급 규칙에 맞춘다 — 상위 6캐릭 밖은 전액 귀속 */
+  function charGold(nick, g, topNames) {
+    return isSplitChar(nick, topNames) ? g : toBoundOnly(g);
   }
 
   /** 템렙 상위 n캐릭(주간 골드 대상) 닉네임 집합 */
@@ -983,11 +979,9 @@ var Core = (function () {
       var add = function (dst, src) {
         dst.tradable += src.tradable; dst.bound += src.bound; dst.total += src.total;
       };
-      // 12/23 이후: 상위 6캐릭 밖은 전액 귀속
-      if (!top6names[c.nickname] && isAllGoldEra()) {
-        pot = toBoundOnly(pot);
-        earn = toBoundOnly(earn);
-      }
+      // 상위 6캐릭 밖(7~15위)은 어떤 레이드든 전액 귀속
+      pot = charGold(c.nickname, pot, top6names);
+      earn = charGold(c.nickname, earn, top6names);
       add(out.potential, pot);
       add(out.earned, earn);
       if (top6names[c.nickname]) {
@@ -1028,7 +1022,8 @@ var Core = (function () {
     toggleAllGates: toggleAllGates,
     topCharNames: topCharNames,
     planStatus: planStatus,
-    isAllGoldEra: isAllGoldEra,
+    isSplitChar: isSplitChar,
+    charGold: charGold,
     toBoundOnly: toBoundOnly,
     totalGold: totalGold,
     sortChars: sortChars,
@@ -1858,7 +1853,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216a</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216b</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -1878,6 +1873,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (bound) out += '<span class="badge b-bind">귀속 ' + Core.fmtGold(bound) + '</span>';
     if (!tradable && !bound) out = '<span class="badge b-plain">골드 없음</span>';
     return out;
+  }
+
+  /** 템렙 상위 6캐릭 집합 (유통/귀속으로 나뉘는 대상) — 7위 이하는 항상 전액 귀속 */
+  function top6Set() {
+    return Core.topCharNames((state.data && state.data.characters) || [], 6);
   }
 
   /* ---------------- 원정대 탭 ---------------- */
@@ -1975,11 +1975,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' + tabbar();
   }
 
-  /* ---------------- 숙제 탭 (낙원 · 천상 · 할모시) ----------------
-     주간 숙제 3종을 캐릭터별로 체크한다. 레이드 체크와 같은 규칙으로
-     수요일 06:00 KST 주차(state.week)에만 남고, 주차가 바뀌면 저절로 비워진다. */
-  var HW_ITEMS = [['nap', '낙원'], ['cheon', '천상'], ['hal', '할모시']];
-  var HW_LABEL = { nap: '낙원', cheon: '천상', hal: '할모시' };
+  /* ---------------- 숙제 탭 (천상 · 지옥 · 할모시) ----------------
+     주간 숙제 3칸을 캐릭터별로 체크한다. 레이드 체크와 같은 규칙으로
+     수요일 06:00 KST 주차(state.week)에만 남고, 주차가 바뀌면 저절로 비워진다.
+     화면 순서는 천상 · 지옥 · 할모시 (요약 칸·캐릭 행 버튼 모두 같은 순서). */
+  var HW_ITEMS = [['cheon', '천상'], ['nap', '지옥'], ['hal', '할모시']];
+  // 저장 키 nap = 지옥(옛 낙원). 키 이름을 바꾸지 않아 이미 체크한 기록이 그대로 남는다.
+  var HW_LABEL = { cheon: '천상', nap: '지옥', hal: '할모시' };
 
   function hwItem(key) { return HW_LABEL[key] || key; }
 
@@ -2072,7 +2074,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="summary hw3">' + HW_ITEMS.map(function (it) {
           return hwSummaryBox(it[0]);
         }).join('') + '</div>' +
-        '<div class="ov-cap"><b>주간 숙제</b> 낙원 · 천상 · 할모시' +
+        '<div class="ov-cap"><b>주간 숙제</b> 천상 · 지옥 · 할모시' +
           '<span><b>' + weekLabel(state.week) + '</b></span>' +
           '<span>수요일 06:00 초기화 (<b>' + remainText(next - Date.now()) + '</b>)</span></div>' +
         '<div class="hw-filter">' +
@@ -2080,8 +2082,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<span class="cnt">' + doneChars + '/' + chars.length + '캐릭 완료</span>' +
         '</div>' +
         body +
-        '<div class="note">· 캐릭터마다 <b>낙원 · 천상 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
-          '· 위 <b>낙원/천상/할모시 요약</b>을 누르면 그 숙제를 ' + chars.length + '캐릭 전부 체크하거나 해제합니다.<br>' +
+        '<div class="note">· 캐릭터마다 <b>천상 · 지옥 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
+          '· 위 <b>천상/지옥/할모시 요약</b>을 누르면 그 숙제를 ' + chars.length + '캐릭 전부 체크하거나 해제합니다.<br>' +
           '· 레이드 체크와 같이 <b>수요일 06:00</b> 에 새 주차로 넘어가고, 체크는 이번 주차에만 남습니다.</div>' +
       '</div>' + tabbar();
   }
@@ -2104,17 +2106,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }).join('') + '</div>';
   }
 
-  function gateRow(nick, entry, g, i, cleared) {
-    var total = g.tradable + g.bound;
-    var cls = g.tradable && g.bound ? 'mixed' : (g.bound ? 'bind' : 'trade');
-    var color = g.bound && !g.tradable ? 'color:var(--violet)' : (g.tradable && !g.bound ? 'color:var(--gold)' : '');
+  function gateRow(nick, entry, g, i, cleared, split) {
+    // 상위 6캐릭 밖(split=false)은 관문 골드도 전액 귀속으로 보여 준다
+    var gd = split === false ? Core.toBoundOnly(g) : g;
+    var total = gd.tradable + gd.bound;
+    var color = gd.bound && !gd.tradable ? 'color:var(--violet)' : (gd.tradable && !gd.bound ? 'color:var(--gold)' : '');
     return '<button class="gate ' + (cleared ? 'on' : '') + '" data-act="gate" ' +
       'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" ' +
       'data-diff="' + esc(entry.diff.id) + '" data-gate="' + i + '">' +
       '<span class="box">✓</span>' +
       '<span class="n">' + (i + 1) + '관문</span>' +
       '<span class="g" style="' + color + '">' + Core.fmtGold(total) +
-      (g.bound && g.tradable ? ' <span style="font-size:9.5px;opacity:.8">(귀속' + Core.fmtGold(g.bound) + ')</span>' : '') +
+      (gd.bound && gd.tradable ? ' <span style="font-size:9.5px;opacity:.8">(귀속' + Core.fmtGold(gd.bound) + ')</span>' : '') +
       '</span></button>';
   }
 
@@ -2129,6 +2132,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var ilvl = Number(charByName(nick).item_level) || 0;
     var elig = Core.eligibleDiffs(r, ilvl);
     var auto = Core.autoDiff(r, ilvl, st.mode || '공팟');
+    // 상위 6캐릭 밖이면 이 레이드 골드는 전액 귀속
+    var split = !!top6Set()[nick];
+    var dGold = Core.charGold(nick, d, top6Set());
 
     var diffOpts = elig.map(function (x) {
       var sel = (!st.diff && auto && x.id === auto.id) || st.diff === x.id;
@@ -2148,12 +2154,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<span class="badge b-plain">' + esc(d.label) + '</span>' +
         '<span class="r-gold">' + Core.fmtGold(d.total) + 'G</span>' +
       '</div>' +
-      '<div class="r-sub">입장 ' + d.entry + ' · ' + d.party + '인 · ' + goldBadges(d.tradable, d.bound) +
+      '<div class="r-sub">입장 ' + d.entry + ' · ' + d.party + '인 · ' + goldBadges(dGold.tradable, dGold.bound) +
         (earned.total ? ' <span class="badge b-mint">획득 ' + Core.fmtGold(earned.total) + '</span>' : '') +
+        (!split ? ' <span class="badge b-plain">7위 이하 · 전액 귀속</span>' : '') +
         (partyLabel(nick, r.id) ? ' <span class="badge b-plain" style="color:var(--mint)">민코드 ' + partyLabel(nick, r.id) + '</span>' : '') +
       '</div>' +
       '<div class="gates">' + d.gates.map(function (g, i) {
-        return gateRow(nick, entry, g, i, !!gates[i]);
+        return gateRow(nick, entry, g, i, !!gates[i], split);
       }).join('') + '</div>' +
       '<div class="controls"><div class="seg">' + seg + '</div>' +
         '<select class="diff-sel" data-act="diff" data-char="' + esc(nick) + '" data-raid="' + esc(r.id) + '">' +
@@ -2182,7 +2189,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /** 전체 한눈에 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드)
    *  버튼 자체가 원터치 완료 토글: 미완료/부분완료 → 전부 완료, 전부 완료 → 전부 해제
    */
-  function ovChip(nick, entry) {
+  function ovChip(nick, entry, split) {
     var d = entry.diff;
     var gateAll = (d.gates || []).length;
     var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
@@ -2190,10 +2197,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var mode = entry.mode && entry.mode !== '공팟' ? entry.mode : '';
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
     var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
+    // 상위 6캐릭 밖이면 칩 색점도 귀속으로
+    var dot = goldDot(split === false ? Core.toBoundOnly(d) : d);
     return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + '" data-act="ovtoggle" ' +
       'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
       'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
-      '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
+      '<span class="t">' + dot + esc(entry.raid.short) + '</span>' +
       '<span class="b"><b>' + (doneAll ? '✓ 완료' : on + '/' + gateAll) + '</b>' +
         '<span class="d">' + esc(dLabel) + '</span>' +
         (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
@@ -2207,7 +2216,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (st.totalRaids === 0) { prog = '레이드 없음'; }
     else if (st.clearedRaids >= st.totalRaids) { prog = '완료 ✓'; progCls = ' done'; }
     else { prog = st.clearedRaids + '/' + st.totalRaids + ' 완료'; progCls = st.done > 0 ? ' part' : ''; }
-    var chips = plan.map(function (e) { return ovChip(c.nickname, e); }).join('') ||
+    var chips = plan.map(function (e) { return ovChip(c.nickname, e, isTop); }).join('') ||
       '<span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span>';
     return '<div class="ov-row' + (isTop ? ' top6' : '') + '">' +
       '<button type="button" class="ov-top" data-act="openchar" data-char="' + esc(c.nickname) + '" ' +
@@ -2222,8 +2231,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="ov-gold">' +
         '<span class="r">남은 <b>' + Core.fmtGold(st.remain.total) + '</b>G</span>' +
         '<span class="e">획득 <b>' + Core.fmtGold(st.earned.total) + '</b>G</span>' +
-        '<span class="d">유통 ' + Core.fmtGold(st.potential.tradable) + ' · 귀속 ' +
-          Core.fmtGold(st.potential.bound) + '</span>' +
+        (isTop
+          ? '<span class="d">유통 ' + Core.fmtGold(st.potential.tradable) + ' · 귀속 ' + Core.fmtGold(st.potential.bound) + '</span>'
+          : '<span class="d">전액 귀속 ' + Core.fmtGold(st.potential.total) + '</span>') +
       '</div>' +
     '</div>';
   }
@@ -2232,6 +2242,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function raidOverview() {
     var chars = rosterOrder(state.data.characters);
     var top6 = Core.topCharNames(chars, 6);
+    // 정렬을 바꿔 상위 6캐릭이 위에 모였을 때만 구분선을 넣는다 (엉뚱한 자리에 그리지 않게)
+    var top6First = chars.length > 6 && chars.slice(0, 6).every(function (c) { return !!top6[c.nickname]; });
     var acc = { cleared: 0, raids: 0, done: 0, gates: 0 };
     var rows = chars.map(function (c, i) {
       var plan = planFor(c.nickname);
@@ -2239,8 +2251,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       acc.cleared += st.clearedRaids; acc.raids += st.totalRaids;
       acc.done += st.done; acc.gates += st.all;
       var row = ovRow(c, i, !!top6[c.nickname], plan, st);
-      if (i === 5 && chars.length > 6) {
-        row += '<div class="ov-sep">상위 6캐릭 · 주간 골드 대상 / 나머지 ' + (chars.length - 6) + '캐릭</div>';
+      if (i === 5 && top6First) {
+        row += '<div class="ov-sep">상위 6캐릭 · 유통/귀속 / 나머지 ' + (chars.length - 6) + '캐릭 · 전액 귀속</div>';
       }
       return row;
     }).join('');
@@ -2250,6 +2262,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
       '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
         ' <em class="m">고정</em> <em class="m">솔로</em>' +
+        '<span class="hint">상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
         '<span class="hint">칩 = 완료 토글 · 닉네임 = 상세</span></div>' +
       rows;
   }
@@ -2278,6 +2291,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '</div>' +
         plan.map(function (e) { return raidCard(state.selChar, e); }).join('') +
         '<div class="note">· 캐릭터당 <b>주 3회</b>, 원정대 <b>6캐릭터</b>까지만 골드를 받습니다(게임 규칙).<br>' +
+          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다.<br>' +
           '· 아이템 레벨에 맞춰 골드가 큰 상위 3종을 자동 매칭했습니다. 난이도는 직접 바꿀 수 있어요.<br>' +
           '· 관문 수·구간 배분이 공개되지 않은 레이드는 총액을 비율로 배분한 참고값입니다(합계는 공개 총액과 일치).</div>';
   }
@@ -2291,16 +2305,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var top = Core.sortChars(state.data.characters, 'lopec', -1).slice(0, UNSET_CHAR_LIMIT);
     var keep = {};
     top.forEach(function (c) { keep[c.nickname] = true; });
+    var top6 = top6Set();
     var chars = rosterOrder(state.data.characters).filter(function (c) { return keep[c.nickname]; });
     return chars.map(function (c) {
       var plan = planFor(c.nickname);
       var miss = plan.filter(function (e) { return !partyFor(c.nickname, e.raid.id); });
-      return { char: c, miss: miss };
+      return { char: c, miss: miss, split: !!top6[c.nickname] };
     }).filter(function (r) { return r.miss.length; });
   }
 
   /** 파티 미지정 칩 — 레이드 탭 칩과 똑같이 눌러서 관문 전체 완료/해제 */
-  function unsetChip(nick, entry) {
+  function unsetChip(nick, entry, split) {
     var d = entry.diff;
     var gateAll = (d.gates || []).length;
     var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
@@ -2308,11 +2323,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
     var title = entry.raid.short + ' ' + d.label +
       (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
+    var dot = goldDot(split === false ? Core.toBoundOnly(d) : d);
     return '<button type="button" class="ov-chip unset-chip' + (doneAll ? ' done' : '') + '" ' +
       'data-act="ovtoggle" data-char="' + esc(nick) + '" ' +
       'data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
       'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
-      '<span class="t">' + goldDot(d) + esc(entry.raid.short) + '</span>' +
+      '<span class="t">' + dot + esc(entry.raid.short) + '</span>' +
       '<span class="b">' +
         '<b>' + (doneAll ? '✓ 완료' : (on ? on + '/' + gateAll : '미지정')) + '</b>' +
         '<span class="d">' + Core.fmtGold(d.total) + 'G</span>' +
@@ -2341,7 +2357,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
           '</button>' +
           '<div class="ov-chips">' + r.miss.map(function (e) {
-            return unsetChip(c.nickname, e);
+            return unsetChip(c.nickname, e, r.split);
           }).join('') + '</div>' +
           '<div class="ov-gold">' +
             '<span class="r">로펙 <b>' + Core.fmtNum(c.best_lopec_score) + '</b></span>' +
@@ -2474,6 +2490,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         viewSeg() +
         '<div class="note" style="margin-top:-2px">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
           remainText(next - Date.now()) + ')<br>' +
+          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다.<br>' +
           '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.</div>' +
         body +
       '</div>' + tabbar();
