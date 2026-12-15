@@ -671,7 +671,7 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.unset-chip.done .t { color: var(--mint); }
 .ov-chip.unset-chip.done .b b { color: var(--mint); }
 
-/* ---------- 숙제 탭 (천상 · 지옥 · 할모시) ---------- */
+/* ---------- 숙제 탭 (천상 · 낙원 · 할모시) ---------- */
 .summary.hw3 { grid-template-columns: repeat(3, 1fr); }
 .summary.hw3 .box { padding: 10px 10px; }
 .summary.hw3 .v { font-size: 17px; }
@@ -1969,7 +1969,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216c</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216d</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2091,13 +2091,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' + tabbar();
   }
 
-  /* ---------------- 숙제 탭 (천상 · 지옥 · 할모시) ----------------
+  /* ---------------- 숙제 탭 (천상 · 낙원 · 할모시) ----------------
      주간 숙제 3칸을 캐릭터별로 체크한다. 레이드 체크와 같은 규칙으로
      수요일 06:00 KST 주차(state.week)에만 남고, 주차가 바뀌면 저절로 비워진다.
-     화면 순서는 천상 · 지옥 · 할모시 (요약 칸·캐릭 행 버튼 모두 같은 순서). */
-  var HW_ITEMS = [['cheon', '천상'], ['nap', '지옥'], ['hal', '할모시']];
-  // 저장 키 nap = 지옥(옛 낙원). 키 이름을 바꾸지 않아 이미 체크한 기록이 그대로 남는다.
-  var HW_LABEL = { cheon: '천상', nap: '지옥', hal: '할모시' };
+     화면 순서는 천상 · 낙원 · 할모시 (요약 칸·캐릭 행 버튼 모두 같은 순서). */
+  var HW_ITEMS = [['cheon', '천상'], ['nap', '낙원'], ['hal', '할모시']];
+  // 저장 키 nap = 낙원. 예전에 눌러 둔 기록이 그대로 남도록 키 이름은 고정이다.
+  var HW_LABEL = { cheon: '천상', nap: '낙원', hal: '할모시' };
 
   function hwItem(key) { return HW_LABEL[key] || key; }
 
@@ -2203,7 +2203,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="summary hw3">' + HW_ITEMS.map(function (it) {
           return hwSummaryBox(it[0]);
         }).join('') + '</div>' +
-        '<div class="ov-cap"><b>주간 숙제</b> 천상 · 지옥 · 할모시' +
+        '<div class="ov-cap"><b>주간 숙제</b> 천상 · 낙원 · 할모시' +
           '<span>대상 <b>' + chars.length + '/' + allChars.length + '캐릭</b></span>' +
           '<span><b>' + weekLabel(state.week) + '</b></span>' +
           '<span>수요일 06:00 초기화 (<b>' + remainText(next - Date.now()) + '</b>)</span></div>' +
@@ -2214,8 +2214,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<span class="cnt">' + doneChars + '/' + chars.length + '캐릭 완료</span>' +
         '</div>' +
         body +
-        '<div class="note">· 캐릭터마다 <b>천상 · 지옥 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
-          '· 이름 앞 <b>체크박스</b>는 그 캐릭을 통계에 넣을지 고르는 칸입니다. 체크를 풀어도 적어 둔 칸은 그대로 남고, 위 요약(천상/지옥/할모시)과 완료 수에서만 빠집니다.<br>' +
+        '<div class="note">· 캐릭터마다 <b>천상 · 낙원 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
+          '· 이름 앞 <b>체크박스</b>는 그 캐릭을 통계에 넣을지 고르는 칸입니다. 체크를 풀어도 적어 둔 칸은 그대로 남고, 위 요약(천상/낙원/할모시)과 완료 수에서만 빠집니다.<br>' +
           '· 이 체크는 <b>수요일 초기화와 무관</b>하게 계속 남습니다(레이드 탭 체크와 따로 저장).<br>' +
           '· 레이드 체크와 같이 <b>수요일 06:00</b> 에 새 주차로 넘어가고, 숙제 칸 체크는 이번 주차에만 남습니다.</div>' +
       '</div>' + tabbar();
