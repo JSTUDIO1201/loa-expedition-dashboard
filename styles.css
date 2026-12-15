@@ -404,8 +404,11 @@ button { cursor: pointer; border: none; background: none; }
 }
 .ov-meta {
   font-size: 11px; color: var(--dim2); flex: 1; min-width: 0;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center;
+  white-space: nowrap; overflow: hidden;
 }
+.ov-meta .ov-cls { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ov-meta .ov-lvl { flex: 0 0 auto; }
 .ov-prog {
   flex: 0 0 auto;
   font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
@@ -533,13 +536,24 @@ button { cursor: pointer; border: none; background: none; }
 .charstrip .cicon { margin-right: 5px; vertical-align: -3px; }
 .ov-nm .cicon { margin-right: 5px; vertical-align: -3.5px; }
 
-/* 계열 색 (전사/무도가/헌터/마법사/암살자/스페셜리스트) */
-.cicon.fam-warrior { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
-.cicon.fam-fighter { color: #ffc857; background: rgba(255, 200, 87, .13); border-color: rgba(255, 200, 87, .30); }
-.cicon.fam-hunter { color: #6ee7a8; background: rgba(110, 231, 168, .13); border-color: rgba(110, 231, 168, .30); }
-.cicon.fam-mage { color: #b9a2ff; background: rgba(167, 139, 250, .14); border-color: rgba(167, 139, 250, .32); }
-.cicon.fam-assassin { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
-.cicon.fam-specialist { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
+/* 종족 색 (인간 / 실린 / 데런 / 요즈 / 라제니스) */
+.cicon.race-human { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
+.cicon.race-sylin { color: #b9a2ff; background: rgba(185, 162, 255, .14); border-color: rgba(185, 162, 255, .32); }
+.cicon.race-delian { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
+.cicon.race-yoz { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
+.cicon.race-lazenith { color: #d8c89e; background: rgba(216, 200, 158, .14); border-color: rgba(216, 200, 158, .32); }
+
+/* 종족 칩 — 직업 옆에 작게 */
+.race {
+  display: inline-block; margin-left: 4px; padding: 0 4px;
+  font-size: 9px; font-weight: 700; line-height: 13px; border-radius: 4px;
+  letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
+}
+.race-human { color: #ffb691; background: rgba(255, 154, 107, .15); }
+.race-sylin { color: #c8b4ff; background: rgba(185, 162, 255, .15); }
+.race-delian { color: #ffa5bb; background: rgba(255, 143, 171, .15); }
+.race-yoz { color: #84e0f1; background: rgba(94, 211, 232, .15); }
+.race-lazenith { color: #e6d8b0; background: rgba(216, 200, 158, .15); }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */

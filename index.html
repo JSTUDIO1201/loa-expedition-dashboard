@@ -426,8 +426,12 @@ button { cursor: pointer; border: none; background: none; }
 }
 .ov-meta {
   font-size: 11px; color: var(--dim2); flex: 1; min-width: 0;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center;
+  white-space: nowrap; overflow: hidden;
 }
+/* 직업+종족은 줄어들고 템렙은 끝까지 남긴다 */
+.ov-meta .ov-cls { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ov-meta .ov-lvl { flex: 0 0 auto; }
 .ov-prog {
   flex: 0 0 auto;
   font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
@@ -584,14 +588,24 @@ button { cursor: pointer; border: none; background: none; }
 .charstrip .cicon { margin-right: 5px; vertical-align: -3px; }
 .ov-nm .cicon { margin-right: 5px; vertical-align: -3.5px; }
 
-/* 계열 색 (전사/무도가/헌터/마법사/암살자/스페셜리스트) */
-.cicon.fam-warrior { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
-.cicon.fam-fighter { color: #ffc857; background: rgba(255, 200, 87, .13); border-color: rgba(255, 200, 87, .30); }
-.cicon.fam-hunter { color: #6ee7a8; background: rgba(110, 231, 168, .13); border-color: rgba(110, 231, 168, .30); }
-.cicon.fam-mage { color: #b9a2ff; background: rgba(167, 139, 250, .14); border-color: rgba(167, 139, 250, .32); }
-.cicon.fam-assassin { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
-.cicon.fam-specialist { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
-.cicon.fam-guardian { color: #a8b6d4; background: rgba(168, 182, 212, .13); border-color: rgba(168, 182, 212, .30); }
+/* 종족 색 (인간 / 실린 / 데런 / 요즈 / 라제니스) */
+.cicon.race-human { color: #ff9a6b; background: rgba(255, 154, 107, .13); border-color: rgba(255, 154, 107, .30); }
+.cicon.race-sylin { color: #b9a2ff; background: rgba(185, 162, 255, .14); border-color: rgba(185, 162, 255, .32); }
+.cicon.race-delian { color: #ff8fab; background: rgba(255, 143, 171, .13); border-color: rgba(255, 143, 171, .30); }
+.cicon.race-yoz { color: #5ed3e8; background: rgba(94, 211, 232, .13); border-color: rgba(94, 211, 232, .30); }
+.cicon.race-lazenith { color: #d8c89e; background: rgba(216, 200, 158, .14); border-color: rgba(216, 200, 158, .32); }
+
+/* 종족 칩 — 직업 옆에 작게 */
+.race {
+  display: inline-block; margin-left: 4px; padding: 0 4px;
+  font-size: 9px; font-weight: 700; line-height: 13px; border-radius: 4px;
+  letter-spacing: .2px; vertical-align: 1px; white-space: nowrap;
+}
+.race-human { color: #ffb691; background: rgba(255, 154, 107, .15); }
+.race-sylin { color: #c8b4ff; background: rgba(185, 162, 255, .15); }
+.race-delian { color: #ffa5bb; background: rgba(255, 143, 171, .15); }
+.race-yoz { color: #84e0f1; background: rgba(94, 211, 232, .15); }
+.race-lazenith { color: #e6d8b0; background: rgba(216, 200, 158, .15); }
 .res-head .st { font-size: 19px; }
 
 /* ---------- 탭바 ---------- */
@@ -703,8 +717,11 @@ button { cursor: pointer; border: none; background: none; }
 }
 .hw-meta {
   font-size: 10.5px; color: var(--dim2); margin-top: 1px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center;
+  white-space: nowrap; overflow: hidden;
 }
+.hw-meta .ov-cls { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hw-meta .ov-lvl { flex: 0 0 auto; }
 .hw-btns { display: flex; flex: 0 0 auto; gap: 5px; }
 .hw-btn {
   display: flex; align-items: center; justify-content: center; gap: 3px;
@@ -1886,50 +1903,50 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 직업 심볼 (인라인 SVG 배지) ---------------- */
+  /* 직업 → [종족, 아이콘] · 종족은 로스트아크 공식 5종족 */
   var CLASS_META = {
-    // 전사
-    '버서커': ['warrior', 'axe'],
-    '디스트로이어': ['warrior', 'hammer'],
-    '워로드': ['warrior', 'shield'],
-    '홀리나이트': ['warrior', 'holybook'],
-    '슬레이어': ['warrior', 'greatsword'],
-    '발키리': ['warrior', 'wingedsword'],
-    // 무도가
-    '배틀마스터': ['fighter', 'flame'],
-    '인파이터': ['fighter', 'fist'],
-    '기공사': ['fighter', 'ki'],
-    '창술사': ['fighter', 'spear'],
-    '스트라이커': ['fighter', 'bolt'],
-    '브레이커': ['fighter', 'gauntlet'],
-    // 헌터
-    '데빌헌터': ['hunter', 'rifle'],
-    '블래스터': ['hunter', 'cannon'],
-    '호크아이': ['hunter', 'bow'],
-    '스카우터': ['hunter', 'drone'],
-    '건슬링어': ['hunter', 'pistols'],
-    // 마법사
-    '바드': ['mage', 'harp'],
-    '서머너': ['mage', 'summon'],
-    '아르카나': ['mage', 'card'],
-    '소서리스': ['mage', 'staff'],
-    // 암살자
-    '블레이드': ['assassin', 'twinblade'],
-    '데모닉': ['assassin', 'claw'],
-    '리퍼': ['assassin', 'scythe'],
-    '소울이터': ['assassin', 'soulorb'],
-    // 스페셜리스트
-    '도화가': ['specialist', 'brush'],
-    '기상술사': ['specialist', 'umbrella'],
-    '차원술사': ['specialist', 'compass'],
-    '환수사': ['specialist', 'scroll'],
-    // 가디언나이트 (뿌리 클래스 없이 따로 나온 클래스)
-    '가디언나이트': ['guardian', 'halberd']
+    // 인간 · 전사
+    '버서커': ['human', 'axe'],
+    '디스트로이어': ['human', 'hammer'],
+    '워로드': ['human', 'shield'],
+    '홀리나이트': ['human', 'holybook'],
+    '슬레이어': ['human', 'greatsword'],
+    '발키리': ['human', 'wingedsword'],
+    // 인간 · 무도가
+    '배틀마스터': ['human', 'flame'],
+    '인파이터': ['human', 'fist'],
+    '기공사': ['human', 'ki'],
+    '창술사': ['human', 'spear'],
+    '스트라이커': ['human', 'bolt'],
+    '브레이커': ['human', 'gauntlet'],
+    // 인간 · 헌터
+    '데빌헌터': ['human', 'rifle'],
+    '블래스터': ['human', 'cannon'],
+    '호크아이': ['human', 'bow'],
+    '스카우터': ['human', 'drone'],
+    '건슬링어': ['human', 'pistols'],
+    // 실린 · 마법사
+    '바드': ['sylin', 'harp'],
+    '서머너': ['sylin', 'summon'],
+    '아르카나': ['sylin', 'card'],
+    '소서리스': ['sylin', 'staff'],
+    // 데런 · 암살자
+    '블레이드': ['delian', 'twinblade'],
+    '데모닉': ['delian', 'claw'],
+    '리퍼': ['delian', 'scythe'],
+    '소울이터': ['delian', 'soulorb'],
+    // 요즈 · 스페셜리스트
+    '도화가': ['yoz', 'brush'],
+    '기상술사': ['yoz', 'umbrella'],
+    '차원술사': ['yoz', 'compass'],
+    '환수사': ['yoz', 'scroll'],
+    // 라제니스 · 가디언나이트 (뿌리 클래스 없이 따로 나온 클래스)
+    '가디언나이트': ['lazenith', 'halberd']
   };
 
-  var FAM_LABEL = {
-    warrior: '전사', fighter: '무도가', hunter: '헌터',
-    mage: '마법사', assassin: '암살자', specialist: '스페셜리스트',
-    guardian: '가디언나이트'
+  var RACE_LABEL = {
+    human: '인간', sylin: '실린', delian: '데런',
+    yoz: '요즈', lazenith: '라제니스'
   };
 
   /* 24x24 뷰박스 · 선 위주 (stroke=currentColor) */
@@ -2038,19 +2055,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return emblemRun;
   }
 
+  /** 직업의 종족 키/이름 */
+  function raceKey(cls) { var m = cls ? CLASS_META[cls] : null; return m ? m[0] : ''; }
+  function raceName(cls) { var k = raceKey(cls); return k ? (RACE_LABEL[k] || '') : ''; }
+
+  /** 직업 옆에 불는 작은 종족 칩 (인간·실린·데런·요즈·라제니스) */
+  function raceChip(cls) {
+    var k = raceKey(cls);
+    if (!k || !RACE_LABEL[k]) return '';
+    return '<span class="race race-' + k + '">' + RACE_LABEL[k] + '</span>';
+  }
+
   /** 직업 심볼 배지 (size: 'sm' | 생략 | 'lg') */
   function classBadge(cls, size) {
     var meta = (cls && CLASS_META[cls]) || null;
-    var fam = meta ? meta[0] : '';
+    var race = meta ? meta[0] : '';
     var key = meta ? meta[1] : 'sword';
     var src = emblemURI(cls);
-    var famLabel = fam ? (FAM_LABEL[fam] || '') : '';
-    var label = (cls ? cls : '직업') + (famLabel && famLabel !== cls ? ' · ' + famLabel : '');
+    var raceLbl = race ? (RACE_LABEL[race] || '') : '';
+    var label = (cls ? cls : '직업') + (raceLbl ? ' · ' + raceLbl : '');
     var inner = src
       ? '<img src="' + esc(src) + '" alt="" width="15" height="15" decoding="async">'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"' +
         ' stroke-linecap="round" stroke-linejoin="round">' + ICON_SVG[key] + '</svg>';
-    return '<span class="cicon' + (size ? ' ' + size : '') + (fam ? ' fam-' + fam : '') + '"' +
+    return '<span class="cicon' + (size ? ' ' + size : '') + (race ? ' race-' + race : '') + '"' +
       ' role="img" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + inner + '</span>';
   }
 
@@ -2069,7 +2097,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216g</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216h</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2144,7 +2172,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="head">' +
         '<div class="rank">' + (idx + 1) + '</div>' +
         '<div class="who"><div class="name">' + classBadge(c.class, 'lg') + esc(c.nickname) + '</div>' +
-          '<div class="meta">' + esc(c.server || '') + ' · ' + esc(c.class || '') +
+          '<div class="meta">' + esc(c.server || '') + ' · ' + esc(c.class || '') + raceChip(c.class) +
           (rank ? ' · 전체 ' + Core.fmtGold(rank) + '위' + (pct ? ' (' + pct + '%)' : '') : '') +
           '</div></div>' +
         '<div class="ilvl">' + Core.fmtNum(c.item_level) + '</div>' +
@@ -2249,7 +2277,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       chkBtn('hwchar', c.nickname, on, c.nickname + ' 숙제 통계 ' + (on ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
       '<div class="hw-who">' +
         '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</div>' +
-        '<div class="hw-meta">' + esc(c['class'] || '') + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
+        '<div class="hw-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + '</span>' +
+          '<span class="ov-lvl"> · ' + Core.fmtNum(c.item_level) + '</span></div>' +
       '</div>' +
       '<div class="hw-btns">' + HW_ITEMS.map(function (it) {
         return hwBtn(c, it[0]);
@@ -2460,7 +2489,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           'aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
           '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
           '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
-          '<span class="ov-meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
+          '<span class="ov-meta"><span class="ov-cls">' + esc(c.class || '') + raceChip(c.class) + '</span>' +
+            '<span class="ov-lvl"> · ' + Core.fmtNum(c.item_level) + '</span></span>' +
           '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
           '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
         '</button>' +
@@ -2528,7 +2558,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<div class="raid-head">' +
             chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
             '<div class="nm">' + esc(c.nickname) + '</div>' +
-            '<div class="meta">' + esc(c.class || '') + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
+            '<div class="meta">' + esc(c.class || '') + raceChip(c.class) + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
             '<div class="grow"></div>' +
             '<span class="badge b-mint">' + p.done + '/' + p.all + ' 관문</span>' +
           '</div>' +
@@ -2601,7 +2631,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             'aria-label="' + esc(c.nickname) + ' 레이드 상세 보기">' +
             '<span class="ov-rank">' + (i + 1) + '</span>' +
             '<span class="ov-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</span>' +
-            '<span class="ov-meta">' + esc(c['class'] || '') + ' · ' + Core.fmtNum(c.item_level) + '</span>' +
+            '<span class="ov-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + '</span>' +
+              '<span class="ov-lvl"> · ' + Core.fmtNum(c.item_level) + '</span></span>' +
             '<span class="ov-prog part">미지정 ' + r.miss.length + '</span>' +
             '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
           '</button>' +
@@ -2943,7 +2974,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="res-head"><div class="nm">' + classBadge(r.class) + esc(r.nickname) + '</div>' +
         '<button class="st" data-act="fav" data-nick="' + esc(r.nickname) + '" aria-label="즐겨찾기">' +
         (fav ? '★' : '☆') + '</button></div>' +
-      '<div class="r-sub">' + esc(r.server) + ' · ' + esc(r.class) +
+      '<div class="r-sub">' + esc(r.server) + ' · ' + esc(r.class) + raceChip(r.class) +
         (r.expedition_level ? ' · 원정대 Lv.' + r.expedition_level : '') +
         (r.guild ? ' · ' + esc(r.guild) : '') + '</div>' +
       '<div class="metrics">' +
@@ -2998,7 +3029,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           (favs.length ? favs.map(function (f) {
             return '<div class="fav">' +
               '<div class="nm"><b>' + esc(f.nickname) + '</b>' +
-                '<span>' + esc(f.server || '') + (f.class ? ' · ' + esc(f.class) : '') +
+                '<span>' + esc(f.server || '') + (f.class ? ' · ' + esc(f.class) + raceChip(f.class) : '') +
                 (f.item_level ? ' · ' + Core.fmtNum(f.item_level) : '') + '</span></div>' +
               '<button class="btn-ghost" data-act="fav-view" data-nick="' + esc(f.nickname) + '">보기</button>' +
               '<a class="btn-ghost" href="' + lopecUrl(f.nickname) + '" target="_blank" rel="noopener">로펙</a>' +
