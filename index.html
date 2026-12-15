@@ -600,7 +600,10 @@ button { cursor: pointer; border: none; background: none; }
 }
 .tabbar button {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   padding: 7px 0 5px;
+  white-space: nowrap;
   border-radius: 12px;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   font-size: 10.5px; font-weight: 700; color: var(--dim2);
@@ -625,6 +628,12 @@ button { cursor: pointer; border: none; background: none; }
 @media (min-width: 560px) {
   #app { max-width: 560px; margin: 0 auto; }
   .tabbar { max-width: 560px; margin: 0 auto; }
+}
+
+/* 탭이 6개(원정대·숙제·레이드·파티 미지정·민코드 파티·검색)라 좁은 폰에서 글자를 줄인다 */
+@media (max-width: 420px) {
+  .tabbar button { font-size: 9.5px; }
+  .tabbar button .ic { font-size: 16px; }
 }
 
 /* ---------- 지금 갱신 버튼 ---------- */
@@ -660,6 +669,52 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.unset-chip.done { background: rgba(79,214,164,.11); border: 1px solid rgba(79,214,164,.55); }
 .ov-chip.unset-chip.done .t { color: var(--mint); }
 .ov-chip.unset-chip.done .b b { color: var(--mint); }
+
+/* ---------- 숙제 탭 (낙원 · 천상 · 할모시) ---------- */
+.summary.hw3 { grid-template-columns: repeat(3, 1fr); }
+.summary.hw3 .box { padding: 10px 10px; }
+.summary.hw3 .v { font-size: 17px; }
+.summary button.box {
+  display: block; width: 100%; text-align: left;
+  font-family: inherit; color: inherit;
+  transition: transform .15s ease, border-color .15s;
+}
+.summary button.box:active { transform: scale(.97); }
+.summary button.box.done { border-color: rgba(79, 214, 164, .55); background: rgba(79, 214, 164, .08); }
+.summary button.box.done .v { color: var(--mint); }
+
+.hw-row {
+  display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(180deg, var(--card) 0%, #121723 100%);
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 9px 11px; margin-bottom: 8px;
+}
+.hw-who { flex: 1 1 0; min-width: 0; }
+.hw-nm {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 14px; font-weight: 800;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hw-meta {
+  font-size: 10.5px; color: var(--dim2); margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hw-btns { display: flex; flex: 0 0 auto; gap: 5px; }
+.hw-btn {
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  min-width: 46px; padding: 8px 7px; border-radius: 10px;
+  background: #10151f; border: 1px solid #2b3547; color: var(--dim2);
+  font-size: 11px; font-weight: 700; letter-spacing: -.2px;
+  transition: transform .15s ease, background .15s, border-color .15s;
+}
+.hw-btn .bx { font-size: 10px; opacity: .3; }
+.hw-btn.on {
+  background: rgba(79, 214, 164, .14); border-color: rgba(79, 214, 164, .6); color: var(--mint);
+}
+.hw-btn.on .bx { opacity: 1; }
+.hw-btn:active { transform: scale(.94); }
+.hw-filter { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; padding: 0 2px; }
+.hw-filter .cnt { margin-left: auto; font-size: 11px; color: var(--dim2); }
 
 </style>
 </head>
@@ -1011,7 +1066,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     status: null,
     lastQuery: '',
     settings: {},   // { nick: { raidId: {mode, memo, diff} } }
-    clears: {}      // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
+    clears: {},     // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
+    homework: {},   // { nick: { nap|cheon|hal: {v:bool, at:iso} } }  (현재 주차만)
+    hwFilter: 'all' // 숙제 탭 보기: 'all' = 전체, 'left' = 남은 것만
   };
 
   /* ---------------- 저장소 ---------------- */
@@ -1031,6 +1088,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         localStorage.setItem(STORE_KEY, JSON.stringify({
           settings: state.settings,
           clears: state.clears,
+          homework: state.homework,
           week: state.week,
           apiKey: state.apiKey,
           favorites: state.favorites,
@@ -1059,6 +1117,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
     if (s.week !== state.week || !s.clears) state.clears = {};
     else state.clears = s.clears;
+    // 숙제 체크도 레이드 체크와 같은 규칙 — 이번 주차 것만 남기고, 주차가 바뀌면 비운다
+    if (s.week !== state.week || !s.homework) state.homework = {};
+    else state.homework = s.homework;
+    state.hwFilter = 'all';
     fixEeeZeyModeOnce();
   }
 
@@ -1443,7 +1505,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var syncTimer = null, syncRunning = false;
 
   function syncPayload() {
-    var out = { v: 1, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {} };
+    var out = { v: 2, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {}, homework: {} };
     Object.keys(state.clears || {}).forEach(function (n) {
       var r = {};
       Object.keys(state.clears[n]).forEach(function (k) {
@@ -1456,6 +1518,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
     Object.keys(state.settings || {}).forEach(function (n) {
       out.settings[n] = state.settings[n];
+    });
+    // 숙제 체크 — 칸마다 at(마지막에 바꾼 시각)을 심어 기기 간에 더 최근 것만 이긴다
+    Object.keys(state.homework || {}).forEach(function (n) {
+      var r = {};
+      Object.keys(state.homework[n] || {}).forEach(function (k) {
+        var e = state.homework[n][k] || {};
+        if (!e.at) return;
+        r[k] = { v: !!e.v, at: e.at };
+      });
+      if (Object.keys(r).length) out.homework[n] = r;
     });
     return out;
   }
@@ -1491,6 +1563,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         changed = true;
       });
       state.settings[n] = out;
+    });
+    // 숙제 체크 — 칸(nick+숙제)마다 at 이 더 최근인 쪽만 남긴다
+    Object.keys(p.homework || {}).forEach(function (n) {
+      var items = p.homework[n] || {};
+      Object.keys(items).forEach(function (k) {
+        var src = items[k] || {};
+        if (!src.at) return;
+        var cur = (state.homework[n] || {})[k];
+        if (cur && cur.at && String(src.at) <= String(cur.at)) return;
+        state.homework[n] = state.homework[n] || {};
+        state.homework[n][k] = { v: !!src.v, at: src.at };
+        changed = true;
+      });
     });
     return changed;
   }
@@ -1772,14 +1857,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1215a</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
   }
 
   function tabbar() {
-    var tabs = [['roster', '🛡', '원정대'], ['raid', '⚔', '레이드'], ['unset', '⚑', '파티 미지정'], ['party', '👥', '민코드 파티'], ['search', '🔎', '검색']];
+    var tabs = [['roster', '🛡', '원정대'], ['homework', '📋', '숙제'], ['raid', '⚔', '레이드'], ['unset', '⚑', '파티 미지정'], ['party', '👥', '민코드 파티'], ['search', '🔎', '검색']];
     return '<nav class="tabbar">' + tabs.map(function (t) {
       return '<button data-act="tab" data-tab="' + t[0] + '" class="' + (state.tab === t[0] ? 'on' : '') + '">' +
         '<span class="ic">' + t[1] + '</span>' + t[2] + '</button>';
@@ -1886,6 +1971,117 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="note">· <b>로펙·전투력</b>은 역대 최고 기록(High Water Mark)을 크게, 옆 날짜는 ' +
           '그 기록을 처음 확인한 날입니다. 현재 값이 더 낮으면 작게 병기하고, 최고치는 자동 갱신 때 내려가지 않습니다.<br>' +
           '· 악세서리는 로펙 캐릭터 페이지에서 읽은 값입니다.</div>' +
+      '</div>' + tabbar();
+  }
+
+  /* ---------------- 숙제 탭 (낙원 · 천상 · 할모시) ----------------
+     주간 숙제 3종을 캐릭터별로 체크한다. 레이드 체크와 같은 규칙으로
+     수요일 06:00 KST 주차(state.week)에만 남고, 주차가 바뀌면 저절로 비워진다. */
+  var HW_ITEMS = [['nap', '낙원'], ['cheon', '천상'], ['hal', '할모시']];
+  var HW_LABEL = { nap: '낙원', cheon: '천상', hal: '할모시' };
+
+  function hwItem(key) { return HW_LABEL[key] || key; }
+
+  function hwEntry(nick, key) {
+    return (state.homework[nick] && state.homework[nick][key]) || null;
+  }
+
+  function hwDone(nick, key) {
+    var e = hwEntry(nick, key);
+    return !!(e && e.v);
+  }
+
+  /** 칸 하나 저장 (저장·렌더는 부르는 쪽에서 한 번에) — 기기 병합용으로 at 을 심는다 */
+  function setHomework(nick, key, val) {
+    state.homework[nick] = state.homework[nick] || {};
+    state.homework[nick][key] = { v: !!val, at: new Date().toISOString() };
+  }
+
+  function hwCount(key, chars) {
+    var n = 0;
+    (chars || state.data.characters).forEach(function (c) {
+      if (hwDone(c.nickname, key)) n++;
+    });
+    return n;
+  }
+
+  /** 숙제 칸 버튼 — 누르면 완료, 다시 누르면 해제 */
+  function hwBtn(c, key) {
+    var on = hwDone(c.nickname, key);
+    var label = hwItem(key);
+    return '<button type="button" class="hw-btn' + (on ? ' on' : '') + '" data-act="hw" ' +
+      'data-char="' + esc(c.nickname) + '" data-item="' + esc(key) + '" ' +
+      'aria-pressed="' + (on ? 'true' : 'false') + '" ' +
+      'aria-label="' + esc(c.nickname + ' ' + label + (on ? ' 완료 · 누르면 해제' : ' · 누르면 완료')) + '">' +
+      '<span class="bx">✓</span>' + esc(label) + '</button>';
+  }
+
+  /** 숙제 탭 — 캐릭 한 행 (원정대 data.json 순서 그대로) */
+  function hwRow(c) {
+    return '<div class="hw-row">' +
+      '<div class="hw-who">' +
+        '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</div>' +
+        '<div class="hw-meta">' + esc(c['class'] || '') + ' · ' + Core.fmtNum(c.item_level) + '</div>' +
+      '</div>' +
+      '<div class="hw-btns">' + HW_ITEMS.map(function (it) {
+        return hwBtn(c, it[0]);
+      }).join('') + '</div>' +
+    '</div>';
+  }
+
+  /** 상단 요약 칸 — 누르면 그 숙제를 전 캐릭터 체크/해제 */
+  function hwSummaryBox(key) {
+    var chars = state.data.characters;
+    var n = chars.length;
+    var k = hwCount(key, chars);
+    var all = n > 0 && k >= n;
+    return '<button type="button" class="box' + (all ? ' done' : '') + '" data-act="hwitem" ' +
+      'data-item="' + esc(key) + '" ' +
+      'aria-label="' + esc(hwItem(key) + ' ' + n + '캐릭 ' + (all ? '전부 해제' : '전부 체크')) + '">' +
+      '<div class="k">' + esc(hwItem(key)) + '</div>' +
+      '<div class="v">' + k + '<small>/' + n + '</small></div>' +
+      '<div class="s">' + (all ? '전부 완료 ✓' : (n - k) + '캐릭 남음') + '</div>' +
+    '</button>';
+  }
+
+  function hwFilterBtn(id, label) {
+    var cur = state.hwFilter === 'left' ? 'left' : 'all';
+    return '<button type="button" data-act="hwfilter" data-view="' + id + '" class="' +
+      (cur === id ? 'on' : '') + '">' + label + '</button>';
+  }
+
+  function renderHomework() {
+    var chars = state.data.characters;   // data.json 순서 유지
+    var next = Core.nextResetAt(Date.now());
+    var left = state.hwFilter === 'left';
+    var shown = left ? chars.filter(function (c) {
+      return HW_ITEMS.some(function (it) { return !hwDone(c.nickname, it[0]); });
+    }) : chars;
+    var doneChars = chars.filter(function (c) {
+      return HW_ITEMS.every(function (it) { return hwDone(c.nickname, it[0]); });
+    }).length;
+
+    var body = shown.map(hwRow).join('') ||
+      '<div class="card empty">' + (chars.length
+        ? '이번 주 숙제를 다 끝냈어요 🎉'
+        : '캐릭터 정보가 없어요. 지금 갱신을 눌러 주세요.') + '</div>';
+
+    return topbar() +
+      '<div class="wrap">' +
+        '<div class="summary hw3">' + HW_ITEMS.map(function (it) {
+          return hwSummaryBox(it[0]);
+        }).join('') + '</div>' +
+        '<div class="ov-cap"><b>주간 숙제</b> 낙원 · 천상 · 할모시' +
+          '<span><b>' + weekLabel(state.week) + '</b></span>' +
+          '<span>수요일 06:00 초기화 (<b>' + remainText(next - Date.now()) + '</b>)</span></div>' +
+        '<div class="hw-filter">' +
+          '<div class="seg viewseg">' + hwFilterBtn('all', '전체') + hwFilterBtn('left', '남은 것만') + '</div>' +
+          '<span class="cnt">' + doneChars + '/' + chars.length + '캐릭 완료</span>' +
+        '</div>' +
+        body +
+        '<div class="note">· 캐릭터마다 <b>낙원 · 천상 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
+          '· 위 <b>낙원/천상/할모시 요약</b>을 누르면 그 숙제를 ' + chars.length + '캐릭 전부 체크하거나 해제합니다.<br>' +
+          '· 레이드 체크와 같이 <b>수요일 06:00</b> 에 새 주차로 넘어가고, 체크는 이번 주차에만 남습니다.</div>' +
       '</div>' + tabbar();
   }
 
@@ -2547,7 +2743,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var wk = Core.weekKeyAt(Date.now());
     if (wk !== state.week) {
       state.week = wk;
-      state.clears = {};   // 클리어 체크만 초기화 (settings 는 보존)
+      state.clears = {};    // 클리어 체크만 초기화 (settings 는 보존)
+      state.homework = {};  // 숙제 체크도 같이 초기화
       saveStore();
       return true;
     }
@@ -2617,6 +2814,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     checkWeekRollover();
     var html;
     if (state.tab === 'raid') html = renderRaid();
+    else if (state.tab === 'homework') html = renderHomework();
     else if (state.tab === 'unset') html = renderUnset();
     else if (state.tab === 'party') html = renderParty();
     else if (state.tab === 'search') html = renderSearch();
@@ -2640,6 +2838,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                  (el.getAttribute('data-raid') || '') + '|' +
                  (el.getAttribute('data-diff') || '') + '|' +
                  (el.getAttribute('data-gate') || '') + '|' +
+                 (el.getAttribute('data-item') || '') + '|' +
                  (el.getAttribute('data-tab') || ''))) return;
 
     if (act === 'tab') {
@@ -2682,6 +2881,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (act === 'view') {
       state.view = el.getAttribute('data-view') === 'detail' ? 'detail' : 'all';
       saveStore(); render(); window.scrollTo(0, 0); return;
+    }
+
+    // 숙제 탭: 캐릭 × 숙제 칸 원터치 완료 토글
+    if (act === 'hw') {
+      var hNick = el.getAttribute('data-char');
+      var hKey = el.getAttribute('data-item');
+      if (!HW_LABEL[hKey] || !charByName(hNick)) return;
+      lockTaps(260);
+      var hOn = !hwDone(hNick, hKey);
+      setHomework(hNick, hKey, hOn);
+      saveStore();
+      render();
+      toast(hNick + ' · ' + hwItem(hKey) + (hOn ? ' 완료' : ' 해제'));
+      return;
+    }
+
+    // 숙제 탭: 요약 칸 탭 = 그 숙제를 전 캐릭터 체크/해제
+    if (act === 'hwitem') {
+      var iKey = el.getAttribute('data-item');
+      if (!HW_LABEL[iKey] || !state.data) return;
+      var iChars = state.data.characters;
+      var iOn = !(iChars.length && hwCount(iKey, iChars) >= iChars.length);
+      lockTaps(300);
+      iChars.forEach(function (c) { setHomework(c.nickname, iKey, iOn); });
+      saveStore();
+      render();
+      toast(hwItem(iKey) + (iOn ? ' 전부 완료 · ' + iChars.length + '캐릭' : ' 전부 해제'));
+      return;
+    }
+
+    // 숙제 탭: 전체 / 남은 것만
+    if (act === 'hwfilter') {
+      state.hwFilter = el.getAttribute('data-view') === 'left' ? 'left' : 'all';
+      render(); return;
     }
 
     if (act === 'openchar') {
