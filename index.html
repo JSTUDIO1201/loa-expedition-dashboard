@@ -80,9 +80,9 @@ button { cursor: pointer; border: none; background: none; }
   align-items: center;
   gap: 10px;
   padding: calc(10px + var(--safe-t)) 16px 10px;
-  background: rgba(10, 13, 21, .82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* backdrop-filter 는 아이패드 사파리에서 스크롤·재렌더 때 검은 깜빡임을 만들었다.
+     거의 같은 색의 불투명 배경으로 대신한다 (2026-12-16) */
+  background: rgba(10, 13, 21, .97);
   border-bottom: 1px solid rgba(255, 255, 255, .05);
 }
 .topbar .logo {
@@ -171,9 +171,7 @@ button { cursor: pointer; border: none; background: none; }
   z-index: 20;
   display: flex; gap: 6px;
   padding: 8px 0 9px;
-  background: linear-gradient(180deg, rgba(10, 13, 21, .96), rgba(10, 13, 21, .86));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(10, 13, 21, .99), rgba(10, 13, 21, .95));
 }
 .sortbar button {
   flex: 1;
@@ -265,6 +263,11 @@ button { cursor: pointer; border: none; background: none; }
   white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .acc-row li.long { color: var(--dim); font-size: 11px; word-break: break-all; }
+
+/* 원정대 카드의 체크박스 = 숙제·레이드 통계 대상 (2026-12-16) */
+.char .head .chk { margin-top: 2px; }
+.card.char.off .who, .card.char.off .ilvl, .card.char.off .engrave,
+.card.char.off .metrics, .card.char.off .acc-toggle { opacity: .45; }
 
 /* ---------- 레이드 탭 ---------- */
 .charstrip {
@@ -947,9 +950,7 @@ button { cursor: pointer; border: none; background: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   display: flex;
   padding: 6px 6px calc(6px + var(--safe-b));
-  background: rgba(12, 16, 26, .9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(12, 16, 26, .98);
   border-top: 1px solid rgba(255, 255, 255, .06);
 }
 .tabbar button {
@@ -964,7 +965,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .tabbar button .ic { font-size: 18px; line-height: 1; }
 .tabbar button.on { color: #fff; }
-.tabbar button.on .ic { filter: drop-shadow(0 0 8px rgba(140, 180, 255, .45)); }
+.tabbar button.on .ic { text-shadow: 0 0 8px rgba(140, 180, 255, .45); }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + var(--safe-b));
@@ -1161,6 +1162,244 @@ button { cursor: pointer; border: none; background: none; }
 .ov-head { display: flex; align-items: center; gap: 7px; }
 .ov-head .ov-top { flex: 1 1 auto; width: auto; min-width: 0; }
 .charstrip button.off { opacity: .5; }
+
+/* =====================================================================
+ * 파티 조율 (v1216q) — 공대방 · 레이드 카드 · 파티 자리
+ *   공개용(loa-party-planner)에서 검증한 화면을 이 대시보드 색에 맞춰 옮겼다.
+ * ================================================================== */
+.room-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.room-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 800;
+  letter-spacing: 2.5px; color: var(--gold);
+}
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--dim2); flex: none; margin-right: 4px; vertical-align: 1px; }
+.live-dot.on { background: var(--mint); box-shadow: 0 0 0 3px rgba(79, 214, 164, .16); }
+.live-dot.wait { background: var(--gold); }
+.member-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed #1f2937; }
+.member-row:last-child { border-bottom: none; }
+.member-row .mnm { font-size: 13px; font-weight: 800; }
+.member-row .sub2 { font-size: 10.5px; color: var(--dim2); }
+.member-row .x { margin-left: auto; color: var(--dim2); font-size: 15px; padding: 0 4px; }
+.cnt-badge { flex: none; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px;
+  display: grid; place-items: center; background: #202a3c; color: #bcd0f0; font-size: 10.5px; font-weight: 900; }
+
+/* 입력 · 버튼 (파티 조율 화면 전용) */
+label.fld { display: block; margin-bottom: 9px; }
+label.fld > span { display: block; font-size: 11px; font-weight: 700; color: var(--dim); margin: 0 2px 5px; }
+.fld input, .fld select, .diff-row select {
+  width: 100%; padding: 10px 11px; border-radius: 11px;
+  background: #10151f; border: 1px solid #2b3a52; color: var(--txt);
+  font-size: 16px; outline: none; -webkit-appearance: none; appearance: none;
+}
+.fld input::placeholder { color: #5a6577; }
+.fld input:focus, .fld select:focus, .diff-row select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(167, 139, 250, .12); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 9px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+  background: #18202e; border: 1px solid #2b3a52; color: var(--txt);
+}
+.btn:active { transform: scale(.985); }
+.btn.primary { background: linear-gradient(180deg, #f6c75b, #e8b13c); color: #241a03; border-color: #f6c75b; }
+.btn.violet { background: rgba(167, 139, 250, .16); border-color: rgba(167, 139, 250, .45); color: #d9ccff; }
+.btn.rose { background: rgba(255, 128, 147, .16); border-color: rgba(255, 128, 147, .42); color: #ffc3cc; }
+.btn.ghost { background: transparent; }
+.btn.sm { padding: 6px 9px; font-size: 11.5px; border-radius: 9px; }
+.btn.gold { background: var(--gold-soft); border-color: rgba(246, 199, 91, .5); color: #ffe0a3; }
+.btn.block { width: 100%; }
+.btn.on { background: rgba(167, 139, 250, .16); border-color: rgba(167, 139, 250, .5); color: #ddd2ff; }
+.btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+.btn-row .grow { flex: 1 1 auto; }
+.hint2 { font-size: 10.5px; line-height: 1.6; color: #6f7c92; margin-top: 7px; }
+.hint2 b { color: var(--dim); font-weight: 700; }
+.hint2.away { color: #c9a7ff; }
+.grow { flex: 1; min-width: 0; }
+.status.info { background: rgba(167, 139, 250, .14); color: #ddd2ff; border-radius: 10px; padding: 8px 10px; }
+.status.err { background: rgba(255, 128, 147, .14); color: #ffc3cc; border-radius: 10px; padding: 8px 10px; }
+
+/* 레이드 고르기 · 난이도 */
+.filter-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+.filter-row button {
+  padding: 6px 9px; border-radius: 9px; background: #10151f; border: 1px solid #2b3a52;
+  color: #a9b8ce; font-size: 11.5px; font-weight: 700;
+}
+.filter-row button:active { background: #1b2434; }
+.diff-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.diff-row select { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 8px 10px; }
+
+/* 캐릭터 풀 */
+.pool { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pool-wrap { margin-top: 10px; }
+.pool-toggle { display: flex; align-items: center; gap: 4px; width: 100%; text-align: left;
+  padding: 6px 9px; border-radius: 10px; background: #10151f; border: 1px dashed #2b3a52;
+  color: var(--dim); font-size: 11.5px; font-weight: 700; }
+.pool-toggle .hint2 { margin: 0; }
+.pool-wrap .pool { margin-top: 8px; }
+.pool-empty { font-size: 11.5px; color: var(--dim2); grid-column: 1 / -1; }
+@media (min-width: 700px) { .pool { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .pool { grid-template-columns: repeat(4, 1fr); } }
+.pchip {
+  display: block; max-width: 100%; min-width: 0;
+  padding: 7px 8px; border-radius: 11px; background: #10151f; border: 1px solid #2b3a52;
+  font-size: 12px; font-weight: 700; color: var(--txt);
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-user-drag: none; cursor: grab;
+}
+.pchip .r1 { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pchip .r1 .mini { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pchip .r1 .lv { flex: none; font-size: 10.5px; color: var(--gold); font-weight: 800; }
+.pchip .r2 { display: flex; align-items: center; gap: 3px; min-width: 0; margin-top: 3px; font-size: 10.5px; color: var(--dim); }
+.pchip .r2 .own { color: var(--dim2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pchip .r3 { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 4px; }
+.pchip.placed { opacity: .55; border-style: dashed; }
+.pchip .placed-tag { margin-left: auto; font-size: 9.5px; font-weight: 800; color: #cbbcff;
+  background: rgba(167, 139, 250, .18); border-radius: 6px; padding: 0 4px; flex: none; }
+.pchip.sup { border-color: rgba(79, 214, 164, .5); }
+.pchip.sel { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(246, 199, 91, .3); background: var(--gold-soft); }
+.pchip.ghost { position: fixed; z-index: 999; pointer-events: none; opacity: .95;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .5); transform: translate(-50%, -50%) scale(1.04); }
+.pchip.dragging { opacity: .35; }
+/* 아이폰이 꾹 누르기에 글자 선택·돋보기·콜아웃을 띄우지 않게 */
+.pool, .pool *, .slots4, .slots4 * {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.pool img, .slots4 img { pointer-events: none; -webkit-user-drag: none; }
+html.no-select, html.no-select * {
+  -webkit-user-select: none !important; user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+/* 레이드 종류별 묶음 머리 */
+.raid-group { display: flex; align-items: center; gap: 7px; margin: 14px 2px 7px;
+  font-size: 12.5px; font-weight: 800; color: var(--txt); }
+.raid-group .n { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
+.raid-group::after { content: ''; flex: 1; height: 1px; background: #26303f; }
+.raid-group:first-of-type { margin-top: 4px; }
+
+/* 난이도 색 — 같은 레이드 안에서 높은 난이도일수록 진한 색 (tone0 = 최상위) */
+.chip.diff { font-weight: 800; }
+.chip.diff.tone0 { background: rgba(255, 128, 147, .16); color: #ffc3cc; border-color: rgba(255, 128, 147, .5); }
+.chip.diff.tone1 { background: var(--violet-soft); color: #ddd2ff; border-color: rgba(167, 139, 250, .5); }
+.chip.diff.tone2 { background: rgba(124, 196, 255, .14); color: #b3dcff; border-color: rgba(124, 196, 255, .45); }
+.chip.diff.tone3 { background: var(--mint-soft); color: #b6f3da; border-color: rgba(79, 214, 164, .45); }
+.chip.diff.tone4 { background: rgba(141, 153, 174, .14); color: #c3ccdb; border-color: rgba(141, 153, 174, .4); }
+.board { background: var(--card); border: 1px solid #26303f; border-radius: 16px; padding: 11px; margin-bottom: 10px; }
+.board.tone0 { border-color: rgba(255, 128, 147, .38); }
+.board.tone1 { border-color: rgba(167, 139, 250, .38); }
+.board.tone2 { border-color: rgba(124, 196, 255, .34); }
+.board.tone3 { border-color: rgba(79, 214, 164, .34); }
+.board.tone4 { border-color: rgba(141, 153, 174, .3); }
+.board .bh { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.board .bh .bt { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.board .bh .x { color: var(--dim2); padding: 2px 4px; font-size: 14px; }
+
+/* 파티 카드 */
+.party { background: #10151f; border: 1px solid #26303f; border-radius: 13px; padding: 8px; margin-top: 9px; }
+.party.done { border-color: rgba(79, 214, 164, .4); }
+.party .ph { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.party .ph .pt { font-size: 12.5px; font-weight: 800; }
+.party .ph .x { color: var(--dim2); font-size: 14px; padding: 0 3px; }
+.party .psyn { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; padding-top: 0; border-top: 0; }
+.party .verdict { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 900; white-space: nowrap; }
+.party .verdict.v-best { color: #08130d; background: linear-gradient(180deg, #7ff0b6, #3fbf87); }
+.party .verdict.v-ok { color: #1d1607; background: linear-gradient(180deg, #ffd479, #e0a92f); }
+.party .verdict.v-bad { color: #240d12; background: linear-gradient(180deg, #ffa0ae, #e0546b); }
+.party .verdict.v-fill { color: var(--dim2); background: #161d2a; border: 1px solid #2b3a52; }
+.done-btn { font-size: 10.5px; padding: 3px 7px; border-radius: 8px; border: 1px solid #2b3a52;
+  color: var(--dim); background: #18202e; font-weight: 800; }
+.done-btn.on { background: var(--mint-soft); color: #b6f3da; border-color: rgba(79, 214, 164, .5); }
+/* 자리 4칸 — 폰은 2×2, 넓은 화면은 한 줄 */
+.slots4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+@media (min-width: 700px) { .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 태블릿·아이패드(720px~) — 1파티·2파티 카드를 한 줄에 2개씩 */
+.parties { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .parties { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .parties > .party { margin-top: 0; }
+  .parties > .party:only-child { grid-column: 1 / -1; }
+  .parties > .party:only-child .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .parties .slots4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.slotbox {
+  position: relative; min-height: 46px; min-width: 0; border-radius: 10px;
+  border: 1px dashed #2b3a52; display: flex; align-items: center; justify-content: center;
+  padding: 5px 6px; font-size: 11px; color: var(--dim2); text-align: center;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none;
+}
+.slotbox.over { border-color: var(--gold); background: var(--gold-soft); }
+.slotbox.filled {
+  border-style: solid; background: #16202e; color: var(--txt);
+  justify-content: flex-start; align-items: stretch; text-align: left;
+  gap: 5px; padding: 5px 4px 5px 6px; overflow: hidden;
+}
+.slotbox .chi { display: flex; flex-direction: row; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; }
+.slotbox .cmeta { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.slotbox .cline { display: flex; flex-direction: row; align-items: baseline; gap: 4px; min-width: 0; }
+.slotbox .cn { font-size: 11.5px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slotbox .clv { flex: none; font-size: 10px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+.slotbox .cc { display: block; min-width: 0; font-size: 9.5px; color: var(--dim2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slotbox .cown { display: block; min-width: 0; font-size: 9px; font-weight: 700; color: #b9c3d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slotbox .csyn { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
+.slotbox .csyn .syn { padding: 1px 4px; border-radius: 5px; font-size: 8.5px; font-weight: 700; line-height: 1.3; }
+.slotbox .cbtns { display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: none; }
+.slotbox .swap, .slotbox .rm { width: 20px; height: 20px; border-radius: 6px;
+  display: grid; place-items: center; font-size: 10px; line-height: 1; color: var(--dim2); background: rgba(10, 13, 21, .55); }
+.slotbox .swap:active { color: var(--gold); background: var(--gold-soft); }
+.slotbox .rm:active { color: var(--rose); background: rgba(255, 128, 147, .16); }
+.slotbox.sup { border-color: rgba(79, 214, 164, .45); }
+.slotbox.ghost { position: fixed; z-index: 999; pointer-events: none; opacity: .95;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .5); transform: translate(-50%, -50%) scale(1.04); }
+.slotbox.dragging { opacity: .35; }
+.pmemo { margin-top: 7px; }
+.pmemo input { width: 100%; padding: 7px 9px; border-radius: 9px; background: #0e1320;
+  border: 1px solid #26303f; color: #cfdaee; font-size: 16px; }
+
+/* 자리 선택 시트 */
+.sheet-wrap { position: fixed; inset: 0; z-index: 800; background: rgba(4, 6, 12, .66);
+  display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--card); border: 1px solid #2b3a52; border-radius: 18px 18px 0 0;
+  width: 100%; max-width: 560px; padding: 14px 14px calc(18px + var(--safe-b));
+  max-height: 82vh; overflow-y: auto; }
+.sheet h3 { margin: 0 0 10px; font-size: 15px; }
+.sheet h3 .hs { font-size: 11px; font-weight: 700; color: var(--dim2); margin-left: 4px; }
+.sheet .note { font-size: 11.5px; color: var(--dim); line-height: 1.6; }
+.slot-cur { font-size: 11.5px; color: var(--dim); margin: -4px 0 8px; }
+.slot-cur b { color: var(--gold); }
+.mfilter-row { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
+.mfilter-row::-webkit-scrollbar { display: none; }
+.mfilter { flex: none; padding: 5px 10px; border-radius: 999px; background: #10151f;
+  border: 1px solid #2b3a52; color: var(--dim); font-size: 11.5px; font-weight: 700; }
+.mfilter b { font-weight: 800; color: var(--dim2); }
+.mfilter.on { background: var(--gold-soft); border-color: rgba(246, 199, 91, .5); color: var(--gold); }
+.mfilter.on b { color: var(--gold); }
+.slot-list { margin-top: 10px; max-height: 48vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.slot-sec { margin-bottom: 10px; }
+.slot-sec-h { display: flex; align-items: baseline; gap: 6px; margin: 2px 1px 5px; }
+.slot-sec-h .mnm { font-size: 12px; font-weight: 800; color: var(--txt); }
+.slot-sec-h .sub2 { font-size: 10.5px; color: var(--dim2); }
+.slot-pick { display: block; width: 100%; text-align: left;
+  padding: 7px 9px; margin-bottom: 5px; border-radius: 11px;
+  background: #10151f; border: 1px solid #2b3a52; color: var(--txt); }
+.slot-pick:active { transform: scale(.99); background: #1b2434; }
+.slot-pick.sup { border-color: rgba(79, 214, 164, .5); }
+.slot-pick.blocked { opacity: .58; border-style: dashed; }
+.slot-pick .sp-why { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; color: var(--rose); line-height: 1.35; }
+.slot-pick .sp-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.slot-pick .sp-nm { flex: 0 1 auto; min-width: 0; font-size: 12.5px; font-weight: 800;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-pick .sp-meta { flex: 0 0 auto; margin-left: auto; padding-left: 5px;
+  font-size: 10.5px; font-weight: 600; color: var(--dim2); white-space: nowrap; }
+.slot-pick .sp-syn { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 4px; }
+
+/* 주간 현황 칸의 조율방 배지 */
+.ov-chip em.m.cp { background: rgba(167, 139, 250, .22); color: #ddd2ff; }
+
+/* 8칸 조합기 — 새 도구 줄 · 안내 · 선택 자리 */
+.synbuild-tools { margin-left: auto; display: inline-flex; gap: 4px; }
+.synbuild-tools .mini { margin-left: 0; }
+.synbuild-hint { margin-top: 6px; font-size: 10px; line-height: 1.5; color: #6f7c92; }
+.pgroup .pslot.sel { border-color: var(--gold); border-style: solid; background: var(--gold-soft);
+  box-shadow: 0 0 0 2px rgba(246, 199, 91, .28); }
+.pgold.fill { color: #ddd2ff; background: linear-gradient(90deg, rgba(167, 139, 250, .3), rgba(246, 199, 91, .2)); }
 
 </style>
 </head>
@@ -1508,11 +1747,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     view: 'all',    // 레이드 탭 안 보기: 'all' 한눈에 · 'detail' 캐릭별 · 'unset' 파티 미지정 · 'party' 민코드 파티
     synFilter: 'all',   // 시너지 탭 종류 필터
     synQuery: '',       // 시너지 탭 검색어 (탭을 옮겨도 유지)
-    synParty: [],       // 시너지 조합기 1파티 — 자리 4개(빈 자리는 null), '직업|스타일' 키
-    synParty2: [],      // 8인 모드 2파티
-    synMode: '4',       // '4' 4인 · '8' 8인(1·2파티)
-    synActive: 1,       // 8인 모드에서 담을 파티 (1 | 2)
-    synV: 2,            // 파티 저장 형식 (2 = 자리 4칸·서폿 4번 자리)
+    synParty: [],       // (옛 저장값) 시너지 조합기 1파티
+    synParty2: [],      // (옛 저장값) 2파티
+    syn8: [],           // 8칸 조합기 — 0~3 = 1파티, 4~7 = 2파티 (빈 자리는 null), '직업|스타일' 키
+    synSel: -1,         // 톡으로 고른 자리 (0~7, 없으면 -1)
+    synV: 3,            // 파티 저장 형식 (3 = 8칸 자동 조합기)
     openAcc: {},
     apiKey: '',
     favorites: [],
@@ -1561,10 +1800,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           view: state.view,
           synFilter: state.synFilter,
           synQuery: state.synQuery,
-          synParty: state.synParty,
-          synParty2: state.synParty2,
-          synMode: state.synMode,
-          synActive: state.synActive,
+          synParty: synPartySlotKeys(1),
+          synParty2: synPartySlotKeys(2),
+          syn8: synSlot8Keys(),
           synV: state.synV
         }));
       } catch (e) { /* private mode */ }
@@ -1589,14 +1827,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       state.tab = 'raid';
     }
     if (s.selChar) state.selChar = s.selChar;
-    if (['all', 'detail', 'unset', 'party'].indexOf(s.view) >= 0) state.view = s.view;
+    if (['all', 'detail', 'unset', 'party', 'coop'].indexOf(s.view) >= 0) state.view = s.view;
     if (s.synFilter) state.synFilter = s.synFilter;
     if (typeof s.synQuery === 'string') state.synQuery = s.synQuery;
     if (Array.isArray(s.synParty)) state.synParty = s.synParty.slice(0, 4);
     if (Array.isArray(s.synParty2)) state.synParty2 = s.synParty2.slice(0, 4);
-    if (s.synMode === '8' || s.synMode === '4') state.synMode = s.synMode;
-    if (Number(s.synActive) === 2) state.synActive = 2;
-    if (s.synV !== 2) synNormalizeParties();   // 예전 저장값은 서폿을 4번 자리로 다시 앉힌다
+    if (Array.isArray(s.syn8) && s.syn8.length) state.syn8 = s.syn8.slice(0, SYN_SLOTS);
+    // 예전 저장값(4자리 파티 하나·둘)은 8칸으로 옮긴다 — 서폿은 각 파티 4번 자리로 다시 앉힌다
+    if (!state.syn8.length && ((s.synParty && s.synParty.length) || (s.synParty2 && s.synParty2.length))) synNormalizeParties();
+    while (state.syn8.length < SYN_SLOTS) state.syn8.push(null);
+    state.synSel = -1;
+    // 파티 조율 — 방 코드·비밀번호는 이 기기에만 (loa.coop.v1)
+    cpStoreLoad();
 
     state.week = Core.weekKeyAt(Date.now());
     // 주차가 바뀌면 클리어 체크만 초기화 (모드·메모는 settings 에 있어 그대로 보존)
@@ -1610,6 +1852,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 통계에 넣을 캐릭터 선택은 주차와 무관 — 수요일 초기화에서 건드리지 않는다
     state.hwChars = s.hwChars || {};
     state.raidChars = s.raidChars || {};
+    if (pickUnify()) saveStore();   // 따로 저장돼 있던 체크를 한 벌로 (더 최근에 바꾼 쪽)
     state.hwFilter = 'all';
     fixEeeZeyModeOnce();
   }
@@ -2088,26 +2331,57 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     map[nick] = { v: !!val, at: new Date().toISOString() };
   }
 
-  /** 캐릭 1명 체크 — 화면과 저장을 한 번에 (탭은 'hw' | 'raid') */
+  /** 숙제·레이드 통계 대상은 한 벌 — 어디서 바꿔도 둘 다 같이 바뀐다 (2026-12-16)
+      (예전에는 hwChars·raidChars 가 따로여서 원정대/레이드에서 빼도 숙제는 그대로였다) */
+  function pickSet(nick, val) {
+    var at = new Date().toISOString();
+    state.hwChars[nick] = { v: !!val, at: at };
+    state.raidChars[nick] = { v: !!val, at: at };
+  }
+
+  /** 따로 저장돼 있던 두 벌을 하나로 — 캐릭마다 더 최근에 바꾼 쪽을 따른다 */
+  function pickUnify() {
+    var changed = false;
+    var names = {};
+    Object.keys(state.hwChars || {}).forEach(function (n) { names[n] = 1; });
+    Object.keys(state.raidChars || {}).forEach(function (n) { names[n] = 1; });
+    Object.keys(names).forEach(function (n) {
+      var a = state.hwChars[n], b = state.raidChars[n];
+      var va = (a && typeof a.v === 'boolean') ? a.v : null;
+      var vb = (b && typeof b.v === 'boolean') ? b.v : null;
+      if (va === vb) return;
+      var v, at;
+      if (va === null) { v = vb; at = b.at || ''; }
+      else if (vb === null) { v = va; at = a.at || ''; }
+      else if (String(a.at || '') >= String(b.at || '')) { v = va; at = a.at || ''; }
+      else { v = vb; at = b.at || ''; }
+      if (!at) at = new Date().toISOString();
+      state.hwChars[n] = { v: v, at: at };
+      state.raidChars[n] = { v: v, at: at };
+      changed = true;
+    });
+    return changed;
+  }
+
+  /** 캐릭 1명 체크 — 숙제·레이드 통계에 함께 넣고 뺀다 (탭 구분 없음) */
   function togglePick(tab, nick) {
-    var map = tab === 'hw' ? state.hwChars : state.raidChars;
-    var on = !pickOn(map, nick);
-    setPick(map, nick, on);
+    var on = !pickOn(state.hwChars, nick);
+    pickSet(nick, on);
     saveStore();
     render();
-    toast(nick + (on ? ' 통계에 포함' : ' 통계에서 뺌'));
+    toast(nick + (on ? ' 숙제·레이드 통계에 포함' : ' 숙제·레이드 통계에서 뺌'));
     return on;
   }
 
-  /** 탭의 캐릭 전부 체크 / 전부 해제 */
+  /** 캐릭 전부 체크 / 전부 해제 — 숙제·레이드 함께 */
   function togglePickAll(tab) {
-    var map = tab === 'hw' ? state.hwChars : state.raidChars;
     var chars = (state.data && state.data.characters) || [];
-    var allOn = chars.length > 0 && chars.every(function (c) { return pickOn(map, c.nickname); });
-    chars.forEach(function (c) { setPick(map, c.nickname, !allOn); });
+    var allOn = chars.length > 0 && chars.every(function (c) { return pickOn(state.hwChars, c.nickname); });
+    chars.forEach(function (c) { pickSet(c.nickname, !allOn); });
     saveStore();
     render();
-    toast(!allOn ? '통계 대상 ' + chars.length + '캐릭 전부 포함' : '통계 대상 전부 제외');
+    toast(!allOn ? '통계 대상 ' + chars.length + '캐릭 전부 포함 (숙제·레이드)'
+                 : '통계 대상 전부 제외 (숙제·레이드)');
     return !allOn;
   }
 
@@ -2230,6 +2504,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 통계 대상 캐릭터 체크 — 주차와 무관하게 캐릭마다 at 이 더 최근인 쪽을 따른다
     if (pickMerge(state.hwChars, p.hwChars)) changed = true;
     if (pickMerge(state.raidChars, p.raidChars)) changed = true;
+    if (pickUnify()) changed = true;   // 다른 기기에서 따로 바뀐 값도 한 벌로 맞춘다
     return changed;
   }
 
@@ -2827,7 +3102,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216p</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216q</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2905,9 +3180,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (rank) meta1 += sep() + '<span class="nw">전체 ' + Core.fmtGold(rank) + '위' +
       (pct ? ' (' + pct + '%)' : '') + '</span>';
     var meta2 = raceChip(c.class) + synChips(c.class, c.engraving);
-    return '<div class="card char ' + (idx === 0 ? 'top1' : '') + '">' +
+    var picked = pickOn(state.hwChars, c.nickname);
+    return '<div class="card char ' + (idx === 0 ? 'top1' : '') + (picked ? '' : ' off') + '">' +
       '<div class="head">' +
         '<div class="rank">' + (idx + 1) + '</div>' +
+        chkBtn('charpick', c.nickname, picked, c.nickname + ' 숙제·레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
         '<div class="who"><div class="name">' + classBadge(c.class, 'lg') + esc(c.nickname) + '</div>' +
           '<div class="meta">' + meta1 + '</div>' +
           (meta2 ? '<div class="meta badges">' + meta2 + '</div>' : '') +
@@ -3097,7 +3374,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /** 레이드 안 보기 전환: 주간 현황 / 파티 미지정 / 민코드 파티 (v1216n: 캐릭별 상세 제거) */
-  var RAID_VIEWS = [['all', '주간 현황'], ['unset', '파티 미지정'], ['party', '민코드 파티']];
+  var RAID_VIEWS = [['all', '주간 현황'], ['unset', '파티 미지정'], ['party', '민코드 파티'], ['coop', '파티 조율']];
   function raidViewId() {
     var v = state.view || 'all';
     if (v === 'detail') v = 'all';   // 예전 저장값·링크는 주간 현황으로
@@ -3143,7 +3420,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<span class="b"><b>' + (doneAll ? '✓ 완료' : on + '/' + gateAll) + '</b>' +
         '<span class="d">' + esc(dLabel) + '</span>' +
         (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
-        (partyLabel(nick, entry.raid.id) ? '<em class="m">' + partyLabel(nick, entry.raid.id) + '</em>' : '') +
+        (partyLabel(nick, entry.raid.id) ? '<em class="m">' + esc(partyLabel(nick, entry.raid.id)) + '</em>' : '') +
+        (cpBadge(nick, entry.raid.id) ? '<em class="m cp">' + esc(cpBadge(nick, entry.raid.id)) + '</em>' : '') +
       '</span></button>';
   }
 
@@ -3588,14 +3866,1800 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var inner;
     if (view === 'unset') inner = renderUnset();
     else if (view === 'party') inner = renderParty();
+    else if (view === 'coop') inner = cpRenderView();
     else inner = raidGoldSummary() + raidOverview() + raidGoldNote();
 
     return topbar() +
       '<div class="wrap">' +
         viewSeg() +
         inner +
-      '</div>' + tabbar() + ovSheetHtml();
+      '</div>' + tabbar() + ovSheetHtml() + cpSheetHtml();
   }
+
+  /* =======================================================================
+   * 파티 조율 (v1216q) — 공대방을 만들어 실시간으로 파티를 짠다
+   *   · 방은 Firebase RTDB rooms/{코드}.json 에만 저장한다 (원정대·숙제·레이드 같은
+   *     내 개인 기록은 이 대시보드의 dashboard.json 에만 있고 올라가지 않는다)
+   *   · 방 코드와 비밀번호는 이 기기에만 기억한다 (loa.coop.v1)
+   *   · 내 원정대는 이 대시보드의 data.json(15캐릭)을 그대로 쓴다 — API 키 없이도 내 캐릭터는 보인다
+   *   · 실제로 쓰고 있는 방(DH6NNQ)은 건드리지 않는다. 내가 만들거나 들어간 방만 읽고 쓴다.
+   * ===================================================================== */
+  var COOP_DB = 'https://loa-sync-default-rtdb.asia-southeast1.firebasedatabase.app';
+  var COOP_ROOT = '/rooms';
+  var COOP_STORE = 'loa.coop.v1';
+  var COOP_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // 헷갈리는 0·O·1·I 제외
+  var COOP_PIN_MIN = 4;
+
+  var cpMemoTimer = null;
+  /** 지금 파티 조율 화면을 보고 있는가 */
+  function cpViewOn() { return state.tab === 'raid' && raidViewId() === 'coop'; }
+
+  var cpUI = {
+    room: null,        // {code, pin, key, name} — 지금 열어 둔 방
+    data: null,        // 방 데이터 (members · boards · meta)
+    es: null, poll: null, status: 'idle',   // idle | connecting | live | polling | error
+    sel: null,         // 톡으로 고른 캐릭터 키
+    drag: null,        // 끌기 상태
+    notice: '',
+    showAll: {},       // 난이도 입구 레벨 무시하고 전체 보기 (카드별)
+    showPool: {},      // 캐릭터 풀 펼치기 (카드별 · 기본 접힘)
+    slotPick: null,    // 자리 선택 시트 {boardId, partyId, idx, filter}
+    sheet: null,       // 이 화면에서 열어 둔 시트 {kind, args}
+    otherRooms: {},    // code → {at, t, data, title} — 기억된 다른 공대방의 최신 배치 (읽기 전용)
+    otherTimer: null,
+    assignCache: null, // 레이드 배지 계산 결과 (한 번 그릴 때 한 번만)
+    rooms: [],         // 내 공대방 목록 (기기에 기억 · 비밀번호 포함)
+    roomScan: null,    // {at, list} '내 캐릭터가 있는 방 찾기' 결과
+    partyMap: {},      // 캐릭터×레이드 마지막 배정 (방을 나가도 남는 사본)
+    dataSig: '',       // 방 데이터 지문 — 폴링이 같은 값을 다시 그리지 않게
+    rep: '',           // 공대에서 보일 내 대표 캐릭터명
+    loading: false
+  };
+
+  /* ------------------------------ 기기에만 기억 ------------------------------ */
+  function cpStoreLoad() {
+    try {
+      var raw = localStorage.getItem(COOP_STORE);
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o) return;
+      cpUI.rooms = Array.isArray(o.rooms) ? o.rooms.slice(0, 12) : [];
+      cpUI.roomScan = o.roomScan || null;
+      cpUI.partyMap = (o.partyMap && typeof o.partyMap === 'object') ? o.partyMap : {};
+      cpUI.rep = o.rep || '';
+      cpUI.room = (o.room && o.room.code) ? o.room : null;
+    } catch (e) { /* 저장값이 깨졌으면 처음부터 */ }
+  }
+  var cpSaveTimer = null;
+  function cpStoreSave() {
+    clearTimeout(cpSaveTimer);
+    cpSaveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(COOP_STORE, JSON.stringify({
+          rooms: cpUI.rooms, roomScan: cpUI.roomScan, partyMap: cpUI.partyMap,
+          rep: cpUI.rep, room: cpUI.room
+        }));
+      } catch (e) { /* 사생활 모드 · 용량 초과 */ }
+    }, 120);
+  }
+
+  /* ------------------------------ 작은 도우미 ------------------------------ */
+  function cpSanitize(s) { return String(s || '').replace(/[.#$\[\]\/|]/g, '_').trim(); }
+  function cpMid(rep) { return cpSanitize(rep) || 'guest'; }
+  function cpNickLower(n) { return cpSanitize(n).toLowerCase(); }
+  function cpKey(member, nick) { return cpSanitize(member) + '|' + cpSanitize(nick); }
+  function cpSplitKey(k) {
+    var i = String(k || '').indexOf('|');
+    return i < 0 ? [String(k || ''), ''] : [k.slice(0, i), k.slice(i + 1)];
+  }
+  function cpShortMember(n) {
+    var s = String(n || '');
+    return s.length > 8 ? s.slice(0, 7) + '…' : s;
+  }
+  function cpPathKey(code) { return String(code || '').trim().toUpperCase(); }
+  function cpNowIso() { return new Date().toISOString(); }
+  function cpRandCode(n) {
+    n = n || 6;
+    var out = '';
+    var buf = null;
+    try {
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        buf = new Uint8Array(n * 2);
+        crypto.getRandomValues(buf);
+      }
+    } catch (e) { buf = null; }
+    for (var i = 0; i < n; i++) {
+      var v = buf ? buf[i] : Math.floor(Math.random() * 256);
+      out += COOP_ALPHA[v % COOP_ALPHA.length];
+    }
+    return out;
+  }
+  function cpUrlFor(code) {
+    var u = new URL(location.href);
+    u.search = '?room=' + encodeURIComponent(code);
+    u.hash = '';
+    return u.toString();
+  }
+  function cpInvalidate() { cpUI.assignCache = null; }
+  function cpVal(id) { var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; }
+  function cpConfirm(msg) {
+    try { if (typeof confirm === 'function') return !!confirm(msg); } catch (e) {}
+    return true;
+  }
+  function cpCopyLink() {
+    var code = cpUI.room ? cpUI.room.code : '';
+    if (!code) return;
+    var url = cpUrlFor(code);
+    var done = function () { toast('공유 링크를 복사했어요'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { toast('이 주소를 보내 주세요 · ' + url); });
+        return;
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); done();
+    } catch (e) { toast('이 주소를 보내 주세요 · ' + url); }
+  }
+
+  /* ------------------------------ Firebase REST ------------------------------ */
+  function cpApi(path) { return COOP_DB + COOP_ROOT + path; }
+  function cpGet(path) {
+    return fetch(cpApi(path), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('불러오기 실패 (' + r.status + ')');
+      return r.json();
+    });
+  }
+  function cpPut(path, value) {
+    return fetch(cpApi(path), {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('저장 실패 (' + r.status + ')');
+      return r.json().catch(function () { return null; });
+    });
+  }
+  function cpDelete(path) {
+    return fetch(cpApi(path), { method: 'DELETE' }).then(function (r) {
+      if (!r.ok) throw new Error('삭제 실패 (' + r.status + ')');
+    });
+  }
+
+  /* ------------------------------ 내 원정대 (data.json 15캐릭) ------------------------------ */
+  function cpMyChars() { return (state.data && state.data.characters) || []; }
+  function cpRepName() {
+    if (cpUI.rep) return cpUI.rep;
+    var cs = cpMyChars();
+    return cs.length ? cs[0].nickname : '';
+  }
+  function cpMyCharsPayload() {
+    var out = {};
+    cpMyChars().forEach(function (c) {
+      out[cpSanitize(c.nickname)] = {
+        n: c.nickname, c: c['class'] || '', l: Number(c.item_level) || 0,
+        s: c.server || '', e: c.engraving || ''
+      };
+    });
+    return out;
+  }
+  /** 이 대시보드의 내 캐릭터 — 방에서 불러오지 않고 바로 쓴다 */
+  function cpLocalChars() {
+    var rep = cpRepName();
+    var mid = cpMid(rep);
+    return cpMyChars().map(function (c) {
+      return {
+        key: cpKey(mid, c.nickname), nick: c.nickname, cls: c['class'] || '',
+        lv: Number(c.item_level) || 0, server: c.server || '', engraving: c.engraving || '',
+        member: rep, memberId: mid
+      };
+    }).sort(function (a, b) { return b.lv - a.lv; });
+  }
+  /** 공대원 목록 — 방에 올라온 사람들 */
+  function cpMembers() {
+    var m = (cpUI.data && cpUI.data.members) || {};
+    return Object.keys(m).map(function (k) {
+      var v = m[k] || {};
+      return {
+        id: k, name: v.name || v.rep || k, at: v.at, joinedAt: v.joinedAt,
+        chars: Object.keys(v.chars || {}).map(function (nick) {
+          var c = v.chars[nick] || {};
+          return {
+            key: cpKey(k, nick), nick: c.n || nick, cls: c.c || '', lv: Number(c.l) || 0,
+            server: c.s || '', engraving: c.e || '', member: v.name || v.rep || k, memberId: k
+          };
+        }).sort(function (a, b) { return b.lv - a.lv; })
+      };
+    }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  }
+  function cpMyMemberId() { return cpMid(cpUI.room ? (cpUI.room.name || cpRepName()) : cpRepName()); }
+  /** 후보 풀 전체 — 다른 공대원 캐릭터 + 내 원정대(항상 최신 data.json) */
+  function cpAllChars() {
+    var out = [];
+    var myMid = cpMyMemberId();
+    cpMembers().forEach(function (m) {
+      if (myMid && m.id === myMid) return;
+      out = out.concat(m.chars);
+    });
+    return out.concat(cpLocalChars());
+  }
+  function cpCharByKey(k) {
+    var list = cpAllChars();
+    for (var i = 0; i < list.length; i++) if (list[i].key === k) return list[i];
+    return null;
+  }
+  /** 캐릭터의 시너지 자리 키 — 각인이 갈리는 직업이면 각인까지 */
+  function cpSynKeyOf(c) {
+    if (!c || !synOf(c.cls)) return null;
+    var d = synOf(c.cls);
+    var eng = c.engraving;
+    if (eng) {
+      for (var i = 0; i < (d.s || []).length; i++) {
+        var bases = synStyleBase(d.s[i][0]).split('·').map(function (x) { return x.trim(); });
+        if (bases.indexOf(eng) >= 0) return synEntryKey(c.cls, d.s[i][0]);
+      }
+    }
+    return c.cls;
+  }
+  function cpCharTypes(c) {
+    var p = synPickOf(cpSynKeyOf(c));
+    return p ? synPickTypes(p) : [];
+  }
+  function cpCharIsSup(c) { return synIsSupport(synPickOf(cpSynKeyOf(c))); }
+
+  /* ------------------------------ 연결 · 실시간 ------------------------------ */
+  function cpDisconnect() {
+    if (cpUI.es) { try { cpUI.es.close(); } catch (e) {} cpUI.es = null; }
+    cpPolling(false);
+    if (cpUI.otherTimer) { clearInterval(cpUI.otherTimer); cpUI.otherTimer = null; }
+    cpUI.status = cpUI.room ? 'polling' : 'idle';
+  }
+  function cpPolling(on) {
+    if (on && !cpUI.poll) {
+      cpUI.poll = setInterval(function () {
+        if (document.hidden) return;
+        cpRefresh().catch(function () {});
+      }, 4000);
+    } else if (!on && cpUI.poll) {
+      clearInterval(cpUI.poll); cpUI.poll = null;
+    }
+  }
+  function cpConnect() {
+    cpDisconnect();
+    if (!cpUI.room) return;
+    cpUI.status = 'connecting';
+    cpPolling(true);
+    cpOtherStart();
+    try {
+      cpUI.es = new EventSource(cpApi('/' + cpUI.room.key + '.json'));
+      cpUI.es.onopen = function () { cpUI.status = 'live'; cpLive(); };
+      cpUI.es.onmessage = function (ev) {
+        if (!ev.data || ev.data === 'null') return;
+        try {
+          var next = JSON.parse(ev.data);
+          cpUI.status = 'live';
+          cpPolling(false);
+          if (!cpSetData(next)) return;      // 같은 내용이면 그리지 않는다
+          cpInvalidate();
+          cpCacheAssignments();
+          cpLive();
+        } catch (e) { /* 무시 */ }
+      };
+      cpUI.es.onerror = function () { cpUI.status = 'polling'; cpPolling(true); cpLive(); };
+    } catch (e) {
+      cpUI.status = 'polling';
+      cpPolling(true);
+    }
+    cpLive();
+  }
+  function cpRefresh() {
+    if (!cpUI.room) return Promise.resolve();
+    if (document.hidden) return Promise.resolve();   // 가려진 동안은 서버에 묻지 않는다
+    return cpGet('/' + cpUI.room.key + '.json').then(function (d) {
+      if (!d) return;
+      if (cpUI.status !== 'live') cpUI.status = 'polling';
+      if (!cpSetData(d)) return;                     // 같은 내용이면 화면을 다시 그리지 않는다
+      cpInvalidate();
+      cpCacheAssignments();
+      cpLive();
+    }).catch(function () {
+      if (cpUI.status !== 'error') { cpUI.status = 'error'; cpLive(); }
+    });
+  }
+  /** 방 데이터를 받아 둔다 — 내용이 그대로면 false (그때는 화면을 다시 그리지 않는다) */
+  function cpSetData(d) {
+    var sig = '';
+    try { sig = JSON.stringify(d || null); } catch (e) { sig = 'x' + Date.now(); }
+    if (sig === cpUI.dataSig) return false;
+    cpUI.data = d;
+    cpUI.dataSig = sig;
+    return true;
+  }
+
+  /** 파티 조율 화면과 레이드 탭(배지)만 다시 그린다.
+      · 같은 데이터로 주기적으로 다시 그리면 아이패드에서 화면이 검게 깜빡여서,
+        부르는 쪽에서 '정말 바뀌었을 때'만 부른다 (2026-12-16) */
+  function cpLive() {
+    if (state.tab !== 'raid') return;
+    if (cpUI.sheet) return;
+    if (cpUI.drag && cpUI.drag.started) return;
+    if (document.hidden) return;   // 가려진 화면은 다시 그리지 않는다 (보이면 visibilitychange 에서 그린다)
+    render();
+  }
+
+  /* ------------------------------ 방 만들기 · 참여 · 나가기 ------------------------------ */
+  function cpCreateRoom(opts) {
+    var pin = String((opts && opts.pin) || '').trim();
+    if (pin && pin.length < COOP_PIN_MIN) return Promise.reject(new Error('비밀번호는 ' + COOP_PIN_MIN + '자 이상으로 정해 주세요.'));
+    var name = String((opts && opts.name) || '').trim() || cpRepName();
+    if (!name) return Promise.reject(new Error('공대에서 보일 내 대표 캐릭터명을 넣어 주세요.'));
+    var tries = 0;
+    function tryCode() {
+      var code = cpRandCode(6);
+      var key = cpPathKey(code);
+      return cpGet('/' + key + '.json').then(function (exists) {
+        if (exists && ++tries <= 6) return tryCode();
+        if (exists) throw new Error('방 코드를 만들지 못했어요. 다시 시도해 주세요.');
+        var me = cpMid(name);
+        var payload = {
+          meta: { code: code, pin: pin || '', title: (opts && opts.title) || '', createdAt: cpNowIso(), updatedAt: cpNowIso(), by: me },
+          members: {}, boards: {}
+        };
+        payload.members[me] = { name: name, rep: name, joinedAt: cpNowIso(), at: cpNowIso(), chars: cpMyCharsPayload() };
+        return cpPut('/' + key + '.json', payload).then(function () {
+          cpUI.rep = name;
+          cpUI.room = { code: code, pin: pin, key: key, name: name };
+          cpUI.data = payload;
+          cpTouchRoom({ code: code, name: name, title: (opts && opts.title) || '', pin: pin });
+          cpStoreSave();
+          cpConnect();
+          toast('방을 만들었어요 · 코드 ' + code);
+          return cpUI.room;
+        });
+      });
+    }
+    return tryCode();
+  }
+
+  function cpJoinRoom(opts) {
+    var code = cpPathKey(opts && opts.code);
+    var pin = String((opts && opts.pin) || '').trim();
+    if (!code) return Promise.reject(new Error('방 코드를 입력해 주세요.'));
+    var key = cpPathKey(code);
+    var name = String((opts && opts.name) || '').trim() || cpRepName();
+    return cpGet('/' + key + '.json').then(function (d) {
+      if (!d) throw new Error('방 ' + code + ' 을(를) 찾지 못했어요. 코드를 확인해 주세요.');
+      var need = (d.meta && d.meta.pin) ? String(d.meta.pin) : '';
+      if (need && need !== pin) throw new Error('비밀번호가 맞지 않아요.');
+      cpUI.room = { code: code, pin: pin, key: key, name: name };
+      cpUI.rep = name;
+      cpUI.data = d;
+      cpTouchRoom({ code: code, name: name, title: (d.meta && d.meta.title) || '', pin: pin });
+      cpStoreSave();
+      return cpUpsertMe(name).then(function () {
+        cpConnect();
+        return cpUI.room;
+      }, function () {
+        cpConnect();
+        return cpUI.room;
+      });
+    });
+  }
+
+  /** 방 안의 내 멤버 기록을 지금 원정대(data.json)로 맞춘다 */
+  function cpUpsertMe(name) {
+    if (!cpUI.room) return Promise.resolve(null);
+    var nm = name || cpUI.room.name || cpRepName();
+    var me = cpMid(nm);
+    var prev = (cpUI.data && cpUI.data.members && cpUI.data.members[me]) || {};
+    var rec = {
+      name: nm, rep: nm, joinedAt: prev.joinedAt || cpNowIso(), at: cpNowIso(),
+      chars: Object.assign({}, prev.chars || {}, cpMyCharsPayload())
+    };
+    cpUI.data = cpUI.data || {};
+    cpUI.data.members = cpUI.data.members || {};
+    cpUI.data.members[me] = rec;
+    return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(me) + '.json', rec).then(
+      function (r) { return r; },
+      function (e) { return null; }
+    );
+  }
+
+  function cpLeaveRoom() {
+    if (!cpUI.room) return;
+    var code = cpUI.room.code;
+    cpDisconnect();
+    cpUI.room = null;
+    cpUI.data = null;
+    cpUI.dataSig = '';
+    cpUI.sheet = null;
+    cpUI.slotPick = null;
+    cpUI.notice = '방에서 나왔어요. 코드와 비밀번호를 넣으면 다시 들어올 수 있어요.';
+    for (var i = 0; i < cpUI.rooms.length; i++) {
+      if (cpUI.rooms[i].code === code) { cpUI.rooms[i].at = cpNowIso(); break; }
+    }
+    cpStoreSave();
+    render();
+  }
+
+  function cpSyncMyChars() {
+    if (!cpUI.room) return Promise.resolve();
+    return cpUpsertMe(cpUI.room.name).then(function () {
+      toast('내 원정대 ' + cpMyChars().length + '캐릭을 방에 반영했어요');
+      cpLive();
+    });
+  }
+
+  /* ------------------------------ 공대원 · 캐릭터 ------------------------------ */
+  function cpAddMember(repName) {
+    if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
+    var key = state.apiKey;
+    if (!key) return Promise.reject(new Error('공대원 원정대를 불러오려면 이 대시보드에 로스트아크 Open API 키가 있어야 해요. (검색 탭의 키 입력칸)'));
+    return fetch(API_BASE + '/characters/' + encodeURIComponent(repName) + '/siblings', {
+      headers: { authorization: 'bearer ' + String(key).trim() }
+    }).then(function (r) {
+      if (r.status === 404) throw new Error('그 닉네임의 캐릭터를 찾지 못했어요.');
+      if (r.status === 401 || r.status === 403) throw new Error('API 키가 올바르지 않거나 만료됐어요.');
+      if (!r.ok) throw new Error('조회에 실패했어요 (' + r.status + ')');
+      return r.json();
+    }).then(function (list) {
+      var roster = Array.isArray(list) ? list : [];
+      if (!roster.length) throw new Error('그 사람의 원정대 캐릭터를 찾지 못했어요.');
+      var me = cpMid(repName);
+      var prev = (cpUI.data.members && cpUI.data.members[me]) || {};
+      var chars = {};
+      roster.forEach(function (s) {
+        var nick = s.CharacterName || '';
+        if (!nick) return;
+        chars[cpSanitize(nick)] = {
+          n: nick, c: s.CharacterClassName || '',
+          l: Number(String(s.ItemAvgLevel || '').replace(/,/g, '')) || 0,
+          s: s.ServerName || '', e: ''
+        };
+      });
+      var rec = {
+        name: repName, rep: repName, joinedAt: prev.joinedAt || cpNowIso(), at: cpNowIso(),
+        chars: Object.assign({}, prev.chars || {}, chars)
+      };
+      cpUI.data.members = cpUI.data.members || {};
+      cpUI.data.members[me] = rec;
+      return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(me) + '.json', rec).then(function () {
+        toast(repName + ' 원정대 ' + roster.length + '캐릭터를 풀에 넣었어요');
+        cpLive();
+      });
+    });
+  }
+
+  function cpRemoveMember(memberId) {
+    if (!cpUI.room) return Promise.resolve();
+    delete cpUI.data.members[memberId];
+    var boardIds = Object.keys(cpUI.data.boards || {});
+    var chain = cpDelete('/' + cpUI.room.key + '/members/' + encodeURIComponent(memberId) + '.json');
+    boardIds.forEach(function (bid) {
+      var b = cpUI.data.boards[bid];
+      var touched = false;
+      Object.keys(b.parties || {}).forEach(function (pid) {
+        var slots = b.parties[pid].slots || {};
+        Object.keys(slots).forEach(function (i) {
+          if (cpSplitKey(slots[i])[0] === memberId) { delete slots[i]; touched = true; }
+        });
+      });
+      if (touched) chain = chain.then(function () { return cpPut('/' + cpUI.room.key + '/boards/' + bid + '.json', b); });
+    });
+    return chain.then(function () { cpInvalidate(); cpLive(); });
+  }
+
+  function cpAddCharManual(nick, cls, lv) {
+    if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
+    if (!nick) return Promise.reject(new Error('캐릭터명을 넣어 주세요.'));
+    var me = cpMid(cpUI.room.name);
+    var rec = cpUI.data.members[me] || { name: cpUI.room.name, rep: cpUI.room.name, joinedAt: cpNowIso(), chars: {} };
+    rec.chars = rec.chars || {};
+    rec.chars[cpSanitize(nick)] = { n: nick, c: cls || '', l: Number(lv) || 0, s: '', e: '' };
+    rec.at = cpNowIso();
+    cpUI.data.members[me] = rec;
+    return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(me) + '.json', rec).then(function () {
+      toast(nick + ' 캐릭터를 풀에 넣었어요');
+      cpLive();
+    });
+  }
+
+  /* ------------------------------ 보드(레이드) · 파티 ------------------------------ */
+  function cpRaidById(raidId) {
+    var list = (state.raids && state.raids.raids) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === raidId) return list[i];
+    return null;
+  }
+  function cpTopDiff(raid) {
+    var ds = (raid && raid.difficulties) || [];
+    var list = ds.filter(function (d) { return d.id !== 'single'; });
+    if (!list.length) list = ds.slice();
+    return list.slice().sort(function (a, b) { return (b.entry - a.entry) || (b.total - a.total); })[0] || null;
+  }
+  function cpDiffOf(board) {
+    var raid = cpRaidById(board && board.raidId);
+    if (!raid || !board.diffId) return null;
+    return (raid.difficulties || []).filter(function (d) { return d.id === board.diffId; })[0] || null;
+  }
+  function cpDiffSortVal(board) {
+    var d = cpDiffOf(board);
+    return d ? (Number(d.entry) || 0) + (Number(d.total) || 0) / 1e9 : -1;
+  }
+  /** 같은 레이드 안에서 난이도 순위 (0 = 가장 높은 난이도) — 난이도별 색을 나눠 쓰는 값 */
+  function cpDiffTier(board) {
+    var raid = cpRaidById(board && board.raidId);
+    var d = cpDiffOf(board);
+    if (!raid || !d) return -1;
+    var list = (raid.difficulties || []).slice().sort(function (a, b) {
+      return (Number(b.entry) || 0) - (Number(a.entry) || 0) || (Number(b.total) || 0) - (Number(a.total) || 0);
+    });
+    return list.map(function (x) { return x.id; }).indexOf(d.id);
+  }
+  function cpBoardEntry(board) {
+    var d = cpDiffOf(board);
+    return d ? Number(d.entry) || 0 : 0;
+  }
+  function cpBoardSizeOf(board) {
+    var raid = cpRaidById(board && board.raidId);
+    return (raid && raid.difficulties && raid.difficulties[0] && Number(raid.difficulties[0].party)) || 4;
+  }
+  function cpBoardIs8(board) { return cpBoardSizeOf(board) > 4; }
+
+  /** 카드 순서: 레이드 종류별로 모으고 → 같은 레이드 안에서는 높은 난이도부터 */
+  function cpBoards() {
+    var b = (cpUI.data && cpUI.data.boards) || {};
+    var order = {};
+    ((state.raids && state.raids.raids) || []).forEach(function (r, i) { order[r.id] = i; });
+    var list = Object.keys(b).map(function (id) {
+      var v = b[id] || {};
+      return {
+        id: id, name: v.name || '레이드', raidId: v.raidId || '', diffId: v.diffId || '',
+        parties: Object.keys(v.parties || {}).sort().map(function (pid) {
+          var p = v.parties[pid] || {};
+          return { id: pid, slots: p.slots || {}, memo: p.memo || '', done: !!p.done };
+        }),
+        createdAt: v.createdAt || ''
+      };
+    });
+    list.sort(function (x, y) {
+      var ox = order.hasOwnProperty(x.raidId) ? order[x.raidId] : 999;
+      var oy = order.hasOwnProperty(y.raidId) ? order[y.raidId] : 999;
+      if (ox !== oy) return ox - oy;
+      var dx = cpDiffSortVal(x), dy = cpDiffSortVal(y);
+      if (dx !== dy) return dy - dx;
+      return String(x.createdAt).localeCompare(String(y.createdAt));
+    });
+    return list;
+  }
+
+  function cpAddBoard(name, raidId, size) {
+    if (!cpUI.room) return Promise.resolve();
+    if (Object.keys(cpUI.data.boards || {}).length >= 6) return Promise.reject(new Error('레이드는 6개까지 만들 수 있어요.'));
+    var id = 'b' + Date.now().toString(36);
+    var parties = {};
+    var n = (Number(size) || 4) > 4 ? 2 : 1;
+    for (var i = 1; i <= n; i++) parties['p' + i] = { slots: {}, memo: '', done: false };
+    var raid = cpRaidById(raidId);
+    var diff = raid ? cpTopDiff(raid) : null;
+    var board = { id: id, name: name || (raid ? raid.short : '레이드'), raidId: raidId || '', diffId: diff ? diff.id : '',
+      createdAt: cpNowIso(), parties: parties };
+    cpUI.data.boards = cpUI.data.boards || {};
+    cpUI.data.boards[id] = board;
+    return cpPut('/' + cpUI.room.key + '/boards/' + id + '.json', board).then(function () { cpLive(); });
+  }
+  function cpAddParty(boardId) {
+    var board = cpUI.data.boards[boardId];
+    if (!board) return Promise.resolve();
+    var n = Object.keys(board.parties || {}).length;
+    if (n >= 6) return Promise.reject(new Error('파티는 6개까지 만들 수 있어요.'));
+    board.parties = board.parties || {};
+    board.parties['p' + (n + 1)] = { slots: {}, memo: '', done: false };
+    return cpSaveBoard(boardId);
+  }
+  function cpDelParty(boardId, partyId) {
+    var board = cpUI.data.boards[boardId];
+    if (!board) return Promise.resolve();
+    delete board.parties[partyId];
+    var list = Object.keys(board.parties).sort();
+    var next = {};
+    list.forEach(function (pid, i) { next['p' + (i + 1)] = board.parties[pid]; });
+    board.parties = next;
+    return cpSaveBoard(boardId);
+  }
+  function cpDelBoard(boardId) {
+    delete cpUI.data.boards[boardId];
+    cpInvalidate();
+    return cpDelete('/' + cpUI.room.key + '/boards/' + boardId + '.json').then(function () { cpLive(); });
+  }
+  function cpSaveBoard(boardId) {
+    var board = cpUI.data.boards[boardId];
+    if (!board) return Promise.resolve();
+    board.updatedAt = cpNowIso();
+    cpInvalidate();
+    return cpPut('/' + cpUI.room.key + '/boards/' + boardId + '.json', board).then(function () {
+      if (cpUI.data) { cpUI.data.boards = cpUI.data.boards || {}; cpUI.data.boards[boardId] = board; }
+      cpCacheAssignments();
+      cpLive();
+    });
+  }
+  function cpBoardOf(boardId) { return (cpUI.data && cpUI.data.boards || {})[boardId]; }
+  function cpSetPartyField(boardId, partyId, patch) {
+    var board = cpBoardOf(boardId);
+    if (!board || !board.parties[partyId]) return Promise.resolve();
+    board.parties[partyId] = Object.assign({}, board.parties[partyId], patch);
+    return cpSaveBoard(boardId);
+  }
+  function cpSetBoardDiff(boardId, diffId) {
+    var board = cpBoardOf(boardId);
+    if (!board) return Promise.resolve();
+    board.diffId = diffId || '';
+    return cpSaveBoard(boardId);
+  }
+
+  /* ------------------------------ 같은 원정대(계정) 중복 방지 · 다른 공대 중복 ------------------------------ */
+  function cpSlotsSnapshot(board) {
+    var out = {};
+    Object.keys((board && board.parties) || {}).forEach(function (pid) {
+      var sl = (board.parties[pid] || {}).slots || {};
+      out[pid] = {};
+      Object.keys(sl).forEach(function (i) { if (sl[i]) out[pid][i] = sl[i]; });
+    });
+    return out;
+  }
+  function cpOwnerConflictOf(board, snap, partyId, key) {
+    var c = cpCharByKey(key);
+    if (!c) return null;
+    var pids = cpBoardIs8(board) ? Object.keys(snap) : [partyId];
+    for (var a = 0; a < pids.length; a++) {
+      var sl = snap[pids[a]] || {};
+      for (var i in sl) {
+        var k2 = sl[i];
+        if (!k2 || k2 === key) continue;
+        var o = cpCharByKey(k2);
+        if (o && o.memberId === c.memberId) return { key: k2, nick: o.nick, member: o.member };
+      }
+    }
+    return null;
+  }
+  function cpClashText(board, clash) {
+    return '같은 ' + (cpBoardIs8(board) ? '8인 카드' : '파티') + '에 이미 ' + clash.nick + ' (' + cpShortMember(clash.member) +
+      ' 원정대) 캐릭터가 있어요 · 한 원정대는 1캐릭터만 넣을 수 있어요';
+  }
+
+  /** 캐릭터 옮기기 — target {boardId, partyId, idx} 또는 {boardId, partyId:null}(풀로) */
+  function cpMoveChar(key, target) {
+    if (!key || !target) return Promise.resolve({ ok: false });
+    var board = cpBoardOf(target.boardId);
+    if (!board) return Promise.resolve({ ok: false });
+
+    if (!target.partyId) {
+      board.parties = board.parties || {};
+      Object.keys(board.parties).forEach(function (pid) {
+        var slots = board.parties[pid].slots || {};
+        Object.keys(slots).forEach(function (i) { if (slots[i] === key) delete slots[i]; });
+      });
+      return cpSaveBoard(target.boardId).then(function () { return { ok: true }; });
+    }
+
+    var party = board.parties[target.partyId];
+    if (!party) return Promise.resolve({ ok: false });
+    var away = cpElsewhereOf(board, key);
+    if (away) {
+      toast('다른 공대(' + away.roomLabel + ' · ' + away.party + ')에 이미 배정된 캐릭터예요 · 같은 레이드는 한 공대에서만');
+      cpLive();
+      return Promise.resolve({ ok: false, blockedElsewhere: away });
+    }
+    party.slots = party.slots || {};
+    var idx = String(target.idx);
+    if (party.slots[idx] === key) return Promise.resolve({ ok: true });
+
+    var sim = cpSlotsSnapshot(board);
+    var from = null;
+    Object.keys(sim).forEach(function (pid) {
+      Object.keys(sim[pid]).forEach(function (i) {
+        if (sim[pid][i] === key) { from = { pid: pid, i: i }; delete sim[pid][i]; }
+      });
+    });
+    var occupant = sim[target.partyId][idx] || null;
+    sim[target.partyId][idx] = key;
+    if (occupant && from) sim[from.pid][from.i] = occupant;
+
+    var clash = cpOwnerConflictOf(board, sim, target.partyId, key);
+    if (clash) {
+      toast(cpClashText(board, clash));
+      cpLive();
+      return Promise.resolve({ ok: false, blocked: clash });
+    }
+
+    Object.keys(board.parties).forEach(function (pid) {
+      if (sim[pid]) board.parties[pid].slots = sim[pid];
+    });
+    return cpSaveBoard(target.boardId).then(function () { return { ok: true }; });
+  }
+
+  /* ------------------------------ ✨ 자동 조율 ------------------------------ */
+  function cpFitScore(c, mateKeys) {
+    var have = {};
+    (mateKeys || []).forEach(function (k) {
+      var ch = cpCharByKey(k);
+      if (!ch) return;
+      cpCharTypes(ch).forEach(function (t) { have[t] = (have[t] || 0) + 1; });
+    });
+    var score = 0;
+    cpCharTypes(c).forEach(function (t) {
+      if (t === 'sup') return;
+      if (!have[t]) score += 2;
+      else if (SYN_NOSTACK[t]) score -= 2;
+      else score += 0.4;
+    });
+    if (cpCharIsSup(c) && (mateKeys || []).some(function (k) {
+      var ch = cpCharByKey(k); return ch && cpCharIsSup(ch);
+    })) score -= 6;                                  // 한 파티에 서폿 둘은 손해
+    return score;
+  }
+
+  function cpAutoArrange(boardId) {
+    var board = cpBoardOf(boardId);
+    if (!board || !board.parties) return Promise.resolve({ ok: false, placed: 0 });
+    var pids = Object.keys(board.parties).sort();
+    var entry = cpBoardEntry(board);
+    var inThis = {};
+    pids.forEach(function (pid) {
+      var sl = board.parties[pid].slots || {};
+      Object.keys(sl).forEach(function (i) { if (sl[i]) inThis[sl[i]] = true; });
+    });
+    var elsewhere = cpPlacedInRaid(board.raidId);
+    var away = cpOtherRaidAssignments(board.raidId);
+    var cands = cpAllChars().filter(function (c) {
+      if (elsewhere[c.key] && !inThis[c.key]) return false;
+      if (away[cpNickLower(c.nick)]) return false;
+      if (!cpUI.showAll[boardId] && entry && c.lv < entry - 1e-6) return false;
+      return true;
+    }).sort(function (a, b) { return (b.lv - a.lv); });
+
+    var slots = {};
+    pids.forEach(function (pid) { slots[pid] = {}; });
+
+    var wide = cpBoardIs8(board);
+    var usedChar = {};
+    var ownerUsed = {};
+    function scopeOf(pid) { return wide ? '*' : pid; }
+    function canUse(c, pid) {
+      var s = scopeOf(pid);
+      return !usedChar[c.key] && !(ownerUsed[s] && ownerUsed[s][c.memberId]);
+    }
+    function put(c, pid, i) {
+      var s = scopeOf(pid);
+      slots[pid][String(i)] = c.key;
+      usedChar[c.key] = true;
+      (ownerUsed[s] = ownerUsed[s] || {})[c.memberId] = true;
+    }
+    function matesOf(pid) { return Object.keys(slots[pid]).map(function (k) { return slots[pid][k]; }); }
+
+    // 1) 서폿 — 각 파티 4번 자리에 한 명씩
+    var sups = cands.filter(cpCharIsSup);
+    pids.forEach(function (pid) {
+      var pick = sups.filter(function (c) { return canUse(c, pid); })[0];
+      if (pick && !slots[pid]['3']) put(pick, pid, 3);
+    });
+    var rest = cands.filter(function (c) { return !cpCharIsSup(c); });
+
+    // 2) 나머지 — 원정대가 겹치지 않게, 시너지가 덜 겹치는 자리로 골고루
+    var capacity = pids.length * 4;
+    var count = 0;
+    pids.forEach(function (pid) { count += Object.keys(slots[pid]).length; });
+    rest.forEach(function (c) {
+      if (count >= capacity) return;
+      var best = null, bestLoad = 99, bestFit = -1e9;
+      pids.forEach(function (pid) {
+        if (!canUse(c, pid)) return;
+        var mates = matesOf(pid);
+        if (mates.length >= 4) return;
+        var fit = cpFitScore(c, mates);
+        if (mates.length < bestLoad || (mates.length === bestLoad && fit > bestFit)) {
+          bestLoad = mates.length; bestFit = fit; best = pid;
+        }
+      });
+      if (best) {
+        var idx = 0;
+        while (idx < 4 && slots[best][String(idx)]) idx++;
+        if (idx < 4) { put(c, best, idx); count++; }
+      }
+    });
+
+    pids.forEach(function (pid) { board.parties[pid].slots = slots[pid]; });
+    board.updatedAt = cpNowIso();
+    cpInvalidate();
+    return cpPut('/' + cpUI.room.key + '/boards/' + boardId + '.json', board).then(function () {
+      if (cpUI.data) { cpUI.data.boards = cpUI.data.boards || {}; cpUI.data.boards[boardId] = board; }
+      cpCacheAssignments();
+      cpLive();
+      return { ok: true, placed: count };
+    });
+  }
+
+  /** 같은 레이드(raidId)의 카드 어디에든 앉아 있는 캐릭터 */
+  function cpPlacedInRaid(raidId) {
+    var out = {};
+    var bs = (cpUI.data && cpUI.data.boards) || {};
+    Object.keys(bs).forEach(function (bid) {
+      var b = bs[bid] || {};
+      if ((b.raidId || '') !== (raidId || '')) return;
+      Object.keys(b.parties || {}).forEach(function (pid) {
+        var slots = (b.parties[pid] || {}).slots || {};
+        Object.keys(slots).forEach(function (idx) { if (slots[idx]) out[slots[idx]] = true; });
+      });
+    });
+    return out;
+  }
+  function cpPlacedKeys(boardId) {
+    var board = cpBoardOf(boardId), out = {};
+    if (!board) return out;
+    Object.keys(board.parties || {}).forEach(function (pid) {
+      var slots = board.parties[pid].slots || {};
+      Object.keys(slots).forEach(function (i) { if (slots[i]) out[slots[i]] = true; });
+    });
+    return out;
+  }
+
+  /** 풀에 보일 캐릭터 — 입장 레벨에 맞고, 같은 레이드 다른 카드·다른 공대방에도 없는 캐릭터 */
+  function cpPoolChars(board, showAll) {
+    var entry = cpBoardEntry(board);
+    var placed = cpPlacedInRaid(board && board.raidId);
+    var away = cpOtherRaidAssignments(board && board.raidId);
+    return cpAllChars()
+      .filter(function (c) { return !placed[c.key]; })
+      .filter(function (c) { return !away[cpNickLower(c.nick)]; })
+      .filter(function (c) { return showAll || !entry || c.lv >= entry - 1e-6; })
+      .map(function (c) { return Object.assign({}, c, { placed: '' }); });
+  }
+
+  /* ------------------------------ 여러 공대방 배치 읽기 (읽기 전용) ------------------------------ */
+  function cpCurrentTitle() {
+    if (cpUI.data && cpUI.data.meta && cpUI.data.meta.title) return String(cpUI.data.meta.title);
+    var rec = cpRoomRec(cpUI.room && cpUI.room.code);
+    return (rec && rec.title) || '';
+  }
+  function cpRoomRec(code) {
+    for (var i = 0; i < cpUI.rooms.length; i++) if (cpUI.rooms[i].code === code) return cpUI.rooms[i];
+    return null;
+  }
+  function cpRoomLabelMap() {
+    var map = {}, seen = {}, n = 0;
+    function push(code, title) {
+      if (!code || seen[code]) return;
+      seen[code] = 1; n++;
+      var t = String(title || '').trim();
+      map[code] = t ? (t.length > 8 ? t.slice(0, 8) + '…' : t) : ('공대' + n);
+    }
+    if (cpUI.room) push(cpUI.room.code, cpCurrentTitle());
+    cpUI.rooms.forEach(function (r) {
+      var t = (r && r.title) || ((cpUI.otherRooms[r.code] && cpUI.otherRooms[r.code].title) || '');
+      push(r.code, t);
+    });
+    Object.keys(cpUI.otherRooms).forEach(function (code) { push(code, cpUI.otherRooms[code].title); });
+    return map;
+  }
+  function cpOtherRoomCodes() {
+    var out = [], seen = {};
+    cpUI.rooms.forEach(function (r) {
+      if (!r || !r.code || seen[r.code]) return;
+      if (cpUI.room && r.code === cpUI.room.code) return;
+      seen[r.code] = 1;
+      out.push(r.code);
+    });
+    return out;
+  }
+  function cpSyncOtherRooms(force) {
+    var codes = cpOtherRoomCodes();
+    var keep = {};
+    codes.forEach(function (c) { keep[c] = 1; });
+    var got = false;
+    Object.keys(cpUI.otherRooms).forEach(function (c) { if (!keep[c]) { delete cpUI.otherRooms[c]; got = true; } });
+    if (!codes.length) { if (got) { cpInvalidate(); cpLive(); } return Promise.resolve({ ok: true, n: 0 }); }
+    var chain = Promise.resolve();
+    codes.forEach(function (code) {
+      chain = chain.then(function () {
+        var prev = cpUI.otherRooms[code] || null;
+        if (!force && prev && Date.now() - (prev.t || 0) < 30000) return null;
+        return cpGet('/' + code + '.json').then(function (d) {
+          if (d) {
+            var sig = '';
+            try { sig = JSON.stringify(d); } catch (e) { sig = 'x' + Date.now(); }
+            if (prev && prev.sig === sig) { prev.t = Date.now(); return null; }   // 같은 내용 — 그리지 않는다
+            cpUI.otherRooms[code] = { at: cpNowIso(), t: Date.now(), sig: sig, data: d,
+              title: (d.meta && d.meta.title) || (prev && prev.title) || '' };
+            got = true;
+          } else if (prev) { delete cpUI.otherRooms[code]; got = true; }
+        }).catch(function () { return null; });
+      });
+    });
+    return chain.then(function () {
+      if (got) {
+        cpInvalidate();
+        cpCacheAssignments();
+        cpLive();
+      }
+      return { ok: true, n: codes.length };
+    });
+  }
+  function cpOtherStart() {
+    cpSyncOtherRooms(true).catch(function () {});
+    if (cpUI.otherTimer) clearInterval(cpUI.otherTimer);
+    cpUI.otherTimer = setInterval(function () {
+      if (!document.hidden) cpSyncOtherRooms(false).catch(function () {});
+    }, 30000);
+  }
+  /** 다른 공대방에서 이 레이드에 앉아 있는 캐릭터 — 닉네임(소문자) → {방, 파티} */
+  function cpOtherRaidAssignments(raidId) {
+    var out = {}, labels = cpRoomLabelMap();
+    cpOtherRoomCodes().forEach(function (code) {
+      var rec = cpUI.otherRooms[code], d = rec && rec.data;
+      if (!d) return;
+      var bs = d.boards || {};
+      Object.keys(bs).forEach(function (bid) {
+        var b = bs[bid] || {};
+        if (String(b.raidId || '') !== String(raidId || '')) return;
+        Object.keys(b.parties || {}).sort().forEach(function (pid, i) {
+          var slots = (b.parties[pid] || {}).slots || {};
+          Object.keys(slots).forEach(function (idx) {
+            var key = slots[idx];
+            if (!key) return;
+            var nick = cpSplitKey(key)[1] || String(key);
+            var nl = cpNickLower(nick);
+            if (!nl || out[nl]) return;
+            out[nl] = {
+              nick: nick, room: code, roomLabel: labels[code] || code,
+              party: (i + 1) + '파티', partyNo: i + 1, board: b.name || ''
+            };
+          });
+        });
+      });
+    });
+    return out;
+  }
+  function cpElsewhereChars(board) {
+    var map = cpOtherRaidAssignments(board && board.raidId);
+    var out = [], seen = {};
+    cpAllChars().forEach(function (c) {
+      if (seen[c.key]) return;
+      var info = map[cpNickLower(c.nick)];
+      if (!info) return;
+      seen[c.key] = 1;
+      out.push({ key: c.key, nick: c.nick, info: info, why: info.roomLabel + ' · ' + info.party });
+    });
+    return out;
+  }
+  function cpElsewhereOf(board, key) {
+    if (!board || !key) return null;
+    return cpOtherRaidAssignments(board.raidId)[cpNickLower(cpSplitKey(key)[1] || key)] || null;
+  }
+
+  /* ------------------------------ 레이드 탭 배지 ------------------------------
+     방에서 내 캐릭터가 'N파티'에 앉으면 레이드 > 주간 현황에 배지로 보인다.
+     여러 공대방에 있으면 '공대1·1파티' 처럼 어느 공대인지도 함께 적는다. */
+  function cpMineNickSet() {
+    var set = {};
+    cpMyChars().forEach(function (c) { set[cpNickLower(c.nickname)] = 1; });
+    return set;
+  }
+  function cpCollectRoomAssignments(map, roomsHit, code, d, title, labels) {
+    var mine = cpMineNickSet();
+    var myMember = cpMid((cpUI.room && code === cpUI.room.code) ? (cpUI.room.name || cpRepName()) : cpRepName());
+    var bs = (d && d.boards) || {};
+    Object.keys(bs).forEach(function (bid) {
+      var b = bs[bid] || {};
+      Object.keys(b.parties || {}).sort().forEach(function (pid, i) {
+        var slots = (b.parties[pid] || {}).slots || {};
+        Object.keys(slots).forEach(function (idx) {
+          var key = slots[idx];
+          if (!key) return;
+          var parts = cpSplitKey(key);
+          var nick = parts[1] || String(key);
+          if (!mine[cpNickLower(nick)] && !(myMember && parts[0] === myMember)) return;
+          roomsHit[code] = labels[code] || title || code;
+          map[cpNickLower(nick) + '|' + (b.raidId || '')] = {
+            party: (i + 1) + '파티', partyNo: i + 1, board: b.name || '',
+            room: code, roomTitle: title || '', roomLabel: labels[code] || code
+          };
+        });
+      });
+    });
+  }
+  function cpAssignmentModel() {
+    if (cpUI.assignCache) return cpUI.assignCache;
+    var map = {}, roomsHit = {}, labels = cpRoomLabelMap();
+    if (cpUI.room && cpUI.data) cpCollectRoomAssignments(map, roomsHit, cpUI.room.code, cpUI.data, cpCurrentTitle(), labels);
+    cpOtherRoomCodes().forEach(function (code) {
+      var rec = cpUI.otherRooms[code];
+      if (!rec || !rec.data) return;
+      cpCollectRoomAssignments(map, roomsHit, code, rec.data, rec.title || '', labels);
+    });
+    var multi = Object.keys(roomsHit).length > 1;
+    Object.keys(map).forEach(function (k) {
+      var e = map[k];
+      e.multi = multi;
+      e.badge = multi ? (e.roomLabel + '·' + e.party) : e.party;
+    });
+    cpUI.assignCache = { map: map, rooms: roomsHit, multi: multi };
+    return cpUI.assignCache;
+  }
+  function cpAssignmentFor(nick, raidId) {
+    var model = cpAssignmentModel();
+    var k = cpNickLower(nick) + '|' + (raidId || '');
+    if (model.map[k]) return model.map[k];
+    var cached = cpUI.partyMap[k];
+    if (cached && !(cached.room && model.rooms[cached.room])) return cached;
+    return null;
+  }
+  function cpCacheAssignments() {
+    var model = cpAssignmentModel();
+    var cache = Object.assign({}, cpUI.partyMap || {});
+    Object.keys(cache).forEach(function (k) {
+      var e = cache[k];
+      if (e && e.room && model.rooms[e.room]) delete cache[k];
+    });
+    Object.keys(model.map).forEach(function (k) { cache[k] = model.map[k]; });
+    cpUI.partyMap = cache;
+    cpStoreSave();
+  }
+  /** 주간 현황 칸에 붙는 조율방 배지 (없으면 '') */
+  function cpBadge(nick, raidId) {
+    var a = cpAssignmentFor(nick, raidId);
+    return a ? a.badge : '';
+  }
+
+  /* ------------------------------ 내 공대방 목록 · 방 찾기 ------------------------------ */
+  function cpTouchRoom(info) {
+    if (!info || !info.code) return;
+    var list = cpUI.rooms || [];
+    var i = -1;
+    for (var k = 0; k < list.length; k++) if (list[k].code === info.code) { i = k; break; }
+    var rec = {
+      code: info.code, name: info.name || '', title: info.title || '',
+      pin: info.pin === undefined ? (i >= 0 ? list[i].pin : '') : info.pin,
+      at: cpNowIso()
+    };
+    if (i >= 0) list[i] = Object.assign({}, list[i], rec);
+    else list.unshift(rec);
+    cpUI.rooms = list.slice(0, 12);
+    cpStoreSave();
+  }
+  function cpForgetRoom(code) {
+    cpUI.rooms = cpUI.rooms.filter(function (r) { return r.code !== code; });
+    if (cpUI.room && cpUI.room.code === code) cpUI.room = null;
+    cpInvalidate();
+    cpStoreSave();
+    render();
+    toast('목록에서 지웠어요 · 이제 그 방 기준으로는 빼지 않아요');
+  }
+  function cpMyRooms() {
+    var cur = cpUI.room ? cpUI.room.code : '';
+    return cpUI.rooms.map(function (r) {
+      var scan = ((cpUI.roomScan && cpUI.roomScan.list) || []).filter(function (x) { return x.code === r.code; })[0] || null;
+      return {
+        code: r.code, name: r.name, title: r.title || (scan && scan.title) || '',
+        hasPin: !!r.pin, pin: r.pin || '', at: r.at,
+        members: scan ? scan.members : null, mine: scan ? scan.mine : null,
+        current: r.code === cur
+      };
+    });
+  }
+  /** Firebase rooms 를 훑어 '내 원정대 캐릭터가 들어 있는 방' 을 찾는다 (읽기만) */
+  function cpScanRooms(onProgress) {
+    var myNicks = {};
+    cpMyChars().forEach(function (c) { myNicks[String(c.nickname).toLowerCase()] = 1; });
+    if (!Object.keys(myNicks).length) return Promise.reject(new Error('원정대를 먼저 불러와 주세요.'));
+    return fetch(COOP_DB + COOP_ROOT + '.json?shallow=true', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('방 목록을 불러오지 못했어요 (' + r.status + ')');
+      return r.json();
+    }).then(function (o) {
+      var codes = Object.keys(o || {});
+      var found = [], scanned = 0;
+      var limit = Math.min(codes.length, 40);
+      var chain = Promise.resolve();
+      codes.slice(0, limit).forEach(function (code) {
+        chain = chain.then(function () {
+          scanned++;
+          if (onProgress) onProgress(scanned, limit);
+          return cpGet('/' + code + '.json').then(function (d) {
+            if (!d || !d.members) return null;
+            var mine = 0, memberCount = 0;
+            Object.keys(d.members).forEach(function (mid) {
+              memberCount++;
+              var cs = (d.members[mid] || {}).chars || {};
+              Object.keys(cs).forEach(function (k) {
+                var n = String((cs[k] || {}).n || k).toLowerCase();
+                if (myNicks[n]) mine++;
+              });
+            });
+            if (mine > 0) {
+              found.push({ code: code, title: (d.meta && d.meta.title) || '', members: memberCount, mine: mine,
+                hasPin: !!(d.meta && d.meta.pin) });
+            }
+          }).catch(function () { return null; });
+        });
+      });
+      return chain.then(function () {
+        cpUI.roomScan = { at: cpNowIso(), list: found };
+        var known = {};
+        cpUI.rooms.forEach(function (r) { known[r.code] = 1; });
+        found.forEach(function (f) {
+          if (!known[f.code]) {
+            cpUI.rooms = cpUI.rooms.concat([{ code: f.code, name: '', title: f.title, pin: '', at: '' }]).slice(0, 12);
+          }
+        });
+        cpStoreSave();
+        return found;
+      });
+    });
+  }
+  function cpOpenRoom(code) {
+    var rec = cpRoomRec(code);
+    var name = cpRepName() || (rec && rec.name) || '';
+    if (rec && rec.pin) {
+      return cpJoinRoom({ code: code, pin: rec.pin, name: rec.name || name }).then(function () { return { ok: true }; });
+    }
+    cpUI.sheet = { kind: 'join', args: { code: code, name: name } };
+    render();
+    return Promise.resolve({ ok: false, needPin: true });
+  }
+  function cpAutoRejoin() {
+    var saved = cpUI.room;
+    if (!saved || !saved.code) return Promise.resolve({ ok: false, reason: 'none' });
+    return cpJoinRoom({ code: saved.code, pin: saved.pin || '', name: saved.name || cpRepName() }).then(function () {
+      return { ok: true };
+    }, function (e) {
+      var msg = String(e.message || '');
+      if (msg.indexOf('비밀번호') >= 0) {
+        cpUI.notice = '방 ' + saved.code + ' 의 비밀번호가 바뀐 것 같아요. 코드와 새 비밀번호를 넣어 주세요.';
+        var rec = cpRoomRec(saved.code);
+        if (rec) { rec.pin = ''; }
+        cpUI.room = null;
+        cpStoreSave();
+      } else if (msg.indexOf('찾지 못했') >= 0) {
+        cpUI.notice = '방 ' + saved.code + ' 이(가) 없어졌어요. (방이 지워졌거나 코드가 바뀜)';
+      }
+      return { ok: false, reason: msg };
+    });
+  }
+
+  /* ------------------------------ 화면 ------------------------------ */
+  function cpStatusText() {
+    if (cpUI.status === 'live') return '<span class="live-dot on"></span>실시간 연결';
+    if (cpUI.status === 'connecting') return '<span class="live-dot wait"></span>연결 중';
+    if (cpUI.status === 'polling') return '<span class="live-dot wait"></span>4초마다 동기화';
+    if (cpUI.status === 'error') return '<span class="live-dot"></span>연결 끊김';
+    return '<span class="live-dot"></span>대기';
+  }
+
+  function cpSummary() {
+    var chars = cpAllChars().length;
+    var mems = cpMembers().length;
+    var bs = cpBoards();
+    var placed = 0;
+    bs.forEach(function (b) { placed += Object.keys(cpPlacedKeys(b.id)).length; });
+    return '<div class="summary three">' +
+        '<div class="box"><div class="k">공대원</div><div class="v">' + mems + '<small>명</small></div>' +
+          '<div class="s">' + chars + '캐릭터</div></div>' +
+        '<div class="box"><div class="k">레이드 카드</div><div class="v">' + bs.length + '<small>개</small></div>' +
+          '<div class="s">배정 ' + placed + '명</div></div>' +
+        '<div class="box violet"><div class="k">방</div><div class="v" style="font-size:13px">' +
+          esc(cpUI.room ? cpUI.room.code : '-') + '</div><div class="s">' + cpStatusText() + '</div></div>' +
+      '</div>';
+  }
+
+  function cpJoinPanel() {
+    return (cpUI.notice ? '<div class="status info">' + esc(cpUI.notice) + '</div>' : '') +
+      cpMyRoomsCard() +
+      '<div class="card">' +
+        '<div class="sec-title" style="margin-top:0">공대방 만들기</div>' +
+        '<label class="fld"><span>내 대표 캐릭터명</span>' +
+          '<input id="pt-name" type="text" placeholder="공대에서 보일 내 이름" value="' + esc(cpRepName()) + '" autocomplete="off"></label>' +
+        '<label class="fld"><span>방 이름 (선택)</span>' +
+          '<input id="pt-title" type="text" placeholder="예) 수요일 고정공대" autocomplete="off"></label>' +
+        '<label class="fld"><span>비밀번호 (선택 · 4자 이상)</span>' +
+          '<input id="pt-pin" type="text" inputmode="numeric" placeholder="비워 두면 코드만 알면 들어와요" autocomplete="off"></label>' +
+        '<button type="button" class="btn primary block" data-act="pt-create">방 만들기</button>' +
+        '<div class="hint2">· 내 원정대 <b>' + cpMyChars().length + '캐릭터</b>는 이 대시보드의 data.json 그대로 올라가요.<br>' +
+          '· 원정대·숙제·레이드 같은 <b>내 개인 기록은 올라가지 않아요</b> — 파티 배치만 공유됩니다.</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="sec-title" style="margin-top:0">코드로 참여하기</div>' +
+        '<label class="fld"><span>방 코드</span>' +
+          '<input id="pt-code" type="text" placeholder="예) K7QW2M" autocapitalize="characters" autocomplete="off" spellcheck="false" ' +
+          'style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
+        '<label class="fld"><span>비밀번호 (있으면)</span>' +
+          '<input id="pt-pin2" type="text" inputmode="numeric" placeholder="방 비밀번호" autocomplete="off"></label>' +
+        '<label class="fld"><span>내 대표 캐릭터명</span>' +
+          '<input id="pt-name2" type="text" placeholder="공대에서 보일 내 이름" value="' + esc(cpRepName()) + '" autocomplete="off"></label>' +
+        '<button type="button" class="btn violet block" data-act="pt-join">참여하기</button>' +
+      '</div>';
+  }
+
+  function cpMyRoomsCard() {
+    var list = cpMyRooms();
+    var scan = cpUI.roomScan;
+    var rows = list.map(function (r) {
+      return '<div class="member-row">' +
+        '<span class="room-code" style="font-size:14px;letter-spacing:1.5px">' + esc(r.code) + '</span>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="mnm">' + esc(r.title || r.name || '내 공대방') +
+            (r.current ? ' <span class="chip on">지금</span>' : '') + '</div>' +
+          '<div class="sub2">' +
+            (r.members !== null && r.members !== undefined ? r.members + '명 · ' : '') +
+            (r.at ? fmtDateTime(r.at) + ' 방문' : '') +
+            (r.pin ? ' · 🔒 기억됨' : (r.hasPin ? ' · 비밀번호 필요' : '')) +
+          '</div>' +
+        '</div>' +
+        (r.current ? '' : '<button type="button" class="btn sm" data-act="pt-open" data-code="' + esc(r.code) + '">열기</button>') +
+        '<button type="button" class="x" data-act="pt-forget" data-code="' + esc(r.code) + '" aria-label="목록에서 지우기">✕</button>' +
+      '</div>';
+    }).join('');
+    return '<div class="card">' +
+      '<div class="sec-title" style="margin-top:0">내 공대방 <span class="hint">' + list.length + '개 · 눌러서 바로 들어가기</span></div>' +
+      (rows || '<div class="empty" style="padding:14px 6px">아직 기억된 방이 없어요.<br>방을 만들거나 코드로 참여하면 여기에 쌓입니다.</div>') +
+      '<div class="btn-row"><button type="button" class="btn sm" data-act="pt-scan">🔎 내 캐릭터가 있는 방 찾기</button>' +
+        (scan && scan.at ? '<span class="hint2" style="align-self:center">' + fmtDateTime(scan.at) + ' 찾음</span>' : '') +
+      '</div>' +
+      '<div class="hint2">· 방 코드와 비밀번호는 <b>이 기기에만</b> 기억돼요. 다음에 켜면 다시 묻지 않고 바로 들어갑니다.<br>' +
+        '· 기억된 다른 공대방의 <b>같은 레이드 배정</b>도 함께 확인해, 이미 다른 공대에 앉은 캐릭터는 후보·자동 조율에서 빠집니다. (남의 방은 읽기만 · 목록에서 ✕ 로 지우면 그 방은 보지 않아요)<br>' +
+        '· 다른 사람 방의 비밀번호는 화면에 보여 주지 않아요. 처음 들어갈 때만 물어봅니다.</div>' +
+    '</div>';
+  }
+
+  function cpRoomCard() {
+    var me = cpMyMemberId();
+    var myRec = (cpUI.data.members || {})[me];
+    var lastAt = myRec && myRec.at ? fmtDateTime(myRec.at) : '-';
+    var mlist = cpMembers();
+    return '<div class="card">' +
+      '<div class="room-head">' +
+        '<span class="room-code">' + esc(cpUI.room.code) + '</span>' +
+        (cpUI.room.pin ? '<span class="chip">🔒 비밀번호</span>' : '<span class="chip">공개 코드</span>') +
+        '<span class="chip">' + cpStatusText() + '</span>' +
+        '<button type="button" class="btn sm" data-act="pt-copy" style="margin-left:auto">🔗 링크 복사</button>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn sm" data-act="pt-syncme">내 원정대 새로 올리기</button>' +
+        '<button type="button" class="btn sm" data-act="pt-addmem">+ 공대원 원정대</button>' +
+        '<button type="button" class="btn sm" data-act="pt-addchar">+ 캐릭터 직접</button>' +
+        '<button type="button" class="btn sm ghost" data-act="pt-leave" style="margin-left:auto">나가기</button>' +
+      '</div>' +
+      '<div style="margin-top:9px">' +
+        mlist.map(function (m) {
+          return '<div class="member-row"><span class="cnt-badge">' + m.chars.length + '</span>' +
+            '<div style="min-width:0"><div class="mnm">' + esc(m.name) + (m.id === me ? ' <span class="chip">나</span>' : '') + '</div>' +
+              '<div class="sub2">' + m.chars.length + '캐릭터 · ' + (m.at ? fmtDateTime(m.at) + ' 접속' : '') + '</div></div>' +
+            (m.id === me ? '' : '<button type="button" class="x" data-act="pt-delmem" data-mid="' + esc(m.id) + '" aria-label="' + esc(m.name + ' 내보내기') + '">✕</button>') +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="hint2">내 원정대는 이 대시보드의 <b>data.json</b> 캐릭터예요. 다른 사람 원정대는 <b>+ 공대원 원정대</b>에 대표 캐릭명을 넣으면 이 기기의 API 키로 불러와 풀에 담깁니다.</div>' +
+    '</div>';
+  }
+
+  function cpChipHtml(c, opts) {
+    opts = opts || {};
+    var sup = cpCharIsSup(c);
+    return '<div class="pchip ' + (sup ? 'sup' : '') + ' ' + (cpUI.sel === c.key ? 'sel' : '') +
+      (c.placed ? ' placed' : '') + '" data-drag="' + esc(c.key) + '" ' +
+      'data-board="' + esc(opts.boardId || '') + '" tabindex="0" role="button" ' +
+      'aria-label="' + esc(c.nick + ' ' + c.cls + ' ' + Core.fmtNum(c.lv) + (c.placed ? ' · ' + c.placed + ' 배정됨' : '') + ' · 끌어서 옮기거나 눌러서 선택') + '">' +
+      '<div class="r1">' + classBadge(c.cls, 'sm') + '<span class="mini">' + esc(c.nick) + '</span>' +
+        '<span class="lv">' + Core.fmtNum(c.lv, 0) + '</span></div>' +
+      '<div class="r2">' + esc(c.cls) +
+        (opts.multiOwner ? '<span class="sep">·</span><span class="own">' + esc(cpShortMember(c.member)) + '</span>' : '') +
+        (c.placed ? '<span class="placed-tag">' + esc(c.placed) + '</span>' : '') + '</div>' +
+      '<div class="r3">' + synChips(c.cls, c.engraving) + '</div>' +
+    '</div>';
+  }
+
+  function cpSlotKeys(party) {
+    var out = [];
+    for (var i = 0; i < 4; i++) out.push((party.slots || {})[String(i)] || null);
+    return out;
+  }
+  function cpPartyVerdict(party) {
+    var keys = cpSlotKeys(party).filter(Boolean);
+    var keys2 = keys.map(function (k) {
+      var c = cpCharByKey(k);
+      return c ? cpSynKeyOf(c) : null;
+    }).filter(Boolean);
+    var calc = synPartyCalc(keys2);
+    return { verdict: synVerdict(calc, keys.length), calc: calc, n: keys.length };
+  }
+
+  function cpSlotHtml(boardId, party, partyId, idx, showOwner) {
+    var key = (party.slots || {})[String(idx)];
+    var c = key ? cpCharByKey(key) : null;
+    var base = 'data-drop="slot" data-board="' + esc(boardId) + '" data-party="' + esc(partyId) + '" data-idx="' + idx + '"';
+    if (!c) {
+      return '<div class="slotbox" ' + base + ' data-act="pt-slot" role="button" ' +
+        'aria-label="' + (idx + 1) + '번 자리 비어 있음">' + (idx + 1) + '</div>';
+    }
+    var sup = cpCharIsSup(c);
+    var showOwn = showOwner && c.memberId !== cpMyMemberId();
+    return '<div class="slotbox filled ' + (sup ? 'sup' : '') + ' ' +
+      (cpUI.drag && cpUI.drag.key === key && cpUI.drag.started ? 'dragging' : '') + '" ' +
+      base + ' data-drag="' + esc(key) + '" role="button" ' +
+      'aria-label="' + esc(c.nick + ' ' + (idx + 1) + '번 자리 · 눌러서 옮기기') + '">' +
+      '<span class="chi">' + classBadge(c.cls, 'sm') +
+        '<span class="cmeta">' +
+          '<span class="cline"><span class="cn">' + esc(c.nick) + '</span>' +
+            '<span class="clv">' + Core.fmtNum(c.lv, 0) + '</span></span>' +
+          '<span class="cc">' + esc(c.cls) + (c.engraving ? ' · ' + esc(c.engraving) : '') + '</span>' +
+          (showOwn ? '<span class="cown">' + esc(cpShortMember(c.member)) + '</span>' : '') +
+          '<span class="csyn">' + synChips(c.cls, c.engraving) + '</span>' +
+        '</span></span>' +
+      '<span class="cbtns">' +
+        '<span class="swap" data-act="pt-slotpick" data-board="' + esc(boardId) + '" data-party="' + esc(partyId) + '" ' +
+          'data-idx="' + idx + '" role="button" aria-label="' + esc(c.nick + ' 자리 바꾸기') + '">⇄</span>' +
+        '<span class="rm" data-act="pt-unslot" data-key="' + esc(key) + '" data-board="' + esc(boardId) + '" ' +
+          'data-party="' + esc(partyId) + '" data-idx="' + idx + '" role="button" aria-label="' + esc(c.nick + ' 자리에서 빼기') + '">✕</span>' +
+      '</span>' +
+    '</div>';
+  }
+
+  function cpBoardArea() {
+    var bs = cpBoards();
+    var raids = (state.raids && state.raids.raids) || [];
+    var picker = '<div class="card"><div class="sec-title" style="margin-top:0">레이드 파티 짜기</div>' +
+      '<div class="filter-row">' + raids.map(function (r) {
+        var size = (r.difficulties && r.difficulties[0] && r.difficulties[0].party) || 4;
+        return '<button type="button" data-act="pt-addboard" data-raid="' + r.id + '" data-name="' + esc(r.short) + '" data-size="' + size + '">+ ' + esc(r.short) +
+          (size > 4 ? ' (8인)' : '') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="hint2">레이드를 고르면 1파티가 생겨요. 8인 레이드는 1·2파티로 나눠서 짜세요. (시너지는 4인 단위)</div></div>';
+
+    if (!bs.length) return picker;
+
+    var mlist = cpMembers();
+    var multiOwner = mlist.length > 1;
+    var lastRaid = null;
+    var body = bs.map(function (b) {
+      var raid = cpRaidById(b.raidId);
+      var size = (raid && raid.difficulties && raid.difficulties[0] && raid.difficulties[0].party) || 4;
+      var curDiff = cpDiffOf(b);
+      var entry = cpBoardEntry(b);
+      var allCount = cpAllChars().length;
+      var pool = cpPoolChars(b, !!cpUI.showAll[b.id]);
+      var placedN = Object.keys(cpPlacedInRaid(b.raidId)).length;
+      var tier = cpDiffTier(b);
+      var tone = tier < 0 ? '' : ' tone' + Math.min(tier, 4);
+      var dLabel = curDiff ? String(curDiff.label).replace('나이트메어', '나메') : '난이도 전체';
+
+      var groupHead = '';
+      if (b.raidId !== lastRaid) {
+        var same = bs.filter(function (x) { return x.raidId === b.raidId; }).length;
+        groupHead = '<div class="raid-group">' + esc(b.name) +
+          ' <span class="n">' + same + '개 카드 · 높은 난이도부터</span></div>';
+        lastRaid = b.raidId;
+      }
+
+      var head = '<div class="bh">' +
+        (b.raidId ? '' : '<div class="bt">⚔️ ' + esc(b.name) + '</div>') +
+        '<span class="chip diff' + tone + '">' + esc(dLabel) + '</span>' +
+        '<span class="chip">' + (size > 4 ? '8인' : '4인') + '</span>' +
+        '<span class="chip">파티 ' + b.parties.length + '</span>' +
+        '<div class="grow"></div>' +
+        '<button type="button" class="btn sm gold" data-act="pt-autoboard" data-board="' + b.id + '" aria-label="' + esc(b.name + ' 시너지 자동 조율') + '">✨ 자동 조율</button>' +
+        '<button type="button" class="btn sm" data-act="pt-addparty" data-board="' + b.id + '">+ 파티</button>' +
+        '<button type="button" class="x" data-act="pt-delboard" data-board="' + b.id + '" data-name="' + esc(b.name) + '" aria-label="레이드 삭제">✕</button></div>';
+
+      var diffRow = '<div class="diff-row">' +
+        '<select data-act="pt-diff" data-board="' + b.id + '" aria-label="난이도">' +
+          '<option value=""' + (b.diffId ? '' : ' selected') + '>난이도 전체</option>' +
+          ((raid && raid.difficulties) || []).slice().sort(function (x, y) {
+            return (Number(y.entry) || 0) - (Number(x.entry) || 0);
+          }).map(function (d) {
+            return '<option value="' + d.id + '"' + (b.diffId === d.id ? ' selected' : '') + '>' +
+              esc(d.label) + ' · ' + Core.fmtGold(d.entry) + '+</option>';
+          }).join('') +
+        '</select>' +
+        '<button type="button" class="btn sm ' + (cpUI.showAll[b.id] ? 'on' : '') + '" data-act="pt-showall" data-board="' + b.id + '">' +
+          (cpUI.showAll[b.id] ? '입장 가능만' : '전체 보기') + '</button>' +
+      '</div>';
+
+      var away = cpElsewhereChars(b);
+      var awayHtml = away.length
+        ? '<div class="hint2 away">🔗 다른 공대에 이미 배정돼 후보에서 뺐어요 · ' +
+            esc(away.slice(0, 3).map(function (x) { return x.nick + ' (' + x.why + ')'; }).join(', ')) +
+            (away.length > 3 ? ' 외 ' + (away.length - 3) + '명' : '') + '</div>'
+        : '';
+
+      var poolOpen = !!cpUI.showPool[b.id];
+      var poolHtml = '<div class="pool-wrap">' +
+        '<button type="button" class="pool-toggle" data-act="pt-pool" data-board="' + b.id + '" aria-expanded="' + poolOpen + '">' +
+          (poolOpen ? '▾ 캐릭터 풀 접기' : '▸ 캐릭터 풀 ' + pool.length + '명 보기') +
+          '<span class="hint2"> · 자리 톡 → 바로 고르기</span></button>' +
+        (poolOpen ? '<div class="pool ' + (pool.length > 6 ? 'many' : '') + '" data-drop="pool" data-board="' + b.id + '">' +
+          (pool.length ? pool.map(function (c) { return cpChipHtml(c, { boardId: b.id, multiOwner: multiOwner }); }).join('') :
+            '<span class="pool-empty">' + (!allCount ? '위에서 공대원을 먼저 추가해 주세요'
+              : (entry ? '이 난이도에 들어갈 수 있는 캐릭터가 없어요 · 전체 보기를 눌러 보세요'
+                : (placedN ? '이 레이드 카드들에 모든 캐릭터가 배정됐어요' : '모든 캐릭터가 파티에 들어갔어요'))) + '</span>') +
+          '</div>' : '') +
+      '</div>';
+
+      var parties = '<div class="parties">' + b.parties.map(function (p, i) {
+        var pv = cpPartyVerdict(p);
+        var chips = pv.calc.order.map(function (t) {
+          return synChipHtml(t, (pv.calc.byType[t] || []).length > 1 ? '×' + pv.calc.byType[t].length : '');
+        }).join('');
+        return '<div class="party ' + (p.done ? 'done' : '') + '">' +
+          '<div class="ph"><span class="pt">' + (i + 1) + '파티</span>' +
+            '<span class="verdict ' + pv.verdict.key + '">' + (pv.verdict.mark ? pv.verdict.mark + ' ' : '') + esc(pv.verdict.text) + '</span>' +
+            '<div class="grow"></div>' +
+            '<button type="button" class="done-btn ' + (p.done ? 'on' : '') + '" data-act="pt-done" data-board="' + b.id + '" data-party="' + p.id + '">' +
+              (p.done ? '완료 ✓' : '완료') + '</button>' +
+            (b.parties.length > 1 ? '<button type="button" class="x" data-act="pt-delparty" data-board="' + b.id + '" data-party="' + p.id + '" aria-label="파티 삭제">✕</button>' : '') +
+          '</div>' +
+          (chips ? '<div class="psyn">' + chips + '</div>' : '') +
+          '<div class="slots4">' + [0, 1, 2, 3].map(function (idx) { return cpSlotHtml(b.id, p, p.id, idx, multiOwner); }).join('') + '</div>' +
+          '<div class="pmemo"><input type="text" placeholder="파티 메모 (예) 2관문 서폿 교대)" value="' + esc(p.memo) + '" ' +
+            'data-act="pt-pmemo" data-board="' + b.id + '" data-party="' + p.id + '" autocomplete="off"></div>' +
+        '</div>';
+      }).join('') + '</div>';
+
+      return groupHead + '<div class="board' + tone + '">' + head + diffRow + awayHtml +
+        '<div class="sec-title" style="margin:10px 0 6px;font-size:12px">파티 ' + b.parties.length + '개 ' +
+          '<span class="hint">' + (entry ? Core.fmtGold(entry) + '+ 입장 ' : '') + '배정 ' + placedN + '명 · 빈 자리를 톡 누르면 캐릭터 고르기</span></div>' +
+        parties + poolHtml +
+      '</div>';
+    }).join('');
+
+    return body + picker;
+  }
+
+  function cpRenderView() {
+    if (!cpUI.room) return cpJoinPanel();
+    return cpSummary() + cpRoomCard() +
+      (cpUI.notice ? '<div class="status info">' + esc(cpUI.notice) + '</div>' : '') +
+      cpMyRoomsCard() + cpBoardArea() +
+      '<div class="note">· 캐릭터를 <b>끌어다</b> 파티 자리에 놓으면 됩니다. (아이폰·아이패드는 <b>꾹 눌러 끌기</b>, 그냥 <b>톡 눌러 선택 → 자리 톡</b> 도 돼요)<br>' +
+        '· 각 파티 위에 <b>4인 시너지 판정</b>(✨ 황금 / ⚠️ 무난 / ❌ 비추천)과 시너지 배지가 실시간으로 붙습니다.<br>' +
+        '· 이 탭만 Firebase에 저장돼요. 원정대·숙제·레이드 같은 개인 기록은 올라가지 않습니다.</div>';
+  }
+
+  /* ------------------------------ 시트 (자리 고르기 · 공대원 · 캐릭터) ------------------------------ */
+  function cpOpenSheet(kind, args) {
+    cpUI.sheet = { kind: kind, args: args || {} };
+    render();
+  }
+  function cpCloseSheet() {
+    cpUI.sheet = null;
+    render();
+  }
+  function cpSheetHtml() {
+    var s = cpUI.sheet;
+    if (!s) return '';
+    var inner = '';
+    if (s.kind === 'slot') inner = cpSlotPickerHtml();
+    else if (s.kind === 'addmem') {
+      inner = '<h3>공대원 원정대 추가</h3>' +
+        '<label class="fld"><span>대표 캐릭터명</span><input id="pt-newrep" type="text" placeholder="예) 그 사람 대표 캐릭터 닉네임" autocomplete="off"></label>' +
+        '<div class="note">그 사람의 <b>원정대 전체</b>를 로스트아크 Open API로 불러와 풀에 담아요. (이 대시보드에 저장된 내 API 키 사용)</div>' +
+        '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-doaddmem">불러오기</button>' +
+        '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
+    } else if (s.kind === 'addchar') {
+      inner = '<h3>캐릭터 직접 추가</h3>' +
+        '<label class="fld"><span>캐릭터명</span><input id="pt-cn" type="text" placeholder="닉네임" autocomplete="off"></label>' +
+        '<label class="fld"><span>직업</span><select id="pt-cc">' + OFFICIAL_CLASSES.map(function (c) {
+          return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+        }).join('') + '</select></label>' +
+        '<label class="fld"><span>템렙</span><input id="pt-cl" type="text" inputmode="decimal" placeholder="예) 1750"></label>' +
+        '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-doaddchar">추가</button>' +
+        '<button type="button" class="btn" data-act="pt-close">닫기</button></div>' +
+        '<div class="hint2">API 키가 없어도 파티를 짤 수 있게, 손으로 넣는 칸이에요.</div>';
+    } else if (s.kind === 'join') {
+      var args = s.args || {};
+      inner = '<h3>공대방에 참여</h3>' +
+        '<label class="fld"><span>방 코드</span><input id="pt-code" type="text" value="' + esc(args.code || '') + '" style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
+        '<label class="fld"><span>비밀번호 (있으면)</span><input id="pt-pin2" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호"></label>' +
+        '<label class="fld"><span>내 대표 캐릭터명</span><input id="pt-name2" type="text" value="' + esc(args.name || cpRepName()) + '"></label>' +
+        (cpUI.notice ? '<div class="status err">' + esc(cpUI.notice) + '</div>' : '') +
+        '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
+        '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
+    }
+    if (!inner) return '';
+    return '<div class="sheet-wrap" data-act="pt-backdrop"><div class="sheet' +
+      (s.kind === 'slot' ? ' slot-sheet' : '') + '">' + inner + '</div></div>';
+  }
+
+  /** 자리 선택 시트에 보일 캐릭터 — 같은 레이드 카드 전체 + 다른 공대방에서 이미 앉은 캐릭터 제외 */
+  function cpSlotPickList() {
+    if (!cpUI.slotPick) return { list: [], entry: 0, all: [], elsewhere: [] };
+    var sp = cpUI.slotPick;
+    var board = cpBoardOf(sp.boardId);
+    var placed = cpPlacedInRaid(board && board.raidId);
+    var away = cpOtherRaidAssignments(board && board.raidId);
+    var cur = ((cpBoardOf(sp.boardId) || {}).parties || {})[sp.partyId];
+    var curKey = (cur && cur.slots && cur.slots[String(sp.idx)]) || null;
+    var entry = cpBoardEntry(board);
+    var all = cpAllChars().filter(function (c) { return !placed[c.key] || c.key === curKey; });
+    var snap = cpSlotsSnapshot(board);
+    if (snap[sp.partyId]) delete snap[sp.partyId][String(sp.idx)];
+    var list = all
+      .filter(function (c) { return !away[cpNickLower(c.nick)]; })
+      .filter(function (c) { return !entry || c.lv >= entry - 1e-6; }).map(function (c) {
+        return Object.assign({}, c, { ownerClash: board ? cpOwnerConflictOf(board, snap, sp.partyId, c.key) : null });
+      });
+    return { list: list, entry: entry, all: all, curKey: curKey, elsewhere: cpElsewhereChars(board) };
+  }
+
+  function cpSlotPickerHtml() {
+    if (!cpUI.slotPick) return '';
+    var sp = cpUI.slotPick;
+    var board = cpBoardOf(sp.boardId);
+    var party = (board && board.parties && board.parties[sp.partyId]) || null;
+    if (!board || !party) return '';
+    var picks = cpSlotPickList();
+    var raid = cpRaidById(board.raidId);
+    var diff = cpDiffOf(board);
+    var cur = picks.curKey ? cpCharByKey(picks.curKey) : null;
+    var pool = picks.list.filter(function (c) { return !sp.filter || c.memberId === sp.filter; });
+    var mems = cpMembers().filter(function (m) {
+      return picks.list.some(function (c) { return c.memberId === m.id; });
+    });
+    var myC = cpLocalChars().length ? [{ id: cpMyMemberId(), name: cpRepName() }] : [];
+    if (mems.length === 0) mems = myC;
+
+    var chip = function (id, label, n) {
+      var on = (sp.filter || '') === id;
+      return '<button type="button" class="mfilter' + (on ? ' on' : '') + '" data-act="pt-slotfilter" data-mid="' + esc(id) + '" ' +
+        'aria-pressed="' + on + '">' + esc(label) + (n !== undefined ? ' <b>' + n + '</b>' : '') + '</button>';
+    };
+
+    function pickBtn(c) {
+      var sup = cpCharIsSup(c);
+      var cl = c.ownerClash;
+      return '<button type="button" class="slot-pick' + (sup ? ' sup' : '') + (cl ? ' blocked' : '') + '" data-act="pt-place" data-key="' + esc(c.key) + '" ' +
+        'aria-label="' + esc(c.nick + ' ' + c.cls + ' ' + Core.fmtNum(c.lv) + (cl ? ' · 이미 같은 원정대 캐릭터가 있어 넣을 수 없어요' : ' 이 자리에 넣기')) + '">' +
+        '<span class="sp-top">' + classBadge(c.cls, 'sm') +
+          '<span class="sp-nm">' + esc(c.nick) + '</span>' +
+          '<span class="sp-meta">' + esc(c.cls) + ' · ' + Core.fmtNum(c.lv, 0) + '</span></span>' +
+        '<span class="sp-syn">' + synChips(c.cls, c.engraving) + '</span>' +
+        (cl ? '<span class="sp-why">' + esc((cpBoardIs8(board) ? '이 8인 카드에 이미 ' : '이 파티에 이미 ') + cl.nick + ' (' + cpShortMember(cl.member) + ' 원정대)이 있어요') + '</span>' : '') +
+      '</button>';
+    }
+
+    var sections = mems.map(function (m) {
+      var mine = pool.filter(function (c) { return c.memberId === m.id; });
+      if (!mine.length) return '';
+      return '<div class="slot-sec">' +
+        '<div class="slot-sec-h"><span class="mnm">' + esc(m.name) + '</span>' +
+          '<span class="sub2">' + mine.length + '캐릭</span></div>' +
+        mine.map(pickBtn).join('') +
+      '</div>';
+    }).join('');
+
+    var away = picks.elsewhere || [];
+    var empty = !pool.length
+      ? '<div class="empty" style="padding:18px 6px">' +
+          (away.length && !picks.list.length
+            ? '다른 공대에 이미 배정된 캐릭터를 빼면 이 자리에 넣을 캐릭터가 없어요.'
+            : (picks.all.length && !picks.list.length
+              ? '이 난이도(' + (diff ? esc(diff.label) : '') + ')에 들어갈 수 있는 캐릭터가 없어요.'
+              : '이 레이드 카드들에 모든 캐릭터가 배정됐어요.')) +
+        '</div>' : '';
+
+    return '<h3>' + esc(raid ? raid.short : board.name) + ' · ' +
+        ((Object.keys(board.parties).indexOf(sp.partyId) + 1) || 1) + '파티 ' + (sp.idx + 1) + '번 자리' +
+        (diff ? ' <span class="hs">' + esc(diff.label) + '</span>' : '') + '</h3>' +
+      (cur ? '<div class="slot-cur">지금 <b>' + esc(cur.nick) + '</b> · ' + esc(cur.cls) + '</div>' : '') +
+      '<div class="mfilter-row">' + chip('', '전체', picks.list.length) +
+        mems.map(function (m) {
+          return chip(m.id, m.name, picks.list.filter(function (c) { return c.memberId === m.id; }).length);
+        }).join('') + '</div>' +
+      '<div class="slot-list">' + (sections || empty) + '</div>' +
+      '<div class="btn-row">' +
+        (cur ? '<button type="button" class="btn rose grow" data-act="pt-slotclear">이 자리 비우기</button>' : '') +
+        '<button type="button" class="btn ' + (cur ? '' : 'grow') + '" data-act="pt-close">닫기</button></div>' +
+      '<div class="hint2">· 캐릭터를 톡 누르면 그 자리에 바로 앉아요. (같은 레이드 다른 카드에 앉은 캐릭터는 여기 안 보여요)<br>' +
+        '· 한 원정대(계정)는 ' + (cpBoardIs8(board) ? '8인 카드 전체에서' : '한 파티에') + ' 1캐릭터만 넣을 수 있어요.</div>' +
+      (away.length ? '<div class="hint2 away">🔗 다른 공대에 이미 배정돼 후보에서 뺐어요 · ' +
+        esc(away.slice(0, 4).map(function (x) { return x.nick + ' (' + x.why + ')'; }).join(', ')) +
+        (away.length > 4 ? ' 외 ' + (away.length - 4) + '명' : '') + '</div>' : '');
+  }
+
+  function cpOpenSlotPicker(boardId, partyId, idx) {
+    var board = cpBoardOf(boardId);
+    if (!board || !board.parties || !board.parties[partyId]) return;
+    cpUI.slotPick = { boardId: boardId, partyId: partyId, idx: idx, filter: '' };
+    cpUI.sheet = { kind: 'slot' };
+    render();
+  }
+  function cpSetSlotFilter(id) {
+    if (cpUI.slotPick) cpUI.slotPick.filter = id || '';
+    render();
+  }
+  function cpPlaceFromPicker(key) {
+    if (!cpUI.slotPick || !key) return Promise.resolve();
+    var p = cpUI.slotPick;
+    return cpMoveChar(key, { boardId: p.boardId, partyId: p.partyId, idx: p.idx }).then(function (res) {
+      if (res && (res.blocked || res.blockedElsewhere)) return;
+      cpUI.slotPick = null;
+      cpUI.sheet = null;
+      cpUI.sel = null;
+      render();
+      toast('자리에 앉혔어요');
+    });
+  }
+  function cpClearSlot() {
+    if (!cpUI.slotPick) return Promise.resolve();
+    var p = cpUI.slotPick;
+    var board = cpBoardOf(p.boardId);
+    var party = board && board.parties && board.parties[p.partyId];
+    if (!board || !party) return Promise.resolve();
+    party.slots = party.slots || {};
+    delete party.slots[String(p.idx)];
+    cpUI.slotPick = null;
+    cpUI.sheet = null;
+    return cpSaveBoard(board.id).then(function () { toast('자리를 비웠어요'); });
+  }
+  function cpApplyDrop(key, dropEl) {
+    if (!key || !dropEl || !dropEl.getAttribute) { cpUI.sel = null; render(); return; }
+    var kind = dropEl.getAttribute('data-drop');
+    var boardId = dropEl.getAttribute('data-board');
+    cpUI.sel = null;
+    if (!boardId) { render(); return; }
+    if (kind === 'pool') { cpMoveChar(key, { boardId: boardId, partyId: null }); return; }
+    var partyId = dropEl.getAttribute('data-party');
+    var idx = Number(dropEl.getAttribute('data-idx'));
+    cpMoveChar(key, { boardId: boardId, partyId: partyId, idx: idx });
+  }
+  function cpClickChip(el) {
+    if (Date.now() - cpJustDraggedAt < 400) return;
+    var key = el.getAttribute('data-drag');
+    var partyEl = el.closest ? el.closest('[data-party]') : null;
+    if (cpUI.sel && cpUI.sel !== key) {
+      if (partyEl) {
+        cpApplyDrop(cpUI.sel, (partyEl.querySelector && partyEl.querySelector('[data-drop="slot"][data-idx="' + (el.getAttribute('data-idx') || 0) + '"]')) || el);
+      } else {
+        cpApplyDrop(cpUI.sel, (el.closest && el.closest('[data-drop="pool"]')) || el);
+      }
+      return;
+    }
+    cpUI.sel = (cpUI.sel === key) ? null : key;
+    render();
+    if (cpUI.sel) toast('옮길 자리를 톡 눌러 주세요');
+  }
+  function cpClickSlot(el) {
+    if (Date.now() - cpJustDraggedAt < 400) return;
+    if (cpUI.sel) { cpApplyDrop(cpUI.sel, el); return; }
+    cpOpenSlotPicker(el.getAttribute('data-board'), el.getAttribute('data-party'), Number(el.getAttribute('data-idx')));
+  }
+
+  /* ------------------------------ 끌어서 옮기기 ------------------------------ */
+  var CP_HOLD_MS = 250;
+  var cpHoldTimer = null, cpJustDraggedAt = 0, cpScrollRaf = 0, cpScrollSpeed = 0;
+
+  function cpPressGuard(on) {
+    try {
+      if (on) document.documentElement.classList.add('no-select');
+      else document.documentElement.classList.remove('no-select');
+    } catch (e) {}
+  }
+  function cpStartAutoScroll() {
+    if (cpScrollRaf) return;
+    var step = function () {
+      if (!cpUI.drag || !cpUI.drag.started || !cpScrollSpeed) { cpScrollRaf = 0; return; }
+      window.scrollBy(0, cpScrollSpeed);
+      cpScrollRaf = requestAnimationFrame(step);
+    };
+    cpScrollRaf = requestAnimationFrame(step);
+  }
+  function cpStopAutoScroll() { cpScrollSpeed = 0; if (cpScrollRaf) { cancelAnimationFrame(cpScrollRaf); cpScrollRaf = 0; } }
+
+  function cpPointerDown(ev) {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    if (ev.target.closest && ev.target.closest('[data-act="pt-unslot"], [data-act="pt-slotpick"]')) return;  // 버튼은 끌지 않는다
+    var el = ev.target.closest ? ev.target.closest('[data-drag]') : null;
+    if (!el) return;
+    var partyEl = el.closest('[data-party]');
+    cpUI.drag = {
+      key: el.getAttribute('data-drag'), el: el,
+      pointerType: ev.pointerType || 'mouse',
+      x0: ev.clientX, y0: ev.clientY,
+      armed: false, started: false, ghost: null, over: null,
+      boardId: el.getAttribute('data-board') || (partyEl && partyEl.getAttribute('data-board')) || '',
+      partyId: (partyEl && partyEl.getAttribute('data-party')) || '',
+      idx: el.getAttribute('data-idx'), pointerId: ev.pointerId
+    };
+    var d = cpUI.drag;
+    cpPressGuard(true);
+    clearTimeout(cpHoldTimer);
+    cpHoldTimer = setTimeout(function () {
+      if (cpUI.drag === d && !d.started) {
+        d.armed = true;
+        cpStartDrag(d, { clientX: d.x0, clientY: d.y0 });
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+      }
+    }, CP_HOLD_MS);
+    try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+  }
+  function cpStartDrag(d, point) {
+    d.started = true;
+    var r = d.el.getBoundingClientRect ? d.el.getBoundingClientRect() : { width: 120 };
+    var ghost = d.el.cloneNode ? d.el.cloneNode(true) : null;
+    if (!ghost) { d.started = false; return; }
+    ghost.classList.add('ghost');
+    ghost.style.left = point.clientX + 'px';
+    ghost.style.top = point.clientY + 'px';
+    ghost.style.width = Math.max(96, r.width) + 'px';
+    document.body.appendChild(ghost);
+    d.ghost = ghost;
+    d.el.classList.add('dragging');
+    document.body.style.cursor = 'grabbing';
+  }
+  function cpPointerMove(ev) {
+    if (!cpUI.drag || cpUI.drag.pointerId !== ev.pointerId) return;
+    var d = cpUI.drag;
+    var dx = ev.clientX - d.x0, dy = ev.clientY - d.y0;
+    var dist = Math.abs(dx) + Math.abs(dy);
+    if (!d.armed) {
+      if (d.pointerType === 'mouse' && dist > 6) {
+        d.armed = true;
+        cpStartDrag(d, ev);
+      } else if (dist > 12) {
+        clearTimeout(cpHoldTimer);   // 스크롤하려는 손가락 — 드래그 아님
+        cpUI.drag = null;
+        cpPressGuard(false);
+        return;
+      } else {
+        return;
+      }
+    }
+    if (!d.ghost) return;
+    if (ev.cancelable) ev.preventDefault();
+    d.ghost.style.left = ev.clientX + 'px';
+    d.ghost.style.top = ev.clientY + 'px';
+    var el = document.elementFromPoint ? document.elementFromPoint(ev.clientX, ev.clientY) : null;
+    var drop = el && el.closest ? el.closest('[data-drop]') : null;
+    if (d.over && d.over !== drop) d.over.classList.remove('over');
+    d.over = drop;
+    if (drop) drop.classList.add('over');
+
+    var margin = 90, h = window.innerHeight || 800;
+    if (ev.clientY < margin) cpScrollSpeed = -Math.ceil((margin - ev.clientY) / 4);
+    else if (ev.clientY > h - margin) cpScrollSpeed = Math.ceil((ev.clientY - (h - margin)) / 4);
+    else cpScrollSpeed = 0;
+    if (cpScrollSpeed) cpStartAutoScroll(); else cpStopAutoScroll();
+  }
+  function cpPointerUp(ev) {
+    clearTimeout(cpHoldTimer);
+    cpPressGuard(false);
+    if (!cpUI.drag) return;
+    var d = cpUI.drag;
+    if (ev && d.pointerId !== ev.pointerId) return;
+    cpUI.drag = null;
+    cpStopAutoScroll();
+    if (d.ghost && d.ghost.remove) d.ghost.remove();
+    if (d.over) d.over.classList.remove('over');
+    if (d.el && d.el.classList) d.el.classList.remove('dragging');
+    document.body.style.cursor = '';
+    if (!d.started) return;              // 그냥 톡 — click 이 처리한다
+    cpJustDraggedAt = Date.now();
+    var el = document.elementFromPoint ? document.elementFromPoint(ev.clientX, ev.clientY) : null;
+    var drop = el && el.closest ? el.closest('[data-drop]') : null;
+    if (!drop) { cpUI.sel = null; render(); return; }
+    cpApplyDrop(d.key, drop);
+  }
+  function cpCancelDrag() {
+    clearTimeout(cpHoldTimer);
+    cpPressGuard(false);
+    if (!cpUI.drag) return;
+    var d = cpUI.drag;
+    cpUI.drag = null;
+    cpStopAutoScroll();
+    if (d.ghost && d.ghost.remove) d.ghost.remove();
+    if (d.over) d.over.classList.remove('over');
+    if (d.el && d.el.classList) d.el.classList.remove('dragging');
+    document.body.style.cursor = '';
+    if (d.started) { cpJustDraggedAt = Date.now(); render(); }
+  }
+  document.addEventListener('touchmove', function (ev) {
+    if (cpUI.drag && cpUI.drag.started && ev.cancelable) ev.preventDefault();
+  }, { passive: false });
 
   /* ---------------- 시너지 탭 (30직업 도감) ---------------- */
   var RACE_ORDER = ['shushaire', 'anich', 'ardetain', 'sylin', 'delian', 'yoz', 'lazenith'];
@@ -3605,8 +5669,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var d = SYN_DATA[cls];
     var styles = d.s || [];
     var multi = styles.length > 1;
-    var no = synActiveNo();
-    var slots = synPartySlotKeys(no);
+    var slots = synSlot8Keys();
     var addBtn = function (key, label, on, style) {
       return '<button type="button" class="syn-add' + (style ? ' row' : '') + (on ? ' on' : '') + '" data-act="synadd"' +
         ' data-cls="' + esc(cls) + '"' + (style ? ' data-style="' + esc(style) + '"' : '') +
@@ -3744,29 +5807,141 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
   }
 
-  /* ───── 4인 / 8인 파티 조합기 ─────
+  /* ───── 8칸 시너지 조합기 (v1216q) ─────
      로아 시너지는 4인 파티 단위로 걸리므로 8인은 1파티·2파티를 따로 계산한다.
-     state.synParty = 1파티, state.synParty2 = 2파티, 담는 곳은 state.synActive. */
-  function synTwoParty() { return state.synMode === '8'; }
-  function synPartyStore(no) { return no === 2 ? state.synParty2 : state.synParty; }
-  function synPartySaveStore(no, list) { if (no === 2) state.synParty2 = list; else state.synParty = list; }
-  function synActiveNo() { return (synTwoParty() && Number(state.synActive) === 2) ? 2 : 1; }
+     화면에는 1파티 4칸 + 2파티 4칸 = 8칸이 늘 열려 있고,
+     담으면 '서폿은 각 파티 4번 자리에 한 명씩 · 딜러는 중복 시너지가 가장 덜 겹치는 자리'로
+     전체를 다시 배치한다(공개용 loa-party-planner 와 같은 로직).
+     담은 뒤에도 자리 톡·꾹 눌러 옮기기로 얼마든지 손볼 수 있다. */
+  var SYN_SLOTS = 8;
 
-  /** 한 파티에 담긴 자리 (모르는 직업·스타일은 버리고 4자리까지만) */
-  function synPartyPicks(no) {
-    return synPartySlotKeys(no).filter(Boolean);
-  }
+  /** 자리 인덱스(0~7) → 파티 번호 (0~3 = 1파티, 4~7 = 2파티) */
+  function synNoOf(i) { return i < SYN_PARTY_MAX ? 1 : 2; }
+  /** 파티 번호 + 그 안 자리(0~3) → 자리 인덱스(0~7) */
+  function synSlotIndex(no, idx) { return (Number(no) === 2 ? SYN_PARTY_MAX : 0) + Number(idx); }
 
-  /** 자리 4칸 그대로 — 빈 자리는 null (서폿은 4번 자리에 고정해 담는다) */
-  function synPartySlotKeys(no) {
-    var n = no === 1 || no === 2 ? no : synActiveNo();
-    var raw = (synPartyStore(n) || []).slice(0, SYN_PARTY_MAX);
+  /** 8칸 그대로 — 빈 자리는 null, 모르는 직업·스타일은 버린다 */
+  function synSlot8Keys() {
+    var raw = Array.isArray(state.syn8) ? state.syn8 : [];
     var out = [];
-    for (var i = 0; i < SYN_PARTY_MAX; i++) {
+    for (var i = 0; i < SYN_SLOTS; i++) {
       var p = synPickOf(raw[i]);
       out.push(p ? p.key : null);
     }
     return out;
+  }
+  function synSlot8Save(list) {
+    state.syn8 = (list || []).slice(0, SYN_SLOTS);
+    while (state.syn8.length < SYN_SLOTS) state.syn8.push(null);
+  }
+  /** 한 파티(4칸)의 자리 — 호환용 (1파티·2파티 각각) */
+  function synPartySlotKeys(no) {
+    var all = synSlot8Keys();
+    return all.slice(Number(no) === 2 ? SYN_PARTY_MAX : 0, Number(no) === 2 ? SYN_SLOTS : SYN_PARTY_MAX);
+  }
+  function synPartyPicks(no) { return synPartySlotKeys(no).filter(Boolean); }
+  /** 담긴 8칸 전체 */
+  function synKeys8() { return synSlot8Keys().filter(Boolean); }
+
+  /** 이 자리에 앉히면 얼마나 좋은가 — 새 시너지 종류는 +, 겹치는 종류(치적·피증…)는 − */
+  function synFitScore8(key, mateKeys) {
+    var p = synPickOf(key);
+    if (!p) return 0;
+    var have = {};
+    (mateKeys || []).forEach(function (k) {
+      synPickTypes(synPickOf(k)).forEach(function (t) { have[t] = (have[t] || 0) + 1; });
+    });
+    var score = 0;
+    synPickTypes(p).forEach(function (t) {
+      if (t === 'sup') return;
+      if (!have[t]) score += 2;
+      else if (SYN_NOSTACK[t]) score -= 2;
+      else score += 0.4;
+    });
+    return score;
+  }
+
+  /** 담긴 직업들을 시너지 최적으로 8칸에 배치 — 서폿은 양쪽 4번 자리에 하나씩, 딜러는 골고루 */
+  function synArrange8(keys) {
+    var slots = [];
+    for (var i = 0; i < SYN_SLOTS; i++) slots.push(null);
+    var valid = (keys || []).filter(function (k) { return !!synPickOf(k); });
+    var sups = [], dels = [];
+    valid.forEach(function (k) {
+      if (synIsSupport(synPickOf(k))) sups.push(k); else dels.push(k);
+    });
+    var supOrder = [3, 7, 2, 6, 1, 5, 0, 4];    // 1파티 4번 → 2파티 4번 → 나머지 뒤쪽
+    sups.forEach(function (k) {
+      for (var i = 0; i < supOrder.length; i++) {
+        var s2 = supOrder[i];
+        if (!slots[s2]) { slots[s2] = k; return; }
+      }
+    });
+    dels.forEach(function (k) {
+      /* 인원이 적은 파티 우선 → 같으면 시너지가 덜 겹치는 자리 → 같으면 앞 자리 (균형 배치) */
+      var best = -1, bestLoad = 99, bestFit = -1e9;
+      for (var i = 0; i < SYN_SLOTS; i++) {
+        if (slots[i]) continue;
+        var mates = (i < SYN_PARTY_MAX ? [0, 1, 2, 3] : [4, 5, 6, 7]).map(function (j) { return slots[j]; }).filter(Boolean);
+        if (mates.length >= SYN_PARTY_MAX) continue;
+        var fit = synFitScore8(k, mates);
+        if (mates.length < bestLoad || (mates.length === bestLoad && fit > bestFit)) {
+          bestLoad = mates.length; bestFit = fit; best = i;
+        }
+      }
+      if (best >= 0) slots[best] = k;
+    });
+    return slots;
+  }
+
+  /** 직업 담기 — 8칸이 다 차면 거절. 담은 뒤에는 전체를 다시 최적으로 배치한다. */
+  function synAdd8(key) {
+    var p = synPickOf(key);
+    if (!p) return { ok: false, why: 'unknown' };
+    var keys = synKeys8();
+    if (keys.length >= SYN_SLOTS) return { ok: false, why: 'full' };
+    keys.push(p.key);
+    synSlot8Save(synArrange8(keys));
+    state.synSel = -1;
+    return { ok: true, pick: p };
+  }
+  /** 호환용 — 파티 번호는 무시하고 8칸 전체를 다시 배치한다 */
+  function synAddPick(no, key) { return synAdd8(key); }
+
+  /** 자리 하나 빼기 */
+  function synRemove8(i) {
+    var slots = synSlot8Keys();
+    if (!(i >= 0 && i < SYN_SLOTS)) return null;
+    var gone = slots[i];
+    slots[i] = null;
+    synSlot8Save(slots);
+    state.synSel = -1;
+    return gone ? synPickOf(gone) : null;
+  }
+
+  /** 자리 맞바꾸기 — 같은 파티 안이든 다른 파티든 (빈 자리면 그냥 이동) */
+  function synMoveSlot(from, to) {
+    if (!from || !to) return false;
+    var a = synSlotIndex(from.n, from.idx);
+    var b = synSlotIndex(to.n, to.idx);
+    if (a < 0 || b < 0 || a >= SYN_SLOTS || b >= SYN_SLOTS || a === b) return false;
+    var slots = synSlot8Keys();
+    if (!slots[a]) return false;
+    var keep = slots[b] || null;
+    slots[b] = slots[a];
+    slots[a] = keep;
+    synSlot8Save(slots);
+    state.synSel = -1;
+    return true;
+  }
+
+  /** 예전 저장값(4자리 파티 하나/둘)은 8칸으로 옮겨 다시 배치한다 */
+  function synNormalizeParties() {
+    var old = [];
+    (state.synParty || []).forEach(function (k) { if (k) old.push(k); });
+    (state.synParty2 || []).forEach(function (k) { if (k) old.push(k); });
+    if (!old.length) { synSlot8Save([]); return; }
+    synSlot8Save(synArrange8(old));
   }
 
   /** 서폿 자리인가 — 스타일 표기가 '(서폿)' 이거나 시너지에 서폿이 들어 있으면 */
@@ -3775,69 +5950,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (p.role === '서폿') return true;
     if (p.role) return false;
     return synPickTypes(p).indexOf('sup') >= 0;
-  }
-
-  /** 한 파티에 담기 — 서폿은 4번 자리, 딜러는 1→2→3번 자리부터 */
-  function synAddPick(no, key) {
-    var p = synPickOf(key);
-    if (!p) return { ok: false, why: 'unknown' };
-    var slots = synPartySlotKeys(no).slice();
-    if (slots.indexOf(p.key) >= 0) return { ok: false, why: 'dup' };
-    if (slots.filter(Boolean).length >= SYN_PARTY_MAX) return { ok: false, why: 'full' };
-    var at = -1;
-    if (synIsSupport(p)) {
-      if (!slots[3]) at = 3;
-      else if (!synIsSupport(synPickOf(slots[3]))) {
-        // 4번에 딜러가 있으면 1~3번 빈 자리로 옴기고 서폿이 4번을 차지한다
-        var f = -1;
-        for (var i = 0; i < 3; i++) { if (!slots[i]) { f = i; break; } }
-        if (f >= 0) { slots[f] = slots[3]; at = 3; }
-        else at = -1;
-      } else {
-        // 이미 4번이 서폿이면 두 번째 서폿은 1~3번 빈 자리로
-        for (var j = 0; j < 3; j++) { if (!slots[j]) { at = j; break; } }
-      }
-    } else {
-      for (var k = 0; k < 3; k++) { if (!slots[k]) { at = k; break; } }
-      if (at < 0 && !slots[3]) at = 3;
-    }
-    if (at < 0) return { ok: false, why: 'full' };
-    slots[at] = p.key;
-    synPartySaveStore(no, slots);
-    return { ok: true, at: at, pick: p };
-  }
-
-  /** 자리 주기 — 같은 파티 안에서 맞바꾸거나(빈 자리면 그냥 이동) 다른 파티와도 맞바꾼다 */
-  function synMoveSlot(from, to) {
-    if (!from || !to) return false;
-    var A = synPartySlotKeys(from.n).slice();
-    if (!A[from.idx]) return false;
-    if (from.n === to.n) {
-      if (from.idx === to.idx) return false;
-      var keep = A[to.idx] || null;
-      A[to.idx] = A[from.idx];
-      A[from.idx] = keep;
-      synPartySaveStore(from.n, A);
-      return true;
-    }
-    var Bp = synPartySlotKeys(to.n).slice();
-    var back = Bp[to.idx] || null;
-    Bp[to.idx] = A[from.idx];
-    A[from.idx] = back;
-    synPartySaveStore(from.n, A);
-    synPartySaveStore(to.n, Bp);
-    return true;
-  }
-
-  /** 예전 저장값(자리 구분 없이 담긴 파티)은 서폿을 4번 자리로 다시 앉힌다 */
-  function synNormalizeParties() {
-    [1, 2].forEach(function (no) {
-      var raw = (synPartyStore(no) || []);
-      if (!raw.length) return;
-      var keep = raw.filter(Boolean).slice();
-      synPartySaveStore(no, []);
-      keep.forEach(function (k) { synAddPick(no, k); });
-    });
   }
 
   /** 채운 파티가 괜찮은지 — 황금(초록) · 무난(노랑) · 비추천(빨강) · 아직 채우는 중 */
@@ -3863,10 +5975,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     for (var i = 0; i < SYN_PARTY_MAX; i++) {
       var p = keys[i] ? synPickOf(keys[i]) : null;
       var supSeat = i === SYN_PARTY_MAX - 1;
+      var abs = synSlotIndex(no, i);
+      var selCls = (Number(state.synSel) === abs) ? ' sel' : '';
       var slotAttr = ' data-slot="' + no + ':' + i + '"';
       if (p) {
         var roleCls = synIsSupport(p) ? ' sup' : (p.role ? ' dps' : '');
-        out += '<div class="pslot on" data-act="synpick" data-n="' + no + '" data-idx="' + i + '"' + slotAttr +
+        out += '<div class="pslot on' + selCls + '" data-act="synpick" data-n="' + no + '" data-idx="' + i + '"' + slotAttr +
           ' aria-label="' + esc(no + '파티 ' + (i + 1) + '번 ' + p.label + ' · 꾹 눌러 옮기기') + '">' +
           classBadge(p.cls, 'sm') +
           '<span class="pcn"><span class="pc-nm">' + esc(p.cls) + '</span>' +
@@ -3874,9 +5988,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<button type="button" class="pc-x" data-act="synslot" data-n="' + no + '" data-idx="' + i + '" ' +
             'aria-label="' + esc(p.label + ' 빼기') + '">×</button></div>';
       } else {
-        out += '<div class="pslot empty" data-act="synpick" data-n="' + no + '" data-idx="' + i + '"' + slotAttr +
+        out += '<div class="pslot empty' + selCls + '" data-act="synpick" data-n="' + no + '" data-idx="' + i + '"' + slotAttr +
           ' aria-label="' + esc(no + '파티 ' + (i + 1) + '번 ' + (supSeat ? '서폿 자리' : '빈 자리')) +
-          (synTwoParty() ? ' · 누르면 이 파티에 담기' : '') + '">' +
+          ' · 누르면 옮기기" role="button">' +
           '<span class="pc-nm">' + (supSeat ? '서폿 자리' : '빈 자리') + '</span></div>';
       }
     }
@@ -3893,7 +6007,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           return '<span class="syn syn-' + t + (c.dups.indexOf(t) >= 0 ? ' dup' : '') + '">' +
             synLabel(t) + (n > 1 ? ' ×' + n : '') + '</span>';
         }).join('')
-      : '<span class="ps-none">' + (synTwoParty() ? no + '파티에 ' : '') + '직업을 담으면 시너지가 여기에 모여요</span>';
+      : '<span class="ps-none">' + no + '파티에 직업을 담으면 시너지가 여기에 모여요</span>';
 
     var warns = c.dups.map(function (t) {
       return '<div class="pwarn"><span class="sep lead">·</span><b>' + synLabel(t) + ' 중복</b> — 같은 종류 시너지는 중첩되지 않아요 (' +
@@ -3918,53 +6032,49 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<div class="psynres">' + chips + '</div>' + warns + '<div class="prec">' + rec + '</div>';
   }
 
+  /** 8칸 조합기 — 1파티·2파티가 늘 함께 보인다 */
   function synPartyPanel() {
-    var two = synTwoParty();
-    var active = synActiveNo();
-    var nos = two ? [1, 2] : [1];
+    var all = synSlot8Keys();
+    var total = all.filter(Boolean).length;
     var greens = 0;
 
-    var groups = nos.map(function (no) {
-      var keys = synPartySlotKeys(no);
+    var groups = [1, 2].map(function (no) {
+      var keys = all.slice(synSlotIndex(no, 0), synSlotIndex(no, 0) + SYN_PARTY_MAX);
       var picks = keys.filter(Boolean);
       var v = synVerdict(synPartyCalc(picks), picks.length);
       if (v.key === 'best') greens++;
-      var tag = two
-        ? '<button type="button" class="ptag' + (no === active ? ' on' : '') + '" data-act="synpick" data-n="' + no + '" ' +
-            'aria-pressed="' + (no === active ? 'true' : 'false') + '" aria-label="' + no + '파티에 담기">' + no + '파티' +
-            (no === active ? '<span class="ptag-on">담는 중</span>' : '') + '</button>'
-        : '<span class="ptag static">파티</span>';
       return '<div class="pgroup ' + v.cls + '">' +
-        '<div class="pgroup-h">' + tag +
+        '<div class="pgroup-h">' +
+          '<span class="ptag static">' + no + '파티</span>' +
           '<span class="pverdict ' + v.cls + '">' + (v.mark ? v.mark + ' ' : '') + esc(v.text) + '</span>' +
           '<span class="pcnt">' + picks.length + '/' + SYN_PARTY_MAX + '</span>' +
         '</div>' +
         '<div class="pslots">' + synSlotsHtml(no, keys) + '</div>' +
-        '<div class="phint">꾹 눌러서 순서 바꾸기 · × 로 빼기</div>' +
+        '<div class="phint">꾹 눌러서 옮기기 · 자리 톡 → 자리 바꾸기 · × 로 빼기</div>' +
         synPartyResultHtml(no, picks) +
       '</div>';
     }).join('');
 
-    var banner = (two && greens === 2)
-      ? '<div class="pgold">🏆 8인 조합 완료 — 1파티 · 2파티 모두 황금 조합</div>' : '';
+    var banner = (greens === 2)
+      ? '<div class="pgold">🏆 8인 조합 완료 — 1파티 · 2파티 모두 황금 조합</div>'
+      : (total === SYN_SLOTS ? '<div class="pgold fill">8칸이 다 찼어요 — 시너지가 겹치면 한 명을 바꿔 보세요</div>' : '');
 
     return '<div class="card synbuild">' +
-      '<div class="synbuild-h"><b>' + (two ? '8인 파티 시너지' : '4인 파티 시너지') + '</b>' +
-        '<span class="pmodeseg">' +
-          '<button type="button" class="' + (two ? '' : 'on') + '" data-act="synmode" data-mode="4" ' +
-            'aria-pressed="' + (two ? 'false' : 'true') + '" aria-label="4인 파티로 보기">4인</button>' +
-          '<button type="button" class="' + (two ? 'on' : '') + '" data-act="synmode" data-mode="8" ' +
-            'aria-pressed="' + (two ? 'true' : 'false') + '" aria-label="8인 파티(1·2파티)로 보기">8인</button>' +
+      '<div class="synbuild-h"><b>8인 파티 시너지</b>' +
+        '<span class="pcnt">' + total + '/8</span>' +
+        '<span class="synbuild-tools">' +
+          '<button type="button" class="mini" data-act="synarrange" aria-label="시너지가 덜 겹치게 다시 배치">✨ 자동 정렬</button>' +
+          '<button type="button" class="mini" data-act="syncopy" aria-label="1·2파티 전부 비우기">파티 비우기</button>' +
         '</span>' +
-        '<button type="button" class="mini" data-act="synreset" aria-label="파티 비우기">초기화</button></div>' +
-      '<div class="pgroups' + (two ? ' two' : '') + '">' + groups + '</div>' +
+      '</div>' +
+      '<div class="synbuild-hint">담으면 시너지가 가장 덜 겹치는 자리로 자동 배치돼요 · 서폿은 각 파티 4번 자리에 한 명씩</div>' +
+      '<div class="pgroups two">' + groups + '</div>' +
       banner +
       '<details class="synguide"><summary>시너지 팀 짜기 핵심</summary>' +
         '<div class="note"><span class="sep lead">·</span><b>서폿 1 + 딜러 3</b> — 모든 서폿이 낙인으로 파티 딜을 올려 주고, 표에는 서폿·공이속·마나 회복 같은 고유 유틸만 적어 두었어요.<br>' +
         '<span class="sep lead">·</span><b>같은 종류는 겹쳐도 그대로</b>(합연산) — 방깎만 예외로 겹칠수록 좋아요.<br>' +
         '<span class="sep lead">·</span><b>서로 다른 종류</b>를 섞어야 곱연산으로 올라가요. (치적 + 방깎 + 피증 …)<br>' +
-        '<span class="sep lead">·</span>백헤드·치피는 그 딜러에게 맞을 때만 값이 커요.<br>' +
-        '<span class="sep lead">·</span>8인은 <b>1파티·2파티</b>를 따로 계산해요. 담을 파티를 누르고 직업을 담으면 그 파티로 들어가요.</div>' +
+        '<span class="sep lead">·</span>8인은 <b>1파티·2파티</b>를 따로 계산해요. 담으면 1파티부터 골고루 채우고, 4번 자리는 서폿 자리예요.</div>' +
       '</details>' +
     '</div>';
   }
@@ -4431,10 +6541,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 렌더 ---------------- */
+  var renderCount = 0;
   function render() {
     _renderedAt = Date.now();
     if (!state.data || !state.raids) return;
     checkWeekRollover();
+    cpInvalidate();   // 파티 조율 배지·후보는 그릴 때마다 새로 계산한다
     var html;
     if (state.tab === 'raid') html = renderRaid();
     else if (state.tab === 'homework') html = renderHomework();
@@ -4442,6 +6554,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     else if (state.tab === 'search') html = renderSearch();
     else html = renderRoster();
     root.innerHTML = html;
+    renderCount++;
 
     // 검색어/키 입력값 복원 (렌더로 사라지므로)
     if (state.tab === 'search') {
@@ -4452,6 +6565,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   /* ---------------- 이벤트 ---------------- */
   document.addEventListener('click', function (ev) {
+    // 파티 조율 — 캐릭터 풀 칩은 data-act 가 없다 (톡 = 선택, 그다음 자리 톡 = 이동)
+    if (state.tab === 'raid' && cpViewOn() && !cpUI.sheet) {
+      var cpDragEl = ev.target.closest ? ev.target.closest('[data-drag]') : null;
+      var cpActEl = ev.target.closest ? ev.target.closest('[data-act]') : null;
+      if (cpDragEl && !cpActEl) { cpClickChip(cpDragEl); return; }
+    }
     var el = ev.target.closest('[data-act]');
     if (!el) return;
     checkWeekRollover();   // 초기화 시각을 넘긴 채 누른 칸도 이번 주 칸에 기록되게
@@ -4466,7 +6585,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                  (el.getAttribute('data-view') || '') + '|' +
                  (el.getAttribute('data-filter') || '') + '|' +
                  (el.getAttribute('data-cls') || '') + '|' +
-                 (el.getAttribute('data-idx') || ''))) return;
+                 (el.getAttribute('data-idx') || '') + '|' +
+                 (el.getAttribute('data-board') || '') + '|' +
+                 (el.getAttribute('data-party') || '') + '|' +
+                 (el.getAttribute('data-key') || '') + '|' +
+                 (el.getAttribute('data-code') || '') + '|' +
+                 (el.getAttribute('data-mid') || '') + '|' +
+                 (el.getAttribute('data-n') || ''))) return;
 
     if (act === 'tab') {
       state.tab = el.getAttribute('data-tab');
@@ -4509,7 +6634,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     if (act === 'view') {
       var vw = el.getAttribute('data-view');
-      state.view = ['all', 'unset', 'party'].indexOf(vw) >= 0 ? vw : 'all';
+      state.view = ['all', 'unset', 'party', 'coop'].indexOf(vw) >= 0 ? vw : 'all';
       state.memoEdit = null;
       saveStore(); render(); window.scrollTo(0, 0); return;
     }
@@ -4531,79 +6656,90 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
 
-    // 시너지 탭: 직업 카드의 + 파티 / − 파티 (각인 스타일까지 골라 담는다)
+    // 시너지 탭: 직업 카드의 + 파티 / − 파티 (각인 스타일까지 골라 담는다) — 8칸
     if (act === 'synadd') {
       var ac = el.getAttribute('data-cls') || '';
       var as = el.getAttribute('data-style') || '';
       var pk = synPickOf(synEntryKey(ac, as));
       if (!pk) return;
-      var no = synActiveNo();
-      var slotsNow = synPartySlotKeys(no);
+      var slotsNow = synSlot8Keys();
       var at = slotsNow.indexOf(pk.key);
       if (at >= 0) {
         slotsNow[at] = null;
-        synPartySaveStore(no, slotsNow);
-        state.synActive = no;
+        synSlot8Save(slotsNow);
+        state.synSel = -1;
         saveStore(); render();
         toast(pk.label + ' 파티에서 뺐어요');
         return;
       }
-      var put = synAddPick(no, pk.key);
-      if (!put.ok) {
-        toast(put.why === 'full' ? '4자리가 다 찼어요. 하나 빼고 담아 주세요' : '이미 담겨 있어요');
+      var put8 = synAdd8(pk.key);
+      if (!put8.ok) {
+        toast(put8.why === 'full' ? '8칸이 다 찼어요 — 한 명 빼고 담아 주세요' : '이미 담겨 있어요');
         return;
       }
-      var pv = synPartyCalc(synPartyPicks(no));
-      state.synActive = no;
       saveStore(); render();
-      toast(pk.label + ' ' + (synTwoParty() ? no + '파티에' : '파티에') + ' 담았어요' +
-        (pv.sups ? '' : ' · 서폿 자리가 비었어요'));
+      var pv1 = synPartyCalc(synPartyPicks(1));
+      toast(pk.label + ' 담았어요 · 서폿은 4번 자리, 딜러는 덜 겹치게 놓았어요' +
+        (pv1.sups ? '' : ' (1파티 서폿 자리가 비었어요)'));
       return;
     }
 
-    // 시너지 탭: 담을 파티 고르기 (8인 모드)
+    // 시너지 탭: 자리 톡 — 고른 자리가 있으면 맞바꾸고, 없으면 고른다
     if (act === 'synpick') {
       var pn = Number(el.getAttribute('data-n')) === 2 ? 2 : 1;
-      if (!synTwoParty()) return;
-      if (synActiveNo() === pn) return;
-      state.synActive = pn;
-      saveStore(); render();
-      toast(pn + '파티에 담을게요');
+      var pidx = Number(el.getAttribute('data-idx'));
+      if (!(pidx >= 0 && pidx < SYN_PARTY_MAX)) return;
+      var abs = synSlotIndex(pn, pidx);
+      var sl8 = synSlot8Keys();
+      if (Number(state.synSel) === abs) { state.synSel = -1; render(); return; }
+      if (Number(state.synSel) >= 0) {
+        var fromI = Number(state.synSel);
+        var keep = sl8[abs] || null;
+        sl8[abs] = sl8[fromI];
+        sl8[fromI] = keep;
+        synSlot8Save(sl8);
+        state.synSel = -1;
+        saveStore(); render();
+        toast('자리를 바꿨어요');
+        return;
+      }
+      if (!sl8[abs]) { toast(pn + '파티 ' + (pidx + 1) + '번은 빈 자리예요 — 직업을 담아 주세요'); return; }
+      state.synSel = abs;
+      render();
+      toast('옮길 자리를 톡 눌러 주세요');
       return;
     }
 
-    // 시너지 탭: 4인 ↔ 8인(1·2파티)
-    if (act === 'synmode') {
-      var md = el.getAttribute('data-mode') === '8' ? '8' : '4';
-      if (state.synMode === md) return;
-      state.synMode = md;
-      state.synActive = 1;
+    // 시너지 탭: 8칸 자동 정렬 — 서폿은 각 파티 4번 자리, 딜러는 덜 겹치게
+    if (act === 'synarrange') {
+      var k8 = synKeys8();
+      if (!k8.length) { toast('담긴 직업이 없어요'); return; }
+      synSlot8Save(synArrange8(k8));
+      state.synSel = -1;
       saveStore(); render();
-      toast(md === '8' ? '8인 — 1파티·2파티를 따로 계산해요' : '4인 파티로 볼게요');
+      toast('시너지가 덜 겹치게 다시 배치했어요');
+      return;
+    }
+
+    // 시너지 탭: 8칸 비우기
+    if (act === 'syncopy' || act === 'synreset') {
+      if (!synKeys8().length) { toast('담긴 직업이 없어요'); return; }
+      synSlot8Save([]);
+      state.synSel = -1;
+      saveStore(); render();
+      toast('1파티·2파티를 비웠어요');
       return;
     }
 
     // 시너지 탭: 슬롯의 × 를 누르면 그 자리를 뺀다
     if (act === 'synslot') {
-      var sNo = Number(el.getAttribute('data-n')) === 2 ? 2 : synActiveNo();
+      if (ev.stopPropagation) ev.stopPropagation();
+      var sNo = Number(el.getAttribute('data-n')) === 2 ? 2 : 1;
       var si = Number(el.getAttribute('data-idx'));
-      var keysNow = synPartySlotKeys(sNo);
-      if (!(si >= 0 && si < SYN_PARTY_MAX) || !keysNow[si]) return;
-      var gone = synPickOf(keysNow[si]);
-      keysNow[si] = null;
-      synPartySaveStore(sNo, keysNow);
+      if (!(si >= 0 && si < SYN_PARTY_MAX)) return;
+      var gone = synRemove8(synSlotIndex(sNo, si));
       saveStore(); render();
-      toast((gone ? gone.label : '직업') + ' 파티에서 뺐어요');
-      return;
-    }
-
-    // 시너지 탭: 조합기 비우기 (보고 있는 파티)
-    if (act === 'synreset') {
-      var rNo = synActiveNo();
-      if (!synPartyPicks(rNo).length) { toast('담긴 직업이 없어요'); return; }
-      synPartySaveStore(rNo, []);
-      saveStore(); render();
-      toast((synTwoParty() ? rNo + '파티를 ' : '파티를 ') + '비웠어요');
+      if (gone) toast(gone.label + ' 파티에서 뺐어요');
       return;
     }
 
@@ -4637,15 +6773,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
 
     // 캐릭터 체크박스 = 통계 대상 넣기/빼기 (숙제 탭·레이드 탭 따로 저장)
-    if (act === 'hwchar' || act === 'raidchar') {
+    if (act === 'hwchar' || act === 'raidchar' || act === 'charpick') {
       if (ev.stopPropagation) ev.stopPropagation();
       lockTaps(220);
-      togglePick(act === 'hwchar' ? 'hw' : 'raid', el.getAttribute('data-char'));
+      togglePick('all', el.getAttribute('data-char'));
       return;
     }
-    if (act === 'hwcharall' || act === 'raidcharall') {
+    if (act === 'hwcharall' || act === 'raidcharall' || act === 'charpickall') {
       lockTaps(320);
-      togglePickAll(act === 'hwcharall' ? 'hw' : 'raid');
+      togglePickAll('all');
       return;
     }
 
@@ -4748,6 +6884,137 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       setSetting(el.getAttribute('data-char'), el.getAttribute('data-raid'), { mode: mVal });
       render();
       toast(mVal ? '모드 · ' + mVal : '모드 비움 (배지 없음)');
+      return;
+    }
+
+    /* ---------------- 파티 조율 (v1216q) ---------------- */
+    if (act === 'pt-unslot') {
+      cpMoveChar(el.getAttribute('data-key'), { boardId: el.getAttribute('data-board'), partyId: null });
+      toast('자리에서 뺐어요');
+      return;
+    }
+    if (act === 'pt-slotpick') {
+      cpOpenSlotPicker(el.getAttribute('data-board'), el.getAttribute('data-party'), Number(el.getAttribute('data-idx')));
+      return;
+    }
+    if (act === 'pt-slot') { cpClickSlot(el); return; }
+    if (act === 'pt-backdrop') { if (ev.target === el) cpCloseSheet(); return; }
+    if (act === 'pt-close') { cpCloseSheet(); return; }
+    if (act === 'pt-slotfilter') { cpSetSlotFilter(el.getAttribute('data-mid')); return; }
+    if (act === 'pt-place') { cpPlaceFromPicker(el.getAttribute('data-key')); return; }
+    if (act === 'pt-slotclear') { cpClearSlot(); return; }
+    if (act === 'pt-pool') {
+      var cpPoolB = el.getAttribute('data-board');
+      cpUI.showPool[cpPoolB] = !cpUI.showPool[cpPoolB];
+      render();
+      return;
+    }
+    if (act === 'pt-showall') {
+      var cpAllB = el.getAttribute('data-board');
+      cpUI.showAll[cpAllB] = !cpUI.showAll[cpAllB];
+      render();
+      return;
+    }
+    if (act === 'pt-autoboard') {
+      cpAutoArrange(el.getAttribute('data-board')).then(function (r) {
+        toast(r && r.ok ? '시너지가 덜 겹치게 ' + r.placed + '명 배치했어요' : '자동 조율할 카드가 없어요');
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-addboard') {
+      cpAddBoard(el.getAttribute('data-name'), el.getAttribute('data-raid'), Number(el.getAttribute('data-size')) || 4)
+        .catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-addparty') { cpAddParty(el.getAttribute('data-board')).catch(function (e) { toast(e.message); }); return; }
+    if (act === 'pt-delparty') {
+      if (cpConfirm('이 파티를 지울까요?')) cpDelParty(el.getAttribute('data-board'), el.getAttribute('data-party'));
+      return;
+    }
+    if (act === 'pt-delboard') {
+      if (cpConfirm('‘' + el.getAttribute('data-name') + '’ 레이드와 파티 배치를 지울까요?')) cpDelBoard(el.getAttribute('data-board'));
+      return;
+    }
+    if (act === 'pt-done') {
+      var cpDoneB = cpBoardOf(el.getAttribute('data-board'));
+      var cpDoneP = cpDoneB && cpDoneB.parties[el.getAttribute('data-party')];
+      cpSetPartyField(el.getAttribute('data-board'), el.getAttribute('data-party'), { done: !(cpDoneP && cpDoneP.done) });
+      toast(cpDoneP && cpDoneP.done ? '완료를 풀었어요' : '이 파티 완료 ✓');
+      return;
+    }
+    if (act === 'pt-create') {
+      var cpNm = cpVal('pt-name');
+      if (!cpNm) { toast('내 대표 캐릭터명을 넣어 주세요'); return; }
+      cpCreateRoom({ name: cpNm, title: cpVal('pt-title'), pin: cpVal('pt-pin') }).then(function () {
+        cpUI.notice = '';
+        render();
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-join') {
+      var cpCode = cpVal('pt-code');
+      var cpName = cpVal('pt-name2');
+      var cpPin = cpVal('pt-pin2');
+      if (!cpCode) { toast('방 코드를 넣어 주세요'); return; }
+      cpJoinRoom({ code: cpCode, pin: cpPin, name: cpName || cpRepName() }).then(function () {
+        cpUI.notice = '';
+        cpUI.sheet = null;
+        render();
+        toast('방에 들어왔어요 · ' + cpPathKey(cpCode));
+      }).catch(function (e) {
+        if (cpUI.sheet && cpUI.sheet.kind === 'join') {
+          cpUI.sheet.args = { code: cpCode, pin: cpPin, name: cpName, err: e.message };
+          cpUI.notice = e.message;
+          render();
+        } else toast(e.message);
+      });
+      return;
+    }
+    if (act === 'pt-open') {
+      cpOpenRoom(el.getAttribute('data-code')).then(function (r) {
+        if (r && r.ok) { render(); toast('방 ' + el.getAttribute('data-code') + ' 에 들어왔어요'); }
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-forget') { cpForgetRoom(el.getAttribute('data-code')); return; }
+    if (act === 'pt-scan') {
+      toast('내 캐릭터가 있는 방을 찾는 중…');
+      cpScanRooms(function (i, n) { if (i % 5 === 0) toast('방 찾는 중… ' + i + '/' + n); }).then(function (found) {
+        render();
+        toast(found.length ? '내 캐릭터가 있는 방 ' + found.length + '개를 찾았어요' : '내 캐릭터가 들어간 방을 찾지 못했어요');
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-copy') { cpCopyLink(); return; }
+    if (act === 'pt-leave') { cpLeaveRoom(); return; }
+    if (act === 'pt-syncme') { cpSyncMyChars().catch(function (e) { toast(e.message); }); return; }
+    if (act === 'pt-addmem') { cpOpenSheet('addmem'); return; }
+    if (act === 'pt-addchar') { cpOpenSheet('addchar'); return; }
+    if (act === 'pt-doaddmem') {
+      var cpRep2 = cpVal('pt-newrep');
+      if (!cpRep2) { toast('대표 캐릭터명을 넣어 주세요'); return; }
+      toast(cpRep2 + ' 원정대 불러오는 중…');
+      cpAddMember(cpRep2).then(function () {
+        cpUI.sheet = null;
+        render();
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-doaddchar') {
+      var cpCn = cpVal('pt-cn');
+      var cpCcEl = document.getElementById('pt-cc');
+      var cpCc = cpCcEl ? cpCcEl.value : '';
+      var cpCl = cpVal('pt-cl');
+      if (!cpCn) { toast('캐릭터명을 넣어 주세요'); return; }
+      cpAddCharManual(cpCn, cpCc, cpCl).then(function () {
+        cpUI.sheet = null;
+        render();
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-delmem') {
+      var cpMidDel = el.getAttribute('data-mid');
+      if (cpConfirm('이 공대원과 캐릭터를 방에서 뺄까요?')) cpRemoveMember(cpMidDel);
       return;
     }
 
@@ -4886,6 +7153,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   // 메모 입력 (즉시 상태 반영 → 렌더/저장은 디바운스)
   document.addEventListener('input', function (ev) {
     var el = ev.target;
+    // 파티 조율 — 파티 메모 (타이핑이 끝나면 저장)
+    if (el && el.getAttribute && el.getAttribute('data-act') === 'pt-pmemo') {
+      clearTimeout(cpMemoTimer);
+      var pmB = el.getAttribute('data-board'), pmP = el.getAttribute('data-party'), pmV = el.value;
+      cpMemoTimer = setTimeout(function () { cpSetPartyField(pmB, pmP, { memo: pmV }); }, 700);
+      return;
+    }
     if (el && el.id === 'syn-q') {
       state.synQuery = el.value;
       saveStore();
@@ -4902,6 +7176,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   document.addEventListener('change', function (ev) {
     var el = ev.target;
+    if (el && el.getAttribute && el.getAttribute('data-act') === 'pt-diff') {
+      cpSetBoardDiff(el.getAttribute('data-board'), el.value).catch(function (e) { toast(e.message); });
+      return;
+    }
     if (el && el.getAttribute && el.getAttribute('data-act') === 'raidmemo') {
       setRaidMemo(el.getAttribute('data-char'), el.getAttribute('data-raid'), el.value);
       render();
@@ -4943,6 +7221,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       saveStore(); synPatch();
       return;
     }
+    if (ev.key === 'Enter' && ev.target && ev.target.id && /^pt-(name|pin|title|code|pin2|name2|newrep|cn|cl)$/.test(ev.target.id)) {
+      ev.preventDefault();
+      if (ev.target.id === 'pt-code' || ev.target.id === 'pt-pin2' || ev.target.id === 'pt-name2') cpJoinFromForm();
+      else if (ev.target.id === 'pt-name' || ev.target.id === 'pt-pin' || ev.target.id === 'pt-title') cpCreateFromForm();
+      else if (ev.target.id === 'pt-newrep') cpAddMemberFromForm();
+      else if (ev.target.id === 'pt-cn' || ev.target.id === 'pt-cl') cpAddCharFromForm();
+      return;
+    }
     if (ev.key === 'Enter' && ev.target && ev.target.id === 'q') {
       ev.preventDefault();
       state.lastQuery = ev.target.value.trim();
@@ -4950,13 +7236,47 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
   });
 
+  /* ---------------- 파티 조율 폼 바로가기 (엔터) ---------------- */
+  function cpCreateFromForm() {
+    var nm = cpVal('pt-name');
+    if (!nm) { toast('내 대표 캐릭터명을 넣어 주세요'); return; }
+    cpCreateRoom({ name: nm, title: cpVal('pt-title'), pin: cpVal('pt-pin') }).then(function () {
+      cpUI.notice = ''; render();
+    }).catch(function (e) { toast(e.message); });
+  }
+  function cpJoinFromForm() {
+    var code = cpVal('pt-code');
+    if (!code) { toast('방 코드를 넣어 주세요'); return; }
+    cpJoinRoom({ code: code, pin: cpVal('pt-pin2'), name: cpVal('pt-name2') || cpRepName() }).then(function () {
+      cpUI.notice = ''; cpUI.sheet = null; render();
+      toast('방에 들어왔어요 · ' + cpPathKey(code));
+    }).catch(function (e) {
+      if (cpUI.sheet && cpUI.sheet.kind === 'join') { cpUI.notice = e.message; render(); }
+      else toast(e.message);
+    });
+  }
+  function cpAddMemberFromForm() {
+    var rep = cpVal('pt-newrep');
+    if (!rep) { toast('대표 캐릭터명을 넣어 주세요'); return; }
+    toast(rep + ' 원정대 불러오는 중…');
+    cpAddMember(rep).then(function () { cpUI.sheet = null; render(); }).catch(function (e) { toast(e.message); });
+  }
+  function cpAddCharFromForm() {
+    var cn = cpVal('pt-cn');
+    var sel = document.getElementById('pt-cc');
+    if (!cn) { toast('캐릭터명을 넣어 주세요'); return; }
+    cpAddCharManual(cn, sel ? sel.value : '', cpVal('pt-cl')).then(function () {
+      cpUI.sheet = null; render();
+    }).catch(function (e) { toast(e.message); });
+  }
+
   /* ---------------- 시작 ---------------- */
   // 오프라인 시동 — 인터넷이 끊겨도 대시보드·시너지 도감·조합기가 열린다.
   // 서비스 워커가 없거나 등록이 막혀도(사생활 모드·http) 앱은 그대로 돌아간다.
   try {
     if (typeof navigator !== 'undefined' && navigator && navigator.serviceWorker &&
         typeof location !== 'undefined' && location && /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('./sw.js').catch(function () { /* 등록 실패는 조용히 넘긴다 */ });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () { /* 등록 실패는 조용히 넘긴다 */ });
     }
   } catch (e) { /* 서비스 워커 없는 환경 */ }
 
@@ -4972,6 +7292,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   });
   // 공식 직업 엠블럼은 따로 받아 온 뒤 한 번 더 그린다 (기다리지 않고 먼저 선 아이콘으로 뜬다)
   loadEmblems().then(function (n) { if (n) render(); });
+  // 파티 조율 — 기억된 공대방에 다시 들어가고, 다른 공대방 배치도 읽어 둔다 (읽기만)
+  cpAutoRejoin().then(function (r) {
+    if (r && r.ok) { render(); toast('공대방 ' + cpUI.room.code + ' 에 들어왔어요'); }
+    else if (cpUI.roomScan || cpUI.rooms.length) cpSyncOtherRooms(true).catch(function () {});
+  }).catch(function () {});
+  cpSyncOtherRooms(true).catch(function () {});
+  // ?room=코드 로 들어오면 참여 칸을 미리 채워 준다
+  try {
+    var cpRoomParam = new URLSearchParams(location.search).get('room');
+    if (cpRoomParam && !cpUI.room) { cpUI.sheet = { kind: 'join', args: { code: cpRoomParam } }; state.tab = 'raid'; state.view = 'coop'; }
+  } catch (e) {}
   // 다른 탭(다른 앱)에서 바뀌면 바로 받는다
   window.addEventListener('storage', function (ev) {
     if (ev.key !== LINK_KEY) return;
@@ -4992,6 +7323,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
     if (checkWeekRollover()) render();
+    if (cpUI.room) { cpRefresh().catch(function () {}); cpSyncOtherRooms(false).catch(function () {}); }
     linkPullShared();
     linkPullCloud().then(function (n) { if (n) { saveStore(); render(); } });
     linkListenCloud();
@@ -5003,7 +7335,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   window.LOA_OV = { plan: planFor, modes: OV_MODES };  // 점검용 — 주간 현황 칸 계획(난이도·모드·관문)
   window.LOA_SYN = { view: synView, calc: synPartyCalc, suggest: synSuggest, hay: synHay,
                      picks: synPartyPicks, slots: synPartySlotKeys, add: synAddPick,
-                     move: synMoveSlot, verdict: synVerdict, pick: synPickOf };  // 점검용 — 시너지 파티 계산
+                     move: synMoveSlot, verdict: synVerdict, pick: synPickOf,
+                     combo8: synSlot8Keys, add8: synAdd8, remove8: synRemove8,
+                     arrange8: synArrange8, save8: synSlot8Save };  // 점검용 — 시너지 파티 계산 (8칸)
+  window.LOA_COOP = {   // 점검용 — 파티 조율
+    ui: cpUI,
+    create: cpCreateRoom, join: cpJoinRoom, leave: cpLeaveRoom,
+    boards: cpBoards, addBoard: cpAddBoard, move: cpMoveChar, auto: cpAutoArrange,
+    pool: cpPoolChars, slotPickList: cpSlotPickList, openSlot: cpOpenSlotPicker,
+    place: cpPlaceFromPicker, clearSlot: cpClearSlot, applyDrop: cpApplyDrop,
+    chip: cpClickChip, slot: cpClickSlot, badge: cpBadge,
+    assignment: cpAssignmentFor, syncOther: cpSyncOtherRooms, scan: cpScanRooms,
+    members: cpMembers, allChars: cpAllChars, myChars: cpLocalChars,
+    url: cpUrlFor, rep: cpRepName, status: function () { return cpUI.status; },
+    refresh: cpRefresh, dataSig: function () { return cpUI.dataSig; }
+  };
+  window.LOA_RENDERS = function () { return renderCount; };   // 점검용 — 다시 그린 횟수
 })();
 
 </script>
