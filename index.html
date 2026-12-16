@@ -202,6 +202,10 @@ button { cursor: pointer; border: none; background: none; }
 .char .who { flex: 1; min-width: 0; }
 .char .name { font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; display: flex; align-items: center; }
 .char .meta { font-size: 11.5px; color: var(--dim); margin-top: 2px; line-height: 1.55; }
+/* 종족·시너지 배지 줄 — 기본 정보 줄과 따로 두어 순위·% 가 다음 줄로 떨어지지 않는다 */
+.char .meta.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.char .meta.badges .syn, .char .meta.badges .race { margin-left: 0; }
+.nw { white-space: nowrap; }
 .char .ilvl {
   font-size: 13.5px; font-weight: 800; color: #dbe6ff;
   font-variant-numeric: tabular-nums;
@@ -633,7 +637,7 @@ button { cursor: pointer; border: none; background: none; }
 .syn-back { color: #9fd0ff; }
 .syn-atk { color: #8fd6ff; }
 .syn-util { color: #b8c4d8; }
-/* 서폿이 실제로 주는 시너지 — 낙인 · 아덴 · 유틸 */
+/* 서폿별 고유 유틸 — 공이속 · 마나 회복 · 정화 · 피감 (낙인·공증·아덴은 공통이라 배지에서 뺄) */
 .syn-brand { color: #ff9aa8; }
 .syn-aden { color: #c3a6ff; }
 .syn-speed { color: #8fe0d0; }
@@ -676,6 +680,12 @@ button { cursor: pointer; border: none; background: none; }
   display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
   margin-top: 7px;
 }
+/* 각인명 + [+ 파티] 를 한 줄에 두고 배지는 아랫줄 — 배지가 많아도 버튼이 떨어지지 않는다 */
+.syn-row.multi { display: block; }
+.syn-rowhead { display: flex; align-items: center; gap: 7px; }
+.syn-rowhead .syn-style { flex: 0 1 auto; min-width: 0; }
+.syn-rowhead .syn-add.row { margin-left: auto; flex: 0 0 auto; }
+.syn-row.multi .syn-badges { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
 .syn-style { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
 .syn-badges { display: inline-flex; flex-wrap: wrap; gap: 3px; }
 
@@ -752,7 +762,7 @@ button { cursor: pointer; border: none; background: none; }
   color: #9fb2cc; font-size: 10px; font-weight: 900; letter-spacing: -.1px; white-space: nowrap; }
 .syn-add.on { background: rgba(246, 199, 91, .14); border-color: rgba(246, 199, 91, .45); color: var(--gold); }
 /* 각인(스타일)이 갈리는 직업 — 시너지 줄마다 붙는 + 파티 버튼 */
-.syn-add.row { margin-left: auto; padding: 2px 9px; align-self: center; }
+.syn-add.row { margin-left: auto; padding: 2px 9px; align-self: center; flex: 0 0 auto; }
 
 /* 민코드 파티 카드의 시너지 요약 */
 .psyn { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 7px;
@@ -882,13 +892,15 @@ button { cursor: pointer; border: none; background: none; }
   .summary.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sortbar { top: calc(62px + var(--safe-t)); }
-  /* 시너지 탭 목록은 #syn-body 안에 있어 따로 2열로 앉힌다 */
-  #syn-body {
+  /* 시너지 탭 목록은 출신지 묶음마다 2열 — 1직업뿐인 묶음은 1열로 채운다 */
+  #syn-body { display: block; }
+  #syn-body > * { min-width: 0; margin-bottom: 0; }
+  .syn-cards {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px; row-gap: 10px; align-items: start;
   }
-  #syn-body > * { grid-column: 1 / -1; min-width: 0; margin-bottom: 0; }
-  #syn-body > .card.syn-card { grid-column: span 1; }
+  .syn-cards > .card { margin-bottom: 0; }
+  .syn-cards.one { grid-template-columns: 1fr; }
 }
 @media (min-width: 900px) {
   /* 8인 1·2파티는 넓은 화면에서만 나란히 (아이패드 세로 744 에서는 위아래) */
@@ -896,7 +908,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 @media (min-width: 960px) {
   .wrap { padding: 18px 24px 14px; column-gap: 14px; }
-  #syn-body { column-gap: 14px; }
+  .syn-cards { column-gap: 14px; }
 }
 
 /* 탭이 5개(원정대·숙제·레이드·시너지·검색) — 좁은 폰에서는 글자를 조금 줄인다 */
@@ -2246,12 +2258,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     armor:   { name: '방깍',     color: '#c9b6ff' },
     back:    { name: '백헤드',   color: '#9fd0ff' },
     atk:     { name: '공증',     color: '#8fd6ff' },
-    util:    { name: '기타',     color: '#b8c4d8' },
-    // 서폿이 실제로 거는 것 — 낙인 · 아덴 · 고유 유틸
+    util:    { name: '유틸',     color: '#b8c4d8' },
+    // 4서폿이 모두 주는 낙인·공증·아덴은 공통이라 배지에서 뺐다 (v1216m).
+    // 남는 것은 서폿별 고유 유틸 — 공이속 · 마나 회복 · 정화 · 피감
     brand:   { name: '낙인',     color: '#ff9aa8' },
     aden:    { name: '아덴',     color: '#c3a6ff' },
     speed:   { name: '공이속',   color: '#8fe0d0' },
-    mana:    { name: '마나',     color: '#9ec4ff' },
+    mana:    { name: '마나 회복', color: '#9ec4ff' },
     cleanse: { name: '정화',     color: '#d4f58f' },
     reduce:  { name: '피감',     color: '#a8b6d0' }
   };
@@ -2259,7 +2272,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /* 시너지 탭 필터 — 화면에 보일 순서 */
   var SYN_FILTERS = [
     ['all', '전체'], ['sup', '서폿'], ['crit', '치적'], ['dmg', '피증'],
-    ['armor', '방깍'], ['critdmg', '치피'], ['back', '백헤드'], ['etc', '공이속·기타']
+    ['armor', '방깍'], ['critdmg', '치피'], ['back', '백헤드'], ['etc', '공이속·유틸']
   ];
 
   /* 직업별 시너지: s = [스타일 이름, [[종류, 수치], …]] — 스타일이 여럿이면 각인별로 갈린다 */
@@ -2268,16 +2281,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '디스트로이어': { s: [['분노의 망치 · 중력 수련', [['armor', '12%'], ['util', '무력화 20%']]]], m: ['armor'] },
     '워로드': { s: [['고독한 기사', [['dmg', '4%'], ['back', '5%']]],
                     ['전투 태세', [['armor', '12%'], ['back', '5%']]]], m: ['back'] },
-    '홀리나이트': { s: [['축복의 오라 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
-                                              ['aden', '피증 (축오)'], ['mana', '회복'], ['cleanse', ''], ['reduce', '']]],
-                        ['심판자 (딜러)', [['critdmg', '8%']]]], m: ['brand', 'atk', 'aden', 'reduce'] },
+    '홀리나이트': { s: [['축복의 오라 (서폿)', [['sup', ''], ['mana', ''], ['cleanse', ''], ['reduce', '']]],
+                        ['심판자 (딜러)', [['critdmg', '8%']]]], m: ['sup', 'mana', 'cleanse', 'reduce'] },
     '슬레이어': { s: [['처단자 · 포식자', [['dmg', '6%']]]], m: ['dmg'] },
-    '발키리': { s: [['해방자 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
-                                       ['aden', '피증 (해방)'], ['speed', '8%']]],
-                    ['빛의 기사 (딜러)', [['critdmg', '8%']]]], m: ['brand', 'atk', 'aden', 'speed'] },
+    '발키리': { s: [['해방자 (서폿)', [['sup', ''], ['speed', '8%']]],
+                    ['빛의 기사 (딜러)', [['critdmg', '8%']]]], m: ['sup', 'speed'] },
     '배틀마스터': { s: [['초심 · 오의 강화', [['crit', '10%'], ['util', '공속 8% · 이속 16%']]]], m: ['crit'] },
     '인파이터': { s: [['극의: 체술 · 충격 단련', [['dmg', '6%'], ['util', '무력화 20%']]]], m: ['dmg'] },
-    '기공사': { s: [['세맥타통 · 역천지체', [['atk', '6%'], ['util', '내공 방출 채용 시 받피감 25%']]]], m: ['atk'] },
+    '기공사': { s: [['세맥타통 · 역천지체', [['atk', '6%'], ['util', '받피감 25% (내공방출)']]]], m: ['atk'] },
     '창술사': { s: [['절제 · 절정', [['critdmg', '8%']]]], m: ['critdmg'] },
     '스트라이커': { s: [['오의난무 · 일격필살', [['crit', '10%'], ['util', '공속 8%']]]], m: ['crit'] },
     '브레이커': { s: [['권왕파천무 · 수라의 길', [['dmg', '6%']]]], m: ['dmg'] },
@@ -2287,8 +2298,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                    ['두 번째 동료', [['dmg', '6%'], ['util', '이속 8%']]]], m: ['dmg'] },
     '스카우터': { s: [['진화의 유산 · 아르데타인의 기술', [['atk', '6%']]]], m: ['atk'] },
     '건슬링어': { s: [['피스메이커 · 사냥의 시간', [['crit', '10%']]]], m: ['crit'] },
-    '바드': { s: [['진실된 용맹 · 절실한 구원 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
-                                                     ['aden', '피증 (용맹)'], ['speed', ''], ['mana', '회복']]]], m: ['brand', 'atk', 'aden', 'speed'] },
+    '바드': { s: [['진실된 용맹 · 절실한 구원 (서폿)', [['sup', ''], ['speed', ''], ['mana', '']]]], m: ['sup', 'speed', 'mana'] },
     '서머너': { s: [['넘치는 교감 · 상급 소환사', [['armor', '12%'], ['util', '마나회복 40% (트포)']]]], m: ['armor'] },
     '아르카나': { s: [['황후의 은총 · 황제의 칙령', [['crit', '10%']]]], m: ['crit'] },
     '소서리스': { s: [['점화 · 환류', [['dmg', '6%']]]], m: ['dmg'] },
@@ -2296,9 +2306,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '데모닉': { s: [['멈출 수 없는 충동 · 완벽한 억제', [['dmg', '6%']]]], m: ['dmg'] },
     '리퍼': { s: [['달의 소리 · 갈증', [['armor', '12%']]]], m: ['armor'] },
     '소울이터': { s: [['만월의 집행자 · 그믐의 경계', [['dmg', '6%']]]], m: ['dmg'] },
-    '도화가': { s: [['만개 (서폿)', [['sup', ''], ['brand', '피증 10%'], ['atk', ''],
-                                   ['aden', '피증 (저달)'], ['speed', ''], ['mana', '회복'], ['cleanse', '']]],
-                   ['회귀', [['armor', '12%'], ['util', '받피감 · 공속 · 마회']]]], m: ['brand', 'atk', 'aden', 'cleanse'] },
+    '도화가': { s: [['만개 (서폿)', [['sup', ''], ['speed', ''], ['mana', ''], ['cleanse', '']]],
+                   ['회귀', [['armor', '12%'], ['util', '받피감 · 공속 · 마회']]]], m: ['sup', 'speed', 'mana', 'cleanse'] },
     '기상술사': { s: [['질풍노도', [['crit', '10%'], ['util', '공속·이속 12%']]],
                     ['이슬비', [['crit', '10%'], ['util', '적 공깍 10%']]]], m: ['crit'] },
     '차원술사': { s: [['시간 관리자 · 공간 검사', [['armor', '12%']]]], m: ['armor'] },
@@ -2306,22 +2315,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '가디언나이트': { s: [['업화의 계승자 · 드레드 로어', [['dmg', '6%']]]], m: ['dmg'] }
   };
 
-  /* 직업각인 이름 → 시너지 종류 — 캐릭터 배지·검색이 이 표를 쓴다.
-     시너지가 갈리는 직업(6종)은 캐릭터 배지에 보여 줄 4개를 손으로 고르고,
-     나머지 30직업 각인은 SYN_DATA 한 곳에서 만들어 둔다 (2026-12-16) */
+  /* 직업각인 이름 → 시너지 배지 [종류, 수치] — 캐릭터 배지·검색이 이 표를 쓴다.
+     시너지가 갈리는 직업(6종)은 캐릭터 배지에 보여 줄 배지를 손으로 고르고,
+     나머지 30직업 각인은 SYN_DATA 한 곳에서 만들어 둔다 (2026-12-16)
+     4서폿은 [서폿] + 고유 유틸만 — 낙인·공증·아덴은 모두 겹쳐서 뺐다 (v1216m) */
   var SYN_BY_ENGRAVE = {
-    '해방자': ['brand', 'atk', 'aden', 'speed'], '빛의 기사': ['critdmg'],
-    '축복의 오라': ['brand', 'atk', 'aden', 'reduce'], '심판자': ['critdmg'],
-    '만개': ['brand', 'atk', 'aden', 'cleanse'], '회귀': ['armor']
+    '해방자': [['sup', ''], ['speed', '8%']], '빛의 기사': [['critdmg', '8%']],
+    '축복의 오라': [['sup', ''], ['mana', ''], ['cleanse', ''], ['reduce', '']], '심판자': [['critdmg', '8%']],
+    '만개': [['sup', ''], ['speed', ''], ['mana', ''], ['cleanse', '']],
+    '회귀': [['armor', '12%'], ['util', '받피감 · 공속 · 마회']],
+    '진실된 용맹': [['sup', ''], ['speed', ''], ['mana', '']],
+    '절실한 구원': [['sup', ''], ['speed', ''], ['mana', '']]
   };
   (function () {
     Object.keys(SYN_DATA).forEach(function (cls) {
       (SYN_DATA[cls].s || []).forEach(function (st) {
-        var types = [];
-        (st[1] || []).forEach(function (t) { if (t[0] !== 'sup' && types.indexOf(t[0]) < 0) types.push(t[0]); });
+        var pairs = [];
+        (st[1] || []).forEach(function (t) {
+          if (pairs.some(function (p) { return p[0] === t[0]; })) return;
+          pairs.push([t[0], t[1] || '']);
+        });
         synStyleBase(st[0]).split('·').forEach(function (nm) {
-          var key = nm.trim();
-          if (key && key !== '공통' && !SYN_BY_ENGRAVE[key]) SYN_BY_ENGRAVE[key] = types.slice();
+          var key = synStyleBase(nm.trim());
+          if (key && key !== '공통' && !SYN_BY_ENGRAVE[key]) SYN_BY_ENGRAVE[key] = pairs.slice();
         });
       });
     });
@@ -2338,25 +2354,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function synMatch(cls, filter) {
     if (!filter || filter === 'all') return true;
     var types = synTypes(cls);
-    if (filter === 'etc') return types.indexOf('atk') >= 0 || types.indexOf('util') >= 0;
+    // '공이속·유틸' — 공이속·마나 회복·정화·피감·기타 유틸·공증까지
+    if (filter === 'etc') return ['atk', 'util', 'speed', 'mana', 'cleanse', 'reduce']
+      .some(function (t) { return types.indexOf(t) >= 0; });
     return types.indexOf(filter) >= 0;
   }
-  /** 캐릭터 줄에 불는 시너지 종류 — 아이덴티티(각인)가 있으면 그 갈래를 쓴다
-     max 기본 4: 딜러는 1~2개라 그대로, 서폿은 낙인·공증·아덴·고유 유틸까지 보인다 */
+  /** 캐릭터 줄에 붙는 시너지 배지 [종류, 수치] — 아이덴티티(각인)가 있으면 그 갈래를 쓴다 */
   function synPick(cls, engraving, max) {
     var picked = (engraving && SYN_BY_ENGRAVE[engraving]) ? SYN_BY_ENGRAVE[engraving].slice() : null;
     var d = synOf(cls);
-    if (!picked) picked = d ? d.m.slice() : [];
+    if (!picked) picked = d ? d.m.map(function (t) { return [t, '']; }) : [];
     // 아이덴티티 갈래가 있는 클래스인데 각인을 모르면 클래스 대표를 그대로
     return picked.slice(0, max || 4);
   }
-  function synChip(type) {
-    var t = SYN_TYPE[type];
-    if (!t) return '';
-    return '<span class="syn syn-' + type + '">' + t.name + '</span>';
+  /** 배지 하나 — 유틸은 '기타' 대신 효과만(무력화 20%), 나머지는 이름 + 수치(공이속 8%) */
+  function synChipHtml(type, val, extra) {
+    var ty = SYN_TYPE[type] || { name: type };
+    var text = (type === 'util') ? (val || ty.name) : (ty.name + (val ? ' ' + val : ''));
+    return '<span class="syn syn-' + type + (extra || '') + '">' + text + '</span>';
   }
+  function synChip(type, val) { return synChipHtml(type, val); }
   function synChips(cls, engraving, max) {
-    return synPick(cls, engraving, max).map(synChip).join('');
+    return synPick(cls, engraving, max).map(function (t) { return synChipHtml(t[0], t[1]); }).join('');
   }
   /** 줄 안의 가운뎃점 — 배지 옆에서 붙어 보이지 않게 CSS(.sep)로 좌우 여백을 준다 */
   function sep() { return '<span class="sep">·</span>'; }
@@ -2509,7 +2528,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216l</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216m</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2581,13 +2600,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var rank = (c.rank && c.rank.overall) ? c.rank.overall : null;
     var pct = (c.rank && c.rank.overall_percent) ? c.rank.overall_percent : null;
     var open = !!state.openAcc[c.nickname];
+    // 기본 정보(서버·직업·전체 순위)와 배지(종족·시너지)를 두 줄로 나눈다 —
+    // 한 줄에 몰면 아이패드처럼 좁은 카드에서 '(10.52%)' 만 다음 줄로 떨어졌다 (v1216m)
+    var meta1 = esc(c.server || '') + sep() + esc(c.class || '');
+    if (rank) meta1 += sep() + '<span class="nw">전체 ' + Core.fmtGold(rank) + '위' +
+      (pct ? ' (' + pct + '%)' : '') + '</span>';
+    var meta2 = raceChip(c.class) + synChips(c.class, c.engraving);
     return '<div class="card char ' + (idx === 0 ? 'top1' : '') + '">' +
       '<div class="head">' +
         '<div class="rank">' + (idx + 1) + '</div>' +
         '<div class="who"><div class="name">' + classBadge(c.class, 'lg') + esc(c.nickname) + '</div>' +
-          '<div class="meta">' + esc(c.server || '') + sep() + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) +
-          (rank ? sep() + '전체 ' + Core.fmtGold(rank) + '위' + (pct ? ' (' + pct + '%)' : '') : '') +
-          '</div></div>' +
+          '<div class="meta">' + meta1 + '</div>' +
+          (meta2 ? '<div class="meta badges">' + meta2 + '</div>' : '') +
+          '</div>' +
         '<div class="ilvl">' + Core.fmtNum(c.item_level) + '</div>' +
       '</div>' +
       (c.engraving ? '<span class="engrave">' + esc(c.engraving) + '</span>' : '') +
@@ -3236,18 +3261,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         esc(label + (on ? ' 파티에서 빼기' : ' 파티에 담기')) + '">' + (on ? '− 파티' : '+ 파티') + '</button>';
     };
     var rows = styles.map(function (st) {
-      var tags = (st[1] || []).map(function (t) {
-        var ty = SYN_TYPE[t[0]] || { name: t[0] };
-        return '<span class="syn syn-' + t[0] + '">' + ty.name + (t[1] ? ' ' + t[1] : '') + '</span>';
-      }).join('');
+      var tags = (st[1] || []).map(function (t) { return synChipHtml(t[0], t[1]); }).join('');
       if (!tags) tags = '<span class="syn-none">시너지 없음</span>';
       var btn = '';
       if (multi) {
         var rk = synEntryKey(cls, st[0]);
         btn = addBtn(rk, cls + ' (' + (synStyleBase(st[0]) || st[0]) + ')', slots.indexOf(rk) >= 0, st[0]);
       }
+      // 각인이 여럿인 직업: 각인명·+ 파티를 한 줄에 두고 배지는 다음 줄 —
+      // 배지가 많은 줄에서도 버튼이 오른쪽에 단정히 붙고 카드가 세로로 길어지지 않는다 (v1216m)
+      if (btn) {
+        return '<div class="syn-row multi">' +
+          '<div class="syn-rowhead"><span class="syn-style">' + esc(st[0]) + '</span>' + btn + '</div>' +
+          '<span class="syn-badges">' + tags + '</span></div>';
+      }
       return '<div class="syn-row"><span class="syn-style">' + esc(st[0]) + '</span>' +
-        '<span class="syn-badges">' + tags + '</span>' + btn + '</div>';
+        '<span class="syn-badges">' + tags + '</span></div>';
     }).join('');
     var inP = false;
     slots.forEach(function (k) { var p = synPickOf(k); if (p && p.cls === cls) inP = true; });
@@ -3265,7 +3294,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
      파티 시너지 계산은 전부 이 브라우저 안에서만 한다 — 인터넷이 없어도 그대로 돌아간다. */
   var SYN_PARTY_MAX = 4;
   /** 활성 시너지·추천을 보여 줄 순서 */
-  var SYN_PRIORITY = ['sup', 'brand', 'aden', 'atk', 'crit', 'critdmg', 'dmg', 'armor', 'back',
+  var SYN_PRIORITY = ['sup', 'atk', 'crit', 'critdmg', 'dmg', 'armor', 'back',
                       'speed', 'mana', 'cleanse', 'reduce', 'util'];
   /** 겹쳐도 값이 그대로인 종류 (방깎은 겹칠수록 좋고, 유틸·서폿 역할은 경고하지 않는다) */
   var SYN_NOSTACK = { brand: 1, aden: 1, atk: 1, crit: 1, critdmg: 1, dmg: 1, back: 1 };
@@ -3577,7 +3606,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="pgroups' + (two ? ' two' : '') + '">' + groups + '</div>' +
       banner +
       '<details class="synguide"><summary>시너지 팀 짜기 핵심</summary>' +
-        '<div class="note"><span class="sep lead">·</span><b>서폿 1 + 딜러 3</b> — 서폿은 낙인·공증·아덴으로 파티 딜을 올려요.<br>' +
+        '<div class="note"><span class="sep lead">·</span><b>서폿 1 + 딜러 3</b> — 모든 서폿이 낙인으로 파티 딜을 올려 주고, 표에는 서폿·공이속·마나 회복 같은 고유 유틸만 적어 두었어요.<br>' +
         '<span class="sep lead">·</span><b>같은 종류는 겹쳐도 그대로</b>(합연산) — 방깎만 예외로 겹칠수록 좋아요.<br>' +
         '<span class="sep lead">·</span><b>서로 다른 종류</b>를 섞어야 곱연산으로 올라가요. (치적 + 방깎 + 피증 …)<br>' +
         '<span class="sep lead">·</span>백헤드·치피는 그 딜러에게 맞을 때만 값이 커요.<br>' +
@@ -3649,9 +3678,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     RACE_ORDER.forEach(function (rk) {
       var list = shown.filter(function (cls) { return raceKey(cls) === rk; });
       if (!list.length) return;
-      groups += '<div class="syn-race"><span class="race race-' + rk + '">' + RACE_LABEL[rk] + '</span>' +
+      // 출신지마다 묶어 2열 — 직업이 1개뿐인 묶음은 1열로 채운다(오른쪽이 휑하게 비지 않게)
+      groups += '<div class="syn-group">' +
+        '<div class="syn-race"><span class="race race-' + rk + '">' + RACE_LABEL[rk] + '</span>' +
         '<span class="c">' + list.length + '직업</span></div>' +
-        list.map(function (cls) { return synCard(cls, mine[cls] || 0); }).join('');
+        '<div class="syn-cards' + (list.length === 1 ? ' one' : '') + '">' +
+        list.map(function (cls) { return synCard(cls, mine[cls] || 0); }).join('') +
+        '</div></div>';
     });
     if (!groups) {
       groups = '<div class="card empty syn-empty-wrap">' +
@@ -3662,8 +3695,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
 
     var note = '<div class="note" style="margin-top:6px"><span class="sep lead">·</span>기준 <b>2026년 7월 시너지표</b>(다로아 · 인벤 정리)와 직업별 아이덴티티 설명입니다.<br>' +
-      '<span class="sep lead">·</span>30직업 모두 <b>직업각인 두 가지</b>를 적어 두었어요. 시너지가 갈리는 직업은 <b>각인 줄마다 + 파티</b> 버튼이 붙어요. (예: 발키리 빛의 기사 = 치피, 해방자 = 서폿·낙인)' +
-      '<br><span class="sep lead">·</span>서폿은 <b>낙인(피증 10%) · 공증 · 아덴</b>에 고유 유틸(공이속·마나·정화·피감)까지 표기했어요.<br>' +
+      '<span class="sep lead">·</span>30직업 모두 <b>직업각인 두 가지</b>를 적어 두었어요. 시너지가 갈리는 직업은 <b>각인 줄마다 + 파티</b> 버튼이 붙어요. (예: 발키리 빛의 기사 = 치피, 해방자 = 서폿·공이속)' +
+      '<br><span class="sep lead">·</span>4서폿이 모두 주는 <b>낙인·공증·아덴</b>은 겹치므로 빼고, <b>[서폿]</b>과 서폿별 고유 유틸(공이속·마나 회복·정화·피감)만 표기했어요.<br>' +
       '<span class="sep lead">·</span>파티 <b>4번 자리</b>는 서폿 자리예요 — 서폿을 담으면 4번에, 딜러는 1→2→3번부터 들어가요.</div>';
 
     return {
