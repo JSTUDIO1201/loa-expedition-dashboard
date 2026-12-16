@@ -10,6 +10,7 @@ var ASSETS = [
   './data.json',
   './raids.json',
   './emblems.json',
+  './mincode_memos.json',
   './icon-180.png',
   './icon-512.png'
 ];

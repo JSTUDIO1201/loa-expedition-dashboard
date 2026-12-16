@@ -1402,6 +1402,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     data: null,
     raids: null,
     party: null,      // 민코드 파티 배정 스냅샷 (my-loa/party.txt)
+    mincodeMemos: null, // 민코드 파티 메모 (pages/mincode_memos.json) — 갱신 때 함께 새로 받음
     week: '',
     sort: { key: 'lopec', dir: -1 },
     selChar: null,
@@ -2243,6 +2244,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .catch(function () { return state.party; });
   }
 
+  /* 민코드 파티 메모 — 갱신(07:15·15:15·23:15)때 pages/mincode_memos.json 으로 함께 올린다.
+     party.txt 는 my-loa 쪽 스냅샷이라 memos 가 없을 수 있어, 이 파일과 합쳐서 읽는다. */
+  var MEMOS_URL = './mincode_memos.json';
+  function fetchMincodeMemos(hard) {
+    return fetch(MEMOS_URL + '?t=' + Date.now(), { cache: hard ? 'reload' : 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('MEMOS ' + r.status);
+        return r.json();
+      })
+      .then(function (o) {
+        if (o && o.memos && typeof o.memos === 'object') state.mincodeMemos = o;
+        return state.mincodeMemos;
+      })
+      .catch(function () { return state.mincodeMemos; });
+  }
+
   /** 캐릭터·레이드의 민코드 파티 배정 {p, m} 또는 null */
   function partyFor(nick, raidId) {
     if (!state.party || !state.party.assign) return null;
@@ -2259,17 +2276,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return (e.p > 0) ? e : null;
   }
 
-  /** 민코드 파티 메모 — party.txt 의 memos(또는 partyMemos) 에 { 레이드키: { 파티번호: '메모' } } 로 온다.
+  /** 민코드 파티 메모 — party.txt 의 memos(또는 partyMemos) 와 pages/mincode_memos.json 의 memos 를 합쳐서 읽는다.
      값이 {m:…}·{memo:…} 객체여도 읽는다. (민코드 시트의 파티명 아래 메모 칸 · 2026-12-16) */
-  function partyMemo(g, no) {
-    var p = state.party || {};
-    var src = p.memos || p.partyMemos || {};
-    var per = src[g];
+  function memoFrom(src, g, no) {
+    if (!src) return '';
+    var per = (src.memos || src.partyMemos || {})[g];
     if (!per) return '';
     var v = per[String(no)];
     if (v === undefined) v = per[no];
     if (v && typeof v === 'object') v = v.m || v.memo || '';
     return v ? String(v).trim() : '';
+  }
+  function partyMemo(g, no) {
+    // 두 곳이 다르면 더 새로 쓴 쪽을 쓴다 — party.txt 스냅샷을 먼저 보고, 없으면 mincode_memos.json
+    return memoFrom(state.party, g, no) || memoFrom(state.mincodeMemos, g, no);
   }
   // 민코드 모드 코드 → 대시보드 난이도 id
   function modeToDiff(mode) {
@@ -2326,7 +2346,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function loadData(showToast) {
     var btn = document.getElementById('btnRefresh');
     if (btn) btn.classList.add('spin');
-    return Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true)])
+    return Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true), fetchMincodeMemos(true)])
       .then(function (res) {
         state.data = res[0];
         state.raids = res[1];
@@ -4202,7 +4222,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var nb = el;
       nb.disabled = true;
       nb.textContent = '…';
-      Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true)])
+      Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true), fetchMincodeMemos(true)])
         .then(function (res) {
           state.data = res[0]; state.raids = res[1];
           render();
