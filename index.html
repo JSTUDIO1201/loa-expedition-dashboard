@@ -551,8 +551,10 @@ button { cursor: pointer; border: none; background: none; }
 .pcard { position: relative; overflow: hidden; background: var(--card);
   border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; }
 .pcard.done { border-color: rgba(167, 139, 250, .4); background: var(--bg2); }
-.pcard.done .pmem, .pcard.done .pcard-top { opacity: .55; }
-.pcard-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+.pcard.done .pmem, .pcard.done .pnum, .pcard.done .pstamp { opacity: .55; }
+/* 카드 위 줄 — 이름 · 조합 판정 · COMPLETED. 좁은 카드에서는 판정이 다음 줄로 내려간다 (v1216o) */
+.pcard-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; margin-bottom: 7px; }
+.pcard-top .pnum { flex: 0 0 auto; }
 .pnum { font-size: 11px; font-weight: 900; color: var(--gold);
   background: var(--gold-soft); border: 1px solid rgba(246, 199, 91, .3);
   border-radius: 6px; padding: 1px 7px; }
@@ -576,9 +578,10 @@ button { cursor: pointer; border: none; background: none; }
 .pmemo-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .pmemo-line .nm { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--dim2); }
 .ov-memo.pm { flex: 1 1 auto; min-width: 0; }
-/* 파티 조합 판정 한 줄 (민코드 파티 카드) */
-.pjudge { margin-top: 6px; padding: 3px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
-  line-height: 1.5; display: inline-block; max-width: 100%; }
+/* 파티 조합 판정 배지 — 민코드 파티 카드 맨 위 'N파티' 이름 옆 (v1216o) */
+.pjudge { padding: 2px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+  line-height: 1.5; display: inline-block; min-width: 0; max-width: 100%;
+  white-space: normal; overflow-wrap: anywhere; }
 .pjudge.v-best { color: #0b1a12; background: linear-gradient(180deg, #7ff0b6, #3fbf87); }
 .pjudge.v-ok { color: #1d1607; background: linear-gradient(180deg, #ffd479, #e0a92f); }
 .pjudge.v-bad { color: #240d12; background: linear-gradient(180deg, #ffa0ae, #e0546b); }
@@ -2749,7 +2752,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216n</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216o</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3233,12 +3236,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var PARTY_TAB_NAME = { serca: '세르카', sanctuary: '지평의 성당', bel: '벨가르딘',
                          end: '종막', a4: '4막', a3: '3막' };
 
-  /** 민코드 파티 카드용 시너지 — 민코드 classes 맵으로 그 파티 전원의 직업을 알아 계산한다 */
-  function partySynLine(nicks) {
+  /** 파티 전원 직업으로 시너지를 계산한다 — 카드 위 판정 배지와 아래 시너지 줄이 같은 값을 쓴다 */
+  function partySynCalc(nicks) {
     var all = (nicks || []);
     var classes = all.map(classFor).filter(function (cls) { return cls && SYN_DATA[cls]; });
-    if (!classes.length) return '<div class="psyn none">시너지 — 직업을 아직 물라요</div>';
-    var c = synPartyCalc(classes);
+    if (!classes.length) return null;
+    return { c: synPartyCalc(classes), classes: classes, all: all };
+  }
+
+  /** 민코드 파티 카드용 시너지 — 민코드 classes 맵으로 그 파티 전원의 직업을 알아 계산한다 */
+  function partySynLine(nicks) {
+    var s = partySynCalc(nicks);
+    if (!s) return '<div class="psyn none">시너지 — 직업을 아직 물라요</div>';
+    var c = s.c, classes = s.classes, all = s.all;
     var chips = c.order.map(function (t) {
       var n = c.byType[t].length;
       return '<span class="syn syn-' + t + (c.dups.indexOf(t) >= 0 ? ' dup' : '') + '">' +
@@ -3247,9 +3257,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var warn = c.dups.length
       ? '<span class="psyn-warn">' + c.dups.map(synLabel).join(' · ') + ' 중복</span>' : '';
     var tail = classes.length < all.length ? '<span class="psyn-tail">직업 아는 ' + classes.length + '명 기준</span>' : '';
-    var v = partyJudge(c, all.length);
-    return '<div class="psyn">' + chips + warn + tail + '</div>' +
-      (v ? '<div class="pjudge ' + v.cls + '">' + (v.mark ? v.mark + ' ' : '') + esc(v.text) + '</div>' : '');
+    return '<div class="psyn">' + chips + warn + tail + '</div>';
+  }
+
+  /** 파티 조합 판정 배지 — 카드 맨 위 'N파티' 이름 옆에 붙는다 (v1216o: 카드 아래에서 위로 옮김) */
+  function partyJudgeBadge(nicks) {
+    var s = partySynCalc(nicks);
+    if (!s) return '';
+    var v = partyJudge(s.c, s.all.length);
+    if (!v) return '';
+    return '<span class="pjudge ' + v.cls + '">' +
+      (v.mark ? v.mark + ' ' : '') + esc(v.text) + '</span>';
   }
 
   /** 파티 조합 판정 — 4인은 조합기와 같은 synVerdict, 5인 이상은 서폿 2명을 정상으로 본다 */
@@ -3330,6 +3348,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           var pm = partyMemo(g, n);
           return '<div class="pcard' + (isDone ? ' done' : '') + '">' +
             '<div class="pcard-top"><span class="pnum">' + n + '파티</span>' +
+              partyJudgeBadge(parties[n]) +
               (isDone ? '<span class="pstamp">COMPLETED</span>' : '') + '</div>' +
             (pm ? '<div class="pmemo" title="민코드 파티 메모"><span class="ic">✎</span><span class="tx">' +
               esc(pm) + '</span></div>' : '') +
