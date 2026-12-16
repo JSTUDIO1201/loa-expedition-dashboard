@@ -1092,9 +1092,14 @@ button { cursor: pointer; border: none; background: none; }
   padding: 9px 11px; margin-bottom: 8px;
 }
 .hw-who { flex: 1 1 0; min-width: 0; }
+/* 1행 = 직업 배지 · 닉네임 · 아이템 레벨. 닉네임만 줄고 레벨은 찌그러지지도 잘리지도 않는다 (v1216p) */
 .hw-nm {
   display: flex; align-items: center; gap: 5px;
-  font-size: 14px; font-weight: 800;
+  font-size: 14px; font-weight: 800; min-width: 0;
+}
+.hw-nm > .cicon { flex: 0 0 auto; }
+.hw-nm .hw-nick {
+  flex: 0 1 auto; min-width: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .hw-meta {
@@ -1142,10 +1147,14 @@ button { cursor: pointer; border: none; background: none; }
 /* 체크를 풀은 행은 내용만 흐리게 — 체크박스는 또렷하게 남긴다 */
 .hw-row.off { background: #0f131c; border-color: #222b3a; }
 .hw-row.off .hw-who, .hw-row.off .hw-btns { opacity: .42; }
-.hw-nm .ov-cls { margin-left: 6px; font-weight: 600; color: var(--dim2); }
-.hw-nm .ov-lvl { margin-left: auto; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+.hw-nm .ov-lvl {
+  flex: 0 0 auto; margin-left: auto;
+  font-size: 11px; font-weight: 700; letter-spacing: -.2px;
+  color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 .hw-nm { display: flex; align-items: center; min-width: 0; }
-.hw-nm .ov-cls { white-space: nowrap; }
+/* 직업명은 2행(배지 줄) 앞에 두어 좁은 폰에서도 잘리지 않고 줄바꿈된다 (v1216p) */
+.hw-cls { font-size: 10px; font-weight: 700; color: var(--dim2); white-space: nowrap; }
 .hw-who .ov-tags .syn, .hw-who .ov-tags .race { margin-left: 0; }
 .ov-row.off { background: #0f131c; border-color: #222b3a; }
 .ov-row.off .ov-top, .ov-row.off .ov-chips { opacity: .42; }
@@ -3004,10 +3013,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<div class="hw-row' + (on ? '' : ' off') + '">' +
       chkBtn('hwchar', c.nickname, on, c.nickname + ' 숙제 통계 ' + (on ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
       '<div class="hw-who">' +
-        '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) +
-          '<span class="ov-cls">' + esc(c['class'] || '') + '</span>' +
+        '<div class="hw-nm">' + classBadge(c['class'], 'sm') +
+          '<span class="hw-nick">' + esc(c.nickname) + '</span>' +
           '<span class="ov-lvl">' + Core.fmtNum(c.item_level) + '</span></div>' +
-        '<div class="ov-tags">' + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</div>' +
+        '<div class="ov-tags">' +
+          (c['class'] ? '<span class="hw-cls">' + esc(c['class']) + '</span>' : '') +
+          raceChip(c['class']) + synChips(c['class'], c.engraving) + '</div>' +
       '</div>' +
       '<div class="hw-btns">' + HW_ITEMS.map(function (it) {
         return hwBtn(c, it[0]);
