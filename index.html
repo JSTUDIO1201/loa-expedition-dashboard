@@ -365,11 +365,11 @@ button { cursor: pointer; border: none; background: none; }
   font-size: 12.5px; font-weight: 700; color: var(--dim);
 }
 .viewseg button.on { background: #2b3852; color: #fff; }
-/* 레이드 하위 탭 4개 — 좁은 폰에서는 2×2 로 */
+/* 레이드 하위 탭 3개 — 좁은 폰에서도 한 줄에 */
 .viewseg button { font-size: 11.5px; padding: 7px 4px; }
 @media (max-width: 430px) {
-  .viewseg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .viewseg button { font-size: 11px; padding: 7px 2px; }
+  .viewseg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .viewseg button { font-size: 10.5px; padding: 7px 2px; }
 }
 
 /* ---------- 전체 한눈에 ---------- */
@@ -482,6 +482,34 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip .b .d { overflow: hidden; text-overflow: ellipsis; }
 .ov-chip.none .t { color: var(--dim2); font-weight: 600; font-size: 10.5px; }
 
+/* 칩 + 그 아래 메모 한 줄 (주간 현황·파티 미지정 공통) */
+.ov-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ov-cell.none { grid-column: 1 / -1; }
+.ov-cell > .ov-chip { flex: 0 0 auto; }
+.ov-memo {
+  display: flex; align-items: center; gap: 4px;
+  width: 100%; min-width: 0; padding: 3px 7px;
+  border-radius: 8px; text-align: left;
+  background: rgba(246, 199, 91, .10); border: 1px solid rgba(246, 199, 91, .32);
+  color: #f4d98f; font-size: 10.5px; font-weight: 700; line-height: 1.45;
+  transition: background .12s, border-color .12s;
+}
+.ov-memo:active { background: rgba(246, 199, 91, .2); }
+.ov-memo .ic { flex: 0 0 auto; font-size: 9.5px; opacity: .85; }
+.ov-memo .tx { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-memo.add { background: #121824; border: 1px dashed #2b3a52; color: #7c8aa1; }
+.ov-memo-edit { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.ov-memo-in {
+  flex: 1 1 auto; min-width: 0; width: 100%;
+  background: #10151f; border: 1px solid #3a4a66; border-radius: 8px;
+  padding: 4px 6px; font-family: inherit; font-size: 12.5px; color: var(--txt);
+}
+.ov-memo-in::placeholder { color: #5a6577; }
+.ov-memo-x {
+  flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px;
+  background: #26303f; color: #c3cddd; font-size: 12px; font-weight: 800; line-height: 1;
+}
+
 .ov-gold {
   display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
   margin-top: 7px; font-size: 10.5px; color: var(--dim2);
@@ -526,6 +554,17 @@ button { cursor: pointer; border: none; background: none; }
 .pmem span.me { color: #1a1400; background: var(--gold); font-weight: 800; }
 .pmem span.none { color: var(--dim2); background: transparent;
   border: 1px dashed var(--line); }
+/* 민코드 파티 메모(파티명 아래·캐릭 목록 위)와 캐릭별 레이드 메모 */
+.pmemo { display: flex; align-items: center; gap: 4px; margin: 0 0 7px;
+  padding: 3px 8px; border-radius: 8px;
+  background: rgba(246, 199, 91, .10); border: 1px solid rgba(246, 199, 91, .32);
+  color: #f4d98f; font-size: 11px; font-weight: 700; line-height: 1.45; }
+.pmemo .ic { flex: 0 0 auto; font-size: 9.5px; opacity: .85; }
+.pmemo .tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pmemos { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.pmemo-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pmemo-line .nm { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--dim2); }
+.ov-memo.pm { flex: 1 1 auto; min-width: 0; }
 
 .empty {
   text-align: center; color: var(--dim); font-size: 13px;
@@ -1382,6 +1421,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     status: null,
     lastQuery: '',
     settings: {},   // { nick: { raidId: {mode, memo, diff} } }
+    raidMemos: {},  // { nick: { raidId: {m, at} } } 캐릭×레이드 메모 — 주차와 무관하게 유지·기기 간 공유
+    memoEdit: null, // 지금 그 자리에서 입력 중인 메모 칸 { nick, raid }
     clears: {},     // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
     homework: {},   // { nick: { nap|jiok|hal: {v:bool, at:iso} } }  (현재 주차만)
     hwChars: {},    // { nick: {v:bool, at:iso} }  숙제 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
@@ -1405,6 +1446,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify({
           settings: state.settings,
+          raidMemos: state.raidMemos,
           clears: state.clears,
           homework: state.homework,
           hwChars: state.hwChars,
@@ -1433,6 +1475,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function initState() {
     var s = loadStore();
     state.settings = s.settings || {};
+    // 캐릭×레이드 메모 — 주차와 무관하게 남기고, 예전 settings.memo 는 이쪽으로 옮긴다
+    state.raidMemos = (s.raidMemos && typeof s.raidMemos === 'object') ? s.raidMemos : {};
+    if (migrateRaidMemos()) saveStore();
     state.apiKey = s.apiKey || '';
     state.favorites = Array.isArray(s.favorites) ? s.favorites : [];
     if (s.sort && s.sort.key) state.sort = s.sort;
@@ -1480,6 +1525,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       if (!cur || String(old.at || '') >= String(cur.at || '')) r.jiok = old;
       delete r.cheon;
       moved++;
+    });
+    return moved;
+  }
+
+  /* 한 번만 도는 데이터 정리 (2026-12-16)
+     예전엔 메모를 settings[nick][raidId].memo 에 적었다. 이제는 raidMemos 로 옮겨
+     기기 간에 같이 보이고 주간 초기화와도 상관없게 한다. 이미 raidMemos 에 값이 있으면 둔다. */
+  function migrateRaidMemos() {
+    var moved = 0;
+    Object.keys(state.settings || {}).forEach(function (n) {
+      var raids = state.settings[n] || {};
+      Object.keys(raids).forEach(function (k) {
+        var old = raids[k] && raids[k].memo;
+        if (!old) return;
+        var cur = state.raidMemos[n] && state.raidMemos[n][k];
+        if (cur && cur.m) return;
+        state.raidMemos[n] = state.raidMemos[n] || {};
+        state.raidMemos[n][k] = { m: String(old), at: raids[k].at || new Date().toISOString() };
+        moved++;
+      });
     });
     return moved;
   }
@@ -1563,6 +1628,50 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     state.settings[nick][raidId] = Object.assign({}, state.settings[nick][raidId] || {}, patch,
       { at: new Date().toISOString() });   // 기기 간 병합에서 '마지막에 바꾼 쪽'을 가리는 표
     saveStore();
+  }
+
+  /* ---------------- 레이드 메모 (캐릭 × 레이드) ----------------
+     누구랑 가는지·시간 같은 한 줄 메모. 주간 현황과 파티 미지정이 같은 칸을 보고,
+     주차와 상관없이 남긴다(수요일 06:00 초기화 없음). Firebase RTDB dashboard.json 의
+     raidMemos 로 모든 기기에 같은 내용이 보이게 한다 (2026-12-16). */
+  function raidMemo(nick, raidId) {
+    var cell = state.raidMemos[nick] && state.raidMemos[nick][raidId];
+    return (cell && cell.m) ? String(cell.m) : '';
+  }
+  /** 메모 저장 — 빈 값은 '지우기' 표시(m:'')로 남겨 다른 기기에서도 같이 지워진다 */
+  function setRaidMemo(nick, raidId, text) {
+    var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    state.raidMemos[nick] = state.raidMemos[nick] || {};
+    state.raidMemos[nick][raidId] = { m: t, at: new Date().toISOString() };
+    state.memoEdit = null;
+    saveStore();
+  }
+  function memoId(nick, raidId) {
+    return 'raidmemo-' + String(nick).replace(/[^0-9A-Za-z가-힣_]/g, '_') + '-' +
+      String(raidId).replace(/[^0-9A-Za-z_-]/g, '_');
+  }
+  /** 메모 한 칸 — 없으면 '✎ 메모', 있으면 한 줄(누르면 그 자리에서 고치기) */
+  function memoCell(nick, raidId, label, compact) {
+    var m = raidMemo(nick, raidId);
+    var editing = state.memoEdit && state.memoEdit.nick === nick && state.memoEdit.raid === raidId;
+    var attrs = ' data-char="' + esc(nick) + '" data-raid="' + esc(raidId) + '"';
+    var cls = 'ov-memo' + (compact ? ' pm' : '');
+    if (editing) {
+      return '<div class="ov-memo-edit">' +
+        '<input class="ov-memo-in" id="' + esc(memoId(nick, raidId)) + '" data-act="raidmemo"' + attrs +
+          ' value="' + esc(m) + '" placeholder="누구랑 가나요? (예: 목요일 9시 고정)" ' +
+          'enterkeyhint="done" aria-label="' + esc((label || '레이드') + ' 메모') + '">' +
+        '<button type="button" class="ov-memo-x" data-act="memoclear"' + attrs +
+          ' aria-label="메모 지우기">×</button></div>';
+    }
+    if (m) {
+      return '<button type="button" class="' + cls + '" data-act="memoedit"' + attrs +
+        ' title="' + esc(m) + '" aria-label="' + esc((label || '레이드') + ' 메모: ' + m + ' · 눌러서 고치기') + '">' +
+        '<span class="ic">✎</span><span class="tx">' + esc(m) + '</span></button>';
+    }
+    return '<button type="button" class="' + cls + ' add" data-act="memoedit"' + attrs +
+      ' aria-label="' + esc((label || '레이드') + ' 메모 추가') + '">' +
+      '<span class="ic">✎</span>메모</button>';
   }
 
   function clearEntry(nick, raidId) {
@@ -1941,6 +2050,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function syncPayload() {
     var out = { v: 3, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {}, homework: {},
+                raidMemos: memoPayload(),
                 hwChars: pickPayload(state.hwChars), raidChars: pickPayload(state.raidChars) };
     Object.keys(state.clears || {}).forEach(function (n) {
       var r = {};
@@ -1969,8 +2079,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   function syncApply(p) {
-    if (!p || p.week !== state.week) return false;
-    var changed = false;
+    if (!p) return false;
+    // 레이드 메모는 주차와 무관한 값 — 주가 달라도 받는다 (기기마다 주차가 다를 수 있다)
+    var changed = memoMerge(p.raidMemos);
+    if (p.week !== state.week) return changed;
     // 관문 체크는 칸마다 linkAt 을 견줘 더 최근 것만 받는다
     Object.keys(p.clears || {}).forEach(function (n) {
       var raids = p.clears[n] || {};
@@ -2017,6 +2129,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 통계 대상 캐릭터 체크 — 주차와 무관하게 캐릭마다 at 이 더 최근인 쪽을 따른다
     if (pickMerge(state.hwChars, p.hwChars)) changed = true;
     if (pickMerge(state.raidChars, p.raidChars)) changed = true;
+    return changed;
+  }
+
+  /** 클라우드에 실을 레이드 메모 — 지움 표시(m:'')도 싣어야 다른 기기에서 같이 지워진다 */
+  function memoPayload() {
+    var out = {};
+    Object.keys(state.raidMemos || {}).forEach(function (n) {
+      var raids = state.raidMemos[n] || {}, r = {};
+      Object.keys(raids).forEach(function (k) {
+        var e = raids[k] || {};
+        if (!e.at) return;
+        r[k] = { m: String(e.m || ''), at: e.at };
+      });
+      if (Object.keys(r).length) out[n] = r;
+    });
+    return out;
+  }
+
+  /** 받아 온 레이드 메모 — 칸(nick+레이드)마다 at 이 더 최근인 쪽을 따른다 */
+  function memoMerge(remote) {
+    var changed = false;
+    Object.keys(remote || {}).forEach(function (n) {
+      var raids = remote[n] || {};
+      Object.keys(raids).forEach(function (k) {
+        var src = raids[k] || {};
+        if (!src.at) return;
+        var cur = state.raidMemos[n] && state.raidMemos[n][k];
+        if (cur && String(cur.at || '') >= String(src.at || '')) return;
+        state.raidMemos[n] = state.raidMemos[n] || {};
+        state.raidMemos[n][k] = { m: String(src.m || ''), at: src.at };
+        changed = true;
+      });
+    });
     return changed;
   }
 
@@ -2114,7 +2259,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return (e.p > 0) ? e : null;
   }
 
-  // 민코드에서 COMPLETED 도장이 찍힌 파티인지 (my-loa/party.txt 의 done 필드)
+  /** 민코드 파티 메모 — party.txt 의 memos(또는 partyMemos) 에 { 레이드키: { 파티번호: '메모' } } 로 온다.
+     값이 {m:…}·{memo:…} 객체여도 읽는다. (민코드 시트의 파티명 아래 메모 칸 · 2026-12-16) */
+  function partyMemo(g, no) {
+    var p = state.party || {};
+    var src = p.memos || p.partyMemos || {};
+    var per = src[g];
+    if (!per) return '';
+    var v = per[String(no)];
+    if (v === undefined) v = per[no];
+    if (v && typeof v === 'object') v = v.m || v.memo || '';
+    return v ? String(v).trim() : '';
+  }
   // 민코드 모드 코드 → 대시보드 난이도 id
   function modeToDiff(mode) {
     var m = String(mode || '').toUpperCase();
@@ -2794,88 +2950,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return Core.sortChars(chars, state.sort.key, state.sort.dir);
   }
 
-  function charStrip() {
-    var chars = rosterOrder(state.data.characters);
-    return '<div class="charstrip">' + chars.map(function (c) {
-      var p = Core.gateCount(planFor(c.nickname));
-      var cls = p.all === 0 ? 'none' : (p.done >= p.all ? '' : 'part');
-      var mark = p.all === 0 ? '' : (p.done >= p.all ? '●' : (p.done > 0 ? '◐' : '○'));
-      return '<button data-act="selchar" data-char="' + esc(c.nickname) + '" class="' +
-        (state.selChar === c.nickname ? 'on' : '') + (raidCharOn(c.nickname) ? '' : ' off') + '">' +
-        classBadge(c.class, 'sm') + esc(c.nickname) +
-        '<span class="dot ' + cls + '">' + mark + '</span></button>';
-    }).join('') + '</div>';
-  }
-
-  function gateRow(nick, entry, g, i, cleared, split) {
-    // 상위 6캐릭 밖(split=false)은 관문 골드도 전액 귀속으로 보여 준다
-    var gd = split === false ? Core.toBoundOnly(g) : g;
-    var total = gd.tradable + gd.bound;
-    var color = gd.bound && !gd.tradable ? 'color:var(--violet)' : (gd.tradable && !gd.bound ? 'color:var(--gold)' : '');
-    return '<button class="gate ' + (cleared ? 'on' : '') + '" data-act="gate" ' +
-      'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" ' +
-      'data-diff="' + esc(entry.diff.id) + '" data-gate="' + i + '">' +
-      '<span class="box">✓</span>' +
-      '<span class="n">' + (i + 1) + '관문</span>' +
-      '<span class="g" style="' + color + '">' + Core.fmtGold(total) +
-      (gd.bound && gd.tradable ? ' <span style="font-size:9.5px;opacity:.8">(귀속' + Core.fmtGold(gd.bound) + ')</span>' : '') +
-      '</span></button>';
-  }
-
-  function raidCard(nick, entry) {
-    var r = entry.raid, d = entry.diff;
-    var cl = clearEntry(nick, r.id);
-    var sameDiff = cl && cl.diff === d.id;
-    var gates = sameDiff ? (cl.gates || []) : [];
-    var doneAll = d.gates.every(function (_, i) { return gates[i]; });
-    var earned = Core.goldOf({ diff: d, gates: gates });
-    var st = setting(nick, r.id);
-    var ilvl = Number(charByName(nick).item_level) || 0;
-    var elig = Core.eligibleDiffs(r, ilvl);
-    var auto = Core.autoDiff(r, ilvl, st.mode || '공팟');
-    // 상위 6캐릭 밖이면 이 레이드 골드는 전액 귀속
-    var split = !!top6Set()[nick];
-    var dGold = Core.charGold(nick, d, top6Set());
-
-    var diffOpts = elig.map(function (x) {
-      var sel = (!st.diff && auto && x.id === auto.id) || st.diff === x.id;
-      return '<option value="' + esc(x.id) + '"' + (sel ? ' selected' : '') + '>' +
-        esc(x.label) + ' · ' + Core.fmtGold(x.total) + 'G</option>';
-    }).join('');
-
-    var mode = st.mode || '공팟';
-    var seg = ['공팟', '고정', '솔로'].map(function (m) {
-      return '<button data-act="mode" data-char="' + esc(nick) + '" data-raid="' + esc(r.id) + '" ' +
-        'data-mode="' + m + '" class="' + (mode === m ? 'on' : '') + '">' + m + '</button>';
-    }).join('');
-
-    return '<div class="card raid ' + (doneAll ? 'done' : '') + '">' +
-      '<div class="r-top">' +
-        '<span class="r-name">' + esc(r.short) + '</span>' +
-        '<span class="badge b-plain">' + esc(d.label) + '</span>' +
-        '<span class="r-gold">' + Core.fmtGold(d.total) + 'G</span>' +
-      '</div>' +
-      '<div class="r-sub">입장 ' + d.entry + ' · ' + d.party + '인 · ' + goldBadges(dGold.tradable, dGold.bound) +
-        (earned.total ? ' <span class="badge b-mint">획득 ' + Core.fmtGold(earned.total) + '</span>' : '') +
-        (!split ? ' <span class="badge b-plain">7위 이하 · 전액 귀속</span>' : '') +
-        (partyLabel(nick, r.id) ? ' <span class="badge b-plain" style="color:var(--mint)">민코드 ' + partyLabel(nick, r.id) + '</span>' : '') +
-      '</div>' +
-      '<div class="gates">' + d.gates.map(function (g, i) {
-        return gateRow(nick, entry, g, i, !!gates[i], split);
-      }).join('') + '</div>' +
-      '<div class="controls"><div class="seg">' + seg + '</div>' +
-        '<select class="diff-sel" data-act="diff" data-char="' + esc(nick) + '" data-raid="' + esc(r.id) + '">' +
-        diffOpts + '</select></div>' +
-      '<input class="memo" data-act="memo" data-char="' + esc(nick) + '" data-raid="' + esc(r.id) + '" ' +
-        'value="' + esc(st.memo || '') + '" placeholder="메모 (예: 목요일 9시 고정공대)">' +
-      '</div>';
-  }
-
-  /** 레이드 안 보기 전환: 전체 한눈에 / 캐릭별 상세 / 파티 미지정 / 민코드 파티 */
-  var RAID_VIEWS = [['all', '전체 한눈에'], ['detail', '캐릭별 상세'],
-                    ['unset', '파티 미지정'], ['party', '민코드 파티']];
+  /** 레이드 안 보기 전환: 주간 현황 / 파티 미지정 / 민코드 파티 (v1216m: 캐릭별 상세 제거) */
+  var RAID_VIEWS = [['all', '주간 현황'], ['unset', '파티 미지정'], ['party', '민코드 파티']];
   function raidViewId() {
     var v = state.view || 'all';
+    if (v === 'detail') v = 'all';   // 예전 저장값·링크는 주간 현황으로
     for (var i = 0; i < RAID_VIEWS.length; i++) if (RAID_VIEWS[i][0] === v) return v;
     return 'all';
   }
@@ -2893,7 +2972,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<i class="ov-dot ' + cls + '"></i>';
   }
 
-  /** 전체 한눈에 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드)
+  /** 주간 현황 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드)
    *  버튼 자체가 원터치 완료 토글: 미완료/부분완료 → 전부 완료, 전부 완료 → 전부 해제
    */
   function ovChip(nick, entry, split) {
@@ -2917,27 +2996,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</span></button>';
   }
 
-  /** 전체 한눈에 — 캐릭 1행 (헤더를 탭하면 그 캐릭의 캐릭별 상세로, 칩은 각자 토글) */
+  /** 주간 현황 — 레이드 1칸 = 칩 + 그 아래 메모 한 줄 */
+  function ovCell(nick, entry, split) {
+    return '<div class="ov-cell">' + ovChip(nick, entry, split) +
+      memoCell(nick, entry.raid.id, entry.raid.short) + '</div>';
+  }
+
+  /** 주간 현황 — 캐릭 1행 (칩은 각자 토글, 칩 아래 메모는 누구랑 가는지 적는 칸) */
   function ovRow(c, idx, isTop, plan, st) {
     var prog, progCls = '';
     var picked = raidCharOn(c.nickname);
     if (st.totalRaids === 0) { prog = '레이드 없음'; }
     else if (st.clearedRaids >= st.totalRaids) { prog = '완료 ✓'; progCls = ' done'; }
     else { prog = st.clearedRaids + '/' + st.totalRaids + ' 완료'; progCls = st.done > 0 ? ' part' : ''; }
-    var chips = plan.map(function (e) { return ovChip(c.nickname, e, isTop); }).join('') ||
-      '<span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span>';
+    var chips = plan.map(function (e) { return ovCell(c.nickname, e, isTop); }).join('') ||
+      '<div class="ov-cell none"><span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span></div>';
     return '<div class="ov-row' + (isTop ? ' top6' : '') + (picked ? '' : ' off') + '">' +
       '<div class="ov-head">' +
         chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
-        '<button type="button" class="ov-top" data-act="openchar" data-char="' + esc(c.nickname) + '" ' +
-          'aria-label="' + esc(c.nickname) + ' 캐릭별 상세 보기">' +
+        '<div class="ov-top">' +
           '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
           '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
           '<span class="ov-meta"><span class="ov-cls">' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) + '</span>' +
             '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></span>' +
           '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
-          '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
-        '</button>' +
+        '</div>' +
       '</div>' +
       '<div class="ov-chips">' + chips + '</div>' +
       '<div class="ov-gold">' +
@@ -2951,7 +3034,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '</div>';
   }
 
-  /** 전체 한눈에 보기 본문 — 15캐릭을 한 줄씩 (상단 집계는 체크된 캐릭만) */
+  /** 주간 현황 본문 — 15캐릭을 한 줄씩, 레이드 칩 아래에 메모 한 줄 (상단 집계는 체크된 캐릭만) */
   function raidOverview() {
     var chars = rosterOrder(state.data.characters);
     var top6 = Core.topCharNames(chars, 6);
@@ -2974,7 +3057,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }).join('');
     var allOn = chars.length > 0 && acc.picked >= chars.length;
 
-    return '<div class="ov-cap"><b>' + acc.picked + '/' + chars.length + '캐릭</b> 한눈에' +
+    return '<div class="ov-cap"><b>' + acc.picked + '/' + chars.length + '캐릭</b> 주간 현황' +
         '<button type="button" class="hw-all" data-act="raidcharall" aria-pressed="' + (allOn ? 'true' : 'false') + '">' +
           (allOn ? '캐릭 전체 해제' : '캐릭 전체 선택') + '</button>' +
         '<span>레이드 <b>' + acc.cleared + '/' + acc.raids + '</b></span>' +
@@ -2982,41 +3065,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
         ' <em class="m">고정</em> <em class="m">솔로</em>' +
         '<span class="hint">상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
-        '<span class="hint">칩 = 완료 토글 · 닉네임 = 상세</span></div>' +
+        '<span class="hint">칩 = 완료 토글 · ✎ = 레이드 메모</span></div>' +
       rows;
-  }
-
-  /** 캐릭별 상세 보기 본문 (기존 화면 그대로) */
-  function raidDetail() {
-    if (!state.selChar || !charByName(state.selChar)) {
-      return '<div class="empty">캐릭터를 선택해 주세요.</div>';
-    }
-    var c = charByName(state.selChar);
-    var plan = planFor(state.selChar);
-    var p = Core.gateCount(plan);
-    var pct = p.all ? Math.round(p.done / p.all * 100) : 0;
-    var picked = raidCharOn(c.nickname);
-
-    return charStrip() +
-        '<div class="card rd-card' + (picked ? '' : ' off') + '">' +
-          '<div class="raid-head">' +
-            chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
-            '<div class="nm">' + esc(c.nickname) + '</div>' +
-            '<div class="meta">' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) + sep() + Core.fmtNum(c.item_level) + '</div>' +
-            '<div class="grow"></div>' +
-            '<span class="badge b-mint">' + p.done + '/' + p.all + ' 관문</span>' +
-          '</div>' +
-          '<div class="progress-line"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="r-sub" style="margin-top:7px">로펙 ' + Core.fmtNum(c.best_lopec_score) +
-            ' · 전투력 ' + Core.fmtNum(c.best_combat_power) +
-            (picked ? '' : ' · <b>통계 제외</b>') + '</div>' +
-        '</div>' +
-        plan.map(function (e) { return raidCard(state.selChar, e); }).join('') +
-        '<div class="note">· 캐릭터당 <b>주 3회</b>, 원정대 <b>6캐릭터</b>까지만 골드를 받습니다(게임 규칙).<br>' +
-          '· 이름 옆 <b>체크박스</b>는 이 캐릭을 레이드 탭 통계에 넣을지 고르는 칸입니다(수요일 초기화와 무관, 숙제 탭과 따로 저장).<br>' +
-          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
-          '· 아이템 레벨에 맞춰 골드가 큰 상위 3종을 자동 매칭했습니다. 난이도는 직접 바꿀 수 있어요.<br>' +
-          '· 관문 수·구간 배분이 공개되지 않은 레이드는 총액을 비율로 배분한 참고값입니다(합계는 공개 총액과 일치).</div>';
   }
 
   /* ---------------- 파티 미지정 탭 ---------------- */
@@ -3059,6 +3109,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</span></button>';
   }
 
+  /** 파티 미지정 칸 — 칩 + 같은 레이드 메모 (주간 현황과 같은 칸을 본다) */
+  function unsetCell(nick, entry, split) {
+    return '<div class="ov-cell">' + unsetChip(nick, entry, split) +
+      memoCell(nick, entry.raid.id, entry.raid.short) + '</div>';
+  }
+
   function renderUnset() {
     var rows = unsetRows();
     var totalMiss = rows.reduce(function (a, r) { return a + r.miss.length; }, 0);
@@ -3070,17 +3126,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       body = rows.map(function (r, i) {
         var c = r.char;
         return '<div class="ov-row unset-row">' +
-          '<button type="button" class="ov-top" data-act="opendetail" data-char="' + esc(c.nickname) + '" ' +
-            'aria-label="' + esc(c.nickname) + ' 레이드 상세 보기">' +
+          '<div class="ov-top">' +
             '<span class="ov-rank">' + (i + 1) + '</span>' +
             '<span class="ov-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</span>' +
             '<span class="ov-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</span>' +
               '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></span>' +
             '<span class="ov-prog part">미지정 ' + r.miss.length + '</span>' +
-            '<span class="ov-go" aria-hidden="true">상세 ›</span>' +
-          '</button>' +
+          '</div>' +
           '<div class="ov-chips">' + r.miss.map(function (e) {
-            return unsetChip(c.nickname, e, r.split);
+            return unsetCell(c.nickname, e, r.split);
           }).join('') + '</div>' +
           '<div class="ov-gold">' +
             '<span class="r">로펙 <b>' + Core.fmtNum(c.best_lopec_score) + '</b></span>' +
@@ -3102,7 +3156,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<span>파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b></span></div>' +
         '<div class="note" style="margin-top:-2px">· 로펙 최고점 상위 <b>' + UNSET_CHAR_LIMIT + '캐릭터</b> 가운데 ' +
           '민코드에 <b>파티가 아직 안 잡힌</b> 레이드만 모았어요. 파티가 채워지면 자동으로 사라집니다.<br>' +
-          '· <b>레이드 칩을 누르면 관문 전체 완료</b>가 켜지고 꺼집니다. 캐릭터 줄(닉네임)을 누르면 그 캐릭터 상세로 갑니다.</div>' +
+          '· <b>레이드 칸을 누르면 관문 전체 완료</b>가 켜지고 꺼집니다. 칸 아래 <b>✎ 메모</b>는 주간 현황·민코드 파티와 같은 칸이에요.</div>' +
         body;
   }
 
@@ -3128,6 +3182,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       ? '<span class="psyn-warn">' + c.dups.map(synLabel).join(' · ') + ' 중복</span>' : '';
     var tail = known.length < all.length ? '<span class="psyn-tail">아는 ' + known.length + '명 기준</span>' : '';
     return '<div class="psyn">' + chips + warn + tail + '</div>';
+  }
+
+  /** 민코드 파티 카드 — 이 파티 캐릭들이 적어 둔 레이드 메모(raidMemos)를 함께 보여 준다.
+     주간 현황·파티 미지정과 같은 키(state.raidMemos[닉][레이드])를 보므로 어느 쪽에서 고쳐도 같다. */
+  function partyMemberMemos(g, nicks) {
+    var raidId = PARTY_RAID[g];
+    if (!raidId) return '';
+    var lines = (nicks || []).map(function (nick) {
+      var m = raidMemo(nick, raidId);
+      if (!m) return '';
+      return '<div class="pmemo-line"><span class="nm">' + esc(nick) + '</span>' +
+        memoCell(nick, raidId, nick, true) + '</div>';
+    }).join('');
+    return lines ? '<div class="pmemos">' + lines + '</div>' : '';
   }
 
   function renderParty() {
@@ -3175,10 +3243,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                 return '<span' + (mine[nick] ? ' class="me"' : '') + '>' + esc(nick) + '</span>';
               }).join('')
             : '<span class="none">아직 비어 있음</span>';
+          var pm = partyMemo(g, n);
           return '<div class="pcard' + (isDone ? ' done' : '') + '">' +
             '<div class="pcard-top"><span class="pnum">' + n + '파티</span>' +
               (isDone ? '<span class="pstamp">COMPLETED</span>' : '') + '</div>' +
-            '<div class="pmem">' + mem + '</div>' + partySynLine(parties[n]) + '</div>';
+            (pm ? '<div class="pmemo" title="민코드 파티 메모"><span class="ic">✎</span><span class="tx">' +
+              esc(pm) + '</span></div>' : '') +
+            '<div class="pmem">' + mem + '</div>' +
+            partyMemberMemos(g, parties[n]) +
+            partySynLine(parties[n]) + '</div>';
         }).join('') +
         '</div></div>';
     });
@@ -3191,6 +3264,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       body = blocks +
         '<div class="note">· 민코드 사이트의 파티 배정을 그대로 보여 줍니다. <b>노란 이름</b>은 이 원정대 캐릭터예요.<br>' +
         '· 빨간 <b>COMPLETED</b> 는 민코드에서 숙제 완료로 찍힌 파티입니다.<br>' +
+        '· 파티명 밑 <b>✎</b> 는 민코드 파티에 적어 둔 메모(스냅샷의 memos), 이름 앞 <b>✎</b> 는 주간 현황·파티 미지정에서 적은 레이드 메모예요 — 둘 다 누르면 그 자리에서 고칠 수 있어요.<br>' +
         '· 파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b> — 갱신할 때마다 이 탭도 함께 새로 받습니다.</div>';
     }
 
@@ -3227,7 +3301,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           remainText(next - Date.now()) + ')<br>' +
           '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
           '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
-          '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.</div>';
+          '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
+          '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).</div>';
   }
 
   function renderRaid() {
@@ -3235,7 +3310,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var inner;
     if (view === 'unset') inner = renderUnset();
     else if (view === 'party') inner = renderParty();
-    else inner = raidGoldSummary() + (view === 'detail' ? raidDetail() : raidOverview());
+    else inner = raidGoldSummary() + raidOverview();
 
     return topbar() +
       '<div class="wrap">' +
@@ -4115,6 +4190,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     if (act === 'tab') {
       state.tab = el.getAttribute('data-tab');
+      state.memoEdit = null;
       saveStore();
       render();
       window.scrollTo(0, 0);
@@ -4152,7 +4228,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     if (act === 'view') {
       var vw = el.getAttribute('data-view');
-      state.view = ['all', 'detail', 'unset', 'party'].indexOf(vw) >= 0 ? vw : 'all';
+      state.view = ['all', 'unset', 'party'].indexOf(vw) >= 0 ? vw : 'all';
+      state.memoEdit = null;
       saveStore(); render(); window.scrollTo(0, 0); return;
     }
 
@@ -4297,25 +4374,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       render(); return;
     }
 
-    if (act === 'openchar') {
-      state.selChar = el.getAttribute('data-char');
-      state.view = 'detail';
-      saveStore(); render(); window.scrollTo(0, 0); return;
+    // 레이드 메모 — 그 자리에서 입력(주간 현황·파티 미지정·민코드 파티 공통)
+    if (act === 'memoedit') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      state.memoEdit = { nick: el.getAttribute('data-char'), raid: el.getAttribute('data-raid') };
+      render();
+      var mi = document.getElementById(memoId(state.memoEdit.nick, state.memoEdit.raid));
+      if (mi && mi.focus) {
+        try { mi.focus(); mi.setSelectionRange(mi.value.length, mi.value.length); } catch (e) {}
+      }
+      return;
+    }
+    if (act === 'memoclear') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      setRaidMemo(el.getAttribute('data-char'), el.getAttribute('data-raid'), '');
+      render();
+      toast('메모를 지웠어요');
+      return;
     }
 
-    if (act === 'opendetail') {
-      state.tab = 'raid';
-      state.selChar = el.getAttribute('data-char');
-      state.view = 'detail';
-      saveStore(); render(); window.scrollTo(0, 0); return;
-    }
-
-    if (act === 'selchar') {
-      state.selChar = el.getAttribute('data-char');
-      saveStore(); render(); return;
-    }
-
-    // 전체 한눈에 레이드 칩 = 원터치 전부 완료 토글 (행 헤더 클릭과 분리)
+    // 주간 현황 레이드 칩 = 원터치 전부 완료 토글
     if (act === 'ovtoggle') {
       if (ev.stopPropagation) ev.stopPropagation();
       var oNick = el.getAttribute('data-char');
@@ -4337,27 +4415,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       render();
       toast((oWasDone ? '완료 해제 · ' : '전부 완료 · ') + oEntry.raid.short);
       return;
-    }
-
-    if (act === 'gate') {
-      var gNick = el.getAttribute('data-char');
-      var gRaid = el.getAttribute('data-raid');
-      var gDiff = el.getAttribute('data-diff');
-      var gi = parseInt(el.getAttribute('data-gate'), 10);
-      lockTaps(260);
-      setClear(gNick, gRaid, gDiff, gi);
-      render(); return;
-    }
-
-    if (act === 'mode') {
-      var mNick = el.getAttribute('data-char');
-      var mRaid = el.getAttribute('data-raid');
-      var mode = el.getAttribute('data-mode');
-      // 솔로로 바꾸면 자동 난이도(싱글)를 다시 계산하도록 diff 초기화
-      setSetting(mNick, mRaid, { mode: mode, diff: null });
-      touchLink(mNick, mRaid);
-      saveStore();
-      render(); return;
     }
 
     if (act === 'savekey') {
@@ -4511,6 +4568,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   document.addEventListener('change', function (ev) {
     var el = ev.target;
+    if (el && el.getAttribute && el.getAttribute('data-act') === 'raidmemo') {
+      setRaidMemo(el.getAttribute('data-char'), el.getAttribute('data-raid'), el.value);
+      render();
+      return;
+    }
     if (el && el.getAttribute && el.getAttribute('data-act') === 'diff') {
       checkWeekRollover();
       var nick = el.getAttribute('data-char');
@@ -4520,8 +4582,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
   });
 
+  // 메모 입력칸에서 손을 떼면(값이 그대로여도) 편집을 닫는다. 지우기(×) 버튼이 먼저 처리되도록 잠깐 기다린다.
+  document.addEventListener('focusout', function (ev) {
+    var el = ev.target;
+    if (!el || !el.getAttribute || el.getAttribute('data-act') !== 'raidmemo') return;
+    var nick = el.getAttribute('data-char');
+    var raidId = el.getAttribute('data-raid');
+    var val = el.value;
+    setTimeout(function () {
+      if (!state.memoEdit || state.memoEdit.nick !== nick || state.memoEdit.raid !== raidId) return;
+      setRaidMemo(nick, raidId, val);
+      render();
+    }, 120);
+  });
+
   // 엔터로 검색 (캐릭 헤더·칩은 실제 <button> 이라 기본 동작이 처리)
   document.addEventListener('keydown', function (ev) {
+    if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act') === 'raidmemo') {
+      if (ev.key === 'Escape') { ev.preventDefault(); state.memoEdit = null; render(); return; }
+      if (ev.key === 'Enter') { ev.preventDefault(); if (ev.target.blur) ev.target.blur(); return; }
+    }
     if (ev.target && ev.target.id === 'syn-q' && ev.key === 'Escape') {
       ev.preventDefault();
       state.synQuery = '';
@@ -4585,6 +4665,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   window.LOA = state;             // 디버그용
   window.LOA_BADGE = classBadge;  // 점검용 — 직업 엠블럼 배지 마크업
+  window.LOA_SYNC = { payload: syncPayload, apply: syncApply, memos: memoPayload };  // 점검용 — 클라우드 동기화
   window.LOA_SYN = { view: synView, calc: synPartyCalc, suggest: synSuggest, hay: synHay,
                      picks: synPartyPicks, slots: synPartySlotKeys, add: synAddPick,
                      move: synMoveSlot, verdict: synVerdict, pick: synPickOf };  // 점검용 — 시너지 파티 계산
