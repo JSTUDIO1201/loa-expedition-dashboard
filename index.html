@@ -1393,6 +1393,13 @@ html.no-select, html.no-select * {
 /* 주간 현황 칸의 조율방 배지 */
 .ov-chip em.m.cp { background: rgba(167, 139, 250, .22); color: #ddd2ff; }
 
+/* 좁은 폰 — 자리 안의 직업 엠블럼을 잠시 감춰 직업명이 '기상...'처럼 잘리지 않게 */
+@media (max-width: 430px) {
+  .pgroup .pslot { padding: 0 12px 0 5px; }
+  .pgroup .pslot .cicon { display: none; }
+  .pgroup .pslot .pc-x { width: 14px; height: 14px; font-size: 9px; }
+}
+
 /* 8칸 조합기 — 새 도구 줄 · 안내 · 선택 자리 */
 .synbuild-tools { margin-left: auto; display: inline-flex; gap: 4px; }
 .synbuild-tools .mini { margin-left: 0; }
