@@ -1,7 +1,7 @@
-/* 로아 원정대 대시보드 — 오프라인 시동용 서비스 워커 (v1216o)
+/* 로아 원정대 대시보드 — 오프라인 시동용 서비스 워커 (v1216p)
    network-first: 인터넷이 있으면 새 파일을 받아 캐시를 갱신하고,
    끊기면 캐시로 연다. 다른 출처(로아 Open API·파이어베이스)는 건드리지 않는다. */
-var CACHE = 'loa-dash-v1216o';
+var CACHE = 'loa-dash-v1216p';
 var ASSETS = [
   './',
   './index.html',

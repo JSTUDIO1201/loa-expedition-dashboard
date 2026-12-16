@@ -497,24 +497,34 @@ button { cursor: pointer; border: none; background: none; }
 .ov-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ov-cell.none { grid-column: 1 / -1; }
 .ov-cell > .ov-chip { flex: 0 0 auto; }
-/* 칸 아래 줄 — 관문 미니 버튼(1·2)과 옵션(⚙: 난이도·모드) (v1216o) */
-.ov-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+/* 칸 아래 줄 — 관문 미니 버튼(1·2)과 옵션(톱니 SVG: 난이도·모드) (v1216p) */
+.ov-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; min-width: 0; }
 .ov-gate {
-  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px;
+  flex: 0 0 auto; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px;
   background: #10151f; border: 1px solid #2b3a52; color: #8593a8;
   font-size: 9.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
   transition: background .12s, border-color .12s, transform .1s;
 }
 .ov-gate:active { transform: scale(.94); }
 .ov-gate.on { background: rgba(79, 214, 164, .16); border-color: rgba(79, 214, 164, .55); color: var(--mint); }
+/* 옵션(톱니) — OS마다 크기가 달라지는 이모지 글자(⚙) 대신 인라인 SVG 12px (v1216p) */
 .ov-gear {
-  margin-left: auto; width: 20px; height: 20px; display: grid; place-items: center;
+  margin-left: auto; flex: 0 0 auto; box-sizing: border-box;
+  width: 22px; height: 22px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
   border-radius: 6px; background: #18202e; border: 1px solid #2b3a52;
-  color: #9fb0c8; font-size: 10px; line-height: 1;
+  color: #9fb0c8; line-height: 0; font-size: 0;
+  -webkit-appearance: none; appearance: none; overflow: hidden;
 }
+.ov-gear svg { display: block; width: 12px; height: 12px; flex: 0 0 auto; }
 .ov-gear:active { background: #24303f; }
+/* 범례 안 톱니 — 본문 글자 높이에 맞춘 작은 SVG */
+.ov-legend svg.i-gear {
+  display: inline-block; width: 10px; height: 10px; vertical-align: -1px;
+  margin: 0 1px; color: #8593a8;
+}
 
-/* 칸 옵션 팝오버 — 난이도 · 모드 · 관문 (v1216o) */
+/* 칸 옵션 팝오버 — 난이도 · 모드 · 관문 (v1216p) */
 .ovsheet {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50;
   display: flex; align-items: flex-end; justify-content: center;
@@ -2808,7 +2818,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216o</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216p</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3139,12 +3149,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }).join('');
   }
 
-  /** 주간 현황 — 칸 아래 줄: 관문 버튼 + 옵션(⚙ 난이도·모드) */
+  /** 톱니(옵션) 아이콘 — 이모지 글자(⚙)는 OS·폰트마다 크기가 달라 버튼 밖으로 삐져나왔다.
+   *  어디서나 12px 로 꼭 같은 크기로 그려지는 인라인 SVG 로 고정한다 (v1216p)
+   */
+  function gearSvg(cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : '') +
+      ' viewBox="0 0 24 24" width="12" height="12" fill="currentColor" stroke="currentColor"' +
+      ' stroke-width=".6" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61' +
+      'l-1.92-3.32a.48.48 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54' +
+      'a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54' +
+      'c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61' +
+      'l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32' +
+      'c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84' +
+      'c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22' +
+      'l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>' +
+      '</svg>';
+  }
+
+  /** 주간 현황 — 칸 아래 줄: 관문 버튼 + 옵션(톱니: 난이도·모드) */
   function ovCtl(nick, entry) {
     return '<div class="ov-ctl">' + ovGateBtns(nick, entry) +
       '<button type="button" class="ov-gear" data-act="ovsheet" data-char="' + esc(nick) + '" ' +
         'data-raid="' + esc(entry.raid.id) + '" aria-label="' +
-        esc(entry.raid.short + ' 난이도·모드 바꾸기') + '">⚙</button></div>';
+        esc(entry.raid.short + ' 난이도·모드 옵션') + '">' + gearSvg('') + '</button></div>';
   }
 
   /** 주간 현황 — 레이드 1칸 = 칩(전체 토글) + 관문 버튼·옵션 + 그 아래 메모 한 줄 */
@@ -3264,7 +3292,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
         ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em>' +
         '<span class="hint">상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
-        '<span class="hint">칩 = 전체 완료 · 1·2 = 관문 · ⚙ = 난이도·모드 · ✎ = 메모</span></div>' +
+        '<span class="hint">칩 = 전체 완료 · 1·2 = 관문 · ' + gearSvg('i-gear') + ' = 난이도·모드 · ✎ = 메모</span></div>' +
       rows;
   }
 
@@ -3540,7 +3568,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
       '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
       '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
-      '· 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요. <b>⚙</b> 를 누르면 <b>난이도 · 모드(공백/공팟/고정/솔로)</b> 를 고를 수 있습니다.<br>' +
+      '· 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요. <b>톱니</b> 버튼을 누르면 <b>난이도 · 모드(공백/공팟/고정/솔로)</b> 를 고를 수 있습니다.<br>' +
       '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).</div>';
   }
 
