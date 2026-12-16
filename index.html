@@ -936,6 +936,8 @@ button { cursor: pointer; border: none; background: none; }
   box-shadow: 0 10px 22px rgba(0, 0, 0, .55); z-index: 4; background: #1d2740; }
 .pslot.dragover { border-color: var(--gold); background: rgba(246, 199, 91, .12); }
 .phint { margin-top: 5px; font-size: 9.5px; font-weight: 700; color: #55617a; }
+/* 8인 조합기 — 1파티·2파티에 같던 조작 안내를 카드 아래 한 줄로 (2026-12-16) */
+.phint.once { margin-top: 8px; text-align: center; font-size: 10px; color: #5d6a85; }
 .pgold { margin-top: 8px; padding: 8px 10px; border-radius: 11px; text-align: center;
   font-size: 11.5px; font-weight: 900; color: #08130d;
   background: linear-gradient(90deg, #7ff0b6, #f6c75b); }
@@ -3110,7 +3112,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216s</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216t</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -4440,6 +4442,53 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return list;
   }
 
+  /**
+   * 같은 레이드 카드가 여러 개면 파티 번호를 이어서 센다 (은진 님 요청 2026-12-16)
+   *   · 벨가르딘 카드1(4인)=1파티 → 카드2=2파티 → 카드3(8인)=3·4파티
+   *   · 다른 레이드(세르카·지평의 성당)는 각각 1파티부터 따로
+   *   · 카드/파티가 지워지면 남은 순서대로 다시 1부터 매긴다 (저장된 번호가 아니라 그릴 때마다 계산)
+   *   · 저장 데이터(파티 id·슬롯·비밀번호)는 그대로 — 화면에 쓰는 번호만 누적한다
+   *   반환: { boardId: offset }  →  카드의 i번째 파티 표시 번호 = offset + i + 1
+   */
+  function cpPartyOffsets(bObj) {
+    bObj = bObj || {};
+    var order = {};
+    ((state.raids && state.raids.raids) || []).forEach(function (r, i) { order[r.id] = i; });
+    var list = Object.keys(bObj).map(function (id) {
+      var v = bObj[id] || {};
+      return {
+        id: id, raidId: v.raidId || '', diffId: v.diffId || '', createdAt: v.createdAt || '',
+        n: Object.keys(v.parties || {}).length
+      };
+    });
+    list.sort(function (x, y) {
+      var ox = order.hasOwnProperty(x.raidId) ? order[x.raidId] : 999;
+      var oy = order.hasOwnProperty(y.raidId) ? order[y.raidId] : 999;
+      if (ox !== oy) return ox - oy;
+      var dx = cpDiffSortVal(x), dy = cpDiffSortVal(y);
+      if (dx !== dy) return dy - dx;
+      return String(x.createdAt).localeCompare(String(y.createdAt));
+    });
+    var run = {}, out = {};
+    list.forEach(function (b) {
+      var base = run[b.raidId] || 0;
+      out[b.id] = base;
+      run[b.raidId] = base + b.n;
+    });
+    return out;
+  }
+
+  /** 카드 안 파티 하나의 표시 이름 — 같은 레이드 카드가 이어지면 2파티·3파티 … (2026-12-16) */
+  function cpPartyLabelOf(board, partyId) {
+    var b = board;
+    if (!b || !b.parties) return '1파티';
+    var ids = Object.keys(b.parties).sort();
+    var i = ids.indexOf(partyId);
+    if (i < 0) i = 0;
+    var offs = cpPartyOffsets((cpUI.data && cpUI.data.boards) || {});
+    return ((offs[b.id] || 0) + i + 1) + '파티';
+  }
+
   function cpAddBoard(name, raidId, size) {
     if (!cpUI.room) return Promise.resolve();
     if (Object.keys(cpUI.data.boards || {}).length >= 6) return Promise.reject(new Error('레이드는 6개까지 만들 수 있어요.'));
@@ -4815,6 +4864,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var rec = cpUI.otherRooms[code], d = rec && rec.data;
       if (!d) return;
       var bs = d.boards || {};
+      var offs = cpPartyOffsets(bs);      // 그 방도 같은 레이드 카드끼리 이어서 세는 번호 (2026-12-16)
       Object.keys(bs).forEach(function (bid) {
         var b = bs[bid] || {};
         if (String(b.raidId || '') !== String(raidId || '')) return;
@@ -4828,7 +4878,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             if (!nl || out[nl]) return;
             out[nl] = {
               nick: nick, room: code, roomLabel: labels[code] || code,
-              party: (i + 1) + '파티', partyNo: i + 1, board: b.name || ''
+              party: ((offs[bid] || 0) + i + 1) + '파티', partyNo: (offs[bid] || 0) + i + 1,
+              board: b.name || ''
             };
           });
         });
@@ -4921,6 +4972,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var mine = cpMineNickSet();
     var myMember = cpMid((cpUI.room && code === cpUI.room.code) ? (cpUI.room.name || cpRepName()) : cpRepName());
     var bs = (d && d.boards) || {};
+    var offs = cpPartyOffsets(bs);      // 주간 현황 배지도 이어진 번호 (2026-12-16)
     Object.keys(bs).forEach(function (bid) {
       var b = bs[bid] || {};
       Object.keys(b.parties || {}).sort().forEach(function (pid, i) {
@@ -4933,7 +4985,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           if (!mine[cpNickLower(nick)] && !(myMember && parts[0] === myMember)) return;
           roomsHit[code] = labels[code] || title || code;
           map[cpNickLower(nick) + '|' + (b.raidId || '')] = {
-            party: (i + 1) + '파티', partyNo: i + 1, board: b.name || '',
+            party: ((offs[bid] || 0) + i + 1) + '파티', partyNo: (offs[bid] || 0) + i + 1, board: b.name || '',
             room: code, roomTitle: title || '', roomLabel: labels[code] || code
           };
         });
@@ -5208,6 +5260,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="sec-title" style="margin-top:0">내 공대방 <span class="hint">' + list.length + '개 · 눌러서 바로 들어가기</span></div>' +
       (rows || '<div class="empty" style="padding:14px 6px">아직 기억된 방이 없어요.<br>방을 만들거나 코드로 참여하면 여기에 쌓입니다.</div>') +
       '<div class="btn-row"><button type="button" class="btn sm" data-act="pt-scan">🔎 내 캐릭터가 있는 방 찾기</button>' +
+        '<button type="button" class="btn sm violet" data-act="pt-newroom">+ 새 공대방</button>' +
+        '<button type="button" class="btn sm" data-act="pt-joinroom">+ 코드로 참여</button>' +
         (scan && scan.at ? '<span class="hint2" style="align-self:center">' + fmtDateTime(scan.at) + ' 찾음</span>' : '') +
       '</div>' +
       '<div class="hint2">· 방 코드와 비밀번호는 <b>이 기기에만</b> 기억돼요. 다음에 켜면 다시 묻지 않고 바로 들어갑니다.<br>' +
@@ -5324,6 +5378,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     var mlist = cpMembers();
     var multiOwner = mlist.length > 1;
+    var offs = cpPartyOffsets((cpUI.data && cpUI.data.boards) || {});
     var lastRaid = null;
     var body = bs.map(function (b) {
       var raid = cpRaidById(b.raidId);
@@ -5401,11 +5456,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
       var parties = '<div class="parties">' + b.parties.map(function (p, i) {
         var pv = cpPartyVerdict(p);
+        var no = (offs[b.id] || 0) + i + 1;      // 같은 레이드 카드가 이어지면 2파티·3파티 …
         var chips = pv.calc.order.map(function (t) {
           return synChipHtml(t, (pv.calc.byType[t] || []).length > 1 ? '×' + pv.calc.byType[t].length : '');
         }).join('');
-        return '<div class="party ' + (p.done ? 'done' : '') + '">' +
-          '<div class="ph"><span class="pt">' + (i + 1) + '파티</span>' +
+        return '<div class="party ' + (p.done ? 'done' : '') + '" data-party-no="' + no + '">' +
+          '<div class="ph"><span class="pt">' + no + '파티</span>' +
             '<span class="verdict ' + pv.verdict.key + '">' + (pv.verdict.mark ? pv.verdict.mark + ' ' : '') + esc(pv.verdict.text) + '</span>' +
             '<div class="grow"></div>' +
             '<button type="button" class="done-btn ' + (p.done ? 'on' : '') + '" data-act="pt-done" data-board="' + b.id + '" data-party="' + p.id + '">' +
@@ -5470,6 +5526,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-doaddchar">추가</button>' +
         '<button type="button" class="btn" data-act="pt-close">닫기</button></div>' +
         '<div class="hint2">API 키가 없어도 파티를 짤 수 있게, 손으로 넣는 칸이에요.</div>';
+    } else if (s.kind === 'newroom') {
+      // 나가기 없이 바로 새 공대방 — 시트 칸은 ptk-* (패널의 pt-name·pt-title·pt-pin 과 id 가 겹치지 않게, v1216t)
+      inner = '<h3>새 공대방 만들기</h3>' +
+        (cpUI.room ? '<div class="hint2">지금 <b>' + esc(cpUI.room.code) + '</b> 방에 있어요 — 만들면 그 방으로 바로 넘어가고, 지금 방은 <b>내 공대방</b>에 남아요.</div>' : '') +
+        '<label class="fld"><span>내 대표 캐릭터명</span><input id="ptk-name" type="text" value="' + esc(cpRepName()) + '" placeholder="공대에서 보일 내 이름" autocomplete="off"></label>' +
+        '<label class="fld"><span>방 이름 (선택)</span><input id="ptk-title" type="text" placeholder="예) 수요일 고정공대" autocomplete="off"></label>' +
+        '<label class="fld"><span>비밀번호 (선택 · 4자 이상)</span><input id="ptk-pin" type="text" inputmode="numeric" placeholder="비워 두면 코드만 알면 들어와요" autocomplete="off"></label>' +
+        '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-docreate">방 만들기</button>' +
+        '<button type="button" class="btn" data-act="pt-close">닫기</button></div>' +
+        '<div class="hint2">내 원정대 <b>' + cpMyChars().length + '캐릭터</b>가 그대로 올라가요.</div>';
     } else if (s.kind === 'join') {
       // 시트 칸은 ptj-* — 시트 뒤에 그대로 남아 있는 '코드로 참여하기' 패널의 pt-code·pt-pin2·pt-name2
       // 와 id 가 겹치면 getElementById 가 뒤쪽(패널) 빈 칸을 먼저 읽어 늘 '방 코드를 넣어 주세요' 가 됐다 (v1216s)
@@ -5576,7 +5642,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '</div>' : '';
 
     return '<h3>' + esc(raid ? raid.short : board.name) + ' · ' +
-        ((Object.keys(board.parties).indexOf(sp.partyId) + 1) || 1) + '파티 ' + (sp.idx + 1) + '번 자리' +
+        cpPartyLabelOf(board, sp.partyId) + ' ' + (sp.idx + 1) + '번 자리' +
         (diff ? ' <span class="hs">' + esc(diff.label) + '</span>' : '') + '</h3>' +
       (cur ? '<div class="slot-cur">지금 <b>' + esc(cur.nick) + '</b> · ' + esc(cur.cls) + '</div>' : '') +
       '<div class="mfilter-row">' + chip('', '전체', picks.list.length) +
@@ -6187,7 +6253,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<span class="pcnt">' + picks.length + '/' + SYN_PARTY_MAX + '</span>' +
         '</div>' +
         '<div class="pslots">' + synSlotsHtml(no, keys) + '</div>' +
-        '<div class="phint">꾹 눌러서 옮기기 · 자리 톡 → 자리 바꾸기 · × 로 빼기</div>' +
         synPartyResultHtml(no, picks) +
       '</div>';
     }).join('');
@@ -6206,6 +6271,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' +
       '<div class="synbuild-hint">담으면 시너지가 가장 덜 겹치는 자리로 자동 배치돼요 · 서폿은 각 파티 4번 자리에 한 명씩</div>' +
       '<div class="pgroups two">' + groups + '</div>' +
+      /* 조작법은 파티마다 되풀이하지 않고 8인 카드 아래에 한 번만 (2026-12-16) */
+      '<div class="phint once">꾹 눌러서 옮기기 · 자리 톡 → 자리 바꾸기 · × 로 빼기</div>' +
       banner +
       '<details class="synguide"><summary>시너지 팀 짜기 핵심</summary>' +
         '<div class="note"><span class="sep lead">·</span><b>서폿 1 + 딜러 3</b> — 모든 서폿이 낙인으로 파티 딜을 올려 주고, 표에는 서폿·공이속·마나 회복 같은 고유 유틸만 적어 두었어요.<br>' +
@@ -7077,6 +7144,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var cpDoneP = cpDoneB && cpDoneB.parties[el.getAttribute('data-party')];
       cpSetPartyField(el.getAttribute('data-board'), el.getAttribute('data-party'), { done: !(cpDoneP && cpDoneP.done) });
       toast(cpDoneP && cpDoneP.done ? '완료를 풀었어요' : '이 파티 완료 ✓');
+      return;
+    }
+    if (act === 'pt-newroom') { cpOpenSheet('newroom'); return; }
+    if (act === 'pt-joinroom') { cpUI.notice = ''; cpOpenSheet('join', {}); return; }
+    if (act === 'pt-docreate') {
+      var cpKName = cpVal('ptk-name') || cpRepName();
+      cpCreateRoom({ name: cpKName, title: cpVal('ptk-title'), pin: cpVal('ptk-pin') }).then(function (r) {
+        cpUI.sheet = null;
+        cpUI.notice = '';
+        render();
+        toast('새 공대방 ' + (r ? r.code : '') + ' 으로 넘어갔어요');
+      }).catch(function (e) { toast(e.message); });
       return;
     }
     if (act === 'pt-create') {
