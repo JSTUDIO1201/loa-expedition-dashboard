@@ -737,12 +737,11 @@ button { cursor: pointer; border: none; background: none; }
   display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
   margin-top: 7px;
 }
-/* 각인명 + [+ 파티] 를 한 줄에 두고 배지는 아랫줄 — 배지가 많아도 버튼이 떨어지지 않는다 */
-.syn-row.multi { display: block; }
-.syn-rowhead { display: flex; align-items: center; gap: 7px; }
-.syn-rowhead .syn-style { flex: 0 1 auto; min-width: 0; }
-.syn-rowhead .syn-add.row { margin-left: auto; flex: 0 0 auto; }
-.syn-row.multi .syn-badges { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+/* 각인명 옆에 배지가 이어지고, + 파티 버튼만 오른쪽 끝에 고정 (배지가 많은 홀리나이트만 왼쪽 안에서 줄바꿈) */
+.syn-row.multi { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
+.syn-rowmain { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; }
+.syn-row.multi .syn-badges { display: flex; flex-wrap: wrap; gap: 3px; }
+.syn-add.row { flex: 0 0 auto; }
 .syn-style { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
 .syn-badges { display: inline-flex; flex-wrap: wrap; gap: 3px; }
 
@@ -3437,9 +3436,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       // 각인이 여럿인 직업: 각인명·+ 파티를 한 줄에 두고 배지는 다음 줄 —
       // 배지가 많은 줄에서도 버튼이 오른쪽에 단정히 붙고 카드가 세로로 길어지지 않는다 (v1216n)
       if (btn) {
+        // 각인명 바로 옆에 배지가 이어지고(넘치면 왼쪽 안에서만 줄바꿈), + 파티는 오른쪽 끝 고정
         return '<div class="syn-row multi">' +
-          '<div class="syn-rowhead"><span class="syn-style">' + esc(st[0]) + '</span>' + btn + '</div>' +
-          '<span class="syn-badges">' + tags + '</span></div>';
+          '<span class="syn-rowmain"><span class="syn-style">' + esc(st[0]) + '</span>' +
+            '<span class="syn-badges">' + tags + '</span></span>' + btn + '</div>';
       }
       return '<div class="syn-row"><span class="syn-style">' + esc(st[0]) + '</span>' +
         '<span class="syn-badges">' + tags + '</span></div>';
