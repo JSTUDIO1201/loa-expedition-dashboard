@@ -976,7 +976,7 @@ button { cursor: pointer; border: none; background: none; }
   padding: 9px 14px; border-radius: 12px;
   opacity: 0; pointer-events: none;
   transition: opacity .2s, transform .2s;
-  z-index: 60; max-width: 86vw; text-align: center;
+  z-index: 900; max-width: 86vw; text-align: center;   /* 시트(800)·모달보다 위 — 시트가 열린 채 뜬 안내도 보이게 (v1216s) */
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -3110,7 +3110,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216r</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216s</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -5074,6 +5074,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (rec && rec.pin) {
       return cpJoinRoom({ code: code, pin: rec.pin, name: rec.name || name }).then(function () { return { ok: true }; });
     }
+    cpUI.notice = '';   // 예전 실패 안내가 새 시트에 남지 않게 (v1216s)
     cpUI.sheet = { kind: 'join', args: { code: code, name: name } };
     render();
     return Promise.resolve({ ok: false, needPin: true });
@@ -5121,6 +5122,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="box violet"><div class="k">방</div><div class="v" style="font-size:13px">' +
           esc(cpUI.room ? cpUI.room.code : '-') + '</div><div class="s">' + cpStatusText() + '</div></div>' +
       '</div>';
+  }
+
+  /** 참여 시트가 열려 있는가 — 시트 칸은 패널 칸과 id 가 겹치지 않게 ptj-* 를 쓴다 (v1216s) */
+  function cpJoinSheetOn() { return !!(cpUI.sheet && cpUI.sheet.kind === 'join'); }
+  /** 지금 화면에서 참여할 값 — 시트가 열려 있으면 시트 칸에서만 읽는다.
+      (예전에는 패널 칸 id="pt-code" 를 먼저 읽어 늘 빈 값이 나왔다 · v1216s) */
+  function cpJoinForm() {
+    if (cpJoinSheetOn()) return { code: cpVal('ptj-code'), pin: cpVal('ptj-pin'), name: cpVal('ptj-name') };
+    return { code: cpVal('pt-code'), pin: cpVal('pt-pin2'), name: cpVal('pt-name2') };
+  }
+  /** 참여 실패를 누른 자리(시트 안)에 바로 보여 준다 — 토스트만 띄우면 시트 뒤로 가려 안 보인다 (v1216s) */
+  function cpJoinError(msg, form) {
+    var f = form || {};
+    cpUI.notice = msg;
+    if (cpJoinSheetOn()) {
+      cpUI.sheet = { kind: 'join', args: {
+        code: f.code || '', pin: f.pin || '', name: f.name || cpRepName(), err: msg
+      } };
+    }
+    render();
+    toast(msg);
+  }
+  /** 코드로 참여 — 시트의 [참여하기] 와 입력칸 엔터가 같은 길을 쓴다 */
+  function cpJoinSubmit() {
+    var f = cpJoinForm();
+    if (!f.code) { cpJoinError('방 코드를 넣어 주세요', f); return; }
+    var code = cpPathKey(f.code);
+    cpJoinRoom({ code: code, pin: f.pin, name: f.name || cpRepName() }).then(function () {
+      cpUI.notice = '';
+      cpUI.sheet = null;
+      render();
+      toast('방에 들어왔어요 · ' + code);
+    }).catch(function (e) { cpJoinError(e.message, f); });
   }
 
   function cpJoinPanel() {
@@ -5437,11 +5471,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<button type="button" class="btn" data-act="pt-close">닫기</button></div>' +
         '<div class="hint2">API 키가 없어도 파티를 짤 수 있게, 손으로 넣는 칸이에요.</div>';
     } else if (s.kind === 'join') {
+      // 시트 칸은 ptj-* — 시트 뒤에 그대로 남아 있는 '코드로 참여하기' 패널의 pt-code·pt-pin2·pt-name2
+      // 와 id 가 겹치면 getElementById 가 뒤쪽(패널) 빈 칸을 먼저 읽어 늘 '방 코드를 넣어 주세요' 가 됐다 (v1216s)
       var args = s.args || {};
       inner = '<h3>공대방에 참여</h3>' +
-        '<label class="fld"><span>방 코드</span><input id="pt-code" type="text" value="' + esc(args.code || '') + '" style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
-        '<label class="fld"><span>비밀번호 (있으면)</span><input id="pt-pin2" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호"></label>' +
-        '<label class="fld"><span>내 대표 캐릭터명</span><input id="pt-name2" type="text" value="' + esc(args.name || cpRepName()) + '"></label>' +
+        '<label class="fld"><span>방 코드</span><input id="ptj-code" type="text" value="' + esc(args.code || '') + '" autocapitalize="characters" autocomplete="off" spellcheck="false" style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
+        '<label class="fld"><span>비밀번호 (있으면)</span><input id="ptj-pin" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호" autocomplete="off"></label>' +
+        '<label class="fld"><span>내 대표 캐릭터명</span><input id="ptj-name" type="text" value="' + esc(args.name || cpRepName()) + '" autocomplete="off"></label>' +
         (cpUI.notice ? '<div class="status err">' + esc(cpUI.notice) + '</div>' : '') +
         '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
         '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
@@ -7052,25 +7088,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       }).catch(function (e) { toast(e.message); });
       return;
     }
-    if (act === 'pt-join') {
-      var cpCode = cpVal('pt-code');
-      var cpName = cpVal('pt-name2');
-      var cpPin = cpVal('pt-pin2');
-      if (!cpCode) { toast('방 코드를 넣어 주세요'); return; }
-      cpJoinRoom({ code: cpCode, pin: cpPin, name: cpName || cpRepName() }).then(function () {
-        cpUI.notice = '';
-        cpUI.sheet = null;
-        render();
-        toast('방에 들어왔어요 · ' + cpPathKey(cpCode));
-      }).catch(function (e) {
-        if (cpUI.sheet && cpUI.sheet.kind === 'join') {
-          cpUI.sheet.args = { code: cpCode, pin: cpPin, name: cpName, err: e.message };
-          cpUI.notice = e.message;
-          render();
-        } else toast(e.message);
-      });
-      return;
-    }
+    if (act === 'pt-join') { cpJoinSubmit(); return; }
     if (act === 'pt-open') {
       cpOpenRoom(el.getAttribute('data-code')).then(function (r) {
         if (r && r.ok) { render(); toast('방 ' + el.getAttribute('data-code') + ' 에 들어왔어요'); }
@@ -7322,9 +7340,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       saveStore(); synPatch();
       return;
     }
-    if (ev.key === 'Enter' && ev.target && ev.target.id && /^pt-(name|pin|title|code|pin2|name2|newrep|cn|cl)$/.test(ev.target.id)) {
+    if (ev.key === 'Enter' && ev.target && ev.target.id &&
+        (/^ptj-(code|pin|name)$/.test(ev.target.id) || /^pt-(name|pin|title|code|pin2|name2|newrep|cn|cl)$/.test(ev.target.id))) {
       ev.preventDefault();
-      if (ev.target.id === 'pt-code' || ev.target.id === 'pt-pin2' || ev.target.id === 'pt-name2') cpJoinFromForm();
+      if (/^ptj-/.test(ev.target.id) || ev.target.id === 'pt-code' || ev.target.id === 'pt-pin2' || ev.target.id === 'pt-name2') cpJoinFromForm();
       else if (ev.target.id === 'pt-name' || ev.target.id === 'pt-pin' || ev.target.id === 'pt-title') cpCreateFromForm();
       else if (ev.target.id === 'pt-newrep') cpAddMemberFromForm();
       else if (ev.target.id === 'pt-cn' || ev.target.id === 'pt-cl') cpAddCharFromForm();
@@ -7345,17 +7364,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpUI.notice = ''; render();
     }).catch(function (e) { toast(e.message); });
   }
-  function cpJoinFromForm() {
-    var code = cpVal('pt-code');
-    if (!code) { toast('방 코드를 넣어 주세요'); return; }
-    cpJoinRoom({ code: code, pin: cpVal('pt-pin2'), name: cpVal('pt-name2') || cpRepName() }).then(function () {
-      cpUI.notice = ''; cpUI.sheet = null; render();
-      toast('방에 들어왔어요 · ' + cpPathKey(code));
-    }).catch(function (e) {
-      if (cpUI.sheet && cpUI.sheet.kind === 'join') { cpUI.notice = e.message; render(); }
-      else toast(e.message);
-    });
-  }
+  function cpJoinFromForm() { cpJoinSubmit(); }   // 시트(ptj-*)·패널(pt-*) 어느 칸에서 엔터해도 같은 길 (v1216s)
   function cpAddMemberFromForm() {
     var rep = cpVal('pt-newrep');
     if (!rep) { toast('대표 캐릭터명을 넣어 주세요'); return; }
