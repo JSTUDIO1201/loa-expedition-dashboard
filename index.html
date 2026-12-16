@@ -413,13 +413,10 @@ button { cursor: pointer; border: none; background: none; }
 
 /* 헤더 = 캐릭별 상세로 가는 버튼 (레이드 칩과 탭 영역 분리) */
 .ov-top {
-  display: flex; align-items: center; gap: 6px;
-  width: 100%; min-height: 30px; padding: 0;
-  background: none; border: 0; border-radius: 8px;
-  text-align: left; color: inherit;
-  transition: opacity .12s;
+  display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0;
+  width: 100%; min-height: 26px; padding: 0;
+  background: none; border: 0; text-align: left; color: inherit;
 }
-.ov-top:active { opacity: .62; }
 .ov-go {
   flex: 0 0 auto; font-size: 9.5px; font-weight: 700;
   color: #5f6b81; white-space: nowrap;
@@ -431,9 +428,23 @@ button { cursor: pointer; border: none; background: none; }
   background: #202a3c; color: var(--dim);
 }
 .ov-nm {
+  flex: 0 1 auto; min-width: 0;
   font-size: 14px; font-weight: 800; letter-spacing: -.2px;
-  max-width: 42%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* 직업 · 템렙 · 진행 배지 — 닉네임과 한 줄, 템렙부터 오른쪽에 붙인다 */
+.ov-top .ov-cls {
+  flex: 0 0 auto; font-size: 11px; font-weight: 600; color: var(--dim2);
+  white-space: nowrap;
+}
+.ov-top .ov-lvl {
+  flex: 0 0 auto; margin-left: auto;
+  font-size: 11px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 2행 — 종족·시너지 배지는 줄바꿈 허용(모바일에서 ... 으로 잘리지 않게) */
+.ov-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 5px; }
+.ov-tags .syn, .ov-tags .race { margin-left: 0; }
 .ov-meta {
   font-size: 11px; color: var(--dim2); flex: 1; min-width: 0;
   display: flex; align-items: center;
@@ -1067,6 +1078,11 @@ button { cursor: pointer; border: none; background: none; }
 /* 체크를 풀은 행은 내용만 흐리게 — 체크박스는 또렷하게 남긴다 */
 .hw-row.off { background: #0f131c; border-color: #222b3a; }
 .hw-row.off .hw-who, .hw-row.off .hw-btns { opacity: .42; }
+.hw-nm .ov-cls { margin-left: 6px; font-weight: 600; color: var(--dim2); }
+.hw-nm .ov-lvl { margin-left: auto; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+.hw-nm { display: flex; align-items: center; min-width: 0; }
+.hw-nm .ov-cls { white-space: nowrap; }
+.hw-who .ov-tags .syn, .hw-who .ov-tags .race { margin-left: 0; }
 .ov-row.off { background: #0f131c; border-color: #222b3a; }
 .ov-row.off .ov-top, .ov-row.off .ov-chips { opacity: .42; }
 .ov-head { display: flex; align-items: center; gap: 7px; }
@@ -2920,9 +2936,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<div class="hw-row' + (on ? '' : ' off') + '">' +
       chkBtn('hwchar', c.nickname, on, c.nickname + ' 숙제 통계 ' + (on ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
       '<div class="hw-who">' +
-        '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</div>' +
-        '<div class="hw-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</span>' +
-          '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></div>' +
+        '<div class="hw-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) +
+          '<span class="ov-cls">' + esc(c['class'] || '') + '</span>' +
+          '<span class="ov-lvl">' + Core.fmtNum(c.item_level) + '</span></div>' +
+        '<div class="ov-tags">' + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</div>' +
       '</div>' +
       '<div class="hw-btns">' + HW_ITEMS.map(function (it) {
         return hwBtn(c, it[0]);
@@ -3061,17 +3078,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     else { prog = st.clearedRaids + '/' + st.totalRaids + ' 완료'; progCls = st.done > 0 ? ' part' : ''; }
     var chips = plan.map(function (e) { return ovCell(c.nickname, e, isTop); }).join('') ||
       '<div class="ov-cell none"><span class="ov-chip none"><span class="t">입장 가능한 레이드 없음</span></span></div>';
+    // 1행: [체크] [엠블럼] 닉네임 직업 …… 템렙 진행 · 2행: 종족·시너지 배지 (모바일에서 ... 으로 잘리지 않게)
     return '<div class="ov-row' + (isTop ? ' top6' : '') + (picked ? '' : ' off') + '">' +
       '<div class="ov-head">' +
         chkBtn('raidchar', c.nickname, picked, c.nickname + ' 레이드 통계 ' + (picked ? '포함 · 누르면 제외' : '제외 · 누르면 포함')) +
         '<div class="ov-top">' +
-          '<span class="ov-rank' + (isTop ? ' gold' : '') + '">' + (idx + 1) + '</span>' +
           '<span class="ov-nm">' + classBadge(c.class, 'sm') + esc(c.nickname) + '</span>' +
-          '<span class="ov-meta"><span class="ov-cls">' + esc(c.class || '') + raceChip(c.class) + synChips(c.class, c.engraving) + '</span>' +
-            '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></span>' +
+          '<span class="ov-cls">' + esc(c.class || '') + '</span>' +
+          '<span class="ov-lvl">' + Core.fmtNum(c.item_level) + '</span>' +
           '<span class="ov-prog' + progCls + '">' + prog + '</span>' +
         '</div>' +
       '</div>' +
+      '<div class="ov-tags">' + raceChip(c.class) + synChips(c.class, c.engraving) + '</div>' +
       '<div class="ov-chips">' + chips + '</div>' +
       '<div class="ov-gold">' +
         '<span class="r">남은 <b>' + Core.fmtGold(st.remain.total) + '</b>G</span>' +
@@ -3176,13 +3194,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       body = rows.map(function (r, i) {
         var c = r.char;
         return '<div class="ov-row unset-row">' +
-          '<div class="ov-top">' +
-            '<span class="ov-rank">' + (i + 1) + '</span>' +
+          '<div class="ov-head"><div class="ov-top">' +
             '<span class="ov-nm">' + classBadge(c['class'], 'sm') + esc(c.nickname) + '</span>' +
-            '<span class="ov-meta"><span class="ov-cls">' + esc(c['class'] || '') + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</span>' +
-              '<span class="ov-lvl">' + sep() + Core.fmtNum(c.item_level) + '</span></span>' +
+            '<span class="ov-cls">' + esc(c['class'] || '') + '</span>' +
+            '<span class="ov-lvl">' + Core.fmtNum(c.item_level) + '</span>' +
             '<span class="ov-prog part">미지정 ' + r.miss.length + '</span>' +
-          '</div>' +
+          '</div></div>' +
+          '<div class="ov-tags">' + raceChip(c['class']) + synChips(c['class'], c.engraving) + '</div>' +
           '<div class="ov-chips">' + r.miss.map(function (e) {
             return unsetCell(c.nickname, e, r.split);
           }).join('') + '</div>' +
