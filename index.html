@@ -497,6 +497,58 @@ button { cursor: pointer; border: none; background: none; }
 .ov-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ov-cell.none { grid-column: 1 / -1; }
 .ov-cell > .ov-chip { flex: 0 0 auto; }
+/* 칸 아래 줄 — 관문 미니 버튼(1·2)과 옵션(⚙: 난이도·모드) (v1216o) */
+.ov-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+.ov-gate {
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px;
+  background: #10151f; border: 1px solid #2b3a52; color: #8593a8;
+  font-size: 9.5px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+  transition: background .12s, border-color .12s, transform .1s;
+}
+.ov-gate:active { transform: scale(.94); }
+.ov-gate.on { background: rgba(79, 214, 164, .16); border-color: rgba(79, 214, 164, .55); color: var(--mint); }
+.ov-gear {
+  margin-left: auto; width: 20px; height: 20px; display: grid; place-items: center;
+  border-radius: 6px; background: #18202e; border: 1px solid #2b3a52;
+  color: #9fb0c8; font-size: 10px; line-height: 1;
+}
+.ov-gear:active { background: #24303f; }
+
+/* 칸 옵션 팝오버 — 난이도 · 모드 · 관문 (v1216o) */
+.ovsheet {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.ovsheet-bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(5, 8, 13, .62); }
+.ovsheet-in {
+  position: relative; width: 100%; max-width: 520px;
+  margin: 0 8px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 12px 13px 13px; border-radius: 16px;
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, .55);
+}
+.ovsheet-h { display: flex; align-items: center; gap: 8px; }
+.ovsheet-h b { font-size: 13px; font-weight: 800; letter-spacing: -.2px; }
+.ovsheet-x, .ovsheet-h .ovsheet-x {
+  margin-left: auto; width: 26px; height: 26px; border-radius: 8px;
+  background: #1c2534; border: 1px solid #2f3c50; color: #c3cddd;
+  font-size: 12px; font-weight: 800; line-height: 1;
+}
+.ovsheet-l { margin-top: 10px; font-size: 10.5px; font-weight: 800; color: var(--dim2); }
+.ovsheet-l span { margin-left: 6px; font-weight: 600; color: #5c6779; }
+.ovsheet-opts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.ovsheet-opts .ov-gate { height: 26px; min-width: 32px; font-size: 11px; }
+.ov-none { font-size: 10.5px; color: var(--dim2); }
+.ov-opt {
+  padding: 6px 11px; border-radius: 10px; background: #121824; border: 1px solid #253046;
+  color: #b9c6de; font-size: 11.5px; font-weight: 800;
+}
+.ov-opt:active { transform: scale(.97); }
+.ov-opt em { margin-left: 5px; font-style: normal; font-size: 9.5px; font-weight: 700; color: #6f7c92; }
+.ov-opt.on { background: #26324a; border-color: #4a5e85; color: #fff; }
+.ov-opt.on em { color: #b9c6de; }
+.ovsheet-note { margin-top: 11px; font-size: 10px; line-height: 1.55; color: #6f7c92; }
+.ovsheet-note b { color: var(--dim); font-weight: 700; }
 .ov-memo {
   display: flex; align-items: center; gap: 4px;
   width: 100%; min-width: 0; padding: 3px 7px;
@@ -1201,7 +1253,9 @@ var Core = (function () {
       var base = autoDiff(raid, ilvl, '공팟');
       if (!base) return;
       var st = (settingOf && settingOf(raid.id)) || {};
-      var mode = st.mode || '공팟';
+      // '' = 공백(배지 없음). 예전처럼 모드를 안 정한 칸도 공백으로 본다 (v1216o)
+      var modeRaw = (st.mode === undefined || st.mode === null) ? '' : String(st.mode);
+      var mode = modeRaw || '공팟';   // 난이도 자동 선택에 쓰는 실제 모드
       var diff = null;
       if (st.diff) {
         diff = (raid.difficulties || []).filter(function (d) {
@@ -1212,7 +1266,8 @@ var Core = (function () {
       if (!diff) diff = base;
       var cl = clearOf ? clearOf(raid.id) : null;
       var gates = cl && cl.diff === diff.id ? (cl.gates || []) : [];
-      ranked.push({ raid: raid, diff: diff, mode: mode, gates: gates, rank: base.total, rankEntry: base.entry });
+      ranked.push({ raid: raid, diff: diff, mode: mode, modeRaw: modeRaw, gates: gates,
+        rank: base.total, rankEntry: base.entry });
     });
     ranked.sort(function (a, b) {
       return (b.rank - a.rank) || (b.rankEntry - a.rankEntry) || (b.diff.tradable - a.diff.tradable);
@@ -1449,6 +1504,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     settings: {},   // { nick: { raidId: {mode, memo, diff} } }
     raidMemos: {},  // { nick: { raidId: {m, at} } } 캐릭×레이드 메모 — 주차와 무관하게 유지·기기 간 공유
     memoEdit: null, // 지금 그 자리에서 입력 중인 메모 칸 { nick, raid }
+    ovSheet: null,  // 주간 현황 칸 옵션 팝오버 { nick, raid } — 난이도·모드·관문 (v1216o)
     clears: {},     // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
     homework: {},   // { nick: { nap|jiok|hal: {v:bool, at:iso} } }  (현재 주차만)
     hwChars: {},    // { nick: {v:bool, at:iso} }  숙제 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
@@ -3041,6 +3097,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<i class="ov-dot ' + cls + '"></i>';
   }
 
+  /** 모드 배지 — 공백(미설정)이면 아무것도 그리지 않고, 고른 모드만 배지로 (v1216o) */
+  function modeLabel(m) {
+    return (m === '공팟' || m === '고정' || m === '솔로') ? m : '';
+  }
+
   /** 주간 현황 — 레이드 1칩 (짧은 이름 · 관문 진행 · 난이도 · 모드)
    *  버튼 자체가 원터치 완료 토글: 미완료/부분완료 → 전부 완료, 전부 완료 → 전부 해제
    */
@@ -3049,7 +3110,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var gateAll = (d.gates || []).length;
     var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
     var doneAll = Core.allGatesDone(entry.gates, gateAll);
-    var mode = entry.mode && entry.mode !== '공팟' ? entry.mode : '';
+    var mode = modeLabel(entry.modeRaw);
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
     var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
     // 상위 6캐릭 밖이면 칩 색점도 귀속으로
@@ -3065,10 +3126,78 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</span></button>';
   }
 
-  /** 주간 현황 — 레이드 1칸 = 칩 + 그 아래 메모 한 줄 */
+  /** 주간 현황 — 관문 미니 버튼 (1관·2관 … 한 칸씩 체크, v1216o) */
+  function ovGateBtns(nick, entry) {
+    var d = entry.diff;
+    return (d.gates || []).map(function (g, i) {
+      var on = !!(entry.gates || [])[i];
+      var lbl = entry.raid.short + ' ' + d.label + ' ' + (i + 1) + '관' + (on ? ' 완료 · 누르면 해제' : ' · 누르면 완료');
+      return '<button type="button" class="ov-gate' + (on ? ' on' : '') + '" data-act="ovgate" ' +
+        'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
+        'data-gate="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '" ' +
+        'aria-label="' + esc(lbl) + '">' + (i + 1) + '</button>';
+    }).join('');
+  }
+
+  /** 주간 현황 — 칸 아래 줄: 관문 버튼 + 옵션(⚙ 난이도·모드) */
+  function ovCtl(nick, entry) {
+    return '<div class="ov-ctl">' + ovGateBtns(nick, entry) +
+      '<button type="button" class="ov-gear" data-act="ovsheet" data-char="' + esc(nick) + '" ' +
+        'data-raid="' + esc(entry.raid.id) + '" aria-label="' +
+        esc(entry.raid.short + ' 난이도·모드 바꾸기') + '">⚙</button></div>';
+  }
+
+  /** 주간 현황 — 레이드 1칸 = 칩(전체 토글) + 관문 버튼·옵션 + 그 아래 메모 한 줄 */
   function ovCell(nick, entry, split) {
-    return '<div class="ov-cell">' + ovChip(nick, entry, split) +
+    return '<div class="ov-cell">' + ovChip(nick, entry, split) + ovCtl(nick, entry) +
       memoCell(nick, entry.raid.id, entry.raid.short) + '</div>';
+  }
+
+  /* ---------------- 주간 현황 칸 옵션 (난이도·모드·관문) ---------------- */
+  // 모드: 공백('' — 배지 없음) · 공팟 · 고정 · 솔로
+  var OV_MODES = [['', '공백'], ['공팟', '공팟'], ['고정', '고정'], ['솔로', '솔로']];
+
+  /** 칸 옵션 팝오버 — 난이도(입장 가능한 것) · 모드 · 관문 (v1216o) */
+  function ovSheetHtml() {
+    var s = state.ovSheet;
+    if (!s) return '';
+    var c = (state.data && state.data.characters || []).filter(function (x) {
+      return x.nickname === s.nick;
+    })[0];
+    var entry = planFor(s.nick).filter(function (x) { return x.raid.id === s.raid; })[0];
+    if (!c || !entry) return '';
+    var raid = entry.raid;
+    var diffs = Core.eligibleDiffs(raid, Number(c.item_level) || 0);
+    var diffChips = diffs.map(function (d) {
+      var on = d.id === entry.diff.id;
+      return '<button type="button" class="ov-opt' + (on ? ' on' : '') + '" data-act="ovdiff" ' +
+        'data-char="' + esc(s.nick) + '" data-raid="' + esc(s.raid) + '" data-diff="' + esc(d.id) + '" ' +
+        'aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        esc(String(d.label || d.id).replace('나이트메어', '나메')) +
+        '<em>' + Core.fmtGold(d.total) + 'G</em></button>';
+    }).join('');
+    var modeChips = OV_MODES.map(function (m) {
+      var on = m[0] === (entry.modeRaw || '');
+      return '<button type="button" class="ov-opt' + (on ? ' on' : '') + '" data-act="ovmode" ' +
+        'data-char="' + esc(s.nick) + '" data-raid="' + esc(s.raid) + '" data-mode="' + esc(m[0]) + '" ' +
+        'aria-pressed="' + (on ? 'true' : 'false') + '">' + m[1] + '</button>';
+    }).join('');
+    var gates = (entry.diff.gates || []).length
+      ? '<div class="ovsheet-opts">' + ovGateBtns(s.nick, entry) + '</div>'
+      : '<div class="ovsheet-opts"><span class="ov-none">관문이 없는 레이드예요</span></div>';
+
+    return '<div class="ovsheet">' +
+      '<div class="ovsheet-bg" data-act="ovsheet-x" aria-hidden="true"></div>' +
+      '<div class="ovsheet-in" role="dialog" aria-modal="true" aria-label="' +
+        esc(s.nick + ' ' + raid.short + ' 난이도·모드') + '">' +
+        '<div class="ovsheet-h"><b>' + esc(s.nick) + ' · ' + esc(raid.short) + '</b>' +
+          '<button type="button" class="ovsheet-x" data-act="ovsheet-x" aria-label="닫기">✕</button></div>' +
+        '<div class="ovsheet-l">난이도</div><div class="ovsheet-opts">' + diffChips + '</div>' +
+        '<div class="ovsheet-l">모드 <span>공백이면 배지를 두지 않아요</span></div>' +
+        '<div class="ovsheet-opts">' + modeChips + '</div>' +
+        '<div class="ovsheet-l">관문 <span>칸에서 1·2 버튼으로 바로 눌러도 돼요</span></div>' + gates +
+        '<div class="ovsheet-note">칩을 누르면 그 레이드를 <b>전부 완료/해제</b>합니다. 난이도를 바꾸면 관문 체크는 새 난이도 기준으로 다시 시작해요.</div>' +
+      '</div></div>';
   }
 
   /** 주간 현황 — 캐릭 1행 (칩은 각자 토글, 칩 아래 메모는 누구랑 가는지 적는 칸) */
@@ -3133,9 +3262,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<span>레이드 <b>' + acc.cleared + '/' + acc.raids + '</b></span>' +
         '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
       '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
-        ' <em class="m">고정</em> <em class="m">솔로</em>' +
+        ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em>' +
         '<span class="hint">상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
-        '<span class="hint">칩 = 완료 토글 · ✎ = 레이드 메모</span></div>' +
+        '<span class="hint">칩 = 전체 완료 · 1·2 = 관문 · ⚙ = 난이도·모드 · ✎ = 메모</span></div>' +
       rows;
   }
 
@@ -3411,6 +3540,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
       '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
       '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
+      '· 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요. <b>⚙</b> 를 누르면 <b>난이도 · 모드(공백/공팟/고정/솔로)</b> 를 고를 수 있습니다.<br>' +
       '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).</div>';
   }
 
@@ -3425,7 +3555,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="wrap">' +
         viewSeg() +
         inner +
-      '</div>' + tabbar();
+      '</div>' + tabbar() + ovSheetHtml();
   }
 
   /* ---------------- 시너지 탭 (30직업 도감) ---------------- */
@@ -4291,6 +4421,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                  (el.getAttribute('data-raid') || '') + '|' +
                  (el.getAttribute('data-diff') || '') + '|' +
                  (el.getAttribute('data-gate') || '') + '|' +
+                 (el.getAttribute('data-mode') || '') + '|' +
                  (el.getAttribute('data-item') || '') + '|' +
                  (el.getAttribute('data-tab') || '') + '|' +
                  (el.getAttribute('data-view') || '') + '|' +
@@ -4301,6 +4432,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (act === 'tab') {
       state.tab = el.getAttribute('data-tab');
       state.memoEdit = null;
+      state.ovSheet = null;
       saveStore();
       render();
       window.scrollTo(0, 0);
@@ -4524,6 +4656,59 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       setClearGates(oNick, oRaid, oDiff, Core.toggleAllGates(oEntry.gates, oGateAll));
       render();
       toast((oWasDone ? '완료 해제 · ' : '전부 완료 · ') + oEntry.raid.short);
+      return;
+    }
+
+    // 주간 현황 칸 — 관문 하나만 체크/해제 (v1216o)
+    if (act === 'ovgate') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      var gNick = el.getAttribute('data-char');
+      var gRaid = el.getAttribute('data-raid');
+      var gDiff = el.getAttribute('data-diff');
+      var gIdx = Number(el.getAttribute('data-gate') || 0);
+      var gEntry = planFor(gNick).filter(function (x) { return x.raid.id === gRaid; })[0];
+      if (!gEntry) return;
+      if (gEntry.diff.id !== gDiff) {
+        toast('난이도가 바뀌었어요. 한 번 더 눌러 주세요');
+        render();
+        return;
+      }
+      var gWas = !!(gEntry.gates || [])[gIdx];
+      setClear(gNick, gRaid, gDiff, gIdx);
+      render();
+      toast((gWas ? '해제 · ' : '완료 · ') + gEntry.raid.short + ' ' + gEntry.diff.label + ' ' + (gIdx + 1) + '관');
+      return;
+    }
+
+    // 주간 현황 칸 — 난이도·모드 옵션 팝오버 (v1216o)
+    if (act === 'ovsheet') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      state.ovSheet = { nick: el.getAttribute('data-char'), raid: el.getAttribute('data-raid') };
+      render();
+      return;
+    }
+    if (act === 'ovsheet-x') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      state.ovSheet = null;
+      render();
+      return;
+    }
+    if (act === 'ovdiff') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      var dNick = el.getAttribute('data-char');
+      var dRaid = el.getAttribute('data-raid');
+      var dId = el.getAttribute('data-diff');
+      setSetting(dNick, dRaid, { diff: dId });
+      render();
+      toast('난이도를 바꿨어요');
+      return;
+    }
+    if (act === 'ovmode') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      var mVal = el.getAttribute('data-mode') || '';
+      setSetting(el.getAttribute('data-char'), el.getAttribute('data-raid'), { mode: mVal });
+      render();
+      toast(mVal ? '모드 · ' + mVal : '모드 비움 (배지 없음)');
       return;
     }
 
@@ -4776,6 +4961,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   window.LOA = state;             // 디버그용
   window.LOA_BADGE = classBadge;  // 점검용 — 직업 엠블럼 배지 마크업
   window.LOA_SYNC = { payload: syncPayload, apply: syncApply, memos: memoPayload };  // 점검용 — 클라우드 동기화
+  window.LOA_OV = { plan: planFor, modes: OV_MODES };  // 점검용 — 주간 현황 칸 계획(난이도·모드·관문)
   window.LOA_SYN = { view: synView, calc: synPartyCalc, suggest: synSuggest, hay: synHay,
                      picks: synPartyPicks, slots: synPartySlotKeys, add: synAddPick,
                      move: synMoveSlot, verdict: synVerdict, pick: synPickOf };  // 점검용 — 시너지 파티 계산
