@@ -1179,9 +1179,24 @@ button { cursor: pointer; border: none; background: none; }
 .live-dot.wait { background: var(--gold); }
 .member-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed #1f2937; }
 .member-row:last-child { border-bottom: none; }
-.member-row .mnm { font-size: 13px; font-weight: 800; }
-.member-row .sub2 { font-size: 10.5px; color: var(--dim2); }
+/* 방 이름 줄 — 배지(지금·나)가 인라인 span 이면 위아래 패딩이 줄 상자 밖으로 삐져나와
+   아랫줄(1명 · 방문)을 덮는다. flex 로 줄 안에 맞추고 배지는 작게 (v1216u) */
+.member-row .mnm { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px;
+  font-size: 13px; font-weight: 800; line-height: 1.35; }
+.member-row .mnm > .chip { flex: none; padding: 1px 6px; font-size: 10.5px; line-height: 1.45;
+  border-radius: 7px; font-weight: 700; }
+.member-row .mnm + .sub2 { margin-top: 3px; }
+.member-row .sub2 { font-size: 10.5px; line-height: 1.35; color: var(--dim2); }
 .member-row .x { margin-left: auto; color: var(--dim2); font-size: 15px; padding: 0 4px; }
+/* 내 공대방 행 — 한 번 누르면 바로 전환 (v1216u) */
+.member-row.room-row { cursor: pointer; border-radius: 10px; margin: 0 -6px; padding: 8px 6px; }
+.member-row.room-row:active { background: rgba(125, 145, 190, .10); }
+.member-row.room-row.current { cursor: default; }
+.member-row.room-row .go { flex: none; margin-left: auto; padding: 5px 9px; border-radius: 9px;
+  border: 1px solid var(--line); background: #1b2333; color: var(--txt); font-size: 11.5px; font-weight: 700;
+  white-space: nowrap; }
+.member-row.room-row .x { margin-left: 2px; }
+.member-row.room-row.current .x { margin-left: auto; }
 .cnt-badge { flex: none; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px;
   display: grid; place-items: center; background: #202a3c; color: #bcd0f0; font-size: 10.5px; font-weight: 900; }
 
@@ -3112,7 +3127,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216t</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216u</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -4220,7 +4235,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           cpUI.rep = name;
           cpUI.room = { code: code, pin: pin, key: key, name: name };
           cpUI.data = payload;
-          cpTouchRoom({ code: code, name: name, title: (opts && opts.title) || '', pin: pin });
+          cpTouchRoom({ code: code, name: name, title: (opts && opts.title) || '', pin: pin, hasPin: !!pin });
           cpStoreSave();
           cpConnect();
           toast('방을 만들었어요 · 코드 ' + code);
@@ -4244,7 +4259,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpUI.room = { code: code, pin: pin, key: key, name: name };
       cpUI.rep = name;
       cpUI.data = d;
-      cpTouchRoom({ code: code, name: name, title: (d.meta && d.meta.title) || '', pin: pin });
+      cpTouchRoom({ code: code, name: name, title: (d.meta && d.meta.title) || '', pin: pin, hasPin: !!need });
       cpStoreSave();
       return cpUpsertMe(name).then(function () {
         cpConnect();
@@ -5046,6 +5061,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       pin: info.pin === undefined ? (i >= 0 ? list[i].pin : '') : info.pin,
       at: cpNowIso()
     };
+    if (info.hasPin !== undefined) rec.hasPin = !!info.hasPin;
     if (i >= 0) list[i] = Object.assign({}, list[i], rec);
     else list.unshift(rec);
     cpUI.rooms = list.slice(0, 12);
@@ -5065,7 +5081,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var scan = ((cpUI.roomScan && cpUI.roomScan.list) || []).filter(function (x) { return x.code === r.code; })[0] || null;
       return {
         code: r.code, name: r.name, title: r.title || (scan && scan.title) || '',
-        hasPin: !!r.pin, pin: r.pin || '', at: r.at,
+        hasPin: !!r.pin || (r.hasPin !== undefined ? !!r.hasPin : !!(scan && scan.hasPin)), pin: r.pin || '', at: r.at,
         members: scan ? scan.members : null, mine: scan ? scan.mine : null,
         current: r.code === cur
       };
@@ -5112,7 +5128,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         cpUI.rooms.forEach(function (r) { known[r.code] = 1; });
         found.forEach(function (f) {
           if (!known[f.code]) {
-            cpUI.rooms = cpUI.rooms.concat([{ code: f.code, name: '', title: f.title, pin: '', at: '' }]).slice(0, 12);
+            cpUI.rooms = cpUI.rooms.concat([{ code: f.code, name: '', title: f.title, pin: '', hasPin: !!f.hasPin, at: '' }]).slice(0, 12);
+          } else {
+            cpUI.rooms.forEach(function (r) {
+              if (r.code === f.code && !r.pin && r.hasPin === undefined) r.hasPin = !!f.hasPin;
+            });
           }
         });
         cpStoreSave();
@@ -5120,16 +5140,63 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
     });
   }
+  /** 비밀번호만 묻는 시트 — 기기에 기억되지 않은 비밀번호가 걸린 방 (v1216u) */
+  function cpPinSheet(code, opts) {
+    var o = opts || {};
+    var rec = cpRoomRec(code);
+    cpUI.notice = '';
+    cpUI.sheet = { kind: 'join', args: {
+      code: code, name: o.name || cpRepName() || (rec && rec.name) || '',
+      pin: '', pinOnly: true, title: o.title !== undefined ? o.title : ((rec && rec.title) || ''), err: o.err || ''
+    } };
+    render();
+  }
+  /** 방 메타만 읽어 비밀번호가 걸려 있는지 확인 (비밀번호 값은 읽지도 쓰지도 않는다) */
+  function cpRoomMeta(code) {
+    return cpGet('/' + cpPathKey(code) + '/meta.json').then(function (m) {
+      if (m === null || m === undefined) return { exists: false, hasPin: false };
+      return { exists: true, hasPin: !!(m && m.pin) };
+    });
+  }
+  /** 방 열기 — 기억된 비밀번호 · 공개 방은 누르면 바로 전환, 모르는 비밀번호일 때만 비번만 묻는다 (v1216u) */
   function cpOpenRoom(code) {
+    code = cpPathKey(code);
+    if (!code) return Promise.resolve({ ok: false });
+    if (cpUI.room && cpUI.room.code === code) {
+      toast('지금 이 방에 있어요 · ' + code);
+      return Promise.resolve({ ok: false, same: true });
+    }
     var rec = cpRoomRec(code);
     var name = cpRepName() || (rec && rec.name) || '';
-    if (rec && rec.pin) {
-      return cpJoinRoom({ code: code, pin: rec.pin, name: rec.name || name }).then(function () { return { ok: true }; });
-    }
     cpUI.notice = '';   // 예전 실패 안내가 새 시트에 남지 않게 (v1216s)
-    cpUI.sheet = { kind: 'join', args: { code: code, name: name } };
-    render();
-    return Promise.resolve({ ok: false, needPin: true });
+    function withPin(pin) {
+      return cpJoinRoom({ code: code, pin: pin, name: (rec && rec.name) || name }).then(function () {
+        cpUI.sheet = null;
+        return { ok: true };
+      }, function (e) {
+        var msg = String((e && e.message) || '');
+        if (msg.indexOf('비밀번호') >= 0) {
+          if (rec) { rec.pin = ''; rec.hasPin = true; cpStoreSave(); }
+          cpPinSheet(code, { name: name, err: msg });
+          return { ok: false, needPin: true };
+        }
+        throw e;
+      });
+    }
+    if (rec && rec.pin) return withPin(rec.pin);                 // 기억된 비밀번호 → 팝업 없이 바로
+    if (rec && rec.hasPin === false) return withPin('');        // 공개 방(방 찾기·참여로 확인) → 팝업 없이 바로
+    if (rec && rec.hasPin === true) {
+      cpPinSheet(code, { name: name });                         // 비번 걸린 방, 기억은 없음 → 비번만 묻는다
+      return Promise.resolve({ ok: false, needPin: true });
+    }
+    // 비번 여부를 모르는 예전 기록 — 방 메타만 확인한다
+    return cpRoomMeta(code).then(function (m) {
+      if (!m.exists) throw new Error('방 ' + code + ' 을(를) 찾지 못했어요. 코드를 확인해 주세요.');
+      if (rec) { rec.hasPin = m.hasPin; cpStoreSave(); }
+      if (!m.hasPin) return withPin('');
+      cpPinSheet(code, { name: name });
+      return { ok: false, needPin: true };
+    });
   }
   function cpAutoRejoin() {
     var saved = cpUI.room;
@@ -5181,16 +5248,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /** 지금 화면에서 참여할 값 — 시트가 열려 있으면 시트 칸에서만 읽는다.
       (예전에는 패널 칸 id="pt-code" 를 먼저 읽어 늘 빈 값이 나왔다 · v1216s) */
   function cpJoinForm() {
-    if (cpJoinSheetOn()) return { code: cpVal('ptj-code'), pin: cpVal('ptj-pin'), name: cpVal('ptj-name') };
+    if (cpJoinSheetOn()) {
+      var a = cpUI.sheet.args || {};
+      if (a.pinOnly) return { code: a.code || '', pin: cpVal('ptj-pin'), name: a.name || cpRepName() };
+      return { code: cpVal('ptj-code'), pin: cpVal('ptj-pin'), name: cpVal('ptj-name') };
+    }
     return { code: cpVal('pt-code'), pin: cpVal('pt-pin2'), name: cpVal('pt-name2') };
   }
   /** 참여 실패를 누른 자리(시트 안)에 바로 보여 준다 — 토스트만 띄우면 시트 뒤로 가려 안 보인다 (v1216s) */
   function cpJoinError(msg, form) {
     var f = form || {};
+    var prev = (cpUI.sheet && cpUI.sheet.args) || {};
     cpUI.notice = msg;
     if (cpJoinSheetOn()) {
       cpUI.sheet = { kind: 'join', args: {
-        code: f.code || '', pin: f.pin || '', name: f.name || cpRepName(), err: msg
+        code: f.code || '', pin: f.pin || '', name: f.name || cpRepName(), err: msg,
+        pinOnly: !!prev.pinOnly, title: prev.title || ''
       } };
     }
     render();
@@ -5241,7 +5314,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var list = cpMyRooms();
     var scan = cpUI.roomScan;
     var rows = list.map(function (r) {
-      return '<div class="member-row">' +
+      // 행 전체가 열기 버튼 — 기억된 비번·공개 방은 한 번 누르면 팝업 없이 바로 전환 (v1216u)
+      return '<div class="member-row room-row' + (r.current ? ' current' : '') + '" data-act="pt-open" data-code="' + esc(r.code) + '" role="button" tabindex="0" ' +
+          'aria-label="' + esc((r.title || r.name || '내 공대방') + ' ' + r.code + (r.current ? ' · 지금 이 방' : ' · 바로 열기')) + '">' +
         '<span class="room-code" style="font-size:14px;letter-spacing:1.5px">' + esc(r.code) + '</span>' +
         '<div style="flex:1;min-width:0">' +
           '<div class="mnm">' + esc(r.title || r.name || '내 공대방') +
@@ -5252,7 +5327,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             (r.pin ? ' · 🔒 기억됨' : (r.hasPin ? ' · 비밀번호 필요' : '')) +
           '</div>' +
         '</div>' +
-        (r.current ? '' : '<button type="button" class="btn sm" data-act="pt-open" data-code="' + esc(r.code) + '">열기</button>') +
+        (r.current ? '' : '<span class="go">열기</span>') +
         '<button type="button" class="x" data-act="pt-forget" data-code="' + esc(r.code) + '" aria-label="목록에서 지우기">✕</button>' +
       '</div>';
     }).join('');
@@ -5540,13 +5615,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       // 시트 칸은 ptj-* — 시트 뒤에 그대로 남아 있는 '코드로 참여하기' 패널의 pt-code·pt-pin2·pt-name2
       // 와 id 가 겹치면 getElementById 가 뒤쪽(패널) 빈 칸을 먼저 읽어 늘 '방 코드를 넣어 주세요' 가 됐다 (v1216s)
       var args = s.args || {};
-      inner = '<h3>공대방에 참여</h3>' +
-        '<label class="fld"><span>방 코드</span><input id="ptj-code" type="text" value="' + esc(args.code || '') + '" autocapitalize="characters" autocomplete="off" spellcheck="false" style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
-        '<label class="fld"><span>비밀번호 (있으면)</span><input id="ptj-pin" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호" autocomplete="off"></label>' +
-        '<label class="fld"><span>내 대표 캐릭터명</span><input id="ptj-name" type="text" value="' + esc(args.name || cpRepName()) + '" autocomplete="off"></label>' +
-        (cpUI.notice ? '<div class="status err">' + esc(cpUI.notice) + '</div>' : '') +
-        '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
-        '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
+      if (args.pinOnly) {
+        // 비밀번호만 묻는다 — 코드·이름은 이미 알고 있으니 한 칸만 넣고 엔터/참여하기 (v1216u)
+        inner = '<h3>🔒 비밀번호가 필요한 방</h3>' +
+          '<div class="hint2">방 <b>' + esc(args.code || '') + '</b>' + (args.title ? ' · ' + esc(args.title) : '') +
+            ' — 이 기기에 기억되지 않은 비밀번호예요. 한 번 넣으면 다음부터는 바로 들어갑니다.</div>' +
+          '<label class="fld"><span>비밀번호</span><input id="ptj-pin" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호" autocomplete="off"></label>' +
+          (args.err ? '<div class="status err">' + esc(args.err) + '</div>' : '') +
+          '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
+          '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
+      } else {
+        inner = '<h3>공대방에 참여</h3>' +
+          '<label class="fld"><span>방 코드</span><input id="ptj-code" type="text" value="' + esc(args.code || '') + '" autocapitalize="characters" autocomplete="off" spellcheck="false" style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
+          '<label class="fld"><span>비밀번호 (있으면)</span><input id="ptj-pin" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호" autocomplete="off"></label>' +
+          '<label class="fld"><span>내 대표 캐릭터명</span><input id="ptj-name" type="text" value="' + esc(args.name || cpRepName()) + '" autocomplete="off"></label>' +
+          (cpUI.notice ? '<div class="status err">' + esc(cpUI.notice) + '</div>' : '') +
+          '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
+          '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
+      }
     }
     if (!inner) return '';
     return '<div class="sheet-wrap" data-act="pt-backdrop"><div class="sheet' +
