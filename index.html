@@ -1212,6 +1212,7 @@ label.fld > span { display: block; font-size: 11px; font-weight: 700; color: var
 .hint2 { font-size: 10.5px; line-height: 1.6; color: #6f7c92; margin-top: 7px; }
 .hint2 b { color: var(--dim); font-weight: 700; }
 .hint2.away { color: #c9a7ff; }
+.hint2.mincode { color: #ffc98a; }   /* 민코드 파티에 이미 배정돼 후보에서 뺀 캐릭터 (v1216r) */
 .grow { flex: 1; min-width: 0; }
 .status.info { background: rgba(167, 139, 250, .14); color: #ddd2ff; border-radius: 10px; padding: 8px 10px; }
 .status.err { background: rgba(255, 128, 147, .14); color: #ffc3cc; border-radius: 10px; padding: 8px 10px; }
@@ -3109,7 +3110,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216q</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216r</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3913,6 +3914,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     slotPick: null,    // 자리 선택 시트 {boardId, partyId, idx, filter}
     sheet: null,       // 이 화면에서 열어 둔 시트 {kind, args}
     otherRooms: {},    // code → {at, t, data, title} — 기억된 다른 공대방의 최신 배치 (읽기 전용)
+    mincodeCache: null, // raidId → 민코드 파티 배정 맵 (그릴 때 한 번만 계산 · v1216r)
     otherTimer: null,
     assignCache: null, // 레이드 배지 계산 결과 (한 번 그릴 때 한 번만)
     rooms: [],         // 내 공대방 목록 (기기에 기억 · 비밀번호 포함)
@@ -3986,7 +3988,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     u.hash = '';
     return u.toString();
   }
-  function cpInvalidate() { cpUI.assignCache = null; }
+  function cpInvalidate() { cpUI.assignCache = null; cpUI.mincodeCache = null; }
   function cpVal(id) { var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; }
   function cpConfirm(msg) {
     try { if (typeof confirm === 'function') return !!confirm(msg); } catch (e) {}
@@ -4555,6 +4557,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpLive();
       return Promise.resolve({ ok: false, blockedElsewhere: away });
     }
+    var mc = cpMincodeOf(board.raidId, cpSplitKey(key)[1] || key);
+    if (mc) {
+      toast('민코드 ' + mc.party + '에 이미 배정된 캐릭터예요 · 같은 레이드는 민코드와 겹치지 않게');
+      cpLive();
+      return Promise.resolve({ ok: false, blockedMincode: mc });
+    }
     party.slots = party.slots || {};
     var idx = String(target.idx);
     if (party.slots[idx] === key) return Promise.resolve({ ok: true });
@@ -4616,9 +4624,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
     var elsewhere = cpPlacedInRaid(board.raidId);
     var away = cpOtherRaidAssignments(board.raidId);
+    var mc = cpMincodeAssignments(board.raidId);
     var cands = cpAllChars().filter(function (c) {
       if (elsewhere[c.key] && !inThis[c.key]) return false;
       if (away[cpNickLower(c.nick)]) return false;
+      if (mc[cpNickLower(c.nick)]) return false;     // 민코드에 이미 이 레이드 파티가 있으면 빼고 (v1216r)
       if (!cpUI.showAll[boardId] && entry && c.lv < entry - 1e-6) return false;
       return true;
     }).sort(function (a, b) { return (b.lv - a.lv); });
@@ -4708,14 +4718,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return out;
   }
 
-  /** 풀에 보일 캐릭터 — 입장 레벨에 맞고, 같은 레이드 다른 카드·다른 공대방에도 없는 캐릭터 */
+  /** 풀에 보일 캐릭터 — 입장 레벨에 맞고, 같은 레이드 다른 카드·다른 공대방·민코드 파티에도 없는 캐릭터 */
   function cpPoolChars(board, showAll) {
     var entry = cpBoardEntry(board);
     var placed = cpPlacedInRaid(board && board.raidId);
     var away = cpOtherRaidAssignments(board && board.raidId);
+    var mc = cpMincodeAssignments(board && board.raidId);
     return cpAllChars()
       .filter(function (c) { return !placed[c.key]; })
       .filter(function (c) { return !away[cpNickLower(c.nick)]; })
+      .filter(function (c) { return !mc[cpNickLower(c.nick)]; })   // 민코드 같은 레이드 파티는 빼고
       .filter(function (c) { return showAll || !entry || c.lv >= entry - 1e-6; })
       .map(function (c) { return Object.assign({}, c, { placed: '' }); });
   }
@@ -4839,6 +4851,62 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function cpElsewhereOf(board, key) {
     if (!board || !key) return null;
     return cpOtherRaidAssignments(board.raidId)[cpNickLower(cpSplitKey(key)[1] || key)] || null;
+  }
+
+  /* ------------------------------ 민코드 파티와 겹치지 않게 (v1216r) ------------------------------
+     민코드(lostark.mincode.kr) 파티 시트의 배정(party.txt assign)에 이미 이 레이드 파티로
+     들어가 있는 캐릭터는 파티 조율 후보·자리 고르기·자동 조율에서 빼고, 손으로 넣는 것도 막는다.
+     · 같은 레이드일 때만 뺀다 — 다른 레이드 배정은 상관없다 (예: 벨가르딘 4파티여도 세르카 후보에는 남는다)
+     · 내 캐릭터든 같이 짜는 공대원 캐릭터든 닉네임이 같으면 같은 배정으로 본다 */
+  function cpMincodeAssignments(raidId) {
+    var cache = cpUI.mincodeCache || (cpUI.mincodeCache = {});
+    var hit = cache[raidId];
+    if (hit) return hit;
+    var out = {};
+    if (state.party && state.party.assign) {
+      var g = '';
+      Object.keys(PARTY_RAID).forEach(function (k) { if (PARTY_RAID[k] === raidId) g = k; });
+      if (g) {
+        var raid = cpRaidById(raidId);
+        var gLabel = String((state.party.groups && state.party.groups[g]) || (raid && raid.short) || '').trim();
+        Object.keys(state.party.assign).forEach(function (nick) {
+          var nl = cpNickLower(nick);
+          if (!nl || out[nl]) return;
+          var e = partyFor(nick, raidId);
+          if (!e || !e.p) return;
+          out[nl] = {
+            nick: nick, partyNo: e.p, party: e.p + '파티', mode: e.m || '',
+            group: g, groupLabel: gLabel
+          };
+        });
+      }
+    }
+    cache[raidId] = out;
+    return out;
+  }
+  /** 이 캐릭터가 민코드에서 이 레이드 파티에 이미 배정돼 있는가 → {party, …} 또는 null */
+  function cpMincodeOf(raidId, nick) {
+    return cpMincodeAssignments(raidId)[cpNickLower(nick)] || null;
+  }
+  /** 후보에서 민코드 때문에 빠진 캐릭터 — 풀·자리 고르기와 같은 기준(입장 레벨·배정·다른 공대) */
+  function cpMincodeOut(board, showAll) {
+    var mc = cpMincodeAssignments(board && board.raidId);
+    if (!Object.keys(mc).length) return [];
+    var entry = cpBoardEntry(board);
+    var placed = cpPlacedInRaid(board && board.raidId);
+    var away = cpOtherRaidAssignments(board && board.raidId);
+    var out = [], seen = {};
+    cpAllChars().forEach(function (c) {
+      if (seen[c.key] || placed[c.key]) return;
+      var nl = cpNickLower(c.nick);
+      if (away[nl]) return;
+      var info = mc[nl];
+      if (!info) return;
+      if (!showAll && entry && c.lv < entry - 1e-6) return;
+      seen[c.key] = 1;
+      out.push({ key: c.key, nick: c.nick, info: info, why: info.party });
+    });
+    return out;
   }
 
   /* ------------------------------ 레이드 탭 배지 ------------------------------
@@ -5268,6 +5336,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>';
 
       var away = cpElsewhereChars(b);
+      var awaySet = {};
+      away.forEach(function (x) { awaySet[cpNickLower(x.nick)] = 1; });
+      // 민코드(party.txt)에 이미 이 레이드 파티로 들어가 있는 캐릭터 — 후보·자동 조율에서 뺀다 (v1216r)
+      var mcOut = cpMincodeOut(b, !!cpUI.showAll[b.id]).filter(function (x) { return !awaySet[cpNickLower(x.nick)]; });
+      var mcHtml = mcOut.length
+        ? '<div class="hint2 mincode">📋 민코드에 이미 배정돼 후보에서 뺐어요 · ' +
+            esc(mcOut.slice(0, 3).map(function (x) { return x.nick + ' (' + x.info.party + ')'; }).join(', ')) +
+            (mcOut.length > 3 ? ' 외 ' + (mcOut.length - 3) + '명' : '') +
+            ' <span class="hint2">· 같은 레이드는 민코드와 겹치지 않게</span></div>'
+        : '';
       var awayHtml = away.length
         ? '<div class="hint2 away">🔗 다른 공대에 이미 배정돼 후보에서 뺐어요 · ' +
             esc(away.slice(0, 3).map(function (x) { return x.nick + ' (' + x.why + ')'; }).join(', ')) +
@@ -5307,7 +5385,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '</div>';
       }).join('') + '</div>';
 
-      return groupHead + '<div class="board' + tone + '">' + head + diffRow + awayHtml +
+      return groupHead + '<div class="board' + tone + '">' + head + diffRow + mcHtml + awayHtml +
         '<div class="sec-title" style="margin:10px 0 6px;font-size:12px">파티 ' + b.parties.length + '개 ' +
           '<span class="hint">' + (entry ? Core.fmtGold(entry) + '+ 입장 ' : '') + '배정 ' + placedN + '명 · 빈 자리를 톡 누르면 캐릭터 고르기</span></div>' +
         parties + poolHtml +
@@ -5324,6 +5402,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpMyRoomsCard() + cpBoardArea() +
       '<div class="note">· 캐릭터를 <b>끌어다</b> 파티 자리에 놓으면 됩니다. (아이폰·아이패드는 <b>꾹 눌러 끌기</b>, 그냥 <b>톡 눌러 선택 → 자리 톡</b> 도 돼요)<br>' +
         '· 각 파티 위에 <b>4인 시너지 판정</b>(✨ 황금 / ⚠️ 무난 / ❌ 비추천)과 시너지 배지가 실시간으로 붙습니다.<br>' +
+        '· <b>민코드 파티에 이미 들어가 있는 캐릭터</b>는 같은 레이드 후보·자리 고르기·✨ 자동 조율에서 빠집니다(사유: 민코드 N파티). 다른 레이드면 그대로 나와요.<br>' +
         '· 이 탭만 Firebase에 저장돼요. 원정대·숙제·레이드 같은 개인 기록은 올라가지 않습니다.</div>';
   }
 
@@ -5372,25 +5451,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       (s.kind === 'slot' ? ' slot-sheet' : '') + '">' + inner + '</div></div>';
   }
 
-  /** 자리 선택 시트에 보일 캐릭터 — 같은 레이드 카드 전체 + 다른 공대방에서 이미 앉은 캐릭터 제외 */
+  /** 자리 선택 시트에 보일 캐릭터 — 같은 레이드 카드 전체 + 다른 공대방·민코드 파티에서 이미 앉은 캐릭터 제외 */
   function cpSlotPickList() {
-    if (!cpUI.slotPick) return { list: [], entry: 0, all: [], elsewhere: [] };
+    if (!cpUI.slotPick) return { list: [], entry: 0, all: [], elsewhere: [], mincode: [] };
     var sp = cpUI.slotPick;
     var board = cpBoardOf(sp.boardId);
     var placed = cpPlacedInRaid(board && board.raidId);
     var away = cpOtherRaidAssignments(board && board.raidId);
+    var mc = cpMincodeAssignments(board && board.raidId);
     var cur = ((cpBoardOf(sp.boardId) || {}).parties || {})[sp.partyId];
     var curKey = (cur && cur.slots && cur.slots[String(sp.idx)]) || null;
     var entry = cpBoardEntry(board);
     var all = cpAllChars().filter(function (c) { return !placed[c.key] || c.key === curKey; });
     var snap = cpSlotsSnapshot(board);
     if (snap[sp.partyId]) delete snap[sp.partyId][String(sp.idx)];
+    // 민코드에 이미 이 레이드 파티가 있는 캐릭터 — 지금 이 자리에 앉은 캐릭터는 그대로 보여 준다
+    var mcChars = all.filter(function (c) {
+      return c.key !== curKey && !away[cpNickLower(c.nick)] && mc[cpNickLower(c.nick)];
+    }).map(function (c) {
+      return { key: c.key, nick: c.nick, info: mc[cpNickLower(c.nick)] };
+    });
     var list = all
       .filter(function (c) { return !away[cpNickLower(c.nick)]; })
+      .filter(function (c) { return c.key === curKey || !mc[cpNickLower(c.nick)]; })
       .filter(function (c) { return !entry || c.lv >= entry - 1e-6; }).map(function (c) {
         return Object.assign({}, c, { ownerClash: board ? cpOwnerConflictOf(board, snap, sp.partyId, c.key) : null });
       });
-    return { list: list, entry: entry, all: all, curKey: curKey, elsewhere: cpElsewhereChars(board) };
+    return { list: list, entry: entry, all: all, curKey: curKey, elsewhere: cpElsewhereChars(board), mincode: mcChars };
   }
 
   function cpSlotPickerHtml() {
@@ -5440,13 +5527,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }).join('');
 
     var away = picks.elsewhere || [];
+    var mcOut = picks.mincode || [];
     var empty = !pool.length
       ? '<div class="empty" style="padding:18px 6px">' +
           (away.length && !picks.list.length
             ? '다른 공대에 이미 배정된 캐릭터를 빼면 이 자리에 넣을 캐릭터가 없어요.'
-            : (picks.all.length && !picks.list.length
-              ? '이 난이도(' + (diff ? esc(diff.label) : '') + ')에 들어갈 수 있는 캐릭터가 없어요.'
-              : '이 레이드 카드들에 모든 캐릭터가 배정됐어요.')) +
+            : (mcOut.length && !picks.list.length
+              ? '민코드 파티에 이미 배정된 캐릭터를 빼면 이 자리에 넣을 캐릭터가 없어요.'
+              : (picks.all.length && !picks.list.length
+                ? '이 난이도(' + (diff ? esc(diff.label) : '') + ')에 들어갈 수 있는 캐릭터가 없어요.'
+                : '이 레이드 카드들에 모든 캐릭터가 배정됐어요.'))) +
         '</div>' : '';
 
     return '<h3>' + esc(raid ? raid.short : board.name) + ' · ' +
@@ -5462,7 +5552,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         (cur ? '<button type="button" class="btn rose grow" data-act="pt-slotclear">이 자리 비우기</button>' : '') +
         '<button type="button" class="btn ' + (cur ? '' : 'grow') + '" data-act="pt-close">닫기</button></div>' +
       '<div class="hint2">· 캐릭터를 톡 누르면 그 자리에 바로 앉아요. (같은 레이드 다른 카드에 앉은 캐릭터는 여기 안 보여요)<br>' +
-        '· 한 원정대(계정)는 ' + (cpBoardIs8(board) ? '8인 카드 전체에서' : '한 파티에') + ' 1캐릭터만 넣을 수 있어요.</div>' +
+        '· 한 원정대(계정)는 ' + (cpBoardIs8(board) ? '8인 카드 전체에서' : '한 파티에') + ' 1캐릭터만 넣을 수 있어요.<br>' +
+        '· 민코드에 이미 이 레이드 파티로 들어가 있는 캐릭터는 여기 안 보여요(같은 레이드는 겹치지 않게).</div>' +
+      (mcOut.length ? '<div class="hint2 mincode">📋 민코드에 이미 배정돼 후보에서 뺐어요 · ' +
+        esc(mcOut.slice(0, 4).map(function (x) { return x.nick + ' (' + x.info.party + ')'; }).join(', ')) +
+        (mcOut.length > 4 ? ' 외 ' + (mcOut.length - 4) + '명' : '') + '</div>' : '') +
       (away.length ? '<div class="hint2 away">🔗 다른 공대에 이미 배정돼 후보에서 뺐어요 · ' +
         esc(away.slice(0, 4).map(function (x) { return x.nick + ' (' + x.why + ')'; }).join(', ')) +
         (away.length > 4 ? ' 외 ' + (away.length - 4) + '명' : '') + '</div>' : '');
@@ -5483,7 +5577,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!cpUI.slotPick || !key) return Promise.resolve();
     var p = cpUI.slotPick;
     return cpMoveChar(key, { boardId: p.boardId, partyId: p.partyId, idx: p.idx }).then(function (res) {
-      if (res && (res.blocked || res.blockedElsewhere)) return;
+      if (res && (res.blocked || res.blockedElsewhere || res.blockedMincode)) return;
       cpUI.slotPick = null;
       cpUI.sheet = null;
       cpUI.sel = null;
@@ -7354,6 +7448,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     chip: cpClickChip, slot: cpClickSlot, badge: cpBadge,
     assignment: cpAssignmentFor, syncOther: cpSyncOtherRooms, scan: cpScanRooms,
     members: cpMembers, allChars: cpAllChars, myChars: cpLocalChars,
+    mincode: cpMincodeAssignments, mincodeOf: cpMincodeOf, mincodeOut: cpMincodeOut,
     url: cpUrlFor, rep: cpRepName, status: function () { return cpUI.status; },
     refresh: cpRefresh, dataSig: function () { return cpUI.dataSig; }
   };
