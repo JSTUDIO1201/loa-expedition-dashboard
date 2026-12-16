@@ -565,6 +565,13 @@ button { cursor: pointer; border: none; background: none; }
 .pmemo-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .pmemo-line .nm { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--dim2); }
 .ov-memo.pm { flex: 1 1 auto; min-width: 0; }
+/* 파티 조합 판정 한 줄 (민코드 파티 카드) */
+.pjudge { margin-top: 6px; padding: 3px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+  line-height: 1.5; display: inline-block; max-width: 100%; }
+.pjudge.v-best { color: #0b1a12; background: linear-gradient(180deg, #7ff0b6, #3fbf87); }
+.pjudge.v-ok { color: #1d1607; background: linear-gradient(180deg, #ffd479, #e0a92f); }
+.pjudge.v-bad { color: #240d12; background: linear-gradient(180deg, #ffa0ae, #e0546b); }
+.pjudge.v-fill { color: var(--dim2); background: #161d2a; border: 1px solid #2b3a52; }
 
 .empty {
   text-align: center; color: var(--dim); font-size: 13px;
@@ -2276,6 +2283,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return (e.p > 0) ? e : null;
   }
 
+  /* 민코드 직업 약어 → 이 앱의 직업명 (민코드 시트에 약어로 적혀 있어도 알아본다) */
+  var CLASS_ALIAS = {
+    '브커': '버서커', '디트': '디스트로이어', '워로': '워로드', '홀나': '홀리나이트',
+    '슬레': '슬레이어', '발키': '발키리', '배마': '배틀마스터', '인파': '인파이터',
+    '기공': '기공사', '창술': '창술사', '스커': '스트라이커', '브레': '브레이커',
+    '데헌': '데빌헌터', '블래': '블래스터', '호크': '호크아이', '스카': '스카우터',
+    '건슬': '건슬링어', '서머': '서머너', '알카': '아르카나', '소서': '소서리스',
+    '블레': '블레이드', '데모': '데모닉', '소울': '소울이터', '도화': '도화가',
+    '기상': '기상술사', '차원': '차원술사', '환수': '환수사', '가나': '가디언나이트'
+  };
+  /** 이름 → 직업 — 민코드 classes 맵을 먼저 보고, 없으면 이 원정대 데이터 */
+  function classFor(nick) {
+    var m = (state.mincodeMemos && state.mincodeMemos.classes) || {};
+    var raw = m[nick] ? String(m[nick]).trim() : '';
+    if (raw) {
+      var base = raw.replace(/\s*[\(（].*$/, '').trim();
+      if (CLASS_ALIAS[base]) return CLASS_ALIAS[base];
+      if (SYN_DATA[base]) return base;
+    }
+    var c = charByName(nick);
+    return (c && c.class) ? c.class : '';
+  }
+
   /** 민코드 파티 메모 — party.txt 의 memos(또는 partyMemos) 와 pages/mincode_memos.json 의 memos 를 합쳐서 읽는다.
      값이 {m:…}·{memo:…} 객체여도 읽는다. (민코드 시트의 파티명 아래 메모 칸 · 2026-12-16) */
   function memoFrom(src, g, no) {
@@ -2435,7 +2465,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     back:    { name: '백헤드',   color: '#9fd0ff' },
     atk:     { name: '공증',     color: '#8fd6ff' },
     util:    { name: '유틸',     color: '#b8c4d8' },
-    // 4서폿이 모두 주는 낙인·공증·아덴은 공통이라 배지에서 뺐다 (v1216m).
+    // 4서폿이 모두 주는 낙인·공증·아덴은 공통이라 배지에서 뺐다 (v1216n).
     // 남는 것은 서폿별 고유 유틸 — 공이속 · 마나 회복 · 정화 · 피감
     brand:   { name: '낙인',     color: '#ff9aa8' },
     aden:    { name: '아덴',     color: '#c3a6ff' },
@@ -2494,7 +2524,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /* 직업각인 이름 → 시너지 배지 [종류, 수치] — 캐릭터 배지·검색이 이 표를 쓴다.
      시너지가 갈리는 직업(6종)은 캐릭터 배지에 보여 줄 배지를 손으로 고르고,
      나머지 30직업 각인은 SYN_DATA 한 곳에서 만들어 둔다 (2026-12-16)
-     4서폿은 [서폿] + 고유 유틸만 — 낙인·공증·아덴은 모두 겹쳐서 뺐다 (v1216m) */
+     4서폿은 [서폿] + 고유 유틸만 — 낙인·공증·아덴은 모두 겹쳐서 뺐다 (v1216n) */
   var SYN_BY_ENGRAVE = {
     '해방자': [['sup', ''], ['speed', '8%']], '빛의 기사': [['critdmg', '8%']],
     '축복의 오라': [['sup', ''], ['mana', ''], ['cleanse', ''], ['reduce', '']], '심판자': [['critdmg', '8%']],
@@ -2704,7 +2734,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1216m</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1216n</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -2777,7 +2807,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pct = (c.rank && c.rank.overall_percent) ? c.rank.overall_percent : null;
     var open = !!state.openAcc[c.nickname];
     // 기본 정보(서버·직업·전체 순위)와 배지(종족·시너지)를 두 줄로 나눈다 —
-    // 한 줄에 몰면 아이패드처럼 좁은 카드에서 '(10.52%)' 만 다음 줄로 떨어졌다 (v1216m)
+    // 한 줄에 몰면 아이패드처럼 좁은 카드에서 '(10.52%)' 만 다음 줄로 떨어졌다 (v1216n)
     var meta1 = esc(c.server || '') + sep() + esc(c.class || '');
     if (rank) meta1 += sep() + '<span class="nw">전체 ' + Core.fmtGold(rank) + '위' +
       (pct ? ' (' + pct + '%)' : '') + '</span>';
@@ -2970,7 +3000,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return Core.sortChars(chars, state.sort.key, state.sort.dir);
   }
 
-  /** 레이드 안 보기 전환: 주간 현황 / 파티 미지정 / 민코드 파티 (v1216m: 캐릭별 상세 제거) */
+  /** 레이드 안 보기 전환: 주간 현황 / 파티 미지정 / 민코드 파티 (v1216n: 캐릭별 상세 제거) */
   var RAID_VIEWS = [['all', '주간 현황'], ['unset', '파티 미지정'], ['party', '민코드 파티']];
   function raidViewId() {
     var v = state.view || 'all';
@@ -3174,10 +3204,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="ov-cap"><b>' + rows.length + '캐릭</b> 미지정' +
           '<span>레이드 <b>' + totalMiss + '건</b></span>' +
           '<span>파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b></span></div>' +
-        '<div class="note" style="margin-top:-2px">· 로펙 최고점 상위 <b>' + UNSET_CHAR_LIMIT + '캐릭터</b> 가운데 ' +
+        body +
+        '<div class="note raid-note">· 로펙 최고점 상위 <b>' + UNSET_CHAR_LIMIT + '캐릭터</b> 가운데 ' +
           '민코드에 <b>파티가 아직 안 잡힌</b> 레이드만 모았어요. 파티가 채워지면 자동으로 사라집니다.<br>' +
-          '· <b>레이드 칸을 누르면 관문 전체 완료</b>가 켜지고 꺼집니다. 칸 아래 <b>✎ 메모</b>는 주간 현황·민코드 파티와 같은 칸이에요.</div>' +
-        body;
+          '· <b>레이드 칸을 누르면 관문 전체 완료</b>가 켜지고 꺼집니다. 칸 아래 <b>✎ 메모</b>는 주간 현황·민코드 파티와 같은 칸이에요.</div>';
   }
 
   /* ---------------- 민코드 파티 탭 ---------------- */
@@ -3186,13 +3216,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var PARTY_TAB_NAME = { serca: '세르카', sanctuary: '지평의 성당', bel: '벨가르딘',
                          end: '종막', a4: '4막', a3: '3막' };
 
-  /** 민코드 파티 카드용 시너지 요약 — 이 브라우저가 아는 캐릭(내 원정대)만으로 계산한다 */
+  /** 민코드 파티 카드용 시너지 — 민코드 classes 맵으로 그 파티 전원의 직업을 알아 계산한다 */
   function partySynLine(nicks) {
     var all = (nicks || []);
-    var known = all.map(function (n) { var c = charByName(n); return c && c.class; })
-      .filter(function (cls) { return cls && SYN_DATA[cls]; });
-    if (!known.length) return '<div class="psyn none">시너지 — 아는 캐릭이 없어요</div>';
-    var c = synPartyCalc(known);
+    var classes = all.map(classFor).filter(function (cls) { return cls && SYN_DATA[cls]; });
+    if (!classes.length) return '<div class="psyn none">시너지 — 직업을 아직 물라요</div>';
+    var c = synPartyCalc(classes);
     var chips = c.order.map(function (t) {
       var n = c.byType[t].length;
       return '<span class="syn syn-' + t + (c.dups.indexOf(t) >= 0 ? ' dup' : '') + '">' +
@@ -3200,8 +3229,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }).join('');
     var warn = c.dups.length
       ? '<span class="psyn-warn">' + c.dups.map(synLabel).join(' · ') + ' 중복</span>' : '';
-    var tail = known.length < all.length ? '<span class="psyn-tail">아는 ' + known.length + '명 기준</span>' : '';
-    return '<div class="psyn">' + chips + warn + tail + '</div>';
+    var tail = classes.length < all.length ? '<span class="psyn-tail">직업 아는 ' + classes.length + '명 기준</span>' : '';
+    var v = partyJudge(c, all.length);
+    return '<div class="psyn">' + chips + warn + tail + '</div>' +
+      (v ? '<div class="pjudge ' + v.cls + '">' + (v.mark ? v.mark + ' ' : '') + esc(v.text) + '</div>' : '');
+  }
+
+  /** 파티 조합 판정 — 4인은 조합기와 같은 synVerdict, 5인 이상은 서폿 2명을 정상으로 본다 */
+  function partyJudge(c, n) {
+    if (!n) return null;
+    if (n <= SYN_PARTY_MAX) {
+      var v = synVerdict(c, n);
+      return { cls: v.cls, mark: v.mark || '➕', text: v.text };
+    }
+    var dups = c.dups.length;
+    var kinds = c.order.filter(function (t) { return t !== 'sup'; }).length;
+    if (c.sups === 0) return { cls: 'v-bad', mark: '❌', text: '비추천 — 서폿 없음' };
+    if (dups >= 2) return { cls: 'v-bad', mark: '❌', text: '비추천 — 시너지 ' + dups + '쌍 중복' };
+    if (dups === 1) return { cls: 'v-ok', mark: '⚠️', text: '무난 — ' + synLabel(c.dups[0]) + ' 1개 중복' };
+    if (kinds >= 3) return { cls: 'v-best', mark: '✨', text: '황금 조합 — 중복 없음 · 서폿 ' + c.sups };
+    return { cls: 'v-ok', mark: '⚠️', text: '무난 — 시너지 종류 ' + kinds + '가지' };
   }
 
   /** 민코드 파티 카드 — 이 파티 캐릭들이 적어 둔 레이드 메모(raidMemos)를 함께 보여 준다.
@@ -3316,13 +3363,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           box('violet', '주간 귀속 골드', totals.potential.bound, totals.earned.bound) +
           box('', '계획 합계 (' + picked.length + '캐릭)', totals.potential.total, totals.earned.total) +
           box('', '상위 6캐릭', totals.top6.potential.total, totals.top6.earned.total) +
-        '</div>' +
-        '<div class="note" style="margin-top:-2px">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
-          remainText(next - Date.now()) + ')<br>' +
-          '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
-          '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
-          '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
-          '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).</div>';
+        '</div>';
+  }
+
+  /** 레이드 탭 안내문 — 본문을 밀지 않게 목록 맨 아래에 붙인다 (2026-12-16) */
+  function raidGoldNote() {
+    var picked = pickedChars('raid');
+    var next = Core.nextResetAt(Date.now());
+    return '<div class="note raid-note">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
+      remainText(next - Date.now()) + ')<br>' +
+      '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
+      '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
+      '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
+      '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).</div>';
   }
 
   function renderRaid() {
@@ -3330,7 +3383,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var inner;
     if (view === 'unset') inner = renderUnset();
     else if (view === 'party') inner = renderParty();
-    else inner = raidGoldSummary() + raidOverview();
+    else inner = raidGoldSummary() + raidOverview() + raidGoldNote();
 
     return topbar() +
       '<div class="wrap">' +
@@ -3364,7 +3417,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         btn = addBtn(rk, cls + ' (' + (synStyleBase(st[0]) || st[0]) + ')', slots.indexOf(rk) >= 0, st[0]);
       }
       // 각인이 여럿인 직업: 각인명·+ 파티를 한 줄에 두고 배지는 다음 줄 —
-      // 배지가 많은 줄에서도 버튼이 오른쪽에 단정히 붙고 카드가 세로로 길어지지 않는다 (v1216m)
+      // 배지가 많은 줄에서도 버튼이 오른쪽에 단정히 붙고 카드가 세로로 길어지지 않는다 (v1216n)
       if (btn) {
         return '<div class="syn-row multi">' +
           '<div class="syn-rowhead"><span class="syn-style">' + esc(st[0]) + '</span>' + btn + '</div>' +
@@ -3797,7 +3850,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return {
       n: shown.length,
       sub: synFilterLabel(f) + ' 기준' + (q ? ' · ‘' + esc(q) + '’ 검색' : ''),
-      body: filters + note + groups
+      body: filters + groups + note
     };
   }
 
