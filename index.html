@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1217a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1217a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1217a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1217a">
+<link rel="manifest" href="./manifest.json?v=1217b">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1217b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1217b">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1217b">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -3130,11 +3130,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1217a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1217b" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1217a</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1217b</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -6710,7 +6710,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="metric"><div class="k">아이템 레벨</div><div class="v">' +
           Core.fmtNum(r.item_level) + '</div></div>' +
       '</div>' +
-      (r.accessories && r.accessories.length ? accList(r) : '') +
+      /* v1217b: 검색 결과 카드에서 악세서리 목록을 뺐다 — 악세 개편으로 값이 곧 무의미해지고,
+         카드가 아래로 너무 길어 아이패드에서도 한 화면에 안 들어왔다. (데이터 수집은 그대로) */
       (sib ? '<div class="acc-list"><div class="note" style="padding:0 0 4px">원정대 캐릭터</div>' + sib + '</div>' : '') +
       '<div class="btn-row">' +
         '<a class="btn-ghost" href="' + lopecUrl(r.nickname) + '" target="_blank" rel="noopener">로펙 열기</a>' +
