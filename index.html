@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1217b">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1217b">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1217b">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1217b">
+<link rel="manifest" href="./manifest.json?v=1217c">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1217c">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1217c">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1217c">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -616,6 +616,27 @@ button { cursor: pointer; border: none; background: none; }
   gap: 8px; padding: 2px 3px 8px; }
 .praid-h .pn { font-size: 14px; font-weight: 800; color: var(--txt); }
 .praid-h .pc { font-size: 11px; font-weight: 700; color: var(--dim2); }
+/* 레이드별 탭(칩) — 민코드 파티 맨 위, 전체 + 지금 있는 레이드 (v1217c)
+   폰(390px)에서도 칩이 줄을 바꿔 다 보이게 둔다 — 가로로 밀어야만 보이는 칩을 만들지 않는다. */
+.praids {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 1px 1px 10px; margin: 0 -1px;
+}
+.praids button {
+  flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 7px 12px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 800; color: var(--dim); white-space: nowrap;
+}
+.praids button:active { transform: scale(.97); }
+.praids button b {
+  font-size: 10.5px; font-weight: 800; color: var(--dim2);
+  font-variant-numeric: tabular-nums;
+}
+.praids button.on {
+  background: var(--gold-soft); border-color: rgba(246, 199, 91, .5); color: var(--gold);
+}
+.praids button.on b { color: var(--gold); }
 .pcards { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .pcard { position: relative; overflow: hidden; background: var(--card);
   border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; }
@@ -1777,6 +1798,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     sort: { key: 'lopec', dir: -1 },
     selChar: null,
     view: 'all',    // 레이드 탭 안 보기: 'all' 한눈에 · 'detail' 캐릭별 · 'unset' 파티 미지정 · 'party' 민코드 파티
+    partyRaid: 'all', // 민코드 파티 레이드별 탭: 'all' 전체 · 'serca'·'sanctuary'·'bel'·'end'… (v1217c)
     synFilter: 'all',   // 시너지 탭 종류 필터
     synQuery: '',       // 시너지 탭 검색어 (탭을 옮겨도 유지)
     synParty: [],       // (옛 저장값) 시너지 조합기 1파티
@@ -1830,6 +1852,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           tab: state.tab,
           selChar: state.selChar,
           view: state.view,
+          partyRaid: state.partyRaid,
           synFilter: state.synFilter,
           synQuery: state.synQuery,
           synParty: synPartySlotKeys(1),
@@ -1860,6 +1883,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
     if (s.selChar) state.selChar = s.selChar;
     if (['all', 'detail', 'unset', 'party', 'coop'].indexOf(s.view) >= 0) state.view = s.view;
+    // 민코드 파티 레이드별 탭 — 저장해 둔 선택을 그대로 (없는 레이드면 그릴 때 전체로 돌아간다)
+    if (s.partyRaid === 'all' || PARTY_TAB_ORDER.indexOf(s.partyRaid) >= 0) state.partyRaid = s.partyRaid;
     if (s.synFilter) state.synFilter = s.synFilter;
     if (typeof s.synQuery === 'string') state.synQuery = s.synQuery;
     if (Array.isArray(s.synParty)) state.synParty = s.synParty.slice(0, 4);
@@ -3130,11 +3155,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1217b" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1217c" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1217b</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1217c</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3778,6 +3803,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return lines ? '<div class="pmemos">' + lines + '</div>' : '';
   }
 
+  /** 민코드 파티 — 레이드별 탭(칩). 전체 + 지금 파티 목록에 실제로 있는 레이드, 각각 파티 건수 (v1217c) */
+  function partyRaidBar(present, stat, sel) {
+    var all = present.reduce(function (s, g) { return s + stat[g].parties; }, 0);
+    var chips = [['all', '전체', all]].concat(present.map(function (g) {
+      return [g, PARTY_TAB_NAME[g] || g, stat[g].parties];
+    }));
+    return '<div class="praids" role="tablist" aria-label="레이드별 보기">' + chips.map(function (it) {
+      var on = (sel === it[0]);
+      return '<button type="button" role="tab" data-act="praid" data-filter="' + esc(it[0]) + '" ' +
+        'class="' + (on ? 'on' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
+        esc(it[1]) + '<b>' + it[2] + '</b></button>';
+    }).join('') + '</div>';
+  }
+
   function renderParty() {
     var party = state.party;
     var assign = (party && party.assign) || {};
@@ -3800,17 +3839,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
     });
 
-    var blocks = '';
-    var anyRaid = false;
-    var totalParties = 0, totalDone = 0;
+    /* 레이드 종류별로 미리 세어 둔다 — 탭(칩)의 건수와 전체/레이드 요약이 같은 값을 쓴다 (v1217c) */
+    var present = [];   // 지금 파티가 있는 레이드 (최신 레이드 순서 = PARTY_TAB_ORDER)
+    var stat = {};      // g → {nums, doneArr, parties, done}
     PARTY_TAB_ORDER.forEach(function (g) {
       var parties = byRaid[g];
       if (!parties) return;
-      anyRaid = true;
       var nums = Object.keys(parties).map(Number).sort(function (a, b) { return a - b; });
       var doneArr = doneMap[g] || [];
-      var doneCount = nums.filter(function (n) { return doneArr.indexOf(n) >= 0; }).length;
-      totalParties += nums.length; totalDone += doneCount;
+      present.push(g);
+      stat[g] = {
+        nums: nums, doneArr: doneArr, parties: nums.length,
+        done: nums.filter(function (n) { return doneArr.indexOf(n) >= 0; }).length
+      };
+    });
+
+    var totalParties = 0, totalDone = 0;
+    present.forEach(function (g) { totalParties += stat[g].parties; totalDone += stat[g].done; });
+
+    // 고른 레이드가 이번에 사라졌으면(민코드에서 그 레이드 파티가 빠짐) 전체로 돌아간다
+    var sel = state.partyRaid || 'all';
+    if (sel !== 'all' && present.indexOf(sel) < 0) sel = 'all';
+    var selName = (sel === 'all') ? '' : (PARTY_TAB_NAME[sel] || sel);
+
+    var blocks = '';
+    present.forEach(function (g) {
+      if (sel !== 'all' && g !== sel) return;      // 고른 레이드만 그린다
+      var parties = byRaid[g];
+      var nums = stat[g].nums, doneArr = stat[g].doneArr, doneCount = stat[g].done;
 
       blocks += '<div class="praid">' +
         '<div class="praid-h"><span class="pn">' + esc(PARTY_TAB_NAME[g] || g) + '</span>' +
@@ -3838,20 +3894,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
 
     var body;
-    if (!anyRaid) {
+    if (!present.length) {
       body = '<div class="card empty">민코드 파티 정보가 아직 없어요.<br>' +
         '<b>지금</b>이나 <b>↻</b> 를 눌러 최신 파티를 받아 오세요.</div>';
     } else {
       body = blocks +
         '<div class="note">· 민코드 사이트의 파티 배정을 그대로 보여 줍니다. <b>노란 이름</b>은 이 원정대 캐릭터예요.<br>' +
+        '· 위 <b>레이드 탭</b>을 누르면 그 레이드 파티만 모아 봅니다(칩 옆 숫자는 파티 수).<br>' +
         '· 빨간 <b>COMPLETED</b> 는 민코드에서 숙제 완료로 찍힌 파티입니다.<br>' +
         '· 파티명 밑 <b>✎</b> 는 민코드 파티에 적어 둔 메모(스냅샷의 memos), 이름 앞 <b>✎</b> 는 주간 현황·파티 미지정에서 적은 레이드 메모예요 — 둘 다 누르면 그 자리에서 고칠 수 있어요.<br>' +
         '· 파티 스냅샷 <b>' + (partyWhen() || '없음') + '</b> — 갱신할 때마다 이 탭도 함께 새로 받습니다.</div>';
     }
 
-    return '<div class="summary three">' +
-          '<div class="box"><div class="k">파티</div><div class="v">' + totalParties + '<small>개</small></div></div>' +
-          '<div class="box violet"><div class="k">완료</div><div class="v">' + totalDone + '<small>개</small></div></div>' +
+    // 요약도 고른 레이드 기준으로 — 칩과 보이는 목록의 숫자가 어긋나지 않게
+    var shownParties = (sel === 'all') ? totalParties : stat[sel].parties;
+    var shownDone = (sel === 'all') ? totalDone : stat[sel].done;
+
+    return (present.length ? partyRaidBar(present, stat, sel) : '') +
+        '<div class="summary three">' +
+          '<div class="box"><div class="k">' + esc(selName ? selName + ' 파티' : '파티') + '</div><div class="v">' + shownParties + '<small>개</small></div></div>' +
+          '<div class="box violet"><div class="k">완료</div><div class="v">' + shownDone + '<small>개</small></div></div>' +
           '<div class="box"><div class="k">파티 스냅샷</div><div class="v" style="font-size:13px">' +
             (partyWhen() || '없음') + '</div></div>' +
         '</div>' +
@@ -6935,6 +6997,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       state.view = ['all', 'unset', 'party', 'coop'].indexOf(vw) >= 0 ? vw : 'all';
       state.memoEdit = null;
       saveStore(); render(); window.scrollTo(0, 0); return;
+    }
+
+    // 민코드 파티 — 레이드별 탭(칩)으로 그 레이드 파티만 보기 (v1217c)
+    if (act === 'praid') {
+      var pg = el.getAttribute('data-filter') || 'all';
+      state.partyRaid = (pg === 'all' || PARTY_TAB_ORDER.indexOf(pg) >= 0) ? pg : 'all';
+      state.memoEdit = null;
+      saveStore(); render(); return;
     }
 
     // 시너지 탭: 종류별 거르기
