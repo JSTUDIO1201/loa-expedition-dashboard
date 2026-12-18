@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
  "schema": 1,
- "updated_at": "2026-12-18T15:19:28+09:00",
+ "updated_at": "2026-12-18T23:20:06+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -27,7 +27,7 @@
     "class": 658,
     "class_percent": 0.49
    },
-   "current_combat_power": 6372.98,
+   "current_combat_power": 6372.99,
    "current_lopec_score": 9768.2,
    "accessories": [
     {
@@ -115,12 +115,6 @@
    "best_lopec_score": 9768.2,
    "best_lopec_score_at": "2026-12-02T09:59:55+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 6371.72,
-     "lopec": 9768.2,
-     "ilvl": 1800.0
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 6371.72,
@@ -354,11 +348,15 @@
      "cp": 6372.98,
      "lopec": 9768.2,
      "ilvl": 1800.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 6372.99,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeJey: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeeJay",
@@ -376,7 +374,7 @@
     "class": 2994,
     "class_percent": 2.24
    },
-   "current_combat_power": 5631.91,
+   "current_combat_power": 5631.9,
    "current_lopec_score": 8129.91,
    "accessories": [
     {
@@ -464,12 +462,6 @@
    "best_lopec_score": 8129.91,
    "best_lopec_score_at": "2026-12-16T23:20:19+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 5631.88,
-     "lopec": 8119.32,
-     "ilvl": 1783.33
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 5631.88,
@@ -703,11 +695,15 @@
      "cp": 5631.91,
      "lopec": 8129.91,
      "ilvl": 1783.33
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 5631.9,
+     "lopec": 8129.91,
+     "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeJay: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeeJ2",
@@ -812,12 +808,6 @@
    "best_lopec_score": 6359.74,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 4817.04,
-     "lopec": 5477.25,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 4817.04,
@@ -1051,11 +1041,15 @@
      "cp": 4874.68,
      "lopec": 6359.74,
      "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 4874.68,
+     "lopec": 6359.74,
+     "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeJ2: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeeeJey",
@@ -1073,7 +1067,7 @@
     "class": 3209,
     "class_percent": 3.97
    },
-   "current_combat_power": 5174.27,
+   "current_combat_power": 5174.28,
    "current_lopec_score": 5553.4,
    "accessories": [
     {
@@ -1161,12 +1155,6 @@
    "best_lopec_score": 5553.4,
    "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 4686.71,
-     "lopec": 5299.41,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 4686.71,
@@ -1400,11 +1388,15 @@
      "cp": 5174.27,
      "lopec": 5553.4,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 5174.28,
+     "lopec": 5553.4,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeeJey: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeeZey",
@@ -1510,12 +1502,6 @@
    "best_lopec_score": 6861.29,
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 4622.25,
-     "lopec": 6861.29,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 4622.25,
@@ -1749,11 +1735,15 @@
      "cp": 4622.26,
      "lopec": 6861.29,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 4622.26,
+     "lopec": 6861.29,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeZey: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeeJE",
@@ -1859,12 +1849,6 @@
    "best_lopec_score": 5217.73,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 4092.32,
-     "lopec": 4439.23,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 4092.32,
@@ -2098,11 +2082,15 @@
      "cp": 4252.49,
      "lopec": 5217.73,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 4252.49,
+     "lopec": 5217.73,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeJE: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "e2je",
@@ -2120,7 +2108,7 @@
     "class": 5123,
     "class_percent": 4.38
    },
-   "current_combat_power": 4077.39,
+   "current_combat_power": 5190.93,
    "current_lopec_score": 5029.61,
    "accessories": [
     {
@@ -2203,17 +2191,11 @@
      ]
     }
    ],
-   "best_combat_power": 5127.65,
-   "best_combat_power_at": "2026-12-18T00:03:41+09:00",
+   "best_combat_power": 5190.93,
+   "best_combat_power_at": "2026-12-18T23:20:06+09:00",
    "best_lopec_score": 5029.61,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 3843.4,
-     "lopec": 4234.37,
-     "ilvl": 1757.5
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 3843.4,
@@ -2447,11 +2429,15 @@
      "cp": 4077.39,
      "lopec": 5029.61,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 5190.93,
+     "lopec": 5029.61,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "e2je: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "e2j",
@@ -2557,12 +2543,6 @@
    "best_lopec_score": 5437.61,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 3942.55,
-     "lopec": 4392.67,
-     "ilvl": 1752.5
-    },
     {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 3942.55,
@@ -2796,11 +2776,15 @@
      "cp": 4231.38,
      "lopec": 5437.61,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 4231.38,
+     "lopec": 5437.61,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "e2j: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeeJ2E",
@@ -2907,12 +2891,6 @@
    "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 4103.17,
-     "lopec": 3775.51,
-     "ilvl": 1750.0
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 4103.17,
      "lopec": 3775.51,
@@ -3145,11 +3123,15 @@
      "cp": 4183.19,
      "lopec": 3832.73,
      "ilvl": 1750.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 4183.19,
+     "lopec": 3832.73,
+     "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeeJ2E: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "E2Jey",
@@ -3255,12 +3237,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 1171.5,
-     "lopec": 1101.99,
-     "ilvl": 1675.0
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 1171.5,
      "lopec": 1101.99,
@@ -3493,11 +3469,15 @@
      "cp": 1171.5,
      "lopec": 1101.99,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 1171.5,
+     "lopec": 1101.99,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "E2Jey: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeJeyE",
@@ -3603,12 +3583,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 1135.53,
-     "lopec": 856.95,
-     "ilvl": 1666.66
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 1135.53,
      "lopec": 856.95,
@@ -3841,11 +3815,15 @@
      "cp": 1135.53,
      "lopec": 856.95,
      "ilvl": 1666.66
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 1135.53,
+     "lopec": 856.95,
+     "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeJeyE: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "E2JeyE",
@@ -3951,12 +3929,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 988.14,
-     "lopec": 905.73,
-     "ilvl": 1663.66
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 988.14,
      "lopec": 905.73,
@@ -4189,11 +4161,15 @@
      "cp": 988.14,
      "lopec": 905.73,
      "ilvl": 1663.66
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 988.14,
+     "lopec": 905.73,
+     "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "E2JeyE: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "2EJey",
@@ -4299,12 +4275,6 @@
    "best_lopec_score_at": "2026-12-02T10:00:42+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 844.25,
-     "lopec": 823.2,
-     "ilvl": 1642.5
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 844.25,
      "lopec": 823.2,
@@ -4537,11 +4507,15 @@
      "cp": 844.25,
      "lopec": 823.2,
      "ilvl": 1642.5
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 844.25,
+     "lopec": 823.2,
+     "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "2EJey: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "2EeJe2",
@@ -4637,12 +4611,6 @@
    "best_lopec_score_at": "2026-12-02T10:00:42+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 554.25,
-     "lopec": 610.7,
-     "ilvl": 1610.83
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 554.25,
      "lopec": 610.7,
@@ -4875,11 +4843,15 @@
      "cp": 554.25,
      "lopec": 610.7,
      "ilvl": 1610.83
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 554.25,
+     "lopec": 610.7,
+     "ilvl": 1610.83
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "2EeJe2: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   },
   {
    "nickname": "EeJey",
@@ -4977,12 +4949,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-03T06:02:17+09:00",
-     "cp": 397.36,
-     "lopec": 422.45,
-     "ilvl": 1600.0
-    },
-    {
      "at": "2026-12-03T06:04:45+09:00",
      "cp": 397.36,
      "lopec": 422.45,
@@ -5215,11 +5181,15 @@
      "cp": 397.36,
      "lopec": 422.45,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-18T23:20:06+09:00",
+     "cp": 397.36,
+     "lopec": 422.45,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00",
-   "stale": true,
-   "error": "EeJey: fetch failed (HTTP Error 503: Service Unavailable)"
+   "updated_at": "2026-12-18T23:20:06+09:00"
   }
  ]
 }
