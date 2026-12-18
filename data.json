@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
  "schema": 1,
- "updated_at": "2026-12-18T07:22:37+09:00",
+ "updated_at": "2026-12-18T15:19:28+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -356,7 +356,9 @@
      "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeJey: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeeJay",
@@ -703,7 +705,9 @@
      "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeJay: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeeJ2",
@@ -1049,7 +1053,9 @@
      "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeJ2: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeeeJey",
@@ -1396,7 +1402,9 @@
      "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeeJey: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeeZey",
@@ -1743,7 +1751,9 @@
      "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeZey: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeeJE",
@@ -2090,7 +2100,9 @@
      "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeJE: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "e2je",
@@ -2437,7 +2449,9 @@
      "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "e2je: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "e2j",
@@ -2784,7 +2798,9 @@
      "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "e2j: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeeJ2E",
@@ -3131,7 +3147,9 @@
      "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeeJ2E: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "E2Jey",
@@ -3477,7 +3495,9 @@
      "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "E2Jey: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeJeyE",
@@ -3823,7 +3843,9 @@
      "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeJeyE: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "E2JeyE",
@@ -4169,7 +4191,9 @@
      "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "E2JeyE: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "2EJey",
@@ -4515,7 +4539,9 @@
      "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "2EJey: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "2EeJe2",
@@ -4851,7 +4877,9 @@
      "ilvl": 1610.83
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "2EeJe2: fetch failed (HTTP Error 503: Service Unavailable)"
   },
   {
    "nickname": "EeJey",
@@ -5189,7 +5217,9 @@
      "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-18T07:22:37+09:00"
+   "updated_at": "2026-12-18T07:22:37+09:00",
+   "stale": true,
+   "error": "EeJey: fetch failed (HTTP Error 503: Service Unavailable)"
   }
  ]
 }
