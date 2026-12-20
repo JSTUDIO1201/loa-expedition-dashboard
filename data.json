@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
  "schema": 1,
- "updated_at": "2026-12-20T23:18:24+09:00",
+ "updated_at": "2026-12-21T07:17:32+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -22,10 +22,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1291,
-    "overall_percent": 0.51,
-    "class": 686,
-    "class_percent": 0.51
+    "overall": 1315,
+    "overall_percent": 0.52,
+    "class": 701,
+    "class_percent": 0.52
    },
    "current_combat_power": 6373.17,
    "current_lopec_score": 9768.2,
@@ -115,12 +115,6 @@
    "best_lopec_score": 9768.2,
    "best_lopec_score_at": "2026-12-02T09:59:55+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 6371.72,
-     "lopec": 9768.2,
-     "ilvl": 1800.0
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 6372.97,
@@ -354,12 +348,18 @@
      "cp": 6373.17,
      "lopec": 9768.2,
      "ilvl": 1800.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 6373.17,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -1194,10 +1194,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 6477,
-    "overall_percent": 2.57,
-    "class": 3031,
-    "class_percent": 2.27
+    "overall": 6521,
+    "overall_percent": 2.59,
+    "class": 3059,
+    "class_percent": 2.29
    },
    "current_combat_power": 5632.08,
    "current_lopec_score": 8129.91,
@@ -1287,12 +1287,6 @@
    "best_lopec_score": 8129.91,
    "best_lopec_score_at": "2026-12-16T23:20:19+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 5631.88,
-     "lopec": 8119.32,
-     "ilvl": 1783.33
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 5631.88,
@@ -1526,12 +1520,18 @@
      "cp": 5632.08,
      "lopec": 8129.91,
      "ilvl": 1783.33
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 5632.08,
+     "lopec": 8129.91,
+     "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -2371,10 +2371,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 16366,
-    "overall_percent": 6.51,
-    "class": 5944,
-    "class_percent": 3.56
+    "overall": 16447,
+    "overall_percent": 6.54,
+    "class": 5969,
+    "class_percent": 3.58
    },
    "current_combat_power": 4874.87,
    "current_lopec_score": 6359.74,
@@ -2463,12 +2463,6 @@
    "best_lopec_score": 6359.74,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 4874.68,
-     "lopec": 5573.56,
-     "ilvl": 1780.0
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 4874.68,
@@ -2702,12 +2696,18 @@
      "cp": 4874.87,
      "lopec": 6359.74,
      "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 4874.87,
+     "lopec": 6359.74,
+     "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -3547,10 +3547,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 26519,
-    "overall_percent": 10.54,
-    "class": 3193,
-    "class_percent": 3.95
+    "overall": 26626,
+    "overall_percent": 10.58,
+    "class": 3212,
+    "class_percent": 3.97
    },
    "current_combat_power": 5201.89,
    "current_lopec_score": 5561.63,
@@ -3640,12 +3640,6 @@
    "best_lopec_score": 5561.63,
    "best_lopec_score_at": "2026-12-19T15:20:38+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 4686.71,
-     "lopec": 5299.41,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 4686.71,
@@ -3879,12 +3873,18 @@
      "cp": 5201.89,
      "lopec": 5561.63,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 5201.89,
+     "lopec": 5561.63,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -4719,10 +4719,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 12492,
-    "overall_percent": 4.97,
-    "class": 5582,
-    "class_percent": 4.18
+    "overall": 12457,
+    "overall_percent": 4.95,
+    "class": 5580,
+    "class_percent": 4.17
    },
    "current_combat_power": 4635.81,
    "current_lopec_score": 6876.34,
@@ -4812,12 +4812,6 @@
    "best_lopec_score": 6876.34,
    "best_lopec_score_at": "2026-12-20T23:18:24+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 4622.25,
-     "lopec": 6861.29,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 6747.83,
@@ -5051,12 +5045,18 @@
      "cp": 4635.81,
      "lopec": 6876.34,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 4635.81,
+     "lopec": 6876.34,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -5896,10 +5896,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 32523,
-    "overall_percent": 12.93,
-    "class": 11613,
-    "class_percent": 6.96
+    "overall": 32645,
+    "overall_percent": 12.98,
+    "class": 11650,
+    "class_percent": 6.98
    },
    "current_combat_power": 4252.67,
    "current_lopec_score": 5217.73,
@@ -5989,12 +5989,6 @@
    "best_lopec_score": 5217.73,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 4163.06,
-     "lopec": 4550.23,
-     "ilvl": 1770.83
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 4163.06,
@@ -6228,12 +6222,18 @@
      "cp": 4252.67,
      "lopec": 5217.73,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 4252.67,
+     "lopec": 5217.73,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -7068,10 +7068,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 32453,
-    "overall_percent": 12.9,
-    "class": 4414,
-    "class_percent": 3.77
+    "overall": 32575,
+    "overall_percent": 12.95,
+    "class": 4420,
+    "class_percent": 3.78
    },
    "current_combat_power": 4155.44,
    "current_lopec_score": 5221.78,
@@ -7161,12 +7161,6 @@
    "best_lopec_score": 5221.78,
    "best_lopec_score_at": "2026-12-19T15:20:38+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 3843.4,
-     "lopec": 4234.37,
-     "ilvl": 1757.5
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 3858.1,
@@ -7400,12 +7394,18 @@
      "cp": 4155.44,
      "lopec": 5221.78,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 4155.44,
+     "lopec": 5221.78,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -8245,10 +8245,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 28620,
-    "overall_percent": 11.38,
-    "class": 3641,
-    "class_percent": 3.11
+    "overall": 400878,
+    "overall_percent": 18.69,
+    "class": 12318,
+    "class_percent": 10.52
    },
    "current_combat_power": 4231.59,
    "current_lopec_score": 5437.61,
@@ -8338,12 +8338,6 @@
    "best_lopec_score": 5437.61,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 3942.55,
-     "lopec": 4392.67,
-     "ilvl": 1752.5
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 4027.54,
@@ -8577,12 +8571,18 @@
      "cp": 4231.59,
      "lopec": 5437.61,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 4231.59,
+     "lopec": 5437.61,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -9417,10 +9417,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 371561,
-    "overall_percent": 17.33,
-    "class": 17844,
-    "class_percent": 13.98
+    "overall": 372024,
+    "overall_percent": 17.34,
+    "class": 17904,
+    "class_percent": 14.02
    },
    "current_combat_power": 4183.19,
    "current_lopec_score": 3832.73,
@@ -9510,12 +9510,6 @@
    "best_lopec_score": 3832.73,
    "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
-    {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 4125.89,
-     "lopec": 3780.87,
-     "ilvl": 1750.0
-    },
     {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 4125.89,
@@ -9749,12 +9743,18 @@
      "cp": 4183.19,
      "lopec": 3832.73,
      "ilvl": 1750.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 4183.19,
+     "lopec": 3832.73,
+     "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-20T23:18:24+09:00",
+    "updated_at": "2026-12-21T07:17:32+09:00",
     "slots": [
      {
       "index": 0,
@@ -10589,10 +10589,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1103090,
-    "overall_percent": 51.46,
-    "class": 61743,
-    "class_percent": 49.96
+    "overall": 1103688,
+    "overall_percent": 51.45,
+    "class": 61763,
+    "class_percent": 49.94
    },
    "current_combat_power": 1171.5,
    "current_lopec_score": 1101.99,
@@ -10682,12 +10682,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 1171.5,
-     "lopec": 1101.99,
-     "ilvl": 1675.0
-    },
-    {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 1171.5,
      "lopec": 1101.99,
@@ -10920,9 +10914,15 @@
      "cp": 1171.5,
      "lopec": 1101.99,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 1171.5,
+     "lopec": 1101.99,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -10941,10 +10941,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1242654,
-    "overall_percent": 57.97,
-    "class": 34442,
-    "class_percent": 51.67
+    "overall": 1243317,
+    "overall_percent": 57.96,
+    "class": 34453,
+    "class_percent": 51.65
    },
    "current_combat_power": 1135.53,
    "current_lopec_score": 856.95,
@@ -11034,12 +11034,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 1135.53,
-     "lopec": 856.95,
-     "ilvl": 1666.66
-    },
-    {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 1135.53,
      "lopec": 856.95,
@@ -11272,9 +11266,15 @@
      "cp": 1135.53,
      "lopec": 856.95,
      "ilvl": 1666.66
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 1135.53,
+     "lopec": 856.95,
+     "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -11293,10 +11293,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1209898,
-    "overall_percent": 56.45,
-    "class": 62161,
-    "class_percent": 62.73
+    "overall": 1210543,
+    "overall_percent": 56.44,
+    "class": 62182,
+    "class_percent": 62.72
    },
    "current_combat_power": 988.14,
    "current_lopec_score": 905.73,
@@ -11386,12 +11386,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 988.14,
-     "lopec": 905.73,
-     "ilvl": 1663.66
-    },
-    {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 988.14,
      "lopec": 905.73,
@@ -11624,9 +11618,15 @@
      "cp": 988.14,
      "lopec": 905.73,
      "ilvl": 1663.66
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 988.14,
+     "lopec": 905.73,
+     "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -11645,9 +11645,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1268769,
-    "overall_percent": 59.19,
-    "class": 61560,
+    "overall": 1269429,
+    "overall_percent": 59.18,
+    "class": 61589,
     "class_percent": 60.95
    },
    "current_combat_power": 844.25,
@@ -11738,12 +11738,6 @@
    "best_lopec_score_at": "2026-12-02T10:00:42+09:00",
    "observed": [
     {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 844.25,
-     "lopec": 823.2,
-     "ilvl": 1642.5
-    },
-    {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 844.25,
      "lopec": 823.2,
@@ -11976,9 +11970,15 @@
      "cp": 844.25,
      "lopec": 823.2,
      "ilvl": 1642.5
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 844.25,
+     "lopec": 823.2,
+     "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -11997,10 +11997,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1451333,
-    "overall_percent": 67.71,
-    "class": 22183,
-    "class_percent": 59.83
+    "overall": 1452101,
+    "overall_percent": 67.7,
+    "class": 22199,
+    "class_percent": 59.82
    },
    "current_combat_power": 554.25,
    "current_lopec_score": 610.7,
@@ -12080,12 +12080,6 @@
    "best_lopec_score_at": "2026-12-02T10:00:42+09:00",
    "observed": [
     {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 554.25,
-     "lopec": 610.7,
-     "ilvl": 1610.83
-    },
-    {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 554.25,
      "lopec": 610.7,
@@ -12318,9 +12312,15 @@
      "cp": 554.25,
      "lopec": 610.7,
      "ilvl": 1610.83
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 554.25,
+     "lopec": 610.7,
+     "ilvl": 1610.83
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -12339,10 +12339,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1573945,
-    "overall_percent": 73.43,
-    "class": 57236,
-    "class_percent": 61.51
+    "overall": 1574798,
+    "overall_percent": 73.42,
+    "class": 57278,
+    "class_percent": 61.48
    },
    "current_combat_power": 397.36,
    "current_lopec_score": 422.45,
@@ -12424,12 +12424,6 @@
    "best_lopec_score_at": "2026-12-02T09:55:20+09:00",
    "observed": [
     {
-     "at": "2026-12-05T15:16:36+09:00",
-     "cp": 397.36,
-     "lopec": 422.45,
-     "ilvl": 1600.0
-    },
-    {
      "at": "2026-12-06T07:19:37+09:00",
      "cp": 397.36,
      "lopec": 422.45,
@@ -12662,9 +12656,15 @@
      "cp": 397.36,
      "lopec": 422.45,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-21T07:17:32+09:00",
+     "cp": 397.36,
+     "lopec": 422.45,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-20T23:18:24+09:00",
+   "updated_at": "2026-12-21T07:17:32+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
