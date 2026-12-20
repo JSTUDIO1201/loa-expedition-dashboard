@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1220a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1220a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1220a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1220a">
+<link rel="manifest" href="./manifest.json?v=1220b">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1220b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1220b">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1220b">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -269,10 +269,74 @@ button { cursor: pointer; border: none; background: none; }
 }
 .acc-row li.long { color: var(--dim); font-size: 11px; word-break: break-all; }
 
+/* ---------- 코어 · 젬 (아크 그리드) — v1220b ---------- */
+.ark-toggle { margin-top: 10px; }
+.ark-none { margin-top: 10px; padding: 7px 8px; text-align: center; border-radius: 10px; background: #111722; border: 1px dashed #202a3b; color: #5f6b80; font-size: 11px; font-weight: 700; }
+.ark-panel { margin-top: 10px; padding-top: 9px; border-top: 1px dashed #24303f; }
+.ark-head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
+.ark-head b { font-size: 12.5px; font-weight: 800; color: var(--txt); }
+.ark-sub { font-size: 10.5px; color: var(--dim2); font-weight: 600; }
+.ark-effects { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.ark-eff { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 7px; background: #121925; border: 1px solid #223047; font-size: 10px; color: #aab7cc; white-space: nowrap; }
+.ark-eff b { color: #dbe6ff; font-weight: 700; }
+.ark-eff em { font-style: normal; color: var(--mint); font-weight: 700; }
+.ark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ark-core { min-width: 0; padding: 7px 8px 6px; border-radius: 10px; background: #10151f; border: 1px solid #1f2937; border-left: 3px solid #3a465c; }
+.ark-core.g-ancient { border-left-color: #e3c7a1; }
+.ark-core.g-relic { border-left-color: #fa5d00; }
+.ark-core.g-legend { border-left-color: #f99200; }
+.ark-core-h { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ark-core-n { flex: 1; min-width: 0; font-size: 10.5px; font-weight: 800; color: #dbe6ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ark-gr { flex: 0 0 auto; font-style: normal; font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 5px; background: #1b2434; color: #9eabc0; }
+.ark-core.g-ancient .ark-gr { color: #e3c7a1; background: rgba(227,199,161,.12); }
+.ark-core.g-relic .ark-gr { color: #ff8a4c; background: rgba(250,93,0,.12); }
+.ark-core.g-legend .ark-gr { color: #f99200; background: rgba(249,146,0,.12); }
+.ark-core-p { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; }
+.ark-core-p b { font-size: 14px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ark-core-p .next { font-size: 9.5px; color: #9eabc0; font-weight: 700; white-space: nowrap; }
+.ark-core-p .next i { font-style: normal; color: var(--gold); }
+.ark-core-p .max { font-size: 9.5px; color: var(--mint); font-weight: 800; }
+.ark-bar { height: 3px; border-radius: 2px; background: #1b2434; overflow: hidden; margin-top: 4px; }
+.ark-bar i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #3fbf92, #6ee7b7); }
+.ark-core.g-relic .ark-bar i { background: linear-gradient(90deg, #bf6a2e, #ff8a4c); }
+.ark-core.g-legend .ark-bar i { background: linear-gradient(90deg, #b37a00, #f99200); }
+.ark-gems { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.ark-gc { font-size: 9.5px; color: var(--dim2); font-weight: 700; margin-right: 2px; white-space: nowrap; }
+.ark-gem { display: inline-flex; align-items: center; gap: 2px; height: 15px; padding: 0 4px 0 3px; border-radius: 5px; background: #161f2d; border: 1px solid #2b3a52; color: #9eabc0; font-size: 8.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ark-gem i { width: 5px; height: 5px; border-radius: 50%; background: #6b7689; flex: 0 0 5px; }
+.ark-gem b { font-weight: 800; }
+.ark-gem.g-ancient { border-color: rgba(227,199,161,.45); color: #e3c7a1; }
+.ark-gem.g-ancient i { background: #e3c7a1; }
+.ark-gem.g-relic { border-color: rgba(250,93,0,.45); color: #ff9a66; }
+.ark-gem.g-relic i { background: #fa5d00; }
+.ark-gem.g-legend { border-color: rgba(249,146,0,.45); color: #f99200; }
+.ark-gem.g-legend i { background: #f99200; }
+.ark-gem.off { opacity: .38; text-decoration: line-through; }
+.ark-recos { margin-top: 8px; padding: 7px 8px; border-radius: 10px; background: rgba(246, 199, 91, .055); border: 1px solid rgba(246, 199, 91, .22); }
+.ark-recos-h { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+.ark-recos-h span { font-size: 9.5px; font-weight: 600; color: #7f8ba0; }
+.ark-reco { padding: 4px 0; border-top: 1px solid rgba(255,255,255,.055); font-size: 10.5px; line-height: 1.45; color: #b7c3d8; }
+.ark-reco:first-of-type { border-top: 0; padding-top: 1px; }
+.ark-reco-t b { color: #eef3ff; font-weight: 800; }
+.ark-reco-t .fromto { margin-left: 4px; color: #ffe09a; font-weight: 800; white-space: nowrap; }
+.ark-reco-t .fromto i { font-style: normal; color: var(--mint); }
+.ark-reco-g { color: #aab7cc; margin-top: 1px; }
+.ark-reco-g b { color: #e3ebf8; font-weight: 700; }
+.ark-reco-g .warn { font-style: normal; font-size: 9px; font-weight: 800; color: var(--rose); background: rgba(255,128,147,.12); border-radius: 4px; padding: 1px 4px; }
+.ark-reco-e { color: #77849a; font-size: 9.5px; margin-top: 1px; overflow-wrap: anywhere; }
+.ark-more { font-size: 10px; color: #77849a; padding-top: 3px; }
+.ark-recos-note { margin-top: 5px; font-size: 9.5px; line-height: 1.5; color: #6f7c92; }
+@media (min-width: 680px) {
+  .ark-grid.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  .ark-grid { grid-template-columns: 1fr; }
+}
+
 /* 원정대 카드의 체크박스 = 숙제·레이드 통계 대상 (2026-12-16) */
 .char .head .chk { margin-top: 2px; }
 .card.char.off .who, .card.char.off .ilvl, .card.char.off .engrave,
-.card.char.off .metrics, .card.char.off .acc-toggle { opacity: .45; }
+.card.char.off .metrics, .card.char.off .acc-toggle, .card.char.off .ark-none { opacity: .45; }
 
 /* ---------- 레이드 탭 ---------- */
 .charstrip {
@@ -1812,7 +1876,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     syn8: [],           // 8칸 조합기 — 0~3 = 1파티, 4~7 = 2파티 (빈 자리는 null), '직업|스타일' 키
     synSel: -1,         // 톡으로 고른 자리 (0~7, 없으면 -1)
     synV: 3,            // 파티 저장 형식 (3 = 8칸 자동 조합기)
-    openAcc: {},
+    openArk: {},   // 원정대 카드의 코어·젬 펼침 { nick: true } (v1220b)
     apiKey: '',
     favorites: [],
     searching: false,
@@ -3164,11 +3228,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1220a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1220b" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1220a</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1220b</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3222,24 +3286,197 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>';
   }
 
-  function accList(c) {
-    var rows = (c.accessories || []).map(function (a) {
-      var opts = (a.options || []).map(function (o) {
-        var long = String(o).length > 46;
-        return '<li class="' + (long ? 'long' : '') + '">' + esc(o) + '</li>';
-      }).join('');
-      return '<div class="acc-row"><div class="slot">' + esc(a.slot) + '</div>' +
-        '<div class="body"><span class="grade">' + esc(a.grade || '') + '</span>' +
-        (a.name ? '<span style="font-size:11.5px;color:#dbe6ff">' + esc(a.name) + '</span>' : '') +
-        '<ul>' + opts + '</ul></div></div>';
+  /* ---------------- 코어 · 젬 (아크 그리드) — v1220b ----------------
+     게임 API /arkgrid 응답(또는 로펙에서 정규화한 같은 모양)을 쓴다.
+     코어 Point·Tooltip의 문턱([10P]…[20P])과 젬의 포인트·등급·옵션만으로 표시하고,
+     전투력·로펙 점수 상승폭 같은 공식에 없는 수치는 만들지 않는다. */
+  var ARK_MAX_GEMS = 4;
+
+  function arkGradeClass(g) {
+    var s = String(g || '');
+    if (s.indexOf('고대') >= 0) return 'g-ancient';
+    if (s.indexOf('유물') >= 0) return 'g-relic';
+    if (s.indexOf('전설') >= 0) return 'g-legend';
+    if (s.indexOf('영웅') >= 0) return 'g-hero';
+    return 'g-plain';
+  }
+
+  function arkHas(ark) {
+    return !!(ark && ark.slots && ark.slots.length);
+  }
+
+  function arkGemCount(ark) {
+    var n = 0;
+    ((ark && ark.slots) || []).forEach(function (s) { n += (s.gems || []).length; });
+    return n;
+  }
+
+  function arkCoreShort(name) {
+    var m = String(name || '').match(/^(질서의|혼돈의)\s+(해|달|별)\s+코어\s*:\s*(.+)$/);
+    if (m) return m[1].replace('의', '') + ' ' + m[2] + ' · ' + m[3];
+    return String(name || '');
+  }
+
+  function arkGemKind(g) {
+    if (g && g.kind) return g.kind;
+    var m = String((g && g.name) || '').match(/젬\s*:\s*(.+)$/);
+    return m ? m[1] : ((g && g.name) || '젬');
+  }
+
+  /** 현재 코어 포인트 다음 단계 문턱 (없으면 최대 활성) */
+  function arkNextThreshold(slot) {
+    var cur = Number(slot && slot.point) || 0;
+    var ts = ((slot && slot.thresholds) || []).slice().sort(function (a, b) { return a.point - b.point; });
+    for (var i = 0; i < ts.length; i++) {
+      if (ts[i].point > cur) return { point: ts[i].point, text: ts[i].text || '', gap: ts[i].point - cur };
+    }
+    return null;
+  }
+
+  function arkMaxPoint(slot) {
+    var m = 20;
+    ((slot && slot.thresholds) || []).forEach(function (t) { if (t.point > m) m = t.point; });
+    return m;
+  }
+
+  function arkGemGradeRank(g) {
+    var c = arkGradeClass(g && g.grade);
+    return { 'g-ancient': 4, 'g-relic': 3, 'g-legend': 2, 'g-hero': 1 }[c] || 0;
+  }
+
+  function arkGemOptSum(g) {
+    return ((g && g.options) || []).reduce(function (a, o) { return a + (Number(o.level) || 0); }, 0);
+  }
+
+  /** 교체 후보: 비활성 → 낮은 포인트 → 낮은 등급 → 낮은 옵션 레벨 순 */
+  function arkWeakestGem(gems) {
+    var arr = (gems || []).slice();
+    arr.sort(function (a, b) {
+      var ao = a && a.isActive === false ? 0 : 1;
+      var bo = b && b.isActive === false ? 0 : 1;
+      if (ao !== bo) return ao - bo;
+      var ap = a && a.point != null ? Number(a.point) : 99;
+      var bp = b && b.point != null ? Number(b.point) : 99;
+      if (ap !== bp) return ap - bp;
+      var ag = arkGemGradeRank(a), bg = arkGemGradeRank(b);
+      if (ag !== bg) return ag - bg;
+      return arkGemOptSum(a) - arkGemOptSum(b);
+    });
+    return arr[0] || null;
+  }
+
+  /** 다음 활성화 문턱이 남은 코어와 교체 후보 젬 (문턱 가까운 순) */
+  function arkRecos(ark) {
+    if (!arkHas(ark)) return [];
+    var out = [];
+    (ark.slots || []).forEach(function (s) {
+      var next = arkNextThreshold(s);
+      if (!next) return;
+      var cand = arkWeakestGem(s.gems);
+      out.push({ slot: s, next: next, cand: cand, inactive: !!(cand && cand.isActive === false) });
+    });
+    out.sort(function (a, b) {
+      if (a.inactive !== b.inactive) return a.inactive ? -1 : 1;
+      if (a.next.gap !== b.next.gap) return a.next.gap - b.next.gap;
+      var ap = a.cand && a.cand.point != null ? Number(a.cand.point) : 99;
+      var bp = b.cand && b.cand.point != null ? Number(b.cand.point) : 99;
+      if (ap !== bp) return ap - bp;
+      return (Number(a.slot.index) || 0) - (Number(b.slot.index) || 0);
+    });
+    return out;
+  }
+
+  function arkValueText(text) {
+    var s = String(text || '');
+    var m = s.match(/[+-]?\d+(?:\.\d+)?%/);
+    if (m) return m[0];
+    var m2 = s.match(/[+-]?\d+(?:\.\d+)?/);
+    return m2 ? m2[0] : s;
+  }
+
+  function arkCoreCard(s) {
+    var next = arkNextThreshold(s);
+    var maxP = arkMaxPoint(s);
+    var curP = Number(s.point) || 0;
+    var pct = Math.max(0, Math.min(100, Math.round(curP / maxP * 100)));
+    var gems = s.gems || [];
+    var active = gems.filter(function (g) { return g.isActive !== false; }).length;
+    var badge = curP >= maxP ? '<span class="max">최대 활성</span>' : '';
+    var gemHtml = gems.map(function (g) {
+      var off = g.isActive === false;
+      var lbl = arkGemKind(g) + ' · ' + (g.grade || '등급?') + ' · ' + (g.point != null ? g.point + 'p' : '포인트?') +
+        (g.requiredWillpower != null ? ' · 의지력 ' + g.requiredWillpower : '') +
+        (g.options && g.options.length ? ' · ' + g.options.map(function (o) { return o.name + ' Lv.' + o.level; }).join(', ') : '');
+      return '<span class="ark-gem ' + arkGradeClass(g.grade) + (off ? ' off' : '') + '" title="' + esc(lbl) +
+        '" aria-label="' + esc((off ? '비활성 젬 · ' : '') + lbl) + '"><i></i>' +
+        (g.point != null ? '<b>' + esc(String(g.point)) + '</b>' : '') + '</span>';
     }).join('');
-    return '<div class="acc-list">' + (rows || '<div class="empty">악세서리 정보 없음</div>') + '</div>';
+    var sub = (gems.length ? '젬 ' + gems.length + '/' + ARK_MAX_GEMS : '젬 없음') +
+      (active < gems.length ? ' · 비활성 ' + (gems.length - active) : '');
+    var title = (s.name || '') + (s.grade ? ' · ' + s.grade : '') + ' · 현재 ' + curP + 'P' +
+      (s.supplyWillpower != null ? ' · 공급 의지력 ' + s.supplyWillpower : '') +
+      (next ? ' · 다음 ' + next.point + 'P(+' + next.gap + 'p): ' + next.text : ' · 다음 문턱 없음');
+    return '<div class="ark-core ' + arkGradeClass(s.grade) + '" title="' + esc(title) + '">' +
+      '<div class="ark-core-h"><span class="ark-core-n">' + esc(arkCoreShort(s.name)) + '</span>' +
+        (s.grade ? '<em class="ark-gr">' + esc(s.grade) + '</em>' : '') + '</div>' +
+      '<div class="ark-core-p"><b>' + curP + 'P</b>' +
+        (next ? '<span class="next">다음 ' + next.point + 'P <i>+' + next.gap + 'p</i></span>' : badge) + '</div>' +
+      '<div class="ark-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="ark-gems"><span class="ark-gc">' + sub + '</span>' + gemHtml + '</div>' +
+    '</div>';
+  }
+
+  function arkRecoLine(r) {
+    var s = r.slot, n = r.next, c = r.cand;
+    var out = '<div class="ark-reco">' +
+      '<div class="ark-reco-t"><b>' + esc(arkCoreShort(s.name)) + '</b>' +
+      '<span class="fromto">' + (Number(s.point) || 0) + 'P → ' + n.point + 'P <i>(+' + n.gap + 'p)</i></span></div>';
+    if (c) {
+      var off = c.isActive === false;
+      out += '<div class="ark-reco-g">' + (off ? '<em class="warn">비활성</em> ' : '') +
+        '교체 후보: <b>' + esc(arkGemKind(c) + (c.grade ? ' · ' + c.grade : '')) + '</b>' +
+        (c.point != null ? ' ' + c.point + 'p' : '') +
+        (c.requiredWillpower != null ? ' · 의지 ' + c.requiredWillpower : '') +
+        (c.options && c.options.length ? ' · ' + esc(c.options.map(function (o) { return o.name + ' Lv.' + o.level; }).join(' · ')) : '') +
+        '</div>';
+    }
+    out += '<div class="ark-reco-e">다음 문턱: ' + esc(n.text || '') + '</div></div>';
+    return out;
+  }
+
+  /** 아크 그리드 패널 — 6코어 카드 + 젬 등급칩 + 활성화 기준 추천 */
+  function arkPanel(ark, wide) {
+    if (!arkHas(ark)) return '';
+    var recos = arkRecos(ark);
+    var slots = ark.slots || [];
+    var maxed = slots.filter(function (s) { return !arkNextThreshold(s); }).length;
+    var effects = (ark.effects || []).map(function (e) {
+      return '<span class="ark-eff"><b>' + esc(e.name) + '</b> Lv.' + (Number(e.level) || 0) +
+        ' <em>' + esc(arkValueText(e.text)) + '</em></span>';
+    }).join('');
+    var cores = slots.map(arkCoreCard).join('');
+    var recosHtml = '';
+    if (recos.length) {
+      recosHtml = '<div class="ark-recos">' +
+        '<div class="ark-recos-h">활성화 기준 다음 젬 추천 <span>코어 문턱·젬 포인트 기준 참고</span></div>' +
+        recos.slice(0, 4).map(arkRecoLine).join('') +
+        (recos.length > 4 ? '<div class="ark-more">외 ' + (recos.length - 4) + '코어 더 있어요</div>' : '') +
+        '<div class="ark-recos-note">낮은 포인트 젬부터 교체 후보로 골랐어요. 코어 포인트 문턱과 장착 젬 정보만으로 계산한 참고용이며, 실제 전투력·로펙 점수 상승폭은 알 수 없어요.</div>' +
+      '</div>';
+    }
+    return '<div class="ark-panel">' +
+      '<div class="ark-head"><b>코어 · 젬</b><span class="ark-sub">코어 ' + slots.length + ' · 젬 ' + arkGemCount(ark) +
+        ' · 최대 활성 ' + maxed + '/' + slots.length + ' · 다음 문턱 ' + recos.length + '코어</span></div>' +
+      (effects ? '<div class="ark-effects">' + effects + '</div>' : '') +
+      '<div class="ark-grid' + (wide ? ' wide' : '') + '">' + cores + '</div>' +
+      recosHtml +
+    '</div>';
   }
 
   function charCard(c, idx) {
     var rank = (c.rank && c.rank.overall) ? c.rank.overall : null;
     var pct = (c.rank && c.rank.overall_percent) ? c.rank.overall_percent : null;
-    var open = !!state.openAcc[c.nickname];
+    var open = !!state.openArk[c.nickname];
     // 기본 정보(서버·직업·전체 순위)와 배지(종족·시너지)를 두 줄로 나눈다 —
     // 한 줄에 몰면 아이패드처럼 좁은 카드에서 '(10.52%)' 만 다음 줄로 떨어졌다 (v1216n)
     var meta1 = esc(c.server || '') + sep() + esc(c.class || '');
@@ -3262,9 +3499,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         metricBlock('로펙', c.best_lopec_score, c.current_lopec_score, 'lopec', c.best_lopec_score_at, c.stale) +
         metricBlock('전투력', c.best_combat_power, c.current_combat_power, 'cp', c.best_combat_power_at, c.stale) +
       '</div>' +
-      '<button class="acc-toggle" data-act="acc" data-char="' + esc(c.nickname) + '">' +
-        '악세서리 ' + (c.accessories || []).length + '종 ' + (open ? '접기 ▴' : '보기 ▾') + '</button>' +
-      (open ? accList(c) : '') +
+      (arkHas(c.arkgrid)
+        ? '<button class="acc-toggle ark-toggle" data-act="ark" data-char="' + esc(c.nickname) + '">' +
+            '코어·젬 ' + c.arkgrid.slots.length + '코어 · ' + arkGemCount(c.arkgrid) + '젬 ' + (open ? '접기 ▴' : '보기 ▾') + '</button>' +
+          (open ? arkPanel(c.arkgrid) : '')
+        : (c.arkgrid ? '<div class="ark-none">코어·젬 미개방</div>' : '')) +
       '</div>';
   }
 
@@ -3295,7 +3534,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         chars.map(charCard).join('') +
         '<div class="note">· <b>로펙·전투력</b>은 역대 최고 기록(High Water Mark)을 크게, 옆 날짜는 ' +
           '그 기록을 처음 확인한 날입니다. 현재 값이 더 낮으면 작게 병기하고, 최고치는 자동 갱신 때 내려가지 않습니다.<br>' +
-          '· 악세서리는 로펙 캐릭터 페이지에서 읽은 값입니다.</div>' +
+          '· <b>코어·젬(아크 그리드)</b>은 게임 API 기준 값입니다. 아크 그리드가 열리지 않은 캐릭터는 미개방으로 표시하고, 악세서리는 표시하지 않습니다.</div>' +
       '</div>' + tabbar();
   }
 
@@ -6703,6 +6942,100 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return res;
   }
 
+  /* ---------------- 아크 그리드 응답 파싱 (v1220b) ----------------
+     Lost Ark Open API /armories/characters/{name}/arkgrid → data.json 의 arkgrid 와 같은 모양으로.
+     필드는 2026-12-20 실제 응답(EeeJey)에서 확인: Slots[].Index·Name·Grade·Point·Tooltip·Gems[],
+     Gems[].Index·Grade·IsActive·Tooltip, Effects[].Name·Level·Tooltip. */
+  function arkTooltipText(raw) {
+    var parts = [];
+    function add(s) {
+      cleanLines(stripHtml(s)).forEach(function (l) {
+        if (l && !/^https?:\/\//.test(l)) parts.push(l);
+      });
+    }
+    function walk(o) {
+      if (typeof o === 'string') add(o);
+      else if (Object.prototype.toString.call(o) === '[object Array]') o.forEach(walk);
+      else if (o && typeof o === 'object') {
+        Object.keys(o).forEach(function (k) {
+          if (k === 'slotData' || k === 'iconPath' || k === 'icon') return;
+          walk(o[k]);
+        });
+      }
+    }
+    var obj = raw;
+    if (typeof raw === 'string') {
+      try { obj = JSON.parse(raw); } catch (e) { obj = raw; }
+    }
+    walk(obj);
+    return parts.join('\n');
+  }
+
+  function parseArkGem(g, idx) {
+    var t = arkTooltipText(g && g.Tooltip);
+    var nm = (t.match(/^(?:질서의|혼돈의)\s+젬\s*:\s*[^\n]+$/m) || [])[0] || '';
+    var tm = t.match(/젬 타입\s*:\s*(질서|혼돈)/);
+    var gp = t.match(/젬 포인트\s*:\s*(\d+)/);
+    var wm = t.match(/필요 의지력\s*:\s*(\d+)(?:\s*\(기본 값\s*(\d+)\s*[–-]\s*의지력 효율\s*(\d+)\))?/);
+    var pm = t.match(/(?:질서|혼돈) 포인트\s*:\s*(\d+)/);
+    var gtype = tm ? tm[1] : '';
+    var kind = nm ? nm.replace(/^.*젬\s*:\s*/, '') : '';
+    var opts = [], re = /\[([^\]\n]+)\]\s*Lv\.(\d+)\s*\n\s*([^\n]+)/g, mm;
+    while ((mm = re.exec(t)) && opts.length < 2) {
+      opts.push({ name: mm[1].trim(), level: Number(mm[2]), text: mm[3].trim() });
+    }
+    return {
+      index: Number((g && g.Index != null) ? g.Index : idx) || 0,
+      name: nm || (gtype && kind ? gtype + '의 젬 : ' + kind : kind),
+      kind: kind, type: gtype, grade: (g && g.Grade) || '',
+      isActive: !(g && g.IsActive === false),
+      gemPoint: gp ? Number(gp[1]) : null,
+      requiredWillpower: wm ? Number(wm[1]) : null,
+      willpowerEff: wm && wm[3] ? Number(wm[3]) : null,
+      point: pm ? Number(pm[1]) : null,
+      options: opts
+    };
+  }
+
+  function parseArkSlot(s, idx) {
+    var t = arkTooltipText(s && s.Tooltip);
+    var sm = t.match(/코어 공급 의지력\s*\n?\s*(\d+)\s*포인트/);
+    var lines = t.split('\n'), th = [];
+    var pat = /^\[(\d+)P\]\s*(.*)$/;
+    var stop = /^(코어 옵션 발동 조건|분해불가|Progress|ItemPartBox|\[카제로스 레이드\])/;
+    for (var i = 0; i < lines.length; i++) {
+      var m = lines[i].match(pat);
+      if (!m) continue;
+      var desc = m[2], j = i + 1;
+      while (j < lines.length && !pat.test(lines[j]) && !stop.test(lines[j])) {
+        desc = (desc + ' ' + lines[j]).trim();
+        j++;
+      }
+      th.push({ point: Number(m[1]), text: desc.trim() });
+      i = j - 1;
+    }
+    return {
+      index: Number((s && s.Index != null) ? s.Index : idx) || 0,
+      name: (s && s.Name) || '', coreType: '',
+      grade: (s && s.Grade) || '', point: Number(s && s.Point) || 0,
+      supplyWillpower: sm ? Number(sm[1]) : null,
+      thresholds: th,
+      gems: ((s && s.Gems) || []).map(parseArkGem)
+    };
+  }
+
+  function parseArkGrid(j) {
+    if (!j || typeof j !== 'object') return null;
+    return {
+      source: 'lostark-api',
+      effects: (j.Effects || []).map(function (e) {
+        return { name: e.Name || '', level: Number(e.Level) || 0,
+          text: stripHtml(e.Tooltip || '').replace(/\s+/g, ' ').trim() };
+      }),
+      slots: (j.Slots || []).map(parseArkSlot)
+    };
+  }
+
   function toNum(v) {
     if (v === null || v === undefined) return null;
     var n = Number(String(v).replace(/,/g, ''));
@@ -6786,6 +7119,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         });
         if (r2.ok) sib = await r2.json() || [];
       } catch (e) { sib = []; }
+      // 아크 그리드(코어·젬) — 실패해도 기본 검색 결과는 그대로 보여 준다
+      try {
+        var r3 = await fetch(API_BASE + '/armories/characters/' + encodeURIComponent(name) + '/arkgrid', {
+          headers: { authorization: 'bearer ' + state.apiKey }
+        });
+        if (r3.ok) parsed.arkgrid = parseArkGrid(await r3.json());
+      } catch (e) { parsed.arkgrid = null; }
       parsed.siblings = (Array.isArray(sib) ? sib : []).map(function (s) {
         return {
           nickname: s.CharacterName,
@@ -6828,7 +7168,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           Core.fmtNum(r.item_level) + '</div></div>' +
       '</div>' +
       /* v1217b: 검색 결과 카드에서 악세서리 목록을 뺐다 — 악세 개편으로 값이 곧 무의미해지고,
-         카드가 아래로 너무 길어 아이패드에서도 한 화면에 안 들어왔다. (데이터 수집은 그대로) */
+         카드가 아래로 너무 길어 아이패드에서도 한 화면에 안 들어왔다. (데이터 수집은 그대로)
+         v1220b: 그 자리에 코어·젬(아크 그리드)을 간단히 보여 준다. */
+      (r.arkgrid ? (arkHas(r.arkgrid) ? arkPanel(r.arkgrid, true) : '<div class="ark-none">코어·젬 미개방</div>') : '') +
       (sib ? '<div class="acc-list"><div class="note" style="padding:0 0 4px">원정대 캐릭터</div>' + sib + '</div>' : '') +
       '<div class="btn-row">' +
         '<a class="btn-ghost" href="' + lopecUrl(r.nickname) + '" target="_blank" rel="noopener">로펙 열기</a>' +
@@ -6882,7 +7224,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             '</div>';
           }).join('') : '<div class="empty">검색한 캐릭터를 ★ 로 저장해 두면<br>여기서 바로 다시 볼 수 있어요.</div>') +
         '</div>' +
-        '<div class="note">· 조회에는 본인 API 키가 필요합니다. 키가 없어도 <b>로펙 열기</b> 버튼으로 같은 정보를 볼 수 있어요.</div>' +
+        '<div class="note">· 조회에는 본인 API 키가 필요합니다. 키가 없어도 <b>로펙 열기</b> 버튼으로 같은 정보를 볼 수 있어요.<br>' +
+          '· <b>코어·젬(아크 그리드)</b>은 Open API <b>arkgrid</b> 응답에서 읽어 표시합니다. 추천은 코어 문턱·젬 포인트 기준 참고용이에요.</div>' +
       '</div>' + tabbar();
   }
 
@@ -7041,9 +7384,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       saveStore(); render(); return;
     }
 
-    if (act === 'acc') {
-      var nick = el.getAttribute('data-char');
-      state.openAcc[nick] = !state.openAcc[nick];
+    if (act === 'ark') {
+      var arkNick = el.getAttribute('data-char');
+      state.openArk[arkNick] = !state.openArk[arkNick];
       render(); return;
     }
 

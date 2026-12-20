@@ -356,7 +356,832 @@
      "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 아리아 엑센트",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 마나를 6.0% 회복한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 아리아 엑센트' 효과를 획득한다. '운명: 아리아 엑센트' : 아리아의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 19,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 19,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 아리아 펄스",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "천상의 연주 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "아리아의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 20,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 벅샷 가속",
+      "coreType": "질서 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "리듬 벅샷이 스택이 가능하게 변경되고, 최대 2회까지 충전된다."
+       },
+       {
+        "point": 14,
+        "text": "리듬 벅샷으로 카운터 성공 시 리듬 벅샷의 스택이 모두 충전되고, 세레나데 게이지를 500만큼 획득한다."
+       },
+       {
+        "point": 17,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 12.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "보스 피해",
+          "level": 1,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.08%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 2.80% 증가하며, 아이덴티티 게이지 획득량이 1.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 20,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 3.60% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.40% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 19,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 붕괴",
+        "kind": "붕괴",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 붕괴",
+        "kind": "붕괴",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 2.25% 증가하고, 추가로 3900 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 3,
+          "text": "아군 공격력 강화 효과 +0.39%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 붕괴",
+        "kind": "붕괴",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 7,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "낙인력",
+      "level": 52,
+      "text": "낙인력 +8.66%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 68,
+      "text": "아군 피해량 강화 효과 +3.57%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 66,
+      "text": "아군 공격력 강화 효과 +8.58%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 1,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +0.08%"
+     },
+     {
+      "name": "공격력",
+      "level": 5,
+      "text": "공격력 +0.18%"
+     }
+    ]
+   }
   },
   {
    "nickname": "EeeJay",
@@ -703,7 +1528,837 @@
      "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 세라픽 엑센트",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 5.0초 동안 '운명: 포르테' 효과를 획득한다. '운명: 포르테' : 적에게 주는 무력화 피해가 15.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 세라픽 엑센트' 효과를 획득한다. '운명: 세라픽 엑센트' : 아군 공격력 강화 효과가 8.5% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 3,
+          "text": "아군 공격력 강화 효과 +0.39%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 19,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "보스 피해",
+          "level": 5,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.41%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 브레이브 펄스",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "수호의 연주 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "용맹의 세레나데의 아군 피해량 강화 효과가 10.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 1,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.08%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 벅샷 가속",
+      "coreType": "질서 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "리듬 벅샷이 스택이 가능하게 변경되고, 최대 2회까지 충전된다."
+       },
+       {
+        "point": 14,
+        "text": "리듬 벅샷으로 카운터 성공 시 리듬 벅샷의 스택이 모두 충전되고, 세레나데 게이지를 500만큼 획득한다."
+       },
+       {
+        "point": 17,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 12.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 2,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 2,
+          "text": "아군 공격력 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 2.25% 증가하고, 추가로 3900 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 3.60% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.40% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "보스 피해",
+          "level": 4,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.33%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 2,
+          "text": "아군 공격력 강화 효과 +0.26%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 2.80% 증가하며, 아이덴티티 게이지 획득량이 1.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 6,
+        "willpowerEff": 2,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "공격력",
+      "level": 9,
+      "text": "공격력 +0.33%"
+     },
+     {
+      "name": "낙인력",
+      "level": 41,
+      "text": "낙인력 +6.83%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 44,
+      "text": "아군 공격력 강화 효과 +5.72%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 60,
+      "text": "아군 피해량 강화 효과 +3.15%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 10,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +0.83%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 11,
+      "text": "추가 피해 +0.88%"
+     }
+    ]
+   }
   },
   {
    "nickname": "EeeJ2",
@@ -1049,7 +2704,837 @@
      "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 몽글몽글",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 몽글몽글' 효과를 획득한다. '운명: 몽글몽글' : 최대 생명력이 10,000 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 온새미르' 효과를 획득한다. '운명: 온새미르' : 묵법 : 미르 새김의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 2,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.16%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 따뜻한 해",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "묵법 : 해그리기 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 공격력 강화 효과가 8.5% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 20,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         },
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 7,
+        "willpowerEff": 1,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 붓 콩콩",
+      "coreType": "질서 별",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "필법 : 콩콩이의 시전 속도가 20.0% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "필법 : 콩콩이 사용 중 피격이상에 면역이 된다."
+       },
+       {
+        "point": 17,
+        "text": "필법 : 콩콩이 적중 시 조화 게이지 회복량이 9.0% 증가한다. ‘노란색 먹물’ 트라이포드 적용 시 부여되는 보호막 지속시간이 0.5초 증가하며, ‘노란색 먹물’과 ‘먹물 강화’를 함께 적용하면 보호막 지속시간이 총 1.0초 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "필법 : 콩콩이의 재사용 대기시간이 1.0% 감소한다."
+       },
+       {
+        "point": 19,
+        "text": "필법 : 콩콩이의 재사용 대기시간이 1.0% 감소한다."
+       },
+       {
+        "point": 20,
+        "text": "필법 : 콩콩이의 재사용 대기시간이 1.0% 감소한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 2.80% 증가하며, 아이덴티티 게이지 획득량이 1.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 3,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.25%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "유물",
+      "point": 20,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 2.40% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.20% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 1.50% 증가하고, 추가로 2600 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 3,
+          "text": "아군 공격력 강화 효과 +0.39%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "공격력",
+      "level": 21,
+      "text": "공격력 +0.77%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 72,
+      "text": "아군 피해량 강화 효과 +3.78%"
+     },
+     {
+      "name": "낙인력",
+      "level": 44,
+      "text": "낙인력 +7.33%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 21,
+      "text": "아군 공격력 강화 효과 +2.73%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 5,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +0.41%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 5,
+      "text": "추가 피해 +0.40%"
+     }
+    ]
+   }
   },
   {
    "nickname": "EeeeJey",
@@ -1396,7 +3881,832 @@
      "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 진정한 정의",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 '운명: 진정한 정의' 효과를 60.0초간 획득한다. '운명: 진정한 정의' : 자신을 제외한 파티원에게 적용되는 보호막 효과 및 생명력 회복 효과가 7.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명: 진정한 정의' : 효과가 강화되어, 신성한 정의의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 신성한 대의",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "신성한 보호 사용 시 '운명' 이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "신성한 정의의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 19,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 검의 기도",
+      "coreType": "질서 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "집행자의 검, 신성검의 시전 속도가 20.0% 증가하고, 마나 소모량이 70.0% 감소한다."
+       },
+       {
+        "point": 14,
+        "text": "집행자의 검 사용 중 피격이상에 면역이 되고, 신성검 공격 적중 시 적중된 대상에게 빛의 흔적을 남겨 10.0초간 자신 및 파티원이 주는 피해가 10.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "신성검의 ‘빛의 해방’ 트라이포드 적용 시 빛 공격 적중으로 인한 신앙 게이지 획득이 불가능해지지만, 대신 신앙 게이지 최대량의 최대 9.0%를 고정적으로 회복한다. 신성검이 스택이 가능하게 변경되고 최대 2회까지 충전된다."
+       },
+       {
+        "point": 18,
+        "text": "신성검의 재사용 대기시간이 2.0% 감소한다."
+       },
+       {
+        "point": 19,
+        "text": "신성검의 재사용 대기시간이 2.0% 감소한다."
+       },
+       {
+        "point": 20,
+        "text": "신성검의 재사용 대기시간이 2.0% 감소한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 2,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 2.80% 증가하며, 아이덴티티 게이지 획득량이 1.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 3.60% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.40% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 10,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 2.25% 증가하고, 추가로 3900 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "아군 피해 강화",
+      "level": 20,
+      "text": "아군 피해량 강화 효과 +1.05%"
+     },
+     {
+      "name": "낙인력",
+      "level": 55,
+      "text": "낙인력 +9.16%"
+     },
+     {
+      "name": "공격력",
+      "level": 36,
+      "text": "공격력 +1.32%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 26,
+      "text": "아군 공격력 강화 효과 +3.38%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 10,
+      "text": "추가 피해 +0.80%"
+     }
+    ]
+   }
   },
   {
    "nickname": "EeeZey",
@@ -1743,7 +5053,837 @@
      "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 아리아 엑센트",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 마나를 6.0% 회복한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 아리아 엑센트' 효과를 획득한다. '운명: 아리아 엑센트' : 아리아의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 4,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.33%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 아리아 펄스",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "천상의 연주 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "아리아의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 6,
+        "willpowerEff": 2,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 벅샷 가속",
+      "coreType": "질서 별",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "리듬 벅샷이 스택이 가능하게 변경되고, 최대 2회까지 충전된다."
+       },
+       {
+        "point": 14,
+        "text": "리듬 벅샷으로 카운터 성공 시 리듬 벅샷의 스택이 모두 충전되고, 세레나데 게이지를 500만큼 획득한다."
+       },
+       {
+        "point": 17,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 7.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "리듬 벅샷 적중으로 획득하는 세레나데 게이지가 1.0% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 3,
+        "options": [
+         {
+          "name": "보스 피해",
+          "level": 4,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.33%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 2.80% 증가하며, 아이덴티티 게이지 획득량이 1.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 7,
+        "willpowerEff": 1,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "고대",
+      "point": 19,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 3.60% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.40% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 3,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.25%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 2.25% 증가하고, 추가로 3900 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 2,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 2,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "공격력",
+      "level": 27,
+      "text": "공격력 +0.99%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 47,
+      "text": "아군 피해량 강화 효과 +2.46%"
+     },
+     {
+      "name": "낙인력",
+      "level": 49,
+      "text": "낙인력 +8.16%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 15,
+      "text": "추가 피해 +1.21%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 10,
+      "text": "아군 공격력 강화 효과 +1.30%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 11,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +0.91%"
+     }
+    ]
+   }
   },
   {
    "nickname": "EeeJE",
@@ -2090,7 +6230,832 @@
      "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 별 코어 : 붓 콩콩",
+      "coreType": "질서 별",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "필법 : 콩콩이의 시전 속도가 20.0% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "필법 : 콩콩이 사용 중 피격이상에 면역이 된다."
+       },
+       {
+        "point": 17,
+        "text": "필법 : 콩콩이 적중 시 조화 게이지 회복량이 6.0% 증가한다. ‘노란색 먹물’ 트라이포드 적용 시 부여되는 보호막 지속시간이 0.5초 증가하며, ‘노란색 먹물’과 ‘먹물 강화’를 함께 적용하면 보호막 지속시간이 총 1.0초 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "필법 : 콩콩이의 재사용 대기시간이 1.0% 감소한다."
+       },
+       {
+        "point": 19,
+        "text": "필법 : 콩콩이의 재사용 대기시간이 1.0% 감소한다."
+       },
+       {
+        "point": 20,
+        "text": "필법 : 콩콩이의 재사용 대기시간이 1.0% 감소한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 환영문짝",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "묵법 : 환영의 문 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "묵법 : 미르 새김의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 6,
+        "willpowerEff": 2,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 해 코어 : 몽글몽글",
+      "coreType": "질서 해",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 몽글몽글' 효과를 획득한다. '운명: 몽글몽글' : 최대 생명력이 10,000 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 온새미르' 효과를 획득한다. '운명: 온새미르' : 묵법 : 미르 새김의 아군 피해량 강화 효과가 27.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "유물",
+      "point": 20,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 1.20% 증가하며, 아이덴티티 게이지 획득량이 1.40% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 2.40% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.20% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격력 강화 효과 +0.52%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 1.50% 증가하고, 추가로 2600 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "낙인력",
+      "level": 52,
+      "text": "낙인력 +8.66%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 42,
+      "text": "아군 피해량 강화 효과 +2.20%"
+     },
+     {
+      "name": "공격력",
+      "level": 23,
+      "text": "공격력 +0.84%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 17,
+      "text": "아군 공격력 강화 효과 +2.21%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 20,
+      "text": "추가 피해 +1.61%"
+     }
+    ]
+   }
   },
   {
    "nickname": "e2je",
@@ -2437,7 +7402,837 @@
      "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 빛이 생명을 새긴다",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 공격력 강화 효과가 1.3% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 빛이 생명을 새긴다' 효과를 획득한다. '운명: 빛이 생명을 새긴다' : 적에게 주는 무력화 피해가 5.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 증명된 빛' 효과를 획득한다. '운명: 증명된 빛' : 신의 증명의 아군 피해량 강화 효과가 40.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 공격력 강화 효과가 0.15% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 3,
+          "text": "아군 공격력 강화 효과 +0.39%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 구원의 서약",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아군 피해량 강화 효과가 1.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "구원의 은총 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "빛의 해방의 아군 피해량 강화 효과가 10.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 불변",
+        "kind": "불변",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 6,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 5,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.41%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 성휘의 재",
+      "coreType": "질서 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "안식의 재의 무력화 단계가 [최상]으로 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "안식의 재가 스택이 가능하게 변경되고, 최대 2회까지 충전된다."
+       },
+       {
+        "point": 17,
+        "text": "안식의 재 적중 시 획득하는 신앙 게이지가 18.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "안식의 재 적중 시 획득하는 신앙 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "안식의 재 적중 시 획득하는 신앙 게이지가 1.0% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "안식의 재 적중 시 획득하는 신앙 게이지가 1.0% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 3,
+          "text": "아군 공격력 강화 효과 +0.39%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 3,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.25%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 2.25% 증가하고, 추가로 3900 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 4,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 3,
+          "text": "아군 공격력 강화 효과 +0.39%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 3,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         },
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 낙인의 흔적",
+      "coreType": "혼돈 달",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "낙인 효과 적용 시, 대상이 15.0초 간 자신 및 파티원에게 받는 피해가 0.10% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "낙인력이 1.20% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "낙인력이 3.60% 증가하며, 낙인 효과 적용 시 15.0초 간 대상이 자신 및 파티원에게 받는 피해가 0.40% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "낙인력이 0.40% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "낙인력이 0.40% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 20,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격력 강화 효과 +0.65%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         },
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 4,
+          "text": "낙인력 +0.66%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 해 코어 : 신념의 강화",
+      "coreType": "혼돈 해",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "아이덴티티 게이지 획득량이 0.60% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "아군 피해량 강화 효과가 0.70% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "아군 피해량 강화 효과가 2.80% 증가하며, 아이덴티티 게이지 획득량이 1.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "아군 피해량 강화 효과가 0.20% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 6,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "아군 공격 강화",
+          "level": 1,
+          "text": "아군 공격력 강화 효과 +0.13%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "공격력",
+      "level": 25,
+      "text": "공격력 +0.91%"
+     },
+     {
+      "name": "아군 공격 강화",
+      "level": 25,
+      "text": "아군 공격력 강화 효과 +3.25%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 48,
+      "text": "아군 피해량 강화 효과 +2.52%"
+     },
+     {
+      "name": "낙인력",
+      "level": 36,
+      "text": "낙인력 +6.00%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 15,
+      "text": "추가 피해 +1.21%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 12,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +1.00%"
+     }
+    ]
+   }
   },
   {
    "nickname": "e2j",
@@ -2784,7 +8579,808 @@
      "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 기원",
+      "coreType": "질서 해",
+      "grade": "고대",
+      "point": 18,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "성휘 스킬의 피해량이 3.0% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 '운명: 기원' 효과를 3중첩 획득한다. '운명: 기원' : 성휘 스킬의 피해량이 10.0% 증가하지만, 빛의 기사 상태 해제 시 제거된다."
+       },
+       {
+        "point": 17,
+        "text": "'운명' 발동 시 마나가 15.0% 회복하고, '운명: 기원' 효과의 성휘 스킬의 피해 증가량을 22.5%로 변경한다."
+       },
+       {
+        "point": 18,
+        "text": "성휘 스킬의 피해량이 0.3% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "성휘 스킬의 피해량이 0.3% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "성휘 스킬의 피해량이 0.3% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "보스 피해",
+          "level": 3,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.25%"
+         },
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해량 강화 효과 +0.10%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         },
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 종언의 기사",
+      "coreType": "질서 달",
+      "grade": "유물",
+      "point": 18,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "종언의 빛의 피해량이 4.0% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "빛의 기사 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "종언의 빛의 피해량이 8.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "종언의 빛의 피해량이 0.25% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "종언의 빛의 피해량이 0.25% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "종언의 빛의 피해량이 0.25% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         },
+         {
+          "name": "낙인력",
+          "level": 5,
+          "text": "낙인력 +0.83%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 2,
+          "text": "낙인력 +0.33%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 강화된 정의",
+      "coreType": "질서 별",
+      "grade": "고대",
+      "point": 20,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "단죄의 속삭임, 계시의 진격의 시전 속도가 20.0% 증가하고, 마나 소모량이 70.0% 감소한다."
+       },
+       {
+        "point": 14,
+        "text": "계시의 진격이 정의 스킬로 변경되고, 피해량이 150.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "단죄의 속삭임의 피해량이 38.5% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "단죄의 속삭임의 피해량이 0.6% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "단죄의 속삭임의 피해량이 0.6% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "단죄의 속삭임의 피해량이 0.6% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         },
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         },
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 재빠른 공격",
+      "coreType": "혼돈 해",
+      "grade": "유물",
+      "point": 14,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "공격 속도가 1.00% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "치명타 피해가 1.40% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "공격 속도가 2.00% 증가하고, 치명타 피해가 2.80% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "치명타 피해가 0.45% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "치명타 피해가 0.45% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "치명타 피해가 0.45% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "고대",
+        "isActive": true,
+        "gemPoint": 19,
+        "requiredWillpower": 4,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 5,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.41%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 치명적인 흔적",
+      "coreType": "혼돈 달",
+      "grade": "고대",
+      "point": 10,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "적에게 공격 적중 시, 6.0초 간 대상이 자신 및 파티원에게 입는 치명타 피해량을 0.30% 증가시킨다."
+       },
+       {
+        "point": 14,
+        "text": "무력화 피해량이 2.00% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무력화 피해량이 6.00% 증가하며, 적에게 공격 적중 시 6.0초 간 대상이 자신 및 파티원에게 입는 치명타 피해량을 1.20% 추가로 증가시킨다."
+       },
+       {
+        "point": 18,
+        "text": "무력화 피해량이 0.60% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무력화 피해량이 0.60% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무력화 피해량이 0.60% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 3,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 2,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "보스 피해",
+          "level": 4,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.33%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 2,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 공격",
+      "coreType": "혼돈 별",
+      "grade": "유물",
+      "point": 19,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "공격력이 900 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "공격력이 0.55% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "공격력이 1.10% 증가하고, 추가로 1800 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "공격력이 0.16% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "공격력이 0.16% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "공격력이 0.16% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해량 강화 효과 +0.15%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 2,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "낙인력",
+      "level": 19,
+      "text": "낙인력 +3.16%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 51,
+      "text": "추가 피해 +4.12%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 12,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +1.00%"
+     },
+     {
+      "name": "공격력",
+      "level": 26,
+      "text": "공격력 +0.95%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 29,
+      "text": "아군 피해량 강화 효과 +1.52%"
+     }
+    ]
+   }
   },
   {
    "nickname": "EeeJ2E",
@@ -3131,7 +9727,832 @@
      "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : 찌르기의 대가",
+      "coreType": "질서 해",
+      "grade": "유물",
+      "point": 18,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "분침 스킬의 피해량이 1.6% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "'운명' 발동 시 30.0초 동안 '운명: 찌르기의 대가' 효과를 획득한다. '운명: 찌르기의 대가' : 전방 찌르기, 역공의 피해량이 40.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "'운명: 찌르기의 대가' 효과를 보유 중일 때 전방 찌르기, 역공 사용 시 60.0초 동안 '운명: 차원 진공' 효과를 획득한다. (최대 3중첩) '운명: 차원 진공' : 진공 사용 시 소모되며, 중첩 당 진공의 피해량이 27.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "진공의 피해량이 0.8% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "진공의 피해량이 0.8% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "진공의 피해량이 0.8% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         },
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : 포인트 어택",
+      "coreType": "질서 달",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "분침 스킬의 피해량이 1.6% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "간섭 사용 시 '운명'이 발동한다."
+       },
+       {
+        "point": 17,
+        "text": "건너 찌르기의 피해량이 90.0% 감소하지만, 역공과 진공 사용 시 전방 찌르기의 재사용 대기시간이 10.0초 감소한다. 진공의 피해량이 5.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "진공의 피해량이 0.8% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "진공의 피해량이 0.8% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "진공의 피해량이 0.8% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 18,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해량 강화 효과 +0.26%"
+         },
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 7,
+        "willpowerEff": 1,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : 찌르기 연계",
+      "coreType": "질서 별",
+      "grade": "유물",
+      "point": 18,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "전방 찌르기의 피해량이 15.0% 증가하고 마나 소모량이 60.0% 감소한다."
+       },
+       {
+        "point": 14,
+        "text": "역공의 피해량이 15.0% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "진공의 피해량이 16.0% 증가하고 시전 속도가 15.0% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "적에게 주는 피해가 0.17% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "적에게 주는 피해가 0.17% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "적에게 주는 피해가 0.17% 증가한다."
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 17,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 14,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "보스 피해",
+          "level": 1,
+          "text": "보스 등급 이상 몬스터에게 주는 피해 +0.08%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 별 코어 : 무기",
+      "coreType": "혼돈 별",
+      "grade": "고대",
+      "point": 17,
+      "supplyWillpower": 17,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "무기 공격력이 1300 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "무기 공격력이 0.75% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "무기 공격력이 2.25% 증가하고, 추가로 3900 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "무기 공격력이 0.23% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "무기 공격력이 0.23% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 4,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 5,
+          "text": "추가 피해 +0.40%"
+         },
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "유물",
+        "isActive": true,
+        "gemPoint": 16,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해량 강화 효과 +0.21%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 6,
+        "willpowerEff": 2,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "공격력",
+          "level": 5,
+          "text": "공격력 +0.18%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 불타는 일격",
+      "coreType": "혼돈 달",
+      "grade": "유물",
+      "point": 17,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "보스 이상 적에게 공격 적중 시 6.0초 간 화상 상태로 만들어 피해를 입힌다."
+       },
+       {
+        "point": 14,
+        "text": "보스 이상 적에게 주는 피해가 0.50% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "보스 이상 적에게 주는 피해가 1.00% 추가로 증가하고, 화상의 피해량이 100% 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "보스 이상 적에게 주는 피해가 0.16% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "보스 이상 적에게 주는 피해가 0.16% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "보스 이상 적에게 주는 피해가 0.16% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 3,
+          "text": "추가 피해 +0.24%"
+         },
+         {
+          "name": "공격력",
+          "level": 4,
+          "text": "공격력 +0.14%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 13,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "추가 피해",
+          "level": 4,
+          "text": "추가 피해 +0.32%"
+         },
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 해 코어 : 현란한 공격",
+      "coreType": "혼돈 해",
+      "grade": "유물",
+      "point": 18,
+      "supplyWillpower": 15,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "치명타 시 적에게 주는 피해가 0.55% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "적에게 주는 피해가 0.50% 증가한다."
+       },
+       {
+        "point": 17,
+        "text": "적에게 주는 피해가 1.00% 추가로 증가하고, 치명타 시 적에게 주는 피해가 0.55% 추가로 증가한다."
+       },
+       {
+        "point": 18,
+        "text": "적에게 주는 피해가 0.16% 증가한다."
+       },
+       {
+        "point": 19,
+        "text": "적에게 주는 피해가 0.16% 증가한다."
+       },
+       {
+        "point": 20,
+        "text": "적에게 주는 피해가 0.16% 증가한다. SingleTextBox"
+       }
+      ],
+      "gems": [
+       {
+        "index": 0,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 15,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 2,
+          "text": "추가 피해 +0.16%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 11,
+        "requiredWillpower": 3,
+        "willpowerEff": 5,
+        "point": 4,
+        "options": [
+         {
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 12,
+        "requiredWillpower": 4,
+        "willpowerEff": 4,
+        "point": 4,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 1,
+          "text": "낙인력 +0.16%"
+         },
+         {
+          "name": "공격력",
+          "level": 3,
+          "text": "공격력 +0.11%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": "전설",
+        "isActive": true,
+        "gemPoint": 10,
+        "requiredWillpower": 5,
+        "willpowerEff": 3,
+        "point": 5,
+        "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해량 강화 효과 +0.05%"
+         },
+         {
+          "name": "추가 피해",
+          "level": 1,
+          "text": "추가 피해 +0.08%"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "name": "낙인력",
+      "level": 13,
+      "text": "낙인력 +2.16%"
+     },
+     {
+      "name": "공격력",
+      "level": 52,
+      "text": "공격력 +1.90%"
+     },
+     {
+      "name": "아군 피해 강화",
+      "level": 17,
+      "text": "아군 피해량 강화 효과 +0.89%"
+     },
+     {
+      "name": "추가 피해",
+      "level": 37,
+      "text": "추가 피해 +2.99%"
+     },
+     {
+      "name": "보스 피해",
+      "level": 1,
+      "text": "보스 등급 이상 몬스터에게 주는 피해 +0.08%"
+     }
+    ]
+   }
   },
   {
    "nickname": "E2Jey",
@@ -3477,7 +10898,13 @@
      "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [],
+    "effects": []
+   }
   },
   {
    "nickname": "EeJeyE",
@@ -3823,7 +11250,13 @@
      "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [],
+    "effects": []
+   }
   },
   {
    "nickname": "E2JeyE",
@@ -4169,7 +11602,13 @@
      "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [],
+    "effects": []
+   }
   },
   {
    "nickname": "2EJey",
@@ -4515,7 +11954,13 @@
      "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [],
+    "effects": []
+   }
   },
   {
    "nickname": "2EeJe2",
@@ -4851,7 +12296,13 @@
      "ilvl": 1610.83
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [],
+    "effects": []
+   }
   },
   {
    "nickname": "EeJey",
@@ -5189,7 +12640,13 @@
      "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-20T15:18:16+09:00"
+   "updated_at": "2026-12-20T15:18:16+09:00",
+   "arkgrid": {
+    "source": "lostark-api",
+    "updated_at": "2026-12-20T17:57:29+09:00",
+    "slots": [],
+    "effects": []
+   }
   }
  ]
 }
