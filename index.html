@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1217c">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1217c">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1217c">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1217c">
+<link rel="manifest" href="./manifest.json?v=1220a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1220a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1220a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1220a">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -52,6 +52,7 @@ html, body {
     "Malgun Gothic", system-ui, sans-serif;
   font-size: 15px;
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
   overscroll-behavior-y: none;
 }
 
@@ -1156,6 +1157,11 @@ button { cursor: pointer; border: none; background: none; }
 .hw-btn:active { transform: scale(.94); }
 .hw-filter { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; padding: 0 2px; }
 .hw-filter .cnt { margin-left: auto; font-size: 11px; color: var(--dim2); }
+/* 레이드 주간 현황 — 전체 / 미완료만 필터 (v1220a) */
+.raid-filter { flex-wrap: wrap; row-gap: 6px; }
+.raid-filter .seg button { padding: 6px 10px; }
+.raid-filter .cnt { text-align: right; line-height: 1.45; }
+.raid-filter .cnt b { color: var(--txt); font-weight: 800; }
 
 /* ---------- 캐릭터 체크박스 (숙제·레이드 통계 대상) ---------- */
 .chk {
@@ -1404,7 +1410,7 @@ html.no-select, html.no-select * {
   display: flex; align-items: flex-end; justify-content: center; }
 .sheet { background: var(--card); border: 1px solid #2b3a52; border-radius: 18px 18px 0 0;
   width: 100%; max-width: 560px; padding: 14px 14px calc(18px + var(--safe-b));
-  max-height: 82vh; overflow-y: auto; }
+  max-height: 82vh; overflow-y: auto; overscroll-behavior: contain; }
 .sheet h3 { margin: 0 0 10px; font-size: 15px; }
 .sheet h3 .hs { font-size: 11px; font-weight: 700; color: var(--dim2); margin-left: 4px; }
 .sheet .note { font-size: 11.5px; color: var(--dim); line-height: 1.6; }
@@ -1417,7 +1423,7 @@ html.no-select, html.no-select * {
 .mfilter b { font-weight: 800; color: var(--dim2); }
 .mfilter.on { background: var(--gold-soft); border-color: rgba(246, 199, 91, .5); color: var(--gold); }
 .mfilter.on b { color: var(--gold); }
-.slot-list { margin-top: 10px; max-height: 48vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.slot-list { margin-top: 10px; max-height: 48vh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .slot-sec { margin-bottom: 10px; }
 .slot-sec-h { display: flex; align-items: baseline; gap: 6px; margin: 2px 1px 5px; }
 .slot-sec-h .mnm { font-size: 12px; font-weight: 800; color: var(--txt); }
@@ -1821,6 +1827,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     homework: {},   // { nick: { nap|jiok|hal: {v:bool, at:iso} } }  (현재 주차만)
     hwChars: {},    // { nick: {v:bool, at:iso} }  숙제 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
     raidChars: {},  // { nick: {v:bool, at:iso} }  레이드 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
+    raidFilter: 'all', // 레이드 주간 현황 보기: 'all' = 전체, 'left' = 미완료만 (v1220a)
     hwFilter: 'all' // 숙제 탭 보기: 'all' = 전체, 'left' = 남은 것만
   };
 
@@ -1852,6 +1859,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           tab: state.tab,
           selChar: state.selChar,
           view: state.view,
+          raidFilter: state.raidFilter,
           partyRaid: state.partyRaid,
           synFilter: state.synFilter,
           synQuery: state.synQuery,
@@ -1911,6 +1919,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     state.raidChars = s.raidChars || {};
     if (pickUnify()) saveStore();   // 따로 저장돼 있던 체크를 한 벌로 (더 최근에 바꾼 쪽)
     state.hwFilter = 'all';
+    state.raidFilter = s.raidFilter === 'left' ? 'left' : 'all';
     fixEeeZeyModeOnce();
   }
 
@@ -3155,11 +3164,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1217c" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1220a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1217c</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1220a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3607,39 +3616,84 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '</div>';
   }
 
+  /** 주간 현황 — 아직 다 안 돈(관문이 하나라도 남은) 레이드만 고른다 (v1220a) */
+  function raidLeftPlan(plan) {
+    return (plan || []).filter(function (e) {
+      return !Core.allGatesDone(e.gates, (e.diff.gates || []).length);
+    });
+  }
+
+  function raidFilterBtn(id, label) {
+    var cur = state.raidFilter === 'left' ? 'left' : 'all';
+    return '<button type="button" data-act="raidfilter" data-view="' + id + '" class="' +
+      (cur === id ? 'on' : '') + '" aria-pressed="' + (cur === id ? 'true' : 'false') + '">' + label + '</button>';
+  }
+
   /** 주간 현황 본문 — 15캐릭을 한 줄씩, 레이드 칩 아래에 메모 한 줄 (상단 집계는 체크된 캐릭만) */
   function raidOverview() {
     var chars = rosterOrder(state.data.characters);
     var top6 = Core.topCharNames(chars, 6);
     // 정렬을 바꿔 상위 6캐릭이 위에 모였을 때만 구분선을 넣는다 (엉뚱한 자리에 그리지 않게)
     var top6First = chars.length > 6 && chars.slice(0, 6).every(function (c) { return !!top6[c.nickname]; });
+    var leftOnly = state.raidFilter === 'left';
     var acc = { cleared: 0, raids: 0, done: 0, gates: 0, picked: 0 };
-    var rows = chars.map(function (c, i) {
+    var left = { chars: 0, raids: 0, gold: 0 };
+    var items = chars.map(function (c, i) {
       var plan = planFor(c.nickname);
       var st = Core.planStatus(plan);
-      if (raidCharOn(c.nickname)) {
+      var on = raidCharOn(c.nickname);
+      var leftPlan = raidLeftPlan(plan);
+      if (on) {
         acc.picked += 1;
         acc.cleared += st.clearedRaids; acc.raids += st.totalRaids;
         acc.done += st.done; acc.gates += st.all;
+        if (leftPlan.length) {
+          left.chars += 1;
+          left.raids += leftPlan.length;
+          left.gold += st.remain.total;
+        }
       }
-      var row = ovRow(c, i, !!top6[c.nickname], plan, st);
-      if (i === 5 && top6First) {
-        row += '<div class="ov-sep">상위 6캐릭 · 유통/귀속 / 나머지 ' + (chars.length - 6) + '캐릭 · 전액 귀속</div>';
+      return { c: c, i: i, isTop: !!top6[c.nickname], on: on, plan: plan, st: st, leftPlan: leftPlan };
+    });
+    // 미완료만: 통계 대상 캐릭 중 아직 안 돈 레이드가 있는 캐릭만, 그 캐릭도 안 돈 레이드 칩만 보여 준다
+    var shown = leftOnly ? items.filter(function (it) { return it.on && it.leftPlan.length; }) : items;
+    var prevTop = null;
+    var rows = shown.map(function (it) {
+      var row = ovRow(it.c, it.i, it.isTop, leftOnly ? it.leftPlan : it.plan, it.st);
+      if (top6First) {
+        if (leftOnly) {
+          if (prevTop === true && !it.isTop) {
+            row = '<div class="ov-sep">상위 6캐릭 · 유통/귀속 / 나머지 ' + (chars.length - 6) + '캐릭 · 전액 귀속</div>' + row;
+          }
+        } else if (it.i === 5) {
+          row += '<div class="ov-sep">상위 6캐릭 · 유통/귀속 / 나머지 ' + (chars.length - 6) + '캐릭 · 전액 귀속</div>';
+        }
       }
+      prevTop = it.isTop;
       return row;
     }).join('');
     var allOn = chars.length > 0 && acc.picked >= chars.length;
+    var empty = '';
+    if (leftOnly && !shown.length) {
+      empty = '<div class="card empty">' + (!acc.picked
+        ? '통계에 넣을 캐릭터를 이름 앞 체크박스로 골라 주세요.'
+        : '이번 주 레이드를 모두 완료했어요') + '</div>';
+    }
 
     return '<div class="ov-cap"><b>' + acc.picked + '/' + chars.length + '캐릭</b> 주간 현황' +
         '<button type="button" class="hw-all" data-act="raidcharall" aria-pressed="' + (allOn ? 'true' : 'false') + '">' +
           (allOn ? '캐릭 전체 해제' : '캐릭 전체 선택') + '</button>' +
         '<span>레이드 <b>' + acc.cleared + '/' + acc.raids + '</b></span>' +
         '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
-      '<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
+      '<div class="hw-filter raid-filter">' +
+        '<div class="seg">' + raidFilterBtn('all', '전체') + raidFilterBtn('left', '미완료만 (' + left.raids + ')') + '</div>' +
+        (leftOnly ? '<span class="cnt">남은 <b>' + left.chars + '캐릭</b> · <b>' + left.raids + '레이드</b> · <b>' + Core.fmtGold(left.gold) + 'G</b></span>' : '') +
+      '</div>' +
+      (empty || ('<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
         ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em>' +
         '<span class="hint">상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
         '<span class="hint">칩 = 전체 완료 · 1·2 = 관문 · ' + gearSvg('i-gear') + ' = 난이도·모드 · ✎ = 메모</span></div>' +
-      rows;
+      rows));
   }
 
   /* ---------------- 파티 미지정 탭 ---------------- */
@@ -3952,7 +4006,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
       '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
       '· 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요. <b>톱니</b> 버튼을 누르면 <b>난이도 · 모드(공백/공팟/고정/솔로)</b> 를 고를 수 있습니다.<br>' +
-      '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).</div>';
+      '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).<br>' +
+      '· <b>미완료만</b>은 통계 대상 캐릭 중 관문이 하나라도 남은 레이드만 보여 줍니다. 괄호 숫자는 남은 레이드 수예요.</div>';
   }
 
   function renderRaid() {
@@ -7156,6 +7211,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 숙제 탭: 전체 / 남은 것만
     if (act === 'hwfilter') {
       state.hwFilter = el.getAttribute('data-view') === 'left' ? 'left' : 'all';
+      render(); return;
+    }
+
+    // 레이드 주간 현황: 전체 / 미완료만 (v1220a) — 보기 설정만 이 기기에 저장하고 클라우드는 건드리지 않는다
+    if (act === 'raidfilter') {
+      state.raidFilter = el.getAttribute('data-view') === 'left' ? 'left' : 'all';
+      state.memoEdit = null;
+      try {
+        var rfStore = loadStore();
+        rfStore.raidFilter = state.raidFilter;
+        localStorage.setItem(STORE_KEY, JSON.stringify(rfStore));
+      } catch (e) {}
       render(); return;
     }
 
