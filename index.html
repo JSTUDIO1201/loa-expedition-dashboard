@@ -84,8 +84,8 @@ button { cursor: pointer; border: none; background: none; }
   padding: calc(10px + var(--safe-t)) 16px 10px;
   /* backdrop-filter 는 아이패드 사파리에서 스크롤·재렌더 때 검은 깜빡임을 만들었다.
      거의 같은 색의 불투명 배경으로 대신한다 (2026-12-16) */
-  background: rgba(10, 13, 21, .97);
-  border-bottom: 1px solid rgba(255, 255, 255, .05);
+  background: #0a0d15;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
 }
 .topbar .logo {
   width: 34px; height: 34px;
@@ -176,7 +176,8 @@ button { cursor: pointer; border: none; background: none; }
   z-index: 20;
   display: flex; gap: 6px;
   padding: 8px 0 9px;
-  background: linear-gradient(180deg, rgba(10, 13, 21, .99), rgba(10, 13, 21, .95));
+  background: #0a0d15;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
 }
 .sortbar button {
   flex: 1;
@@ -1045,8 +1046,8 @@ button { cursor: pointer; border: none; background: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   display: flex;
   padding: 6px 6px calc(6px + var(--safe-b));
-  background: rgba(12, 16, 26, .98);
-  border-top: 1px solid rgba(255, 255, 255, .06);
+  background: #0c101a;
+  border-top: 1px solid rgba(255, 255, 255, .08);
 }
 .tabbar button {
   flex: 1;
@@ -1524,6 +1525,9 @@ html.no-select, html.no-select * {
   box-shadow: 0 0 0 2px rgba(246, 199, 91, .28); }
 .pgold.fill { color: #ddd2ff; background: linear-gradient(90deg, rgba(167, 139, 250, .3), rgba(246, 199, 91, .2)); }
 
+/* UI 크롬 꾹 누름 방지 (2026-12-22) */
+.topbar,.topbar *,.tabbar,.tabbar *,.seg,.seg *,.ov-chips,.ov-chips *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.topbar img,.topbar svg,.tabbar img,.tabbar svg,.seg img,.seg svg,.ov-chips img,.ov-chips svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 </style>
 </head>
 <body>
