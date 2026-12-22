@@ -33,6 +33,7 @@ html, body {
     "Malgun Gothic", system-ui, sans-serif;
   font-size: 15px;
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
   overscroll-behavior-y: none;
 }
 
