@@ -1,12 +1,12 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · lopec.kr 캐릭터 상세 페이지에서 수집",
  "schema": 1,
- "updated_at": "2026-12-22T23:19:15+09:00",
+ "updated_at": "2026-12-23T07:18:55+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
   "server": "아만",
-  "level": 341,
+  "level": 337,
   "guild": "티키웨이",
   "verified_same_expedition": true
  },
@@ -18,16 +18,16 @@
    "engraving": "절실한 구원",
    "item_level": 1800.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 337,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1349,
+    "overall": 1356,
     "overall_percent": 0.54,
-    "class": 725,
-    "class_percent": 0.54
+    "class": 732,
+    "class_percent": 0.55
    },
-   "current_combat_power": 6373.2,
+   "current_combat_power": 9379.59,
    "current_lopec_score": 9768.2,
    "accessories": [
     {
@@ -115,12 +115,6 @@
    "best_lopec_score": 9768.2,
    "best_lopec_score_at": "2026-12-02T09:59:55+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 6372.97,
-     "lopec": 9768.2,
-     "ilvl": 1800.0
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 6372.97,
@@ -354,20 +348,26 @@
      "cp": 6373.2,
      "lopec": 9768.2,
      "ilvl": 1800.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 9379.59,
+     "lopec": 9768.2,
+     "ilvl": 1800.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
-      "name": "질서의 해 코어 : 아리아 엑센트",
+      "name": "질서의 해 코어 : 브레이브 엑센트",
       "coreType": "질서 해",
       "grade": "고대",
-      "point": 18,
-      "supplyWillpower": 17,
+      "point": 19,
+      "supplyWillpower": null,
       "thresholds": [
        {
         "point": 10,
@@ -375,11 +375,11 @@
        },
        {
         "point": 14,
-        "text": "'운명' 발동 시 마나를 6.0% 회복한다."
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 그라베' 효과를 획득한다. '운명: 그라베' : 최대 생명력이 10000 증가한다."
        },
        {
         "point": 17,
-        "text": "'운명' 발동 시 60.0초 동안 '운명: 아리아 엑센트' 효과를 획득한다. '운명: 아리아 엑센트' : 아리아의 아군 피해량 강화 효과가 40.0% 증가한다."
+        "text": "'운명' 발동 시 60.0초 동안 '운명: 브레이브 엑센트' 효과를 획득한다. '운명: 브레이브 엑센트' : 용맹의 세레나데의 아군 피해량 강화 효과가 10.0% 증가한다."
        },
        {
         "point": 18,
@@ -400,22 +400,22 @@
         "name": "질서의 젬 : 안정",
         "kind": "안정",
         "type": "질서",
-        "grade": "고대",
-        "isActive": true,
-        "gemPoint": 19,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 3,
-        "willpowerEff": 5,
-        "point": 4,
+        "willpowerEff": null,
+        "point": 5,
         "options": [
+         {
+          "name": "아군 피해 강화",
+          "level": 1,
+          "text": "아군 피해 강화 +0.05%"
+         },
          {
           "name": "낙인력",
           "level": 5,
           "text": "낙인력 +0.83%"
-         },
-         {
-          "name": "아군 피해 강화",
-          "level": 5,
-          "text": "아군 피해 강화 +0.26%"
          }
         ]
        },
@@ -424,11 +424,11 @@
         "name": "질서의 젬 : 안정",
         "kind": "안정",
         "type": "질서",
-        "grade": "고대",
-        "isActive": true,
-        "gemPoint": 19,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 3,
-        "willpowerEff": 5,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
@@ -448,35 +448,11 @@
         "name": "질서의 젬 : 견고",
         "kind": "견고",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
-        "requiredWillpower": 6,
-        "willpowerEff": 3,
-        "point": 4,
-        "options": [
-         {
-          "name": "아군 피해 강화",
-          "level": 4,
-          "text": "아군 피해 강화 +0.21%"
-         },
-         {
-          "name": "아군 공격 강화",
-          "level": 5,
-          "text": "아군 공격 강화 +0.65%"
-         }
-        ]
-       },
-       {
-        "index": 3,
-        "name": "질서의 젬 : 견고",
-        "kind": "견고",
-        "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 17,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 5,
-        "willpowerEff": 4,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
@@ -486,8 +462,32 @@
          },
          {
           "name": "아군 피해 강화",
-          "level": 3,
-          "text": "아군 피해 강화 +0.15%"
+          "level": 2,
+          "text": "아군 피해 강화 +0.10%"
+         }
+        ]
+       },
+       {
+        "index": 3,
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
+        "type": "질서",
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 6,
+        "willpowerEff": null,
+        "point": 4,
+        "options": [
+         {
+          "name": "아군 공격 강화",
+          "level": 5,
+          "text": "아군 공격 강화 +0.65%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해 강화 +0.26%"
          }
         ]
        }
@@ -495,11 +495,11 @@
      },
      {
       "index": 1,
-      "name": "질서의 달 코어 : 아리아 펄스",
+      "name": "질서의 달 코어 : 브레이브 펄스",
       "coreType": "질서 달",
       "grade": "고대",
-      "point": 18,
-      "supplyWillpower": 17,
+      "point": 19,
+      "supplyWillpower": null,
       "thresholds": [
        {
         "point": 10,
@@ -507,11 +507,11 @@
        },
        {
         "point": 14,
-        "text": "천상의 연주 사용 시 '운명'이 발동한다."
+        "text": "수호의 연주 사용 시 '운명'이 발동한다."
        },
        {
         "point": 17,
-        "text": "아리아의 아군 피해량 강화 효과가 40.0% 증가한다."
+        "text": "용맹의 세레나데의 아군 피해량 강화 효과가 10.0% 증가한다."
        },
        {
         "point": 18,
@@ -532,17 +532,17 @@
         "name": "질서의 젬 : 견고",
         "kind": "견고",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 18,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 4,
-        "willpowerEff": 5,
-        "point": 4,
+        "willpowerEff": null,
+        "point": 5,
         "options": [
          {
-          "name": "아군 피해 강화",
-          "level": 4,
-          "text": "아군 피해 강화 +0.21%"
+          "name": "공격력",
+          "level": 2,
+          "text": "공격력 +0.07%"
          },
          {
           "name": "아군 공격 강화",
@@ -553,25 +553,25 @@
        },
        {
         "index": 1,
-        "name": "질서의 젬 : 안정",
-        "kind": "안정",
+        "name": "질서의 젬 : 견고",
+        "kind": "견고",
         "type": "질서",
-        "grade": "고대",
-        "isActive": true,
-        "gemPoint": 20,
-        "requiredWillpower": 3,
-        "willpowerEff": 5,
-        "point": 5,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 4,
+        "willpowerEff": null,
+        "point": 4,
         "options": [
          {
-          "name": "낙인력",
-          "level": 5,
-          "text": "낙인력 +0.83%"
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해 강화 +0.21%"
          },
          {
-          "name": "아군 피해 강화",
+          "name": "아군 공격 강화",
           "level": 5,
-          "text": "아군 피해 강화 +0.26%"
+          "text": "아군 공격 강화 +0.65%"
          }
         ]
        },
@@ -580,22 +580,22 @@
         "name": "질서의 젬 : 견고",
         "kind": "견고",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 17,
-        "requiredWillpower": 5,
-        "willpowerEff": 4,
-        "point": 4,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 4,
+        "willpowerEff": null,
+        "point": 5,
         "options": [
+         {
+          "name": "보스 피해",
+          "level": 1,
+          "text": "보스 피해 +0.08%"
+         },
          {
           "name": "아군 공격 강화",
           "level": 5,
           "text": "아군 공격 강화 +0.65%"
-         },
-         {
-          "name": "아군 피해 강화",
-          "level": 4,
-          "text": "아군 피해 강화 +0.21%"
          }
         ]
        },
@@ -604,11 +604,11 @@
         "name": "질서의 젬 : 견고",
         "kind": "견고",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 5,
-        "willpowerEff": 4,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
@@ -618,8 +618,8 @@
          },
          {
           "name": "아군 피해 강화",
-          "level": 2,
-          "text": "아군 피해 강화 +0.10%"
+          "level": 3,
+          "text": "아군 피해 강화 +0.15%"
          }
         ]
        }
@@ -664,41 +664,41 @@
         "name": "질서의 젬 : 안정",
         "kind": "안정",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 3,
-        "willpowerEff": 5,
-        "point": 5,
+        "willpowerEff": null,
+        "point": 4,
         "options": [
-         {
-          "name": "아군 피해 강화",
-          "level": 1,
-          "text": "아군 피해 강화 +0.05%"
-         },
          {
           "name": "낙인력",
           "level": 5,
           "text": "낙인력 +0.83%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해 강화 +0.26%"
          }
         ]
        },
        {
         "index": 1,
-        "name": "질서의 젬 : 견고",
-        "kind": "견고",
+        "name": "질서의 젬 : 안정",
+        "kind": "안정",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 18,
-        "requiredWillpower": 4,
-        "willpowerEff": 5,
-        "point": 3,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 3,
+        "willpowerEff": null,
+        "point": 5,
         "options": [
          {
-          "name": "아군 공격 강화",
+          "name": "낙인력",
           "level": 5,
-          "text": "아군 공격 강화 +0.65%"
+          "text": "낙인력 +0.83%"
          },
          {
           "name": "아군 피해 강화",
@@ -712,11 +712,11 @@
         "name": "질서의 젬 : 견고",
         "kind": "견고",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 17,
-        "requiredWillpower": 6,
-        "willpowerEff": 3,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 5,
+        "willpowerEff": null,
         "point": 4,
         "options": [
          {
@@ -726,8 +726,8 @@
          },
          {
           "name": "아군 피해 강화",
-          "level": 5,
-          "text": "아군 피해 강화 +0.26%"
+          "level": 4,
+          "text": "아군 피해 강화 +0.21%"
          }
         ]
        },
@@ -736,17 +736,17 @@
         "name": "질서의 젬 : 견고",
         "kind": "견고",
         "type": "질서",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
-        "requiredWillpower": 4,
-        "willpowerEff": 5,
-        "point": 5,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 6,
+        "willpowerEff": null,
+        "point": 4,
         "options": [
          {
-          "name": "보스 피해",
-          "level": 1,
-          "text": "보스 피해 +0.08%"
+          "name": "아군 피해 강화",
+          "level": 4,
+          "text": "아군 피해 강화 +0.21%"
          },
          {
           "name": "아군 공격 강화",
@@ -796,11 +796,35 @@
         "name": "혼돈의 젬 : 침식",
         "kind": "침식",
         "type": "혼돈",
-        "grade": "고대",
-        "isActive": true,
-        "gemPoint": 20,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 4,
+        "willpowerEff": null,
+        "point": 5,
+        "options": [
+         {
+          "name": "낙인력",
+          "level": 3,
+          "text": "낙인력 +0.50%"
+         },
+         {
+          "name": "아군 피해 강화",
+          "level": 5,
+          "text": "아군 피해 강화 +0.26%"
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "name": "혼돈의 젬 : 침식",
+        "kind": "침식",
+        "type": "혼돈",
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 3,
-        "willpowerEff": 5,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
@@ -816,50 +840,26 @@
         ]
        },
        {
-        "index": 1,
-        "name": "혼돈의 젬 : 침식",
-        "kind": "침식",
+        "index": 2,
+        "name": "혼돈의 젬 : 붕괴",
+        "kind": "붕괴",
         "type": "혼돈",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
-        "requiredWillpower": 3,
-        "willpowerEff": 5,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 5,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
           "name": "낙인력",
-          "level": 3,
-          "text": "낙인력 +0.50%"
+          "level": 1,
+          "text": "낙인력 +0.16%"
          },
-         {
-          "name": "아군 피해 강화",
-          "level": 3,
-          "text": "아군 피해 강화 +0.15%"
-         }
-        ]
-       },
-       {
-        "index": 2,
-        "name": "혼돈의 젬 : 왜곡",
-        "kind": "왜곡",
-        "type": "혼돈",
-        "grade": "전설",
-        "isActive": true,
-        "gemPoint": 15,
-        "requiredWillpower": 6,
-        "willpowerEff": 3,
-        "point": 5,
-        "options": [
          {
           "name": "아군 공격 강화",
-          "level": 4,
-          "text": "아군 공격 강화 +0.52%"
-         },
-         {
-          "name": "아군 피해 강화",
-          "level": 3,
-          "text": "아군 피해 강화 +0.15%"
+          "level": 5,
+          "text": "아군 공격 강화 +0.65%"
          }
         ]
        },
@@ -952,11 +952,11 @@
         "name": "혼돈의 젬 : 침식",
         "kind": "침식",
         "type": "혼돈",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 17,
-        "requiredWillpower": 4,
-        "willpowerEff": 4,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 3,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
@@ -966,32 +966,32 @@
          },
          {
           "name": "아군 피해 강화",
-          "level": 5,
-          "text": "아군 피해 강화 +0.26%"
+          "level": 3,
+          "text": "아군 피해 강화 +0.15%"
          }
         ]
        },
        {
         "index": 2,
-        "name": "혼돈의 젬 : 붕괴",
-        "kind": "붕괴",
+        "name": "혼돈의 젬 : 왜곡",
+        "kind": "왜곡",
         "type": "혼돈",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
-        "requiredWillpower": 5,
-        "willpowerEff": 5,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
+        "requiredWillpower": 6,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
-          "name": "낙인력",
-          "level": 1,
-          "text": "낙인력 +0.16%"
+          "name": "아군 공격 강화",
+          "level": 4,
+          "text": "아군 공격 강화 +0.52%"
          },
          {
-          "name": "아군 공격 강화",
-          "level": 5,
-          "text": "아군 공격 강화 +0.65%"
+          "name": "아군 피해 강화",
+          "level": 3,
+          "text": "아군 피해 강화 +0.15%"
          }
         ]
        },
@@ -1060,17 +1060,17 @@
         "name": "혼돈의 젬 : 침식",
         "kind": "침식",
         "type": "혼돈",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 17,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 3,
-        "willpowerEff": 5,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
-          "name": "아군 피해 강화",
-          "level": 2,
-          "text": "아군 피해 강화 +0.10%"
+          "name": "공격력",
+          "level": 1,
+          "text": "공격력 +0.03%"
          },
          {
           "name": "낙인력",
@@ -1084,17 +1084,17 @@
         "name": "혼돈의 젬 : 침식",
         "kind": "침식",
         "type": "혼돈",
-        "grade": "유물",
-        "isActive": true,
-        "gemPoint": 16,
+        "grade": null,
+        "isActive": null,
+        "gemPoint": null,
         "requiredWillpower": 3,
-        "willpowerEff": 5,
+        "willpowerEff": null,
         "point": 5,
         "options": [
          {
-          "name": "공격력",
-          "level": 1,
-          "text": "공격력 +0.03%"
+          "name": "아군 피해 강화",
+          "level": 2,
+          "text": "아군 피해 강화 +0.10%"
          },
          {
           "name": "낙인력",
@@ -1156,14 +1156,14 @@
     ],
     "effects": [
      {
+      "name": "아군 피해 강화",
+      "level": 63,
+      "text": "아군 피해 강화 +3.3%"
+     },
+     {
       "name": "낙인력",
       "level": 52,
       "text": "낙인력 +8.66%"
-     },
-     {
-      "name": "아군 피해 강화",
-      "level": 68,
-      "text": "아군 피해 강화 +3.57%"
      },
      {
       "name": "아군 공격 강화",
@@ -1171,14 +1171,14 @@
       "text": "아군 공격 강화 +8.58%"
      },
      {
+      "name": "공격력",
+      "level": 7,
+      "text": "공격력 +0.25%"
+     },
+     {
       "name": "보스 피해",
       "level": 1,
       "text": "보스 피해 +0.08%"
-     },
-     {
-      "name": "공격력",
-      "level": 5,
-      "text": "공격력 +0.18%"
      }
     ]
    }
@@ -1190,16 +1190,16 @@
    "engraving": "절실한 구원",
    "item_level": 1783.33,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 6623,
-    "overall_percent": 2.63,
-    "class": 3098,
-    "class_percent": 2.32
+    "overall": 6663,
+    "overall_percent": 2.65,
+    "class": 3120,
+    "class_percent": 2.33
    },
-   "current_combat_power": 5632.1,
+   "current_combat_power": 8272.69,
    "current_lopec_score": 8129.91,
    "accessories": [
     {
@@ -1287,12 +1287,6 @@
    "best_lopec_score": 8129.91,
    "best_lopec_score_at": "2026-12-16T23:20:19+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 5631.88,
-     "lopec": 8119.32,
-     "ilvl": 1783.33
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 5631.88,
@@ -1526,12 +1520,18 @@
      "cp": 5632.1,
      "lopec": 8129.91,
      "ilvl": 1783.33
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 8272.69,
+     "lopec": 8129.91,
+     "ilvl": 1783.33
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -2367,16 +2367,16 @@
    "engraving": "만개",
    "item_level": 1780.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 16665,
-    "overall_percent": 6.62,
-    "class": 6001,
-    "class_percent": 3.6
+    "overall": 16726,
+    "overall_percent": 6.64,
+    "class": 6045,
+    "class_percent": 3.62
    },
-   "current_combat_power": 4874.89,
+   "current_combat_power": 6488.22,
    "current_lopec_score": 6359.74,
    "accessories": [
     {
@@ -2463,12 +2463,6 @@
    "best_lopec_score": 6359.74,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 4874.68,
-     "lopec": 5573.56,
-     "ilvl": 1780.0
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 4874.68,
@@ -2702,12 +2696,18 @@
      "cp": 4874.89,
      "lopec": 6359.74,
      "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 6488.22,
+     "lopec": 6359.74,
+     "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -3543,16 +3543,16 @@
    "engraving": "축복의 오라",
    "item_level": 1775.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 26953,
-    "overall_percent": 10.71,
-    "class": 3233,
+    "overall": 26989,
+    "overall_percent": 10.72,
+    "class": 3232,
     "class_percent": 3.99
    },
-   "current_combat_power": 5201.9,
+   "current_combat_power": 5201.69,
    "current_lopec_score": 5561.63,
    "accessories": [
     {
@@ -3640,12 +3640,6 @@
    "best_lopec_score": 5561.63,
    "best_lopec_score_at": "2026-12-19T15:20:38+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 4686.72,
-     "lopec": 5299.41,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 4686.72,
@@ -3879,12 +3873,18 @@
      "cp": 5201.9,
      "lopec": 5561.63,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 5201.69,
+     "lopec": 5561.63,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -4715,16 +4715,16 @@
    "engraving": "절실한 구원",
    "item_level": 1775.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 12612,
-    "overall_percent": 5.01,
-    "class": 5656,
-    "class_percent": 4.23
+    "overall": 12659,
+    "overall_percent": 5.03,
+    "class": 5673,
+    "class_percent": 4.24
    },
-   "current_combat_power": 4635.83,
+   "current_combat_power": 6768.43,
    "current_lopec_score": 6876.34,
    "accessories": [
     {
@@ -4807,17 +4807,11 @@
      ]
     }
    ],
-   "best_combat_power": 6747.83,
-   "best_combat_power_at": "2026-12-02T09:55:20+09:00",
+   "best_combat_power": 6768.43,
+   "best_combat_power_at": "2026-12-23T07:18:55+09:00",
    "best_lopec_score": 6876.34,
    "best_lopec_score_at": "2026-12-20T23:18:24+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 4622.24,
-     "lopec": 6861.29,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 4622.24,
@@ -5051,12 +5045,18 @@
      "cp": 4635.83,
      "lopec": 6876.34,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 6768.43,
+     "lopec": 6876.34,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -5892,16 +5892,16 @@
    "engraving": "만개",
    "item_level": 1775.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 33051,
+    "overall": 33078,
     "overall_percent": 13.14,
-    "class": 11777,
-    "class_percent": 7.06
+    "class": 11801,
+    "class_percent": 7.07
    },
-   "current_combat_power": 4252.68,
+   "current_combat_power": 5439.16,
    "current_lopec_score": 5217.73,
    "accessories": [
     {
@@ -5989,12 +5989,6 @@
    "best_lopec_score": 5217.73,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 3564.55,
-     "lopec": 4550.23,
-     "ilvl": 1770.83
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 3564.55,
@@ -6228,12 +6222,18 @@
      "cp": 4252.68,
      "lopec": 5217.73,
      "ilvl": 1775.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 5439.16,
+     "lopec": 5217.73,
+     "ilvl": 1775.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -7064,16 +7064,16 @@
    "engraving": "해방자",
    "item_level": 1770.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 32989,
+    "overall": 33016,
     "overall_percent": 13.11,
-    "class": 4502,
+    "class": 4496,
     "class_percent": 3.84
    },
-   "current_combat_power": 4155.45,
+   "current_combat_power": 5294.96,
    "current_lopec_score": 5221.78,
    "accessories": [
     {
@@ -7156,17 +7156,11 @@
      ]
     }
    ],
-   "best_combat_power": 5190.93,
-   "best_combat_power_at": "2026-12-18T23:20:06+09:00",
+   "best_combat_power": 5294.96,
+   "best_combat_power_at": "2026-12-23T07:18:55+09:00",
    "best_lopec_score": 5221.78,
    "best_lopec_score_at": "2026-12-19T15:20:38+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 3858.09,
-     "lopec": 4236.7,
-     "ilvl": 1759.16
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 3858.09,
@@ -7400,12 +7394,18 @@
      "cp": 4155.45,
      "lopec": 5221.78,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 5294.96,
+     "lopec": 5221.78,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -8241,16 +8241,16 @@
    "engraving": "해방자",
    "item_level": 1770.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 401905,
-    "overall_percent": 18.72,
-    "class": 12495,
-    "class_percent": 10.67
+    "overall": 402310,
+    "overall_percent": 18.73,
+    "class": 12534,
+    "class_percent": 10.7
    },
-   "current_combat_power": 4231.6,
+   "current_combat_power": 5389.95,
    "current_lopec_score": 5437.61,
    "accessories": [
     {
@@ -8338,12 +8338,6 @@
    "best_lopec_score": 5437.61,
    "best_lopec_score_at": "2026-12-17T23:17:44+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 4027.53,
-     "lopec": 4526.87,
-     "ilvl": 1758.33
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 4027.53,
@@ -8577,12 +8571,18 @@
      "cp": 4231.6,
      "lopec": 5437.61,
      "ilvl": 1770.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 5389.95,
+     "lopec": 5437.61,
+     "ilvl": 1770.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -9413,16 +9413,16 @@
    "engraving": "공간 검사",
    "item_level": 1750.0,
    "character_level": 70,
-   "expedition_level": 341,
+   "expedition_level": 339,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 373063,
-    "overall_percent": 17.38,
-    "class": 17968,
-    "class_percent": 14.06
+    "overall": 373457,
+    "overall_percent": 17.39,
+    "class": 18011,
+    "class_percent": 14.08
    },
-   "current_combat_power": 4183.2,
+   "current_combat_power": 4183.19,
    "current_lopec_score": 3832.73,
    "accessories": [
     {
@@ -9510,12 +9510,6 @@
    "best_lopec_score": 3832.73,
    "best_lopec_score_at": "2026-12-15T01:16:28+09:00",
    "observed": [
-    {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 4125.89,
-     "lopec": 3780.87,
-     "ilvl": 1750.0
-    },
     {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 4125.89,
@@ -9749,12 +9743,18 @@
      "cp": 4183.2,
      "lopec": 3832.73,
      "ilvl": 1750.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 4183.19,
+     "lopec": 3832.73,
+     "ilvl": 1750.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-22T23:19:15+09:00",
+    "updated_at": "2026-12-23T07:18:55+09:00",
     "slots": [
      {
       "index": 0,
@@ -10589,10 +10589,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1104393,
-    "overall_percent": 51.45,
-    "class": 61799,
-    "class_percent": 49.94
+    "overall": 1101898,
+    "overall_percent": 51.3,
+    "class": 61707,
+    "class_percent": 49.82
    },
    "current_combat_power": 1179.18,
    "current_lopec_score": 1109.07,
@@ -10682,12 +10682,6 @@
    "best_lopec_score_at": "2026-12-22T07:17:42+09:00",
    "observed": [
     {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 1171.5,
-     "lopec": 1101.99,
-     "ilvl": 1675.0
-    },
-    {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 1171.5,
      "lopec": 1101.99,
@@ -10920,9 +10914,15 @@
      "cp": 1179.18,
      "lopec": 1109.07,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 1179.18,
+     "lopec": 1109.07,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -10941,10 +10941,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1244096,
-    "overall_percent": 57.96,
-    "class": 34478,
-    "class_percent": 51.65
+    "overall": 1239202,
+    "overall_percent": 57.69,
+    "class": 34302,
+    "class_percent": 51.35
    },
    "current_combat_power": 1154.81,
    "current_lopec_score": 864.69,
@@ -11034,12 +11034,6 @@
    "best_lopec_score_at": "2026-12-22T07:17:42+09:00",
    "observed": [
     {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 1135.53,
-     "lopec": 856.95,
-     "ilvl": 1666.66
-    },
-    {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 1135.53,
      "lopec": 856.95,
@@ -11272,9 +11266,15 @@
      "cp": 1154.81,
      "lopec": 864.69,
      "ilvl": 1666.66
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 1154.81,
+     "lopec": 864.69,
+     "ilvl": 1666.66
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -11293,10 +11293,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1211300,
-    "overall_percent": 56.43,
-    "class": 62216,
-    "class_percent": 62.72
+    "overall": 1203935,
+    "overall_percent": 56.05,
+    "class": 61884,
+    "class_percent": 62.34
    },
    "current_combat_power": 1006.31,
    "current_lopec_score": 918.59,
@@ -11386,12 +11386,6 @@
    "best_lopec_score_at": "2026-12-22T07:17:42+09:00",
    "observed": [
     {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 988.14,
-     "lopec": 905.73,
-     "ilvl": 1663.66
-    },
-    {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 988.14,
      "lopec": 905.73,
@@ -11624,9 +11618,15 @@
      "cp": 1006.31,
      "lopec": 918.59,
      "ilvl": 1663.66
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 1006.31,
+     "lopec": 918.59,
+     "ilvl": 1663.66
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -11645,10 +11645,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1270200,
-    "overall_percent": 59.17,
-    "class": 61616,
-    "class_percent": 60.94
+    "overall": 1266603,
+    "overall_percent": 58.96,
+    "class": 61418,
+    "class_percent": 60.7
    },
    "current_combat_power": 849.79,
    "current_lopec_score": 828.49,
@@ -11738,12 +11738,6 @@
    "best_lopec_score_at": "2026-12-22T07:17:42+09:00",
    "observed": [
     {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 844.25,
-     "lopec": 823.2,
-     "ilvl": 1642.5
-    },
-    {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 844.25,
      "lopec": 823.2,
@@ -11976,9 +11970,15 @@
      "cp": 849.79,
      "lopec": 828.49,
      "ilvl": 1642.5
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 849.79,
+     "lopec": 828.49,
+     "ilvl": 1642.5
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -11997,9 +11997,9 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1425724,
+    "overall": 1425854,
     "overall_percent": 66.38,
-    "class": 21776,
+    "class": 21777,
     "class_percent": 58.57
    },
    "current_combat_power": 587.48,
@@ -12080,12 +12080,6 @@
    "best_lopec_score_at": "2026-12-22T07:17:42+09:00",
    "observed": [
     {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 554.25,
-     "lopec": 610.7,
-     "ilvl": 1610.83
-    },
-    {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 554.25,
      "lopec": 610.7,
@@ -12318,9 +12312,15 @@
      "cp": 587.48,
      "lopec": 647.64,
      "ilvl": 1640.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 587.48,
+     "lopec": 647.64,
+     "ilvl": 1640.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -12339,10 +12339,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 1575753,
-    "overall_percent": 73.41,
-    "class": 57320,
-    "class_percent": 61.47
+    "overall": 1575022,
+    "overall_percent": 73.32,
+    "class": 57282,
+    "class_percent": 61.36
    },
    "current_combat_power": 399.89,
    "current_lopec_score": 425.08,
@@ -12424,12 +12424,6 @@
    "best_lopec_score_at": "2026-12-22T07:17:42+09:00",
    "observed": [
     {
-     "at": "2026-12-08T07:21:20+09:00",
-     "cp": 397.36,
-     "lopec": 422.45,
-     "ilvl": 1600.0
-    },
-    {
      "at": "2026-12-08T15:23:24+09:00",
      "cp": 397.36,
      "lopec": 422.45,
@@ -12662,9 +12656,15 @@
      "cp": 399.89,
      "lopec": 425.08,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-23T07:18:55+09:00",
+     "cp": 399.89,
+     "lopec": 425.08,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-22T23:19:15+09:00",
+   "updated_at": "2026-12-23T07:18:55+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
