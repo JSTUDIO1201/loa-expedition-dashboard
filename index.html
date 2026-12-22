@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1220b">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1220b">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1220b">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1220b">
+<link rel="manifest" href="./manifest.json?v=1222c">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1222c">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1222c">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1222c">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -82,8 +82,8 @@ button { cursor: pointer; border: none; background: none; }
   align-items: center;
   gap: 10px;
   padding: calc(10px + var(--safe-t)) 16px 10px;
-  /* backdrop-filter 는 아이패드 사파리에서 스크롤·재렌더 때 검은 깜빡임을 만들었다.
-     거의 같은 색의 불투명 배경으로 대신한다 (2026-12-16) */
+  /* 반투명 블러는 아이패드 사파리에서 스크롤·재렌더 때 검은 깜빡임을 만들었다.
+     거의 같은 색의 단색 배경 + 해어라인 테두리로 대신한다 (2026-12-22) */
   background: #0a0d15;
   border-bottom: 1px solid rgba(255, 255, 255, .07);
 }
@@ -3232,7 +3232,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1220b" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1222c" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
