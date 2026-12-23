@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1223a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1223a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1223a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1223a">
+<link rel="manifest" href="./manifest.json?v=1223b">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1223b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1223b">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1223b">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -498,6 +498,8 @@ button { cursor: pointer; border: none; background: none; }
   background: #2a3550; color: #bcd0f0;
 }
 .ov-legend em.m { margin-left: 3px; }
+/* 칩 안 배지 — 글자와 배지 테두리 사이에 숨 통하게 (v1223b) */
+.ov-chip em.m { padding: 2px 4px; line-height: 1.35; }
 
 .ov-row {
   background: linear-gradient(180deg, var(--card) 0%, #121723 100%);
@@ -561,8 +563,8 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
 /* 레이드 칩 = 원터치 완료 토글 버튼 */
 .ov-chip {
-  display: block; width: 100%; min-width: 0; min-height: 40px; height: 52px;
-  padding: 6px 7px; text-align: left; color: inherit;
+  display: block; width: 100%; min-width: 0; min-height: 52px; height: auto;
+  padding: 9px 7px 11px; text-align: left; color: inherit;
   background: #10151f; border: 1px solid #1f2937; border-radius: 10px;
   transition: background .12s, border-color .12s, transform .1s;
 }
@@ -582,14 +584,14 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.done .t { color: var(--mint); }
 .ov-chip .t .ov-dot { margin-right: 4px; }
 .ov-chip .b {
-  display: flex; align-items: center; gap: 3px; margin-top: 2px;
-  font-size: 9.5px; color: var(--dim2); white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center; gap: 3px; row-gap: 6px; margin-top: 4px;
+  font-size: 9.5px; color: var(--dim2); white-space: normal; flex-wrap: wrap;
 }
 .ov-chip .b b { font-size: 10px; font-weight: 800; color: #dbe6ff; font-variant-numeric: tabular-nums; }
 .ov-chip.done .b b { color: var(--mint); }
 .ov-chip .b .d { overflow: hidden; text-overflow: ellipsis; }
-/* 2부 — 최소 전투력 미달 경고 배지 */
-.ov-chip .b { flex-wrap: wrap; row-gap: 1px; white-space: normal; }
+/* 2부 — 최소 전투력 미달 경고 배지 (줄 사이도 숨 통하게 — v1223b) */
+.ov-chip .b { flex-wrap: wrap; row-gap: 6px; white-space: normal; }
 .ov-chip .b em.m { white-space: nowrap; }
 .ov-chip em.m.warn, .ov-legend em.m.warn { background: rgba(255, 128, 147, .18); color: #ff9aa9; }
 .ov-chip.cp-short { border-color: rgba(255, 128, 147, .42); }
@@ -600,7 +602,7 @@ button { cursor: pointer; border: none; background: none; }
 /* 칩 + 그 아래 메모 한 줄 (주간 현황·파티 미지정 공통) */
 .ov-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ov-cell.none { grid-column: 1 / -1; }
-.ov-cell > .ov-chip { flex: 0 0 auto; }
+.ov-cell > .ov-chip { flex: 1 1 auto; }
 /* 칸 아래 줄 — 관문 미니 버튼(1·2)과 옵션(톱니 SVG: 난이도·모드) (v1216p) */
 .ov-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; min-width: 0; }
 .ov-gate {
@@ -685,6 +687,69 @@ button { cursor: pointer; border: none; background: none; }
 .ov-opt.ov-diff.on { background: #26324a; border-color: #4a5e85; }
 .ovsheet-note { margin-top: 11px; font-size: 10px; line-height: 1.55; color: #6f7c92; }
 .ovsheet-note b { color: var(--dim); font-weight: 700; }
+
+/* ---------------- 레이드 보상표 (v1223b) ---------------- */
+.rwd-bar { display: flex; justify-content: flex-end; margin: -3px 0 9px; }
+.rwd-open {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  background: var(--gold-soft); border: 1px solid rgba(246, 199, 91, .42);
+  color: var(--gold); font-size: 12.5px; font-weight: 800; letter-spacing: -.1px;
+}
+.rwd-open svg { display: block; width: 14px; height: 14px; }
+.rwd-open:active { transform: scale(.97); background: rgba(246, 199, 91, .2); }
+.rwd-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 431px) { .rwd-open { min-height: 38px; } }
+.rwd-sheet.ovsheet-in {
+  max-width: 580px; max-height: 88vh; max-height: 88dvh;
+  overflow-y: auto; overscroll-behavior: contain; padding: 12px 12px 14px;
+}
+.rwd-h { display: flex; align-items: center; gap: 8px; }
+.rwd-h b { font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+.rwd-h .rwd-sub { font-size: 10.5px; font-weight: 700; color: var(--dim2); }
+.rwd-close {
+  margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 12px;
+  background: #1c2534; border: 1px solid #2f3c50; color: #c3cddd;
+  font-size: 13px; font-weight: 800; line-height: 1;
+}
+.rwd-close:active { background: #26324a; }
+.rwd-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rwd-top { margin: 2px 0 10px; font-size: 10.5px; line-height: 1.55; color: #a9b6c9; }
+.rwd-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.rwd-group { margin-bottom: 12px; }
+.rwd-group:last-child { margin-bottom: 0; }
+.rwd-raid { display: flex; align-items: center; gap: 6px; margin: 0 1px 6px; font-size: 12.5px; font-weight: 800; color: #f3dc9f; }
+.rwd-raid .no { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: var(--gold-soft); border: 1px solid rgba(246, 199, 91, .4); color: var(--gold); font-size: 10px; font-weight: 800; }
+.rwd-raid em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--dim2); }
+table.rwd-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.rwd-tbl th { padding: 6px 4px; background: #131a27; border-bottom: 1px solid #2a3648; color: #9aa7bb; font-size: 10px; font-weight: 800; text-align: right; white-space: nowrap; }
+.rwd-tbl th:first-child { text-align: left; padding-left: 8px; border-radius: 8px 0 0 0; }
+.rwd-tbl th:last-child { padding-right: 8px; border-radius: 0 8px 0 0; }
+.rwd-tbl td { padding: 6px 4px; border-bottom: 1px solid rgba(255, 255, 255, .05); text-align: right; white-space: nowrap; color: #cfd9ea; font-variant-numeric: tabular-nums; }
+.rwd-tbl td.rd { padding-left: 8px; text-align: left; font-weight: 700; color: var(--txt); }
+.rwd-tbl td:last-child { padding-right: 8px; }
+.rwd-tbl tbody tr:last-child td { border-bottom: none; }
+.rwd-tbl .rd-dot { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; vertical-align: 2px; }
+.rwd-tbl .rd-dot.nightmare { background: var(--rose); }
+.rwd-tbl .rd-dot.master { background: var(--gold); }
+.rwd-tbl .rd-dot.hard { background: #74a9ff; }
+.rwd-tbl .rd-dot.normal { background: #9fb0c8; }
+.rwd-tbl td em { margin-left: 4px; font-style: normal; font-size: 10px; font-weight: 700; color: #93a2ba; }
+.rwd-tbl td.g b { color: var(--gold); font-weight: 800; }
+.rwd-tbl td.b b { color: var(--violet); font-weight: 800; }
+.rwd-tbl td.b.full { color: var(--violet); font-weight: 700; }
+.rwd-tbl td.b.none { color: var(--dim); }
+.rwd-tbl td.m { color: #93a2ba; }
+.rwd-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 10px; line-height: 1.55; color: #7a869a; }
+/* 폰(≤430px) — 모드 표기를 난이도 아래 줄로 내려 표가 가로 스크롤 없이 한눈에 들어오게 */
+@media (max-width: 430px) {
+  table.rwd-tbl { font-size: 10.5px; }
+  .rwd-tbl th { font-size: 9.5px; padding: 6px 3px; }
+  .rwd-tbl td { padding: 6px 3px; }
+  .rwd-tbl td.rd { padding-left: 6px; }
+  .rwd-tbl td:last-child { padding-right: 6px; }
+  .rwd-tbl td em { display: block; margin-left: 11px; font-size: 9.5px; }
+}
 .ov-memo {
   display: flex; align-items: center; gap: 4px;
   width: 100%; min-width: 0; padding: 3px 7px;
@@ -2047,6 +2112,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     raidMemos: {},  // { nick: { raidId: {m, at} } } 캐릭×레이드 메모 — 주차와 무관하게 유지·기기 간 공유
     memoEdit: null, // 지금 그 자리에서 입력 중인 메모 칸 { nick, raid }
     ovSheet: null,  // 주간 현황 칸 옵션 팝오버 { nick, raid } — 난이도·모드·관문 (v1216o)
+    rewardSheet: false, // 레이드 보상표 시트 열림 (v1223b)
     clears: {},     // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
     homework: {},   // { nick: { quest|frontier|compass: {v, n?, day?, at} } }  (현재 주차·일일)
     expoHw: {},     // { island|eon: {v, day, week, at} }  원정대 공용 숙제 (모험 섬 · 월드 보스 에온)
@@ -3425,11 +3491,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1223a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1223b" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1223a</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1223b</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -4146,6 +4212,76 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div></div>';
   }
 
+  /* ---------------- 레이드 보상표 (v1223b) ---------------- */
+  // raids.json 을 그대로 읽어 12/23 공식 확정 표를 그린다 (하드코딩 중복 없음)
+  function rwdRaidTitle(r) {
+    var n = String(r.name || r.short || '');
+    if (r.category === '어비스 던전') return r.category + ': ' + n;
+    var s = String(r.short || '');
+    if (s && n.length > s.length && n.slice(-s.length) === s) {
+      return n.slice(0, n.length - s.length).trim() + ', ' + s;
+    }
+    return n;
+  }
+  /** 난이도(모드) — 레퍼런스 표처럼 파티 / 동료 / 파티·동료 */
+  function rwdModeLabel(d) {
+    var m = Core.diffMode(d);
+    return m === 'both' ? '파티·동료' : (m === 'solo' ? '동료' : '파티');
+  }
+  function rwdDiffCls(d) {
+    var l = String(d.label || '');
+    if (l.indexOf('나이트') >= 0) return 'nightmare';
+    if (l.indexOf('마스터') >= 0) return 'master';
+    if (l.indexOf('하드') >= 0) return 'hard';
+    return 'normal';
+  }
+  /** 귀속 골드 칸 — 0이면 없음, 전액이면 전액 귀속, 아니면 금액 */
+  function rwdBoundCell(d) {
+    var total = Number(d.total) || 0, bound = Number(d.bound) || 0;
+    if (!bound) return '<td class="b none">없음</td>';
+    if (bound >= total) return '<td class="b full">전액 귀속</td>';
+    return '<td class="b"><b>' + Core.fmtGold(bound) + '</b> G</td>';
+  }
+  function rewardSheetHtml() {
+    if (!state.rewardSheet) return '';
+    var doc = state.raids || {};
+    // 표 순서: 난이도가 많은 레이드부터 (벨가르딘 → 세르카 → 지평의 성당), 같은 수는 raids.json 순서
+    var raids = (doc.raids || []).slice().sort(function (a, b) {
+      return (b.difficulties || []).length - (a.difficulties || []).length;
+    });
+    var dated = String(doc.verified_at || '').replace(/-/g, '.');
+    var per = (doc.rules && doc.rules.weekly_gold_raids_per_character) || 2;
+    var cap = (doc.rules && doc.rules.weekly_gold_characters_per_expedition) || 6;
+    var groups = raids.map(function (r, idx) {
+      var rows = (r.difficulties || []).map(function (d) {
+        return '<tr>' +
+          '<td class="rd"><i class="rd-dot ' + rwdDiffCls(d) + '"></i>' + esc(d.label) +
+            '<em>(' + esc(rwdModeLabel(d)) + ')</em></td>' +
+          '<td>' + Core.fmtNum(d.entry) + '</td>' +
+          '<td>' + Core.fmtGold(d.min_cp) + '</td>' +
+          '<td class="g"><b>' + Core.fmtGold(d.total) + '</b> G</td>' +
+          rwdBoundCell(d) +
+          '<td class="m">' + Core.fmtGold(d.more) + ' G</td>' +
+        '</tr>';
+      }).join('');
+      return '<div class="rwd-group">' +
+        '<div class="rwd-raid"><span class="no">' + (idx + 1) + '</span>' + esc(rwdRaidTitle(r)) +
+          (r.category && r.category !== '어비스 던전' ? '<em>' + esc(r.category) + '</em>' : '') + '</div>' +
+        '<table class="rwd-tbl"><thead><tr>' +
+          '<th>난이도(모드)</th><th>입장 레벨</th><th>최소 전투력</th><th>총 골드</th><th>귀속 골드</th><th>더보기</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }).join('');
+    return '<div class="ovsheet rwd-ov">' +
+      '<div class="ovsheet-bg" data-act="rewards-x" aria-hidden="true"></div>' +
+      '<div class="ovsheet-in rwd-sheet" id="rwd-sheet" role="dialog" aria-modal="true" aria-label="레이드 골드 보상표">' +
+        '<div class="rwd-h"><b>레이드 보상표</b><span class="rwd-sub">' + esc(dated) + ' 기준</span>' +
+          '<button type="button" class="rwd-close" data-act="rewards-x" aria-label="보상표 닫기">✕</button></div>' +
+        '<div class="rwd-top">주간 골드 획득 최대 ' + per + '회 · 동료(1인) 모드 및 지평의 성당은 100% 캐릭터 귀속 골드</div>' +
+        '<div class="rwd-scroll">' + groups + '</div>' +
+        '<div class="rwd-foot">※ ' + (cap + 1) + '번째 캐릭터부터 전액 귀속 골드 · 전리품 경매 삭제 · ' + esc(dated) + ' 기준</div>' +
+      '</div></div>';
+  }
+
   /** 주간 현황 — 캐릭 1행 (칩은 각자 토글, 칩 아래 메모는 누구랑 가는지 적는 칸) */
   function ovRow(c, idx, isTop, plan, st) {
     var prog, progCls = '';
@@ -4589,8 +4725,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return topbar() +
       '<div class="wrap">' +
         viewSeg() +
+        '<div class="rwd-bar"><button type="button" class="rwd-open" data-act="rewards" aria-haspopup="dialog" aria-controls="rwd-sheet">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+            '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>' +
+          '보상표 보기</button></div>' +
         inner +
-      '</div>' + tabbar() + ovSheetHtml() + cpSheetHtml();
+      '</div>' + tabbar() + ovSheetHtml() + cpSheetHtml() + rewardSheetHtml();
   }
 
   /* =======================================================================
@@ -7869,6 +8009,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       state.tab = el.getAttribute('data-tab');
       state.memoEdit = null;
       state.ovSheet = null;
+      state.rewardSheet = false;
       saveStore();
       render();
       window.scrollTo(0, 0);
@@ -8183,6 +8324,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (act === 'ovsheet-x') {
       if (ev.stopPropagation) ev.stopPropagation();
       state.ovSheet = null;
+      render();
+      return;
+    }
+
+    // 레이드 보상표 시트 (v1223b)
+    if (act === 'rewards') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      state.ovSheet = null;
+      state.rewardSheet = true;
+      render();
+      var rsheet = document.getElementById('rwd-sheet');
+      if (rsheet && rsheet.focus) { try { rsheet.focus(); } catch (e) {} }
+      return;
+    }
+    if (act === 'rewards-x') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      state.rewardSheet = false;
       render();
       return;
     }
@@ -8522,6 +8680,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   // 엔터로 검색 (캐릭 헤더·칩은 실제 <button> 이라 기본 동작이 처리)
   document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && state.rewardSheet) {
+      ev.preventDefault();
+      state.rewardSheet = false;
+      render();
+      var rbtn = document.querySelector('.rwd-open');
+      if (rbtn && rbtn.focus) { try { rbtn.focus(); } catch (e) {} }
+      return;
+    }
     if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act') === 'raidmemo') {
       if (ev.key === 'Escape') { ev.preventDefault(); state.memoEdit = null; render(); return; }
       if (ev.key === 'Enter') { ev.preventDefault(); if (ev.target.blur) ev.target.blur(); return; }
