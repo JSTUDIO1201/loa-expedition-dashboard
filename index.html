@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1222d">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1222d">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1222d">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1222d">
+<link rel="manifest" href="./manifest.json?v=1223a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1223a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1223a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1223a">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -169,6 +169,10 @@ button { cursor: pointer; border: none; background: none; }
 .summary .s { font-size: 10.5px; color: var(--dim2); margin-top: 2px; }
 .summary .box.gold .v { color: var(--gold); }
 .summary .box.violet .v { color: var(--violet); }
+/* 레이드 상단 — 총 골드 · 유통 골드 · 귀속 골드 (폰: 총 골드 한 줄 + 유통/귀속 두 칸, 태블릿·PC: 세 칸 한 줄) */
+.summary.gold3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.summary.gold3 .box:first-child { grid-column: 1 / -1; }
+.summary.gold3 .box.total .v { color: #e9eef8; }
 
 /* ---------- 정렬 바 ---------- */
 .sortbar {
@@ -274,6 +278,26 @@ button { cursor: pointer; border: none; background: none; }
 .ark-toggle { margin-top: 10px; }
 .ark-none { margin-top: 10px; padding: 7px 8px; text-align: center; border-radius: 10px; background: #111722; border: 1px dashed #202a3b; color: #5f6b80; font-size: 11px; font-weight: 700; }
 .ark-panel { margin-top: 10px; padding-top: 9px; border-top: 1px dashed #24303f; }
+/* 검색 결과 — 2부 Open API V11 상세 (전투 특성 · 보석 · 각인 · 아크 패시브 · 장비 16부위) */
+.res-sec { margin-top: 10px; padding-top: 9px; border-top: 1px dashed #24303f; }
+.res-h { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 12px; font-weight: 800; color: var(--txt); }
+.res-h span { font-size: 10px; font-weight: 600; color: var(--dim2); }
+.res-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.res-chip { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 3px 7px; border-radius: 8px; background: #10151f; border: 1px solid #1f2937; font-size: 10.5px; font-weight: 700; color: #cfdaee; overflow-wrap: anywhere; }
+.res-chip em { font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--dim2); }
+.res-chip b { font-weight: 800; color: #dbe6ff; }
+.res-chip span { font-weight: 800; color: var(--gold); }
+.res-chip.gem b { color: #dbe6ff; }
+.res-eq summary { cursor: pointer; list-style: none; }
+.res-eq summary::-webkit-details-marker { display: none; }
+.res-eq summary::before { content: '▸ '; color: var(--dim2); }
+.res-eq[open] summary::before { content: '▾ '; }
+.res-eq-grid { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 4px; }
+.res-eq-row { display: flex; align-items: baseline; gap: 6px; font-size: 10.5px; color: #b9c6de; padding: 3px 6px; border-radius: 6px; background: #10151f; border: 1px solid #1f2937; min-width: 0; }
+.res-eq-row .s { flex: 0 0 auto; font-weight: 800; color: #8d99ae; min-width: 44px; }
+.res-eq-row .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res-eq-row .l { flex: 0 0 auto; font-weight: 700; color: var(--gold); white-space: nowrap; }
+@media (min-width: 680px) { .res-eq-grid { grid-template-columns: 1fr 1fr; } }
 .ark-head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
 .ark-head b { font-size: 12.5px; font-weight: 800; color: var(--txt); }
 .ark-sub { font-size: 10.5px; color: var(--dim2); font-weight: 600; }
@@ -564,6 +588,13 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip .b b { font-size: 10px; font-weight: 800; color: #dbe6ff; font-variant-numeric: tabular-nums; }
 .ov-chip.done .b b { color: var(--mint); }
 .ov-chip .b .d { overflow: hidden; text-overflow: ellipsis; }
+/* 2부 — 최소 전투력 미달 경고 배지 */
+.ov-chip .b { flex-wrap: wrap; row-gap: 1px; white-space: normal; }
+.ov-chip .b em.m { white-space: nowrap; }
+.ov-chip em.m.warn, .ov-legend em.m.warn { background: rgba(255, 128, 147, .18); color: #ff9aa9; }
+.ov-chip.cp-short { border-color: rgba(255, 128, 147, .42); }
+.ov-chip.cp-short.done { border-color: rgba(79, 214, 164, .55); }
+.ov-chip.cp-short.done em.m.warn { background: rgba(255, 128, 147, .14); color: #e995a2; }
 .ov-chip.none .t { color: var(--dim2); font-weight: 600; font-size: 10.5px; }
 
 /* 칩 + 그 아래 메모 한 줄 (주간 현황·파티 미지정 공통) */
@@ -611,6 +642,9 @@ button { cursor: pointer; border: none; background: none; }
   box-shadow: 0 -10px 34px rgba(0, 0, 0, .55);
 }
 .ovsheet-h { display: flex; align-items: center; gap: 8px; }
+.ovsheet-cp { margin-left: auto; font-size: 10px; color: var(--dim2); white-space: nowrap; }
+.ovsheet-cp b { color: #dbe6ff; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ovsheet-h .ovsheet-x { margin-left: 0; }
 .ovsheet-h b { font-size: 13px; font-weight: 800; letter-spacing: -.2px; }
 .ovsheet-x, .ovsheet-h .ovsheet-x {
   margin-left: auto; width: 26px; height: 26px; border-radius: 8px;
@@ -630,6 +664,25 @@ button { cursor: pointer; border: none; background: none; }
 .ov-opt em { margin-left: 5px; font-style: normal; font-size: 9.5px; font-weight: 700; color: #6f7c92; }
 .ov-opt.on { background: #26324a; border-color: #4a5e85; color: #fff; }
 .ov-opt.on em { color: #b9c6de; }
+/* 2부 난이도 칩 — 파티/동료 · 입장 조건 · 골드/귀속/더보기 */
+.ovsheet-opts.ov-diffs { flex-direction: column; flex-wrap: nowrap; gap: 5px; }
+.ov-opt.ov-diff {
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+  width: 100%; padding: 7px 10px; text-align: left; line-height: 1.35;
+}
+.ov-opt.ov-diff .od-l { font-size: 12px; font-weight: 800; }
+.ov-opt.ov-diff .od-l em.od-m {
+  margin-left: 4px; padding: 1px 5px; border-radius: 5px;
+  font-style: normal; font-size: 9px; font-weight: 800;
+  background: #2a3550; color: #bcd0f0;
+}
+.ov-opt.ov-diff .od-r { font-size: 10px; font-weight: 600; color: #93a2ba; }
+.ov-opt.ov-diff .od-g { font-size: 10px; font-weight: 600; color: #93a2ba; }
+.ov-opt.ov-diff .od-g b { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+.ov-opt.ov-diff .od-g em { margin-left: 0; font-style: normal; color: #a997ff; font-weight: 700; }
+.ov-opt.ov-diff .od-w { font-size: 10px; font-weight: 800; color: #ff9aa9; }
+.ov-opt.ov-diff.warn { border-color: rgba(255, 128, 147, .45); }
+.ov-opt.ov-diff.on { background: #26324a; border-color: #4a5e85; }
 .ovsheet-note { margin-top: 11px; font-size: 10px; line-height: 1.55; color: #6f7c92; }
 .ovsheet-note b { color: var(--dim); font-weight: 700; }
 .ov-memo {
@@ -1108,6 +1161,10 @@ button { cursor: pointer; border: none; background: none; }
   .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .summary.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary.gold3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary.gold3 .box:first-child { grid-column: auto; }
+  .summary.hw5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .summary.hw5 .box, .summary.hw5 .box:nth-child(4), .summary.hw5 .box:nth-child(5) { grid-column: span 1; }
   .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sortbar { top: calc(62px + var(--safe-t)); }
   /* 시너지 탭 목록은 출신지 묶음마다 2열 — 1직업뿐인 묶음은 1열로 채운다 */
@@ -1169,10 +1226,54 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.unset-chip.done .t { color: var(--mint); }
 .ov-chip.unset-chip.done .b b { color: var(--mint); }
 
-/* ---------- 숙제 탭 (낙원 · 지옥 · 할모시) ---------- */
+/* ---------- 숙제 탭 (2부 숙제 5종 — 2026-12-23) ---------- */
 .summary.hw3 { grid-template-columns: repeat(3, 1fr); }
 .summary.hw3 .box { padding: 10px 10px; }
 .summary.hw3 .v { font-size: 17px; }
+/* 숙제 5칸 — 폰에서는 3+2(둘째 줄은 넓게), 태블릿·PC에서는 다섯 칸 한 줄 */
+.summary.hw5 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.summary.hw5 .box { grid-column: span 2; padding: 10px 9px; }
+.summary.hw5 .box:nth-child(4), .summary.hw5 .box:nth-child(5) { grid-column: span 3; }
+.summary.hw5 .v { font-size: 16px; }
+.summary.hw5 .s { font-size: 9.5px; line-height: 1.35; }
+@media (min-width: 680px) {
+  .summary.gold3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary.gold3 .box:first-child { grid-column: auto; }
+  .summary.hw5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .summary.hw5 .box, .summary.hw5 .box:nth-child(4), .summary.hw5 .box:nth-child(5) { grid-column: span 1; }
+}
+.hw-expo-cap { padding: 0 3px 6px; font-size: 11.5px; color: var(--dim); font-weight: 700; }
+.hw-expo-cap span { margin-left: 5px; font-weight: 500; color: var(--dim2); font-size: 10.5px; }
+.hw-expo-card { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.hw-expo-btn {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; min-width: 0;
+  padding: 9px 11px; border-radius: 13px; text-align: left;
+  background: #10151f; border: 1px solid #253046; color: #b9c6de;
+  font-family: inherit; transition: transform .15s ease, background .15s, border-color .15s;
+}
+.hw-expo-btn:active { transform: scale(.97); }
+.hw-expo-btn .bx {
+  flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center;
+  border-radius: 7px; background: #131b2a; border: 1px solid #2b3547; color: transparent;
+  font-size: 11px; font-weight: 900;
+}
+.hw-expo-btn .tx { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hw-expo-btn .tx b { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-expo-btn .tx small { font-size: 9.5px; color: var(--dim2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-expo-btn.on { background: rgba(79, 214, 164, .12); border-color: rgba(79, 214, 164, .55); color: var(--mint); }
+.hw-expo-btn.on .bx { color: var(--mint); border-color: rgba(79, 214, 164, .6); background: rgba(79, 214, 164, .16); }
+.hw-btn.hw-quest b { font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hw-btn.hw-quest.part { border-color: rgba(246, 199, 91, .5); color: var(--gold); background: rgba(246, 199, 91, .09); }
+.hw-btn.hw-quest.part .bx { opacity: .5; }
+/* 폭 좁은 폰 — 숙제 행 닉네임이 잘리지 않게 버튼에서 체크 아이콘·여백을 줄인다 */
+@media (max-width: 520px) {
+  .hw-row .hw-nm { gap: 4px; }
+  .hw-row .ov-lvl { font-size: 10px; }
+  .hw-btns { gap: 4px; }
+  .hw-btn { padding: 6px 5px; font-size: 10.5px; gap: 2px; }
+  .hw-btn .bx { display: none; }
+  .hw-btn.hw-quest b { font-size: 9.5px; }
+}
 .summary button.box {
   display: block; width: 100%; text-align: left;
   font-family: inherit; color: inherit;
@@ -1563,6 +1664,12 @@ var Core = (function () {
     return wed.toISOString().slice(0, 10);
   }
 
+  /** 일일 초기화(매일 06:00 KST) 기준 '게임 날짜' 키 'YYYY-MM-DD' — 모험가 의뢰·모험 섬 일일 체크용 */
+  function dayKeyAt(ts) {
+    var t = new Date((ts || Date.now()) + KST - 6 * 3600 * 1000);
+    return t.toISOString().slice(0, 10);
+  }
+
   /** 이번 주차가 시작된 시각(수요일 06:00 KST)의 epoch ms */
   function weekStartMs(ts) {
     var wk = weekKeyAt(ts || Date.now());
@@ -1577,6 +1684,15 @@ var Core = (function () {
     var targetUtcMs = target - KST; // KST 벽시계 → 실제 epoch
     if (targetUtcMs <= ts) targetUtcMs += 7 * 86400000;
     return targetUtcMs;
+  }
+
+  /** 다음 일일 초기화 시각 (매일 06:00 KST)의 epoch ms */
+  function nextDailyResetAt(ts) {
+    ts = ts || Date.now();
+    var kst = new Date(ts + KST);
+    var target = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate(), 6, 0, 0) - KST;
+    if (target <= ts) target += 86400000;
+    return target;
   }
 
   function weeksBetween(a, b) {
@@ -1601,36 +1717,68 @@ var Core = (function () {
     return (neg ? '-' : '') + s;
   }
 
-  /** 입장 가능한 난이도 */
+  /** 입장 가능한 난이도 (아이템 레벨 기준 — 최소 전투력은 경고 배지로 따로 알린다) */
   function eligibleDiffs(raid, ilvl) {
     return (raid.difficulties || []).filter(function (d) {
       return d.entry <= ilvl + 1e-6;
     });
   }
 
-  /** 자동 난이도 선택: 솔로면 싱글 우선, 아니면 가장 높은 입장 난이도 */
+  /** 2부 난이도 모드 — 'party'(파티) · 'solo'(동료) · 'both'(동료·파티 둘 다) */
+  function diffMode(d) {
+    if (!d) return '';
+    if (d.mode) return String(d.mode);
+    return (Number(d.party) <= 1 || d.id === 'single') ? 'solo' : 'party';
+  }
+
+  /** 2부 모드별로 고를 수 있는 난이도인가 */
+  function diffFitsMode(d, mode) {
+    var m = diffMode(d);
+    if (mode === '솔로') return m === 'solo' || m === 'both';
+    return m === 'party' || m === 'both';
+  }
+
+  /** 자동 난이도 선택: 솔로(동료)면 동료 난이도, 아니면 파티 난이도 중 가장 높은 입장 난이도.
+   *  해당 모드 난이도가 없으면(예: 지평의 성당 1700의 파티) 전체에서 고른다. */
   function autoDiff(raid, ilvl, mode) {
     var el = eligibleDiffs(raid, ilvl);
     if (!el.length) return null;
-    var single = el.filter(function (d) { return d.id === 'single'; })[0];
-    if (mode === '솔로' && single) return single;
-    var party = el.filter(function (d) { return d.id !== 'single'; });
-    var pool = party.length ? party : el;
+    var fit = el.filter(function (d) { return diffFitsMode(d, mode); });
+    var pool = fit.length ? fit : el;
     pool = pool.slice().sort(function (a, b) {
       return (b.entry - a.entry) || (b.total - a.total) || (b.tradable - a.tradable);
     });
     return pool[0];
   }
 
-  /** 캐릭터 1명의 이번 주 상위 3레이드 계획
-   *  - 3종 선택은 '기본 난이도'(모드 무관, 가장 높은 입장 난이도) 골드로 정해
+  /** 인게임 현재 전투력 (최소 전투력 비교용) — 없으면 최고 기록으로 대신 */
+  function combatPowerOf(c) {
+    if (!c) return 0;
+    var v = c.current_combat_power;
+    if (v === null || v === undefined || v === '') v = c.best_combat_power;
+    var n = Number(v);
+    return isNaN(n) ? 0 : n;
+  }
+
+  /** 최소 전투력에 못 미치면 부족한 수치(양수), 충족하면 0 */
+  function cpShortOf(diff, c) {
+    var need = Number(diff && diff.min_cp) || 0;
+    if (!need) return 0;
+    var cp = combatPowerOf(c);
+    if (!cp) return 0;
+    return cp < need - 1e-6 ? Math.ceil((need - cp) * 100) / 100 : 0;
+  }
+
+  /** 캐릭터 1명의 이번 주 상위 2레이드 계획 (2부: 골드 주 2회)
+   *  - 2종 선택은 '기본 난이도'(모드 무관, 가장 높은 입장 난이도) 골드로 정해
    *    솔로/고정 토글을 바꿔도 목록이 흔들리지 않게 한다.
    *  - 각 레이드의 실제 난이도는 저장된 override > 모드 자동 순으로 정한다.
-   *  - 화면에 보이는 순서는 raids 배열 순서(최신 레이드가 앞)를 따른다.
-   *    어떤 3종을 잡을지는 골드순 그대로 두고, 보여 주는 순서만 최신순으로 돌린다.
+   *  - 화면에 보이는 순서는 raids 배열 순서(벨가르딘 → 지평의 성당 → 세르카)를 따른다.
+   *  - 최소 전투력(min_cp)에 못 미치면 cpShort > 0 으로 표시해 경고 배지를 붙인다.
    */
   function planForChar(char, raids, settingOf, clearOf) {
     var ilvl = Number(char && char.item_level) || 0;
+    var cpNow = combatPowerOf(char);
     var ranked = [];
     var order = {};
     (raids || []).forEach(function (raid, i) {
@@ -1651,18 +1799,20 @@ var Core = (function () {
       if (!diff) diff = base;
       var cl = clearOf ? clearOf(raid.id) : null;
       var gates = cl && cl.diff === diff.id ? (cl.gates || []) : [];
+      var need = Number(diff.min_cp) || 0;
+      var shortCp = need && cpNow && cpNow < need - 1e-6 ? Math.ceil((need - cpNow) * 100) / 100 : 0;
       ranked.push({ raid: raid, diff: diff, mode: mode, modeRaw: modeRaw, gates: gates,
+        cp: cpNow, minCp: need, cpShort: shortCp,
         rank: base.total, rankEntry: base.entry });
     });
     ranked.sort(function (a, b) {
       return (b.rank - a.rank) || (b.rankEntry - a.rankEntry) || (b.diff.tradable - a.diff.tradable);
     });
-    // 골드 상위 3종은 그대로 뽑고(주간 골드 계산 불변), 표시 순서만
-    // raids.json 배열 순서 = 최신 레이드 우선으로 다시 맞춘다.
+    // 2부: 캐릭터당 주 2회 골드 — 골드 상위 2종을 뽑고, 표시 순서만 raids.json 배열 순서대로.
     var idxOf = function (id) {
       return order.hasOwnProperty(id) ? order[id] : Number.MAX_VALUE;
     };
-    return ranked.slice(0, 3).sort(function (a, b) {
+    return ranked.slice(0, 2).sort(function (a, b) {
       return idxOf(a.raid.id) - idxOf(b.raid.id);
     });
   }
@@ -1825,11 +1975,17 @@ var Core = (function () {
     weekKeyAt: weekKeyAt,
     weekStartMs: weekStartMs,
     nextResetAt: nextResetAt,
+    nextDailyResetAt: nextDailyResetAt,
+    dayKeyAt: dayKeyAt,
     weeksBetween: weeksBetween,
     fmtNum: fmtNum,
     fmtGold: fmtGold,
     eligibleDiffs: eligibleDiffs,
+    diffMode: diffMode,
+    diffFitsMode: diffFitsMode,
     autoDiff: autoDiff,
+    combatPowerOf: combatPowerOf,
+    cpShortOf: cpShortOf,
     planForChar: planForChar,
     goldOf: goldOf,
     planGold: planGold,
@@ -1892,7 +2048,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     memoEdit: null, // 지금 그 자리에서 입력 중인 메모 칸 { nick, raid }
     ovSheet: null,  // 주간 현황 칸 옵션 팝오버 { nick, raid } — 난이도·모드·관문 (v1216o)
     clears: {},     // { nick: { raidId: {diff, gates:[]} } }  (현재 주차만)
-    homework: {},   // { nick: { nap|jiok|hal: {v:bool, at:iso} } }  (현재 주차만)
+    homework: {},   // { nick: { quest|frontier|compass: {v, n?, day?, at} } }  (현재 주차·일일)
+    expoHw: {},     // { island|eon: {v, day, week, at} }  원정대 공용 숙제 (모험 섬 · 월드 보스 에온)
     hwChars: {},    // { nick: {v:bool, at:iso} }  숙제 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
     raidChars: {},  // { nick: {v:bool, at:iso} }  레이드 탭 통계에 넣을 캐릭 (주차와 무관하게 유지)
     raidFilter: 'all', // 레이드 주간 현황 보기: 'all' = 전체, 'left' = 미완료만 (v1220a)
@@ -1918,6 +2075,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           raidMemos: state.raidMemos,
           clears: state.clears,
           homework: state.homework,
+          expoHw: state.expoHw,
           hwChars: state.hwChars,
           raidChars: state.raidChars,
           week: state.week,
@@ -1980,6 +2138,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 숙제 체크도 레이드 체크와 같은 규칙 — 이번 주차 것만 남기고, 주차가 바뀌면 비운다
     if (s.week !== state.week || !s.homework) state.homework = {};
     else state.homework = s.homework;
+    // 원정대 공용 숙제(모험 섬 · 월드 보스 에온)도 주차가 바뀌면 비운다 (모험 섬은 day 키로 매일 06:00에 비워진다)
+    if (s.week !== state.week || !s.expoHw) state.expoHw = {};
+    else state.expoHw = s.expoHw;
     // 2026-12-16: 숙제 칸 이름을 '천상' → '지옥'으로 바로잡았다. 예전 키 cheon 의 체크를 jiok 으로 옮긴다.
     if (migrateHomeworkKeys()) saveStore();
     // 통계에 넣을 캐릭터 선택은 주차와 무관 — 수요일 초기화에서 건드리지 않는다
@@ -2193,7 +2354,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         var on = partyDone(c.nickname, raidId);
         // 민코드 난이도가 이 카드의 난이도와 다르면 완료로 치지 않는다
         var pm = modeToDiff((partyFor(c.nickname, raidId) || {}).m);
-        if (pm && pm !== diffId) on = false;
+        if (pm && !partyDiffMatches(pm, diffId)) on = false;
         var cur = clearEntry(c.nickname, raidId);
         if (cur && cur.manual) {
           // 사용자가 직접 누른 칸은 그대로 둔다.
@@ -2559,6 +2720,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function syncPayload() {
     var out = { v: 3, week: state.week, savedAt: new Date().toISOString(), clears: {}, settings: {}, homework: {},
+                expoHw: {},
                 raidMemos: memoPayload(),
                 hwChars: pickPayload(state.hwChars), raidChars: pickPayload(state.raidChars) };
     Object.keys(state.clears || {}).forEach(function (n) {
@@ -2575,14 +2737,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       out.settings[n] = state.settings[n];
     });
     // 숙제 체크 — 칸마다 at(마지막에 바꾼 시각)을 심어 기기 간에 더 최근 것만 이긴다
+    // 2부 숙제 5종의 캐릭 키(quest · frontier · compass)만 싣는다 (예전 nap · jiok · hal 은 보내지 않는다)
     Object.keys(state.homework || {}).forEach(function (n) {
       var r = {};
       Object.keys(state.homework[n] || {}).forEach(function (k) {
+        if (k !== 'quest' && k !== 'frontier' && k !== 'compass') return;
         var e = state.homework[n][k] || {};
         if (!e.at) return;
         r[k] = { v: !!e.v, at: e.at };
+        if (k === 'quest') { r[k].n = Number(e.n) || 0; r[k].day = e.day || ''; }
       });
       if (Object.keys(r).length) out.homework[n] = r;
+    });
+    Object.keys(state.expoHw || {}).forEach(function (k) {
+      if (k !== 'island' && k !== 'eon') return;
+      var e = state.expoHw[k] || {};
+      if (!e.at) return;
+      out.expoHw[k] = { v: !!e.v, day: e.day || '', week: e.week || '', at: e.at };
     });
     return out;
   }
@@ -2621,19 +2792,34 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
       state.settings[n] = out;
     });
-    // 숙제 체크 — 칸(nick+숙제)마다 at 이 더 최근인 쪽만 남긴다
+    // 숙제 체크 — 칸(nick+숙제)마다 at 이 더 최근인 쪽만 남긴다 (2부 숙제 5종 키만 받는다)
     Object.keys(p.homework || {}).forEach(function (n) {
       var items = p.homework[n] || {};
       Object.keys(items).forEach(function (k) {
+        if (k !== 'quest' && k !== 'frontier' && k !== 'compass') return;
         var src = items[k] || {};
         if (!src.at) return;
-        var key = k === 'cheon' ? 'jiok' : k;   // 옛 기기가 올린 '천상' 칸은 '지옥'으로 받는다
-        var cur = (state.homework[n] || {})[key];
+        var cur = (state.homework[n] || {})[k];
         if (cur && cur.at && String(src.at) <= String(cur.at)) return;
         state.homework[n] = state.homework[n] || {};
-        state.homework[n][key] = { v: !!src.v, at: src.at };
+        if (k === 'quest') {
+          var nv = Math.max(0, Math.min(HW_QUEST_MAX, Number(src.n) || 0));
+          state.homework[n][k] = { v: !!src.v, n: nv, day: src.day || '', at: src.at };
+        } else {
+          state.homework[n][k] = { v: !!src.v, at: src.at };
+        }
         changed = true;
       });
+    });
+    // 원정대 공용 숙제 (모험 섬 · 월드 보스 에온)
+    Object.keys(p.expoHw || {}).forEach(function (k) {
+      if (k !== 'island' && k !== 'eon') return;
+      var src = p.expoHw[k] || {};
+      if (!src.at) return;
+      var cur = state.expoHw[k];
+      if (cur && cur.at && String(src.at) <= String(cur.at)) return;
+      state.expoHw[k] = { v: !!src.v, day: src.day || '', week: src.week || '', at: src.at };
+      changed = true;
     });
     // 통계 대상 캐릭터 체크 — 주차와 무관하게 캐릭마다 at 이 더 최근인 쪽을 따른다
     if (pickMerge(state.hwChars, p.hwChars)) changed = true;
@@ -2828,9 +3014,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var m = String(mode || '').toUpperCase();
     if (m === 'NIGHTMARE') return 'nightmare';
     if (m === 'HARD') return 'hard';
+    if (m === 'MASTER') return 'master';
     if (m === 'NORMAL') return 'normal';
-    if (m === 'THIRD') return 's3';
+    if (m === 'THIRD') return 'master';   // 옛 지평의 성당 3단계 = 2부 마스터
     return '';
+  }
+  /** 민코드 난이도(파티)와 이 카드 난이도가 같은 급인가 — hard ↔ hard_party, master ↔ master_party */
+  function partyDiffMatches(pm, diffId) {
+    var a = String(pm || '').replace(/_(party|solo)$/, '');
+    var b = String(diffId || '').replace(/_(party|solo)$/, '');
+    return !!a && a === b;
   }
 
   // 민코드 완료 파티 목록의 지문. 사용자가 칸을 직접 누를 때 이 값을 함께 적어 두고,
@@ -3232,11 +3425,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1222d" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1223a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1222d</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1223a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -3542,21 +3735,36 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' + tabbar();
   }
 
-  /* ---------------- 숙제 탭 (낙원 · 지옥 · 할모시) ----------------
-     주간 숙제 3칸을 캐릭터별로 체크한다. 레이드 체크와 같은 규칙으로
-     수요일 06:00 KST 주차(state.week)에만 남고, 주차가 바뀌면 저절로 비워진다.
-     화면 순서는 낙원 · 지옥 · 할모시 (요약 칸·캐릭 행 버튼 모두 같은 순서). */
-  var HW_ITEMS = [['nap', '낙원'], ['jiok', '지옥'], ['hal', '할모시']];
-  // 저장 키 nap = 낙원, jiok = 지옥. (지옥은 예전 '천상' 칸의 기록을 옮겨 받는다 — migrateHomeworkKeys)
-  var HW_LABEL = { nap: '낙원', jiok: '지옥', hal: '할모시' };
+  /* ---------------- 숙제 탭 (2부 신규 숙제 5종, 2026-12-23) ----------------
+     기존 낙원 · 지옥 · 할모시 3종을 2부 신규 숙제로 전면 교체했다.
+       · 캐릭터별 — 모험가 의뢰(일일 0/5 카운터) · 가디언 프론티어(주간) · 황금 나침반(주간 · 선택 보상)
+       · 원정대 공용 — 모험 섬(일일 1회) · 월드 보스 에온(주간 · 화·금·일 · 원정대 1회)
+     새 저장 키(quest · frontier · compass · island · eon)를 써서 예전 nap · jiok · hal 값과 충돌하지 않는다.
+     주간 숙제는 수요일 06:00 KST(state.week)에, 일일 항목은 매일 06:00 KST(dayKey)에 비워진다. */
+  var HW_PER_CHAR = [['quest', '모험가 의뢰', '의뢰'], ['frontier', '가디언 프론티어', '프론티어'], ['compass', '황금 나침반', '나침반']];
+  var HW_EXPO = [['island', '모험 섬', '일일 · 원정대 1회'], ['eon', '월드 보스 에온', '주간 · 화·금·일 원정대 1회']];
+  var HW_LABEL = { quest: '모험가 의뢰', island: '모험 섬', eon: '월드 보스 에온', frontier: '가디언 프론티어', compass: '황금 나침반' };
+  var HW_DAILY = { quest: true, island: true };
+  var HW_QUEST_MAX = 5;
 
   function hwItem(key) { return HW_LABEL[key] || key; }
+  function hwToday() { return Core.dayKeyAt(Date.now()); }
+  function hwIsExpo(key) { return key === 'island' || key === 'eon'; }
+  function hwIsChar(key) { return key === 'quest' || key === 'frontier' || key === 'compass'; }
 
   function hwEntry(nick, key) {
     return (state.homework[nick] && state.homework[nick][key]) || null;
   }
 
+  /** 모험가 의뢰 일일 카운터 0~5 (오늘 06:00 이후 기록만 센다) */
+  function hwQuestCount(nick) {
+    var e = hwEntry(nick, 'quest');
+    if (!e || e.day !== hwToday()) return 0;
+    return Math.max(0, Math.min(HW_QUEST_MAX, Number(e.n) || 0));
+  }
+
   function hwDone(nick, key) {
+    if (key === 'quest') return hwQuestCount(nick) >= HW_QUEST_MAX;
     var e = hwEntry(nick, key);
     return !!(e && e.v);
   }
@@ -3567,6 +3775,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     state.homework[nick][key] = { v: !!val, at: new Date().toISOString() };
   }
 
+  /** 모험가 의뢰 카운터 저장 */
+  function setQuestCount(nick, n) {
+    var v = Math.max(0, Math.min(HW_QUEST_MAX, Number(n) || 0));
+    state.homework[nick] = state.homework[nick] || {};
+    state.homework[nick].quest = { n: v, v: v >= HW_QUEST_MAX, day: hwToday(), at: new Date().toISOString() };
+  }
+
+  /** 원정대 공용 숙제 — 모험 섬(일일) · 월드 보스 에온(주간) */
+  function expoDone(key) {
+    var e = state.expoHw[key];
+    if (!e) return false;
+    if (HW_DAILY[key]) return !!(e.v && e.day === hwToday());
+    return !!e.v;
+  }
+  function setExpo(key, val) {
+    state.expoHw[key] = { v: !!val, day: hwToday(), week: state.week, at: new Date().toISOString() };
+  }
+
   function hwCount(key, chars) {
     var n = 0;
     (chars || state.data.characters).forEach(function (c) {
@@ -3574,16 +3800,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
     return n;
   }
+  function hwQuestTotal(chars) {
+    var t = 0;
+    (chars || state.data.characters).forEach(function (c) { t += hwQuestCount(c.nickname); });
+    return t;
+  }
 
-  /** 숙제 칸 버튼 — 누르면 완료, 다시 누르면 해제 */
+  /** 숙제 칸 버튼 — 모험가 의뢰는 누를 때마다 0→1→…→5→0, 나머지는 완료/해제 토글 */
   function hwBtn(c, key) {
-    var on = hwDone(c.nickname, key);
     var label = hwItem(key);
+    if (key === 'quest') {
+      var qn = hwQuestCount(c.nickname);
+      var qAll = qn >= HW_QUEST_MAX;
+      return '<button type="button" class="hw-btn hw-quest' + (qAll ? ' on' : '') + (qn > 0 ? ' part' : '') + '" data-act="hw" ' +
+        'data-char="' + esc(c.nickname) + '" data-item="quest" ' +
+        'aria-label="' + esc(c.nickname + ' 모험가 의뢰 ' + qn + '/' + HW_QUEST_MAX + ' · 누르면 +1') + '">' +
+        '<span class="bx">✓</span>의뢰 <b>' + qn + '/' + HW_QUEST_MAX + '</b></button>';
+    }
+    var on = hwDone(c.nickname, key);
     return '<button type="button" class="hw-btn' + (on ? ' on' : '') + '" data-act="hw" ' +
       'data-char="' + esc(c.nickname) + '" data-item="' + esc(key) + '" ' +
       'aria-pressed="' + (on ? 'true' : 'false') + '" ' +
       'aria-label="' + esc(c.nickname + ' ' + label + (on ? ' 완료 · 누르면 해제' : ' · 누르면 완료')) + '">' +
-      '<span class="bx">✓</span>' + esc(label) + '</button>';
+      '<span class="bx">✓</span>' + esc(label.replace('가디언 ', '').replace('황금 ', '')) + '</button>';
   }
 
   /** 캐릭터 체크박스 (숙제·레이드 공용) — 이름 옆에서 통계 포함/제외 */
@@ -3606,16 +3845,38 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           (c['class'] ? '<span class="hw-cls">' + esc(c['class']) + '</span>' : '') +
           raceChip(c['class']) + synChips(c['class'], c.engraving) + '</div>' +
       '</div>' +
-      '<div class="hw-btns">' + HW_ITEMS.map(function (it) {
+      '<div class="hw-btns">' + HW_PER_CHAR.map(function (it) {
         return hwBtn(c, it[0]);
       }).join('') + '</div>' +
     '</div>';
   }
 
-  /** 상단 요약 칸 — 누르면 그 숙제를 체크된 캐릭터 전부 체크/해제 */
+  /** 상단 요약 칸 — 캐릭 숙제(의뢰·프론티어·나침반)는 대상 캐릭 전부, 원정대 숙제(모험 섬·에온)는 공용 토글 */
   function hwSummaryBox(key) {
     var chars = pickedChars('hw');
     var n = chars.length;
+    if (key === 'island' || key === 'eon') {
+      var done = expoDone(key);
+      return '<button type="button" class="box expo' + (done ? ' done' : '') + '" data-act="hwitem" ' +
+        'data-item="' + esc(key) + '" aria-pressed="' + (done ? 'true' : 'false') + '" ' +
+        'aria-label="' + esc(hwItem(key) + ' 원정대 공용 ' + (done ? '완료 · 누르면 해제' : '· 누르면 완료')) + '">' +
+        '<div class="k">' + esc(hwItem(key)) + '</div>' +
+        '<div class="v">' + (done ? 1 : 0) + '<small>/1</small></div>' +
+        '<div class="s">' + (key === 'island' ? '일일 · 매일 06:00 초기화' : '주간 · 화·금·일 · 수 06:00 초기화') + '</div>' +
+      '</button>';
+    }
+    if (key === 'quest') {
+      var qSum = hwQuestTotal(chars);
+      var qMax = n * HW_QUEST_MAX;
+      var qAll = n > 0 && qSum >= qMax;
+      var qDone = hwCount('quest', chars);
+      return '<button type="button" class="box' + (qAll ? ' done' : '') + '" data-act="hwitem" ' +
+        'data-item="quest" aria-label="' + esc('모험가 의뢰 ' + n + '캐릭 ' + (qAll ? '전부 해제' : '전부 5/5')) + '">' +
+        '<div class="k">모험가 의뢰</div>' +
+        '<div class="v">' + qSum + '<small>/' + qMax + '</small></div>' +
+        '<div class="s">' + (n === 0 ? '대상 캐릭 없음' : (qAll ? '전부 완료 ✓' : qDone + '/' + n + '캐릭 5/5 · 일일')) + '</div>' +
+      '</button>';
+    }
     var k = hwCount(key, chars);
     var all = n > 0 && k >= n;
     return '<button type="button" class="box' + (all ? ' done' : '') + '" data-act="hwitem" ' +
@@ -3633,35 +3894,80 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       (cur === id ? 'on' : '') + '">' + label + '</button>';
   }
 
+  /** 모험가 의뢰 카운터는 화면을 통째로 다시 그리지 않고 그 버튼·요약 칸만 갈아 끼운다.
+   *  (다시 그리면 새 버튼으로 바뀌어 연타한 두 번째 탭이 유령 클릭 필터에 걸렸다) */
+  function patchQuestDom(nick) {
+    var qn = hwQuestCount(nick);
+    var btns = document.querySelectorAll('.hw-btn.hw-quest');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-char') !== nick) continue;
+      var b = btns[i];
+      b.classList.toggle('on', qn >= HW_QUEST_MAX);
+      b.classList.toggle('part', qn > 0 && qn < HW_QUEST_MAX);
+      b.setAttribute('aria-label', nick + ' 모험가 의뢰 ' + qn + '/' + HW_QUEST_MAX + ' · 누르면 +1');
+      var nb = b.querySelector('b');
+      if (nb) nb.textContent = qn + '/' + HW_QUEST_MAX;
+    }
+    var chars = pickedChars('hw');
+    var n = chars.length;
+    var sum = hwQuestTotal(chars);
+    var max = n * HW_QUEST_MAX;
+    var box = document.querySelector('.summary.hw5 [data-item="quest"]');
+    if (box) {
+      var allQ = n > 0 && sum >= max;
+      box.classList.toggle('done', allQ);
+      var bv = box.querySelector('.v');
+      if (bv) bv.innerHTML = sum + '<small>/' + max + '</small>';
+      var bs = box.querySelector('.s');
+      if (bs) bs.textContent = n === 0 ? '대상 캐릭 없음' : (allQ ? '전부 완료 ✓' : hwCount('quest', chars) + '/' + n + '캐릭 5/5 · 일일');
+    }
+    var doneChars = chars.filter(function (c) {
+      return HW_PER_CHAR.every(function (it) { return hwDone(c.nickname, it[0]); });
+    }).length;
+    var cnt = document.querySelector('.hw-filter .cnt');
+    if (cnt) cnt.textContent = doneChars + '/' + n + '캐릭 완료';
+  }
+
   function renderHomework() {
     var allChars = state.data.characters;   // data.json 순서 유지 (화면에는 15명 모두)
     var chars = pickedChars('hw');           // 통계 대상 (이름 옆 체크박스가 켜진 캐릭)
     var next = Core.nextResetAt(Date.now());
+    var nextDay = Core.nextDailyResetAt(Date.now());
     var left = state.hwFilter === 'left';
     var shown = left ? chars.filter(function (c) {
-      return HW_ITEMS.some(function (it) { return !hwDone(c.nickname, it[0]); });
+      return HW_PER_CHAR.some(function (it) { return !hwDone(c.nickname, it[0]); });
     }) : allChars;
     var doneChars = chars.filter(function (c) {
-      return HW_ITEMS.every(function (it) { return hwDone(c.nickname, it[0]); });
+      return HW_PER_CHAR.every(function (it) { return hwDone(c.nickname, it[0]); });
     }).length;
     var allOn = allChars.length > 0 && chars.length >= allChars.length;
+    var order = ['quest', 'island', 'eon', 'frontier', 'compass'];
 
     var body = shown.map(hwRow).join('') ||
       '<div class="card empty">' + (!allChars.length
         ? '캐릭터 정보가 없어요. 지금 갱신을 눌러 주세요.'
         : (!chars.length
           ? '통계에 넣을 캐릭터를 이름 앞 체크박스로 골라 주세요.'
-          : '이번 주 숙제를 다 끝냈어요 🎉')) + '</div>';
+          : '남은 캐릭터 숙제가 없어요')) + '</div>';
+
+    var expoCard = '<div class="hw-expo-card">' + HW_EXPO.map(function (it) {
+      var on = expoDone(it[0]);
+      return '<button type="button" class="hw-expo-btn' + (on ? ' on' : '') + '" data-act="hwitem" data-item="' + esc(it[0]) + '" ' +
+        'aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(it[1] + ' 원정대 공용 ' + (on ? '완료 · 누르면 해제' : '완료')) + '">' +
+        '<span class="bx">✓</span><span class="tx"><b>' + esc(it[1]) + '</b><small>' + esc(it[2]) + '</small></span></button>';
+    }).join('') + '</div>';
 
     return topbar() +
       '<div class="wrap">' +
-        '<div class="summary hw3">' + HW_ITEMS.map(function (it) {
-          return hwSummaryBox(it[0]);
+        '<div class="summary hw5">' + order.map(function (k) {
+          return hwSummaryBox(k);
         }).join('') + '</div>' +
-        '<div class="ov-cap"><b>주간 숙제</b> 낙원 · 지옥 · 할모시' +
+        '<div class="ov-cap"><b>2부 숙제 5종</b> 모험가 의뢰 · 모험 섬 · 월드 보스 에온 · 가디언 프론티어 · 황금 나침반' +
           '<span>대상 <b>' + chars.length + '/' + allChars.length + '캐릭</b></span>' +
           '<span><b>' + weekLabel(state.week) + '</b></span>' +
-          '<span>수요일 06:00 초기화 (<b>' + remainText(next - Date.now()) + '</b>)</span></div>' +
+          '<span>일일 <b>' + remainText(nextDay - Date.now()) + '</b> · 주간 수요일 06:00 (<b>' + remainText(next - Date.now()) + '</b>)</span></div>' +
+        '<div class="hw-expo-cap">원정대 공용 <span>계정에 1회 (모험 섬 · 월드 보스 에온)</span></div>' +
+        expoCard +
         '<div class="hw-filter">' +
           '<div class="seg viewseg">' + hwFilterBtn('all', '전체') + hwFilterBtn('left', '남은 것만') + '</div>' +
           '<button type="button" class="hw-all" data-act="hwcharall" aria-pressed="' + (allOn ? 'true' : 'false') + '">' +
@@ -3669,10 +3975,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<span class="cnt">' + doneChars + '/' + chars.length + '캐릭 완료</span>' +
         '</div>' +
         body +
-        '<div class="note">· 캐릭터마다 <b>낙원 · 지옥 · 할모시</b> 칸을 눌러 완료를 표시합니다. 다시 누르면 해제됩니다.<br>' +
-          '· 이름 앞 <b>체크박스</b>는 그 캐릭을 통계에 넣을지 고르는 칸입니다. 체크를 풀어도 적어 둔 칸은 그대로 남고, 위 요약(낙원/지옥/할모시)과 완료 수에서만 빠집니다.<br>' +
-          '· 이 체크는 <b>수요일 초기화와 무관</b>하게 계속 남습니다(레이드 탭 체크와 따로 저장).<br>' +
-          '· 레이드 체크와 같이 <b>수요일 06:00</b> 에 새 주차로 넘어가고, 숙제 칸 체크는 이번 주차에만 남습니다.</div>' +
+        '<div class="note">· 캐릭터 숙제 — <b>모험가 의뢰</b> 칸은 누를 때마다 1회씩 올라가요 (0/5 → 5/5, 5/5에서 한 번 더 누르면 0으로). <b>가디언 프론티어 · 황금 나침반</b>은 누르면 완료/해제.<br>' +
+          '· 원정대 공용 — <b>모험 섬</b>(일일 1회) · <b>월드 보스 에온</b>(주간 · 화·금·일, 원정대 1회)은 위 카드에서 한 번만 체크해요.<br>' +
+          '· 이름 앞 <b>체크박스</b>는 그 캐릭을 통계에 넣을지 고르는 칸입니다. 체크를 풀어도 적어 둔 칸은 그대로 남고, 위 요약과 완료 수에서만 빠집니다.<br>' +
+          '· <b>일일</b>(모험가 의뢰 · 모험 섬)은 매일 <b>06:00</b>, 주간(가디언 프론티어 · 황금 나침반 · 월드 보스 에온)은 수요일 <b>06:00</b>에 비워집니다.</div>' +
       '</div>' + tabbar();
   }
 
@@ -3719,10 +4025,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var doneAll = Core.allGatesDone(entry.gates, gateAll);
     var mode = modeLabel(entry.modeRaw);
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
-    var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
+    var shortCp = Number(entry.cpShort) || 0;
+    var warnTip = shortCp ? ' · 최소 전투력 ' + Core.fmtGold(entry.minCp) + ' 미달 (현재 ' + Core.fmtNum(entry.cp) + ')' : '';
+    var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료') + warnTip;
     // 상위 6캐릭 밖이면 칩 색점도 귀속으로
     var dot = goldDot(split === false ? Core.toBoundOnly(d) : d);
-    return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + '" data-act="ovtoggle" ' +
+    return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + (shortCp ? ' cp-short' : '') + '" data-act="ovtoggle" ' +
       'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
       'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
       '<span class="t">' + dot + esc(entry.raid.short) + '</span>' +
@@ -3731,6 +4039,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
         (partyLabel(nick, entry.raid.id) ? '<em class="m">' + esc(partyLabel(nick, entry.raid.id)) + '</em>' : '') +
         (cpBadge(nick, entry.raid.id) ? '<em class="m cp">' + esc(cpBadge(nick, entry.raid.id)) + '</em>' : '') +
+        (shortCp ? '<em class="m warn" title="' + esc('최소 전투력 ' + Core.fmtGold(entry.minCp) + ' · 현재 ' + Core.fmtNum(entry.cp)) + '">전투력 부족</em>' : '') +
       '</span></button>';
   }
 
@@ -3780,10 +4089,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ---------------- 주간 현황 칸 옵션 (난이도·모드·관문) ---------------- */
-  // 모드: 공백('' — 배지 없음) · 공팟 · 고정 · 솔로
-  var OV_MODES = [['', '공백'], ['공팟', '공팟'], ['고정', '고정'], ['솔로', '솔로']];
+  // 모드: 공백('' — 배지 없음) · 공팟 · 고정 · 솔로(2부 동료 모드)
+  var OV_MODES = [['', '공백'], ['공팟', '공팟'], ['고정', '고정'], ['솔로', '동료(솔로)']];
 
-  /** 칸 옵션 팝오버 — 난이도(입장 가능한 것) · 모드 · 관문 (v1216o) */
+  /** 칸 옵션 팝오버 — 난이도(입장 가능한 것 · 파티/동료 · 최소 전투력 · 골드/귀속/더보기) · 모드 · 관문 */
   function ovSheetHtml() {
     var s = state.ovSheet;
     if (!s) return '';
@@ -3794,13 +4103,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!c || !entry) return '';
     var raid = entry.raid;
     var diffs = Core.eligibleDiffs(raid, Number(c.item_level) || 0);
+    var cpNow = Core.combatPowerOf(c);
     var diffChips = diffs.map(function (d) {
       var on = d.id === entry.diff.id;
-      return '<button type="button" class="ov-opt' + (on ? ' on' : '') + '" data-act="ovdiff" ' +
+      var m = Core.diffMode(d);
+      var mLabel = m === 'both' ? '동료·파티' : (m === 'solo' ? '동료' : '파티');
+      var shortCp = Core.cpShortOf(d, c);
+      var boundTxt = !d.tradable ? '전액 귀속' : (d.bound ? ('귀속 ' + Core.fmtGold(d.bound)) : '귀속 0');
+      return '<button type="button" class="ov-opt ov-diff' + (on ? ' on' : '') + (shortCp ? ' warn' : '') + '" data-act="ovdiff" ' +
         'data-char="' + esc(s.nick) + '" data-raid="' + esc(s.raid) + '" data-diff="' + esc(d.id) + '" ' +
         'aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        esc(String(d.label || d.id).replace('나이트메어', '나메')) +
-        '<em>' + Core.fmtGold(d.total) + 'G</em></button>';
+        '<span class="od-l">' + esc(String(d.label || d.id).replace('나이트메어', '나메')) +
+          ' <em class="od-m">' + esc(mLabel) + '</em></span>' +
+        '<span class="od-r">' + Core.fmtNum(d.entry) + ' · 최소 전투력 ' + Core.fmtGold(d.min_cp) + '</span>' +
+        '<span class="od-g"><b>' + Core.fmtGold(d.total) + 'G</b> <em>' + boundTxt + '</em> · 더보기 ' + Core.fmtGold(d.more) + 'G</span>' +
+        (shortCp ? '<span class="od-w">전투력 부족 · ' + Core.fmtNum(shortCp) + ' 모자람</span>' : '') +
+      '</button>';
     }).join('');
     var modeChips = OV_MODES.map(function (m) {
       var on = m[0] === (entry.modeRaw || '');
@@ -3817,12 +4135,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="ovsheet-in" role="dialog" aria-modal="true" aria-label="' +
         esc(s.nick + ' ' + raid.short + ' 난이도·모드') + '">' +
         '<div class="ovsheet-h"><b>' + esc(s.nick) + ' · ' + esc(raid.short) + '</b>' +
+          '<span class="ovsheet-cp">내 전투력 <b>' + Core.fmtNum(cpNow) + '</b></span>' +
           '<button type="button" class="ovsheet-x" data-act="ovsheet-x" aria-label="닫기">✕</button></div>' +
-        '<div class="ovsheet-l">난이도</div><div class="ovsheet-opts">' + diffChips + '</div>' +
-        '<div class="ovsheet-l">모드 <span>공백이면 배지를 두지 않아요</span></div>' +
+        '<div class="ovsheet-l">난이도 <span>입장 레벨 · 최소 전투력 · 골드 / 그중 귀속 / 더보기</span></div><div class="ovsheet-opts ov-diffs">' + diffChips + '</div>' +
+        '<div class="ovsheet-l">모드 <span>공백이면 배지를 두지 않아요 · 솔로를 고르면 동료 난이도로 자동 선택</span></div>' +
         '<div class="ovsheet-opts">' + modeChips + '</div>' +
         '<div class="ovsheet-l">관문 <span>칸에서 1·2 버튼으로 바로 눌러도 돼요</span></div>' + gates +
-        '<div class="ovsheet-note">칩을 누르면 그 레이드를 <b>전부 완료/해제</b>합니다. 난이도를 바꾸면 관문 체크는 새 난이도 기준으로 다시 시작해요.</div>' +
+        '<div class="ovsheet-note">칩을 누르면 그 레이드를 <b>전부 완료/해제</b>합니다. 난이도를 바꾸면 관문 체크는 새 난이도 기준으로 다시 시작해요.<br>' +
+          '2부 골드는 캐릭터당 <b>주 2회</b> — 이 캐릭터의 이번 주 계획은 <b>' + esc(entry.raid.short + ' ' + entry.diff.label) + '</b> 포함 2종이에요.</div>' +
       '</div></div>';
   }
 
@@ -3879,7 +4199,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     // 정렬을 바꿔 상위 6캐릭이 위에 모였을 때만 구분선을 넣는다 (엉뚱한 자리에 그리지 않게)
     var top6First = chars.length > 6 && chars.slice(0, 6).every(function (c) { return !!top6[c.nickname]; });
     var leftOnly = state.raidFilter === 'left';
-    var acc = { cleared: 0, raids: 0, done: 0, gates: 0, picked: 0 };
+    var acc = { cleared: 0, raids: 0, done: 0, gates: 0, picked: 0, cpShort: 0 };
     var left = { chars: 0, raids: 0, gold: 0 };
     var items = chars.map(function (c, i) {
       var plan = planFor(c.nickname);
@@ -3890,6 +4210,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         acc.picked += 1;
         acc.cleared += st.clearedRaids; acc.raids += st.totalRaids;
         acc.done += st.done; acc.gates += st.all;
+        acc.cpShort += plan.filter(function (e) { return e.cpShort > 0; }).length;
         if (leftPlan.length) {
           left.chars += 1;
           left.raids += leftPlan.length;
@@ -3927,14 +4248,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<button type="button" class="hw-all" data-act="raidcharall" aria-pressed="' + (allOn ? 'true' : 'false') + '">' +
           (allOn ? '캐릭 전체 해제' : '캐릭 전체 선택') + '</button>' +
         '<span>레이드 <b>' + acc.cleared + '/' + acc.raids + '</b></span>' +
-        '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span></div>' +
+        '<span>관문 <b>' + acc.done + '/' + acc.gates + '</b></span>' +
+        (acc.cpShort ? '<span>전투력 부족 <b>' + acc.cpShort + '</b></span>' : '') + '</div>' +
       '<div class="hw-filter raid-filter">' +
         '<div class="seg">' + raidFilterBtn('all', '전체') + raidFilterBtn('left', '미완료만 (' + left.raids + ')') + '</div>' +
         (leftOnly ? '<span class="cnt">남은 <b>' + left.chars + '캐릭</b> · <b>' + left.raids + '레이드</b> · <b>' + Core.fmtGold(left.gold) + 'G</b></span>' : '') +
       '</div>' +
       (empty || ('<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
-        ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em>' +
-        '<span class="hint">상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
+        ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em> <em class="m warn">전투력 부족</em>' +
+        '<span class="hint">2부 주 2회 · 상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
         '<span class="hint">칩 = 전체 완료 · 1·2 = 관문 · ' + gearSvg('i-gear') + ' = 난이도·모드 · ✎ = 메모</span></div>' +
       rows));
   }
@@ -3964,10 +4286,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var on = (entry.gates || []).slice(0, gateAll).filter(Boolean).length;
     var doneAll = Core.allGatesDone(entry.gates, gateAll);
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
+    var shortCp = Number(entry.cpShort) || 0;
     var title = entry.raid.short + ' ' + d.label +
-      (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료');
+      (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료') +
+      (shortCp ? ' · 최소 전투력 ' + Core.fmtGold(entry.minCp) + ' 미달' : '');
     var dot = goldDot(split === false ? Core.toBoundOnly(d) : d);
-    return '<button type="button" class="ov-chip unset-chip' + (doneAll ? ' done' : '') + '" ' +
+    return '<button type="button" class="ov-chip unset-chip' + (doneAll ? ' done' : '') + (shortCp ? ' cp-short' : '') + '" ' +
       'data-act="ovtoggle" data-char="' + esc(nick) + '" ' +
       'data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
       'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
@@ -3976,6 +4300,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<b>' + (doneAll ? '✓ 완료' : (on ? on + '/' + gateAll : '미지정')) + '</b>' +
         '<span class="d">' + Core.fmtGold(d.total) + 'G</span>' +
         '<em class="m">' + esc(dLabel) + '</em>' +
+        (shortCp ? '<em class="m warn">전투력 부족</em>' : '') +
       '</span></button>';
   }
 
@@ -4217,38 +4542,38 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         body;
   }
 
-  /** 레이드 상단 골드 요약 + 주차 안내 (한눈에·상세 공통) */
+  /** 레이드 상단 골드 요약 — 2부: 총 골드 · 유통 골드 · 귀속 골드를 깔끔하게 분리 */
   function raidGoldSummary() {
     var picked = pickedChars('raid');
     var pickedMap = {};
     picked.forEach(function (c) { pickedMap[c.nickname] = true; });
     var totals = Core.totalGold(state.data.characters, state.raids.raids, setting, clearEntry, pickedMap);
-    var next = Core.nextResetAt(Date.now());
 
-    var box = function (cls, label, pot, earn, unit) {
+    var box = function (cls, label, pot, earn, sub) {
       return '<div class="box ' + cls + '"><div class="k">' + label + '</div>' +
-        '<div class="v">' + Core.fmtGold(pot) + '<small>' + (unit || 'G') + '</small></div>' +
-        '<div class="s">획득 ' + Core.fmtGold(earn) + 'G</div></div>';
+        '<div class="v">' + Core.fmtGold(pot) + '<small>G</small></div>' +
+        '<div class="s">획득 ' + Core.fmtGold(earn) + 'G' + (sub ? ' · ' + sub : '') + '</div></div>';
     };
 
-    return '<div class="summary">' +
-          box('gold', '주간 유통 골드', totals.potential.tradable, totals.earned.tradable) +
-          box('violet', '주간 귀속 골드', totals.potential.bound, totals.earned.bound) +
-          box('', '주간 골드 합계 (' + picked.length + '캐릭)', totals.potential.total, totals.earned.total) +
-          box('', '상위 6캐릭', totals.top6.potential.total, totals.top6.earned.total) +
+    return '<div class="summary gold3">' +
+          box('total', '총 골드 (' + picked.length + '캐릭)', totals.potential.total, totals.earned.total,
+            '상위 6캐릭 ' + Core.fmtGold(totals.top6.potential.total) + 'G') +
+          box('gold', '유통 골드', totals.potential.tradable, totals.earned.tradable, '') +
+          box('violet', '귀속 골드', totals.potential.bound, totals.earned.bound, '') +
         '</div>';
   }
 
-  /** 레이드 탭 안내문 — 본문을 밀지 않게 목록 맨 아래에 붙인다 (2026-12-16) */
+  /** 레이드 탭 안내문 — 본문을 밀지 않게 목록 맨 아래에 붙인다 (2026-12-16, 2부 2026-12-23) */
   function raidGoldNote() {
     var picked = pickedChars('raid');
     var next = Core.nextResetAt(Date.now());
     return '<div class="note raid-note">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
       remainText(next - Date.now()) + ')<br>' +
-      '· 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
-      '· <b>주간 유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준).<br>' +
-      '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 모드·메모·난이도는 초기화와 무관하게 보존됩니다.<br>' +
-      '· 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요. <b>톱니</b> 버튼을 누르면 <b>난이도 · 모드(공백/공팟/고정/솔로)</b> 를 고를 수 있습니다.<br>' +
+      '· <b>2부</b>부터 골드는 캐릭터당 <b>주 2회</b>(골드 상위 2종 레이드)만 받습니다. 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
+      '· <b>유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준). 파티 난이도 일부는 귀속 비율이 있습니다.<br>' +
+      '· 난이도 — <b>파티</b>: 하드 · 마스터 · 나이트메어 / <b>동료(솔로)</b>: 노말 · 하드 · 마스터. 모드 배지가 <b>솔로</b>면 동료 난이도로 자동 선택합니다.<br>' +
+      '· 최소 전투력을 못 미치는 난이도는 칩에 <b>전투력 부족</b> 배지가 붙습니다. 톱니를 누르면 난이도별 <b>입장 레벨 · 최소 전투력 · 골드(그중 귀속) · 더보기</b>를 볼 수 있어요.<br>' +
+      '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요.<br>' +
       '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).<br>' +
       '· <b>미완료만</b>은 통계 대상 캐릭 중 관문이 하나라도 남은 레이드만 보여 줍니다. 괄호 숫자는 남은 레이드 수예요.</div>';
   }
@@ -4764,7 +5089,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
   function cpTopDiff(raid) {
     var ds = (raid && raid.difficulties) || [];
-    var list = ds.filter(function (d) { return d.id !== 'single'; });
+    var list = ds.filter(function (d) { return Core.diffMode(d) !== 'solo'; });
     if (!list.length) list = ds.slice();
     return list.slice().sort(function (a, b) { return (b.entry - a.entry) || (b.total - a.total); })[0] || null;
   }
@@ -5855,11 +6180,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var diffRow = '<div class="diff-row">' +
         '<select data-act="pt-diff" data-board="' + b.id + '" aria-label="난이도">' +
           '<option value=""' + (b.diffId ? '' : ' selected') + '>난이도 전체</option>' +
-          ((raid && raid.difficulties) || []).slice().sort(function (x, y) {
+          ((raid && raid.difficulties) || []).filter(function (d) { return Core.diffMode(d) !== 'solo'; }).slice().sort(function (x, y) {
             return (Number(y.entry) || 0) - (Number(x.entry) || 0);
           }).map(function (d) {
             return '<option value="' + d.id + '"' + (b.diffId === d.id ? ' selected' : '') + '>' +
-              esc(d.label) + ' · ' + Core.fmtGold(d.entry) + '+</option>';
+              esc(d.label) + (Core.diffMode(d) === 'both' ? ' (동료·파티)' : ' (파티)') + ' · ' + Core.fmtGold(d.entry) + '+</option>';
           }).join('') +
         '</select>' +
         '<button type="button" class="btn sm ' + (cpUI.showAll[b.id] ? 'on' : '') + '" data-act="pt-showall" data-board="' + b.id + '">' +
@@ -7079,6 +7404,118 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     };
   }
 
+  /* ---------------- Open API V11.0.0 (2부, 2026-12-23) 응답 파싱 ----------------
+     · profiles   : Stats — 제압·인내·숙련 삭제, 기량(Prowess) 추가
+     · equipment  : 16부위 (Belt 허리띠 · Sigil 인장 · Holy Relic 성물 포함)
+                    EnhanceLevel(연마) · EnhanceTier(재련) · EnchantLevel(마력주입)
+     · combat-skills : Rune 삭제, DamageGem · HasteGem 이 스킬에 붙는다 (보석 원정대 공용 — 광휘/성휘)
+     · engravings : Effects (Name · Grade · Level · EnhanceLevel) — 옛 Engravings · ArkPassiveEffects 삭제
+     · arkpassive : Icon · Styles · Stats — 옛 IsArkPassive · Points · Effects 삭제 (있으면 fallback)
+     삭제된 /gems · /cards · /auctions/* · /gamecontents/calendar 는 부르지 않는다. */
+  var STAT_DROP = { '제압': 1, '인내': 1, '숙련': 1, 'Domination': 1, 'Endurance': 1, 'Expertise': 1 };
+  function parseStatsV11(stats) {
+    var out = [];
+    (stats || []).forEach(function (s) {
+      var t = String((s && s.Type) || '').trim();
+      if (!t || STAT_DROP[t]) return;
+      if (t === 'Prowess') t = '기량';
+      var v = toNum(s.Value);
+      out.push({ type: t, value: v === null ? String(s.Value || '') : Core.fmtGold(v) });
+    });
+    return out;
+  }
+
+  var EQ_TYPE_KO = {
+    'Belt': '허리띠', 'Sigil': '인장', 'Holy Relic': '성물',
+    'Weapon': '무기', 'Armor': '완갑', 'Helmet': '투구', 'Shoulder': '견갑', 'Chest': '상의', 'Pants': '하의', 'Gloves': '장갑',
+    'Necklace': '목걸이', 'Earring': '귀걸이', 'Ring': '반지', 'Bracelet': '팔찌'
+  };
+  function parseEquipmentV11(list) {
+    var count = {}, out = [];
+    (list || []).forEach(function (e) {
+      if (!e) return;
+      var raw = String(e.Type || '').trim();
+      if (!raw) return;
+      var slot = EQ_TYPE_KO[raw] || raw;
+      count[slot] = (count[slot] || 0) + 1;
+      var label = slot + ((slot === '귀걸이' || slot === '반지') ? count[slot] : '');
+      out.push({
+        slot: label, name: e.Name || '', grade: e.Grade || '',
+        enhance: Number(e.EnhanceLevel) || 0,
+        tier: Number(e.EnhanceTier) || 0,
+        enchant: Number(e.EnchantLevel) || 0
+      });
+    });
+    return out;
+  }
+
+  /** combat-skills 의 DamageGem · HasteGem — 같은 이름·레벨 보석을 묶어 센다 (광휘/성휘 등) */
+  function parseGemsV11(skills) {
+    var map = {}, out = [];
+    (skills || []).forEach(function (sk) {
+      if (!sk) return;
+      ['DamageGem', 'HasteGem'].forEach(function (k) {
+        var g = sk[k];
+        if (!g) return;
+        var nm = String(g.Name || '').trim();
+        if (!nm) return;
+        var lv = String((g.Level === undefined || g.Level === null) ? '' : g.Level).replace(/^Lv\.?\s*/i, '').trim();
+        var key = nm + '|' + lv + '|' + (g.Grade || '');
+        if (!map[key]) {
+          map[key] = { name: nm, level: lv, grade: g.Grade || '', kind: k === 'DamageGem' ? '딜' : '속', count: 0 };
+          out.push(map[key]);
+        }
+        map[key].count += 1;
+      });
+    });
+    return out;
+  }
+
+  /** V11 engravings — Effects (Grade · Level · EnhanceLevel). 옛 응답이면 Engravings / ArkPassiveEffects fallback */
+  function parseEngravingsV11(j) {
+    var src = (j && j.Effects) || (j && j.ArkPassiveEffects) || (j && j.Engravings) || [];
+    return (Array.isArray(src) ? src : []).map(function (e) {
+      return {
+        name: (e && e.Name) || '', grade: (e && e.Grade) || '',
+        level: Number(e && e.Level) || 0, enhance: Number(e && e.EnhanceLevel) || 0
+      };
+    }).filter(function (e) { return e.name; });
+  }
+
+  /** V11 arkpassive — Icon · Styles · Stats. 옛 Points/Effects 구조가 남아 있으면 안전하게 fallback */
+  function parseArkPassiveV11(j) {
+    if (!j || typeof j !== 'object') return null;
+    var styles = (j.Styles || []).map(function (s) {
+      return { name: (s && s.Name) || '', learned: !(s && s.IsLearned === false), icon: (s && s.Icon) || '' };
+    }).filter(function (s) { return s.name; });
+    var stats = (j.Stats || []).map(function (s) {
+      return { name: (s && s.Name) || '', point: Number(s && s.Point) || 0, icon: (s && s.Icon) || '', tip: stripHtml((s && (s.ToolTip || s.Tooltip)) || '').replace(/\s+/g, ' ').trim() };
+    }).filter(function (s) { return s.name; });
+    var legacy = false;
+    if (!styles.length && !stats.length) {
+      var eff = (j.Effects || []).map(function (e) {
+        return { name: (e && e.Name) || '', learned: true, icon: '' };
+      }).filter(function (e) { return e.name; });
+      var pts = (j.Points || []).map(function (p) {
+        return { name: (p && p.Name) || '', point: Number((p && (p.Value || p.Point)) || 0), icon: '', tip: '' };
+      }).filter(function (p) { return p.name; });
+      if (eff.length || pts.length) { legacy = true; styles = eff; stats = pts; }
+    }
+    if (!styles.length && !stats.length) return null;
+    return { title: j.Title || '', icon: j.Icon || '', styles: styles, stats: stats, legacy: legacy };
+  }
+
+  /** V11 상세 엔드포인트 5종 (profiles · equipment · combat-skills · engravings · arkpassive) — 하나가 실패해도 나머지는 보여 준다 */
+  async function fetchArmoryDetail(name, key, ep) {
+    try {
+      var res = await fetch(API_BASE + '/armories/characters/' + encodeURIComponent(name) + '/' + ep, {
+        headers: { authorization: 'bearer ' + key }
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  }
+
   async function lookup(name) {
     state.result = null;
     state.status = null;
@@ -7110,12 +7547,31 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         render(); return;
       }
       var j = await res.json();
+      if (!j || !j.ArmoryProfile) {
+        state.status = { kind: 'err', msg: '캐릭터 정보가 비어 있어요. 게임 점검 중이거나 2부 업데이트 직후라 아직 준비되지 않았을 수 있어요. 잠시 뒤 다시 조회해 주세요.' };
+        state.searching = false;
+        render(); return;
+      }
       var parsed = parseArmory(j);
       if (!parsed.nickname) {
         state.status = { kind: 'err', msg: '응답 형식이 예상과 달라요. API 키/닉네임을 확인하거나 아래 로펙 링크를 이용해 주세요.' };
         state.searching = false;
         render(); return;
       }
+      // Open API V11.0.0 (2부) — 상세 5종을 함께 읽는다. 실패해도 기본 카드는 그대로 보여 준다.
+      var det = {};
+      var eps = ['profiles', 'equipment', 'combat-skills', 'engravings', 'arkpassive'];
+      await Promise.all(eps.map(function (ep) {
+        return fetchArmoryDetail(name, state.apiKey, ep).then(function (d) { det[ep] = d; });
+      }));
+      if (det['profiles'] || j.ArmoryProfile) {
+        var pObj = det['profiles'] ? (det['profiles'].ArmoryProfile || det['profiles']) : j.ArmoryProfile;
+        parsed.stats = parseStatsV11((pObj && pObj.Stats) || (j.ArmoryProfile && j.ArmoryProfile.Stats) || []);
+      } else parsed.stats = [];
+      parsed.equipment = parseEquipmentV11(det['equipment'] || j.ArmoryEquipment || []);
+      parsed.gems = parseGemsV11(det['combat-skills'] || j.ArmorySkills || []);
+      parsed.engravings = parseEngravingsV11(det['engravings'] || j.ArmoryEngraving || {});
+      parsed.arkpassive = parseArkPassiveV11(det['arkpassive'] || j.ArkPassive || null);
       var sib = [];
       try {
         var r2 = await fetch(API_BASE + '/characters/' + encodeURIComponent(name) + '/siblings', {
@@ -7158,6 +7614,56 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<span style="font-size:11px;color:var(--dim)"> · ' + Core.fmtNum(s.ilvl) + '</span></div></div>';
     }).join('');
 
+    // Open API V11.0.0 (2부) — 전투 특성(기량 포함) · 보석(combat-skills) · 각인(Effects) · 아크 패시브 · 장비 16부위
+    var statsHtml = (r.stats && r.stats.length)
+      ? '<div class="res-sec"><div class="res-h">전투 특성</div><div class="res-chips">' +
+          r.stats.map(function (s) {
+            return '<span class="res-chip"><em>' + esc(s.type) + '</em><b>' + esc(s.value) + '</b></span>';
+          }).join('') + '</div></div>'
+      : '';
+    var gemsHtml = (r.gems && r.gems.length)
+      ? '<div class="res-sec"><div class="res-h">보석 <span>combat-skills · 원정대 공용</span></div><div class="res-chips">' +
+          r.gems.map(function (g) {
+            return '<span class="res-chip gem"><b>' + esc(g.name) + '</b>' +
+              (g.level ? '<span>Lv.' + esc(g.level) + '</span>' : '') +
+              (g.count > 1 ? '<em>×' + g.count + '</em>' : '') + '</span>';
+          }).join('') + '</div></div>'
+      : (r.gems ? '<div class="res-sec"><div class="res-h">보석 <span>combat-skills</span></div><div class="res-chips"><span class="res-chip"><em>장착한 보석 없음</em></span></div></div>' : '');
+    var engHtml = (r.engravings && r.engravings.length)
+      ? '<div class="res-sec"><div class="res-h">각인 <span>Effects</span></div><div class="res-chips">' +
+          r.engravings.map(function (e) {
+            var lv = e.level ? ('Lv.' + e.level + (e.enhance ? ' +' + e.enhance : '')) : (e.enhance ? ('+' + e.enhance) : '');
+            return '<span class="res-chip"><b>' + esc(e.name) + '</b>' + (lv ? '<em>' + esc(lv) + '</em>' : '') + '</span>';
+          }).join('') + '</div></div>'
+      : '';
+    var arkHtml = '';
+    if (r.arkpassive) {
+      var arkStyles = (r.arkpassive.styles || []).filter(function (s) { return s.learned; });
+      var arkChips = arkStyles.map(function (s) { return '<span class="res-chip">' + esc(s.name) + '</span>'; }).join('') +
+        (r.arkpassive.stats || []).map(function (s) {
+          return '<span class="res-chip"><em>' + esc(s.name) + '</em><b>' + Core.fmtGold(s.point) + 'P</b></span>';
+        }).join('');
+      if (arkChips) {
+        arkHtml = '<div class="res-sec"><div class="res-h">아크 패시브' +
+          (r.arkpassive.title ? ' <span>' + esc(r.arkpassive.title) + '</span>' : '') +
+          (r.arkpassive.legacy ? ' <span>이전 구조 fallback</span>' : '') +
+          '</div><div class="res-chips">' + arkChips + '</div></div>';
+      }
+    }
+    var eqHtml = '';
+    if (r.equipment && r.equipment.length) {
+      eqHtml = '<details class="res-sec res-eq"><summary class="res-h">장비 ' + r.equipment.length + '부위 <span>눌러서 펼치기</span></summary>' +
+        '<div class="res-eq-grid">' + r.equipment.map(function (e) {
+          var lv = [];
+          if (e.enhance) lv.push('연마 ' + e.enhance);
+          if (e.tier) lv.push('재련 ' + e.tier);
+          if (e.enchant) lv.push('마력 ' + e.enchant);
+          return '<div class="res-eq-row"><span class="s">' + esc(e.slot) + '</span>' +
+            '<span class="n">' + esc(e.name || '-') + '</span>' +
+            (lv.length ? '<span class="l">' + esc(lv.join(' · ')) + '</span>' : '') + '</div>';
+        }).join('') + '</div></details>';
+    }
+
     return '<div class="card">' +
       '<div class="res-head"><div class="nm">' + classBadge(r.class) + esc(r.nickname) + '</div>' +
         '<button class="st" data-act="fav" data-nick="' + esc(r.nickname) + '" aria-label="즐겨찾기">' +
@@ -7171,6 +7677,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="metric"><div class="k">아이템 레벨</div><div class="v">' +
           Core.fmtNum(r.item_level) + '</div></div>' +
       '</div>' +
+      statsHtml + gemsHtml + engHtml + arkHtml + eqHtml +
       /* v1217b: 검색 결과 카드에서 악세서리 목록을 뺐다 — 악세 개편으로 값이 곧 무의미해지고,
          카드가 아래로 너무 길어 아이패드에서도 한 화면에 안 들어왔다. (데이터 수집은 그대로)
          v1220b: 그 자리에 코어·젬(아크 그리드)을 간단히 보여 준다. */
@@ -7229,6 +7736,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           }).join('') : '<div class="empty">검색한 캐릭터를 ★ 로 저장해 두면<br>여기서 바로 다시 볼 수 있어요.</div>') +
         '</div>' +
         '<div class="note">· 조회에는 본인 API 키가 필요합니다. 키가 없어도 <b>로펙 열기</b> 버튼으로 같은 정보를 볼 수 있어요.<br>' +
+          '· <b>2부 Open API V11.0.0</b> 기준입니다 — <b>전투 특성</b>(기량 포함) · <b>장비 16부위</b>(허리띠·인장·성물 + 연마·재련·마력 주입) · <b>각인</b>(Effects) · <b>아크 패시브</b>(Styles·Stats) · <b>보석</b>(combat-skills 의 DamageGem·HasteGem)을 보여 줍니다.<br>' +
           '· <b>코어·젬(아크 그리드)</b>은 Open API <b>arkgrid</b> 응답에서 읽어 표시합니다. 추천은 코어 문턱·젬 포인트 기준 참고용이에요.</div>' +
       '</div>' + tabbar();
   }
@@ -7240,6 +7748,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       state.week = wk;
       state.clears = {};    // 클리어 체크만 초기화 (settings 는 보존)
       state.homework = {};  // 숙제 체크도 같이 초기화
+      state.expoHw = {};    // 원정대 공용 숙제도 같이 초기화
       saveStore();
       return true;
     }
@@ -7337,7 +7846,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!el) return;
     checkWeekRollover();   // 초기화 시각을 넘긴 채 누른 칸도 이번 주 칸에 기록되게
     var act = el.getAttribute('data-act');
-    if (!tapOnce(act + '|' + (el.getAttribute('data-char') || '') + '|' +
+    // 모험가 의뢰 카운터는 연타로 5/5를 채우므로 tapOnce(320ms) 잠금을 걸지 않는다
+    if (!(act === 'hw' && el.getAttribute('data-item') === 'quest') && !tapOnce(act + '|' + (el.getAttribute('data-char') || '') + '|' +
                  (el.getAttribute('data-raid') || '') + '|' +
                  (el.getAttribute('data-diff') || '') + '|' +
                  (el.getAttribute('data-gate') || '') + '|' +
@@ -7513,11 +8023,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
 
-    // 숙제 탭: 캐릭 × 숙제 칸 원터치 완료 토글
+    // 숙제 탭: 캐릭 × 숙제 칸 (모험가 의뢰는 누를 때마다 +1 → 5/5 → 0, 나머지는 완료/해제 토글)
     if (act === 'hw') {
       var hNick = el.getAttribute('data-char');
       var hKey = el.getAttribute('data-item');
-      if (!HW_LABEL[hKey] || !charByName(hNick)) return;
+      if (!hwIsChar(hKey) || !charByName(hNick)) return;
+      if (hKey === 'quest') {
+        // 카운터는 연타로 5번을 바로 채운다 — 통째로 다시 그리지 않고 버튼·요약 칸만 갱신
+        var qPrev = hwQuestCount(hNick);
+        var qNext = qPrev >= HW_QUEST_MAX ? 0 : qPrev + 1;
+        setQuestCount(hNick, qNext);
+        saveStore();
+        patchQuestDom(hNick);
+        toast(hNick + ' · 모험가 의뢰 ' + qNext + '/' + HW_QUEST_MAX);
+        return;
+      }
       lockTaps(260);
       var hOn = !hwDone(hNick, hKey);
       setHomework(hNick, hKey, hOn);
@@ -7527,14 +8047,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
 
-    // 숙제 탭: 요약 칸 탭 = 그 숙제를 체크된 캐릭터 전부 체크/해제
+    // 숙제 탭: 요약 칸 탭 = 대상 캐릭 전부(캐릭 숙제) 또는 원정대 공용 토글(모험 섬 · 월드 보스 에온)
     if (act === 'hwitem') {
       var iKey = el.getAttribute('data-item');
       if (!HW_LABEL[iKey] || !state.data) return;
+      lockTaps(300);
+      if (iKey === 'island' || iKey === 'eon') {
+        var eOn = !expoDone(iKey);
+        setExpo(iKey, eOn);
+        saveStore();
+        render();
+        toast(hwItem(iKey) + (eOn ? ' 완료 · 원정대 공용' : ' 해제'));
+        return;
+      }
       var iChars = pickedChars('hw');
       if (!iChars.length) { toast('통계에 넣을 캐릭을 먼저 체크해 주세요'); return; }
+      if (iKey === 'quest') {
+        var qAllDone = iChars.every(function (c) { return hwQuestCount(c.nickname) >= HW_QUEST_MAX; });
+        iChars.forEach(function (c) { setQuestCount(c.nickname, qAllDone ? 0 : HW_QUEST_MAX); });
+        saveStore();
+        render();
+        toast('모험가 의뢰 ' + (qAllDone ? '전부 해제 · ' : '전부 5/5 · ') + iChars.length + '캐릭');
+        return;
+      }
       var iOn = !(iChars.length && hwCount(iKey, iChars) >= iChars.length);
-      lockTaps(300);
       iChars.forEach(function (c) { setHomework(c.nickname, iKey, iOn); });
       saveStore();
       render();
