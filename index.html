@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1223b">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1223b">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1223b">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1223b">
+<link rel="manifest" href="./manifest.json?v=1224a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1224a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1224a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1224a">
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -598,6 +598,16 @@ button { cursor: pointer; border: none; background: none; }
 .ov-chip.cp-short.done { border-color: rgba(79, 214, 164, .55); }
 .ov-chip.cp-short.done em.m.warn { background: rgba(255, 128, 147, .14); color: #e995a2; }
 .ov-chip.none .t { color: var(--dim2); font-weight: 600; font-size: 10.5px; }
+/* v1224a — 안 돌아도 됨(골드 상위 2종 밖 · 선택): 점선 · 낮은 대비로 차분하게 톤 다운 */
+.ov-chip.opt { background: #0d121b; border: 1px dashed #2a3650; color: #8794aa; }
+.ov-chip.opt .t { color: #8b98ae; font-weight: 600; }
+.ov-chip.opt .t .ov-dot { opacity: .55; }
+.ov-chip.opt .b b { color: #93a1b8; }
+.ov-chip.opt.done { background: rgba(79, 214, 164, .06); border-color: rgba(79, 214, 164, .35); box-shadow: none; }
+.ov-chip.opt.done .t, .ov-chip.opt.done .b b { color: #7fc7ab; }
+.ov-chip.opt.cp-short, .ov-chip.opt.cp-short.done { border-color: rgba(255, 128, 147, .42); }
+.ov-chip em.m.opt, .ov-legend em.m.opt { background: rgba(129, 146, 174, .20); color: #a9b6cc; }
+.ov-chip.opt em.m:not(.opt):not(.warn) { opacity: .72; }
 
 /* 칩 + 그 아래 메모 한 줄 (주간 현황·파티 미지정 공통) */
 .ov-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -685,6 +695,9 @@ button { cursor: pointer; border: none; background: none; }
 .ov-opt.ov-diff .od-w { font-size: 10px; font-weight: 800; color: #ff9aa9; }
 .ov-opt.ov-diff.warn { border-color: rgba(255, 128, 147, .45); }
 .ov-opt.ov-diff.on { background: #26324a; border-color: #4a5e85; }
+/* 자동 칩은 점선 — 수동 override 와 구분 */
+.ov-opt.ov-diff.ov-auto { border-style: dashed; }
+.ov-opt.ov-diff.ov-auto.on { border-style: solid; }
 .ovsheet-note { margin-top: 11px; font-size: 10px; line-height: 1.55; color: #6f7c92; }
 .ovsheet-note b { color: var(--dim); font-weight: 700; }
 
@@ -1803,17 +1816,31 @@ var Core = (function () {
     return m === 'party' || m === 'both';
   }
 
-  /** 자동 난이도 선택: 솔로(동료)면 동료 난이도, 아니면 파티 난이도 중 가장 높은 입장 난이도.
-   *  해당 모드 난이도가 없으면(예: 지평의 성당 1700의 파티) 전체에서 고른다. */
-  function autoDiff(raid, ilvl, mode) {
+  /** 자동 난이도 선택(v1224a): 입장 레벨(entry)과 최소 전투력(min_cp)을 모두 충족하는 가장 높은 난이도.
+   *  - 솔로(동료)면 동료 난이도, 아니면 파티 난이도를 먼저 본다.
+   *    해당 모드 난이도가 없으면(예: 지평의 성당 1700의 파티) 전체에서 고른다.
+   *  - cp 가 없으면(0/미입력) 예전처럼 입장 레벨만 보고 가장 높은 난이도를 고른다.
+   *  - 그 모드에서 입장 가능한 난이도가 전부 최소 전투력 미달이면(더 내려갈 곳이 없으면)
+   *    요구 전투력이 가장 낮은 난이도로 내린다 → 그 칩에 '전투력 부족' 배지가 붙는다. */
+  function autoDiff(raid, ilvl, mode, cp) {
     var el = eligibleDiffs(raid, ilvl);
     if (!el.length) return null;
     var fit = el.filter(function (d) { return diffFitsMode(d, mode); });
-    var pool = fit.length ? fit : el;
-    pool = pool.slice().sort(function (a, b) {
+    var pool = (fit.length ? fit : el).slice().sort(function (a, b) {
       return (b.entry - a.entry) || (b.total - a.total) || (b.tradable - a.tradable);
     });
-    return pool[0];
+    var cpNow = Number(cp) || 0;
+    if (!cpNow) return pool[0];
+    var ok = pool.filter(function (d) {
+      var need = Number(d.min_cp) || 0;
+      return !need || cpNow >= need - 1e-6;
+    });
+    if (ok.length) return ok[0];
+    // 전부 미달 — 더 내려갈 곳이 없으니 요구 전투력이 가장 낮은 난이도(같으면 낮은 입장 레벨·골드)
+    return pool.slice().sort(function (a, b) {
+      return ((Number(a.min_cp) || 0) - (Number(b.min_cp) || 0)) ||
+        (a.entry - b.entry) || (a.total - b.total);
+    })[0];
   }
 
   /** 인게임 현재 전투력 (최소 전투력 비교용) — 없으면 최고 기록으로 대신 */
@@ -1834,12 +1861,15 @@ var Core = (function () {
     return cp < need - 1e-6 ? Math.ceil((need - cp) * 100) / 100 : 0;
   }
 
-  /** 캐릭터 1명의 이번 주 상위 2레이드 계획 (2부: 골드 주 2회)
-   *  - 2종 선택은 '기본 난이도'(모드 무관, 가장 높은 입장 난이도) 골드로 정해
+  /** 캐릭터 1명의 이번 주 레이드 계획 (2부: 골드 주 2회)
+   *  - 입장 가능한 레이드(벨가르딘 · 지평의 성당 · 세르카)를 모두 담는다.
+   *    그중 골드 상위 2종만 isGold: true(엔컨 · 골드 합계 대상), 나머지는 isGold: false(안 돌아도 됨 · 선택).
+   *  - 2종 선택은 '기본 난이도'(모드·전투력 무관, 입장 레벨만 본 가장 높은 난이도) 골드로 정해
    *    솔로/고정 토글을 바꿔도 목록이 흔들리지 않게 한다.
-   *  - 각 레이드의 실제 난이도는 저장된 override > 모드 자동 순으로 정한다.
+   *  - 각 레이드의 실제 난이도는 저장된 override > 모드·전투력 자동 순으로 정한다.
+   *    자동은 입장 레벨과 최소 전투력을 모두 충족하는 가장 높은 난이도로 내려가며(위 autoDiff),
+   *    수동 override 는 그대로 존중한다 — 미달이면 cpShort > 0 으로 경고 배지를 붙인다.
    *  - 화면에 보이는 순서는 raids 배열 순서(벨가르딘 → 지평의 성당 → 세르카)를 따른다.
-   *  - 최소 전투력(min_cp)에 못 미치면 cpShort > 0 으로 표시해 경고 배지를 붙인다.
    */
   function planForChar(char, raids, settingOf, clearOf) {
     var ilvl = Number(char && char.item_level) || 0;
@@ -1849,37 +1879,47 @@ var Core = (function () {
     (raids || []).forEach(function (raid, i) {
       if (order[raid.id] === undefined) order[raid.id] = i;
       var base = autoDiff(raid, ilvl, '공팟');
-      if (!base) return;
+      if (!base) return;   // 입장 레벨 미달 — 표시하지 않는다
       var st = (settingOf && settingOf(raid.id)) || {};
       // '' = 공백(배지 없음). 예전처럼 모드를 안 정한 칸도 공백으로 본다 (v1216o)
       var modeRaw = (st.mode === undefined || st.mode === null) ? '' : String(st.mode);
       var mode = modeRaw || '공팟';   // 난이도 자동 선택에 쓰는 실제 모드
       var diff = null;
+      var override = false;
       if (st.diff) {
         diff = (raid.difficulties || []).filter(function (d) {
           return d.id === st.diff && d.entry <= ilvl + 1e-6;
         })[0] || null;
+        if (diff) override = true;
       }
-      if (!diff) diff = autoDiff(raid, ilvl, mode);
+      if (!diff) diff = autoDiff(raid, ilvl, mode, cpNow);
       if (!diff) diff = base;
       var cl = clearOf ? clearOf(raid.id) : null;
       var gates = cl && cl.diff === diff.id ? (cl.gates || []) : [];
       var need = Number(diff.min_cp) || 0;
       var shortCp = need && cpNow && cpNow < need - 1e-6 ? Math.ceil((need - cpNow) * 100) / 100 : 0;
       ranked.push({ raid: raid, diff: diff, mode: mode, modeRaw: modeRaw, gates: gates,
-        cp: cpNow, minCp: need, cpShort: shortCp,
+        cp: cpNow, minCp: need, cpShort: shortCp, isGold: false, diffAuto: !override,
         rank: base.total, rankEntry: base.entry });
     });
     ranked.sort(function (a, b) {
       return (b.rank - a.rank) || (b.rankEntry - a.rankEntry) || (b.diff.tradable - a.diff.tradable);
     });
-    // 2부: 캐릭터당 주 2회 골드 — 골드 상위 2종을 뽑고, 표시 순서만 raids.json 배열 순서대로.
+    // 2부: 캐릭터당 주 2회 골드 — 골드 상위 2종만 엔컨(isGold: true)으로 표시하고,
+    // 나머지 입장 가능한 레이드(예: 지평의 성당)는 '안 돌아도 됨'(isGold: false)으로 함께 보여 준다.
+    // 표시 순서만 raids.json 배열 순서대로.
+    for (var k = 0; k < ranked.length; k++) ranked[k].isGold = k < 2;
     var idxOf = function (id) {
       return order.hasOwnProperty(id) ? order[id] : Number.MAX_VALUE;
     };
-    return ranked.slice(0, 2).sort(function (a, b) {
+    return ranked.sort(function (a, b) {
       return idxOf(a.raid.id) - idxOf(b.raid.id);
     });
+  }
+
+  /** 골드 합계에 드는 계획만 — isGold: false(안 돌아도 됨 · 선택)는 제외. isGold 가 없는 예전 항목은 포함 */
+  function goldPlan(plan) {
+    return (plan || []).filter(function (e) { return e && e.isGold !== false; });
   }
 
   /** 체크된 관문의 획득 골드 */
@@ -1893,17 +1933,17 @@ var Core = (function () {
 
   function planGold(plan) {
     var t = 0, b = 0;
-    (plan || []).forEach(function (e) {
+    goldPlan(plan).forEach(function (e) {
       var g = goldOf(e);
       t += g.tradable; b += g.bound;
     });
     return { tradable: t, bound: b, total: t + b };
   }
 
-  /** 이번 주 계획대로 전부 클리어했을 때의 골드 */
+  /** 이번 주 계획대로 전부 클리어했을 때의 골드 (엔컨 2종만) */
   function planPotential(plan) {
     var t = 0, b = 0;
-    (plan || []).forEach(function (e) {
+    goldPlan(plan).forEach(function (e) {
       t += e.diff.tradable; b += e.diff.bound;
     });
     return { tradable: t, bound: b, total: t + b };
@@ -1911,7 +1951,7 @@ var Core = (function () {
 
   function gateCount(plan) {
     var done = 0, all = 0;
-    (plan || []).forEach(function (e) {
+    goldPlan(plan).forEach(function (e) {
       all += e.diff.gates.length;
       done += e.gates.slice(0, e.diff.gates.length).filter(Boolean).length;
     });
@@ -1968,14 +2008,14 @@ var Core = (function () {
     return out;
   }
 
-  /** 캐릭 1명 계획 요약 (전체 한눈에 보기용)
-   *  - clearedRaids/totalRaids = 레이드 단위 완료 수
-   *  - done/all = 관문 단위 체크 수
+  /** 캐릭 1명 계획 요약 (전체 한눈에 보기용) — 엔컨(골드 수급 대상 · isGold) 기준
+   *  - clearedRaids/totalRaids = 레이드 단위 완료 수 (안 돌아도 됨 레이드는 제외)
+   *  - done/all = 관문 단위 체크 수 (같은 기준)
    *  - remain = 계획 골드 − 체크한 관문 골드
    */
   function planStatus(plan) {
     var done = 0, all = 0, cleared = 0, raids = 0;
-    (plan || []).forEach(function (e) {
+    goldPlan(plan).forEach(function (e) {
       var gateAll = (e.diff.gates || []).length;
       var on = (e.gates || []).slice(0, gateAll).filter(Boolean).length;
       raids += 1;
@@ -2052,6 +2092,7 @@ var Core = (function () {
     combatPowerOf: combatPowerOf,
     cpShortOf: cpShortOf,
     planForChar: planForChar,
+    goldPlan: goldPlan,
     goldOf: goldOf,
     planGold: planGold,
     planPotential: planPotential,
@@ -3491,11 +3532,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1223b" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1224a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1223b</b></p></div>' +
+            ' <b style="color:#8b86ff;font-size:9px">v1224a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
@@ -4092,20 +4133,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var mode = modeLabel(entry.modeRaw);
     var dLabel = String(d.label || '').replace('나이트메어', '나메');
     var shortCp = Number(entry.cpShort) || 0;
+    var opt = entry.isGold === false;   // 골드 상위 2종 밖 — 안 돌아도 됨(선택)
     var warnTip = shortCp ? ' · 최소 전투력 ' + Core.fmtGold(entry.minCp) + ' 미달 (현재 ' + Core.fmtNum(entry.cp) + ')' : '';
-    var title = entry.raid.short + ' ' + d.label + (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료') + warnTip;
+    var title = entry.raid.short + ' ' + d.label +
+      (opt ? ' · 안 돌아도 됨 (골드 합계 제외 · 선택)' : ' · 엔컨 (골드 수급)') +
+      (doneAll ? ' · 완료 (누르면 전체 해제)' : ' · 누르면 전부 완료') + warnTip;
     // 상위 6캐릭 밖이면 칩 색점도 귀속으로
     var dot = goldDot(split === false ? Core.toBoundOnly(d) : d);
-    return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + (shortCp ? ' cp-short' : '') + '" data-act="ovtoggle" ' +
+    return '<button type="button" class="ov-chip' + (doneAll ? ' done' : '') + (shortCp ? ' cp-short' : '') + (opt ? ' opt' : '') + '" data-act="ovtoggle" ' +
       'data-char="' + esc(nick) + '" data-raid="' + esc(entry.raid.id) + '" data-diff="' + esc(d.id) + '" ' +
       'aria-pressed="' + (doneAll ? 'true' : 'false') + '" aria-label="' + esc(title) + '">' +
       '<span class="t">' + dot + esc(entry.raid.short) + '</span>' +
       '<span class="b"><b>' + (doneAll ? '✓ 완료' : on + '/' + gateAll) + '</b>' +
         '<span class="d">' + esc(dLabel) + '</span>' +
+        (shortCp ? '<em class="m warn" title="' + esc('최소 전투력 ' + Core.fmtGold(entry.minCp) + ' · 현재 ' + Core.fmtNum(entry.cp)) + '">전투력 부족</em>' : '') +
         (mode ? '<em class="m">' + esc(mode) + '</em>' : '') +
         (partyLabel(nick, entry.raid.id) ? '<em class="m">' + esc(partyLabel(nick, entry.raid.id)) + '</em>' : '') +
         (cpBadge(nick, entry.raid.id) ? '<em class="m cp">' + esc(cpBadge(nick, entry.raid.id)) + '</em>' : '') +
-        (shortCp ? '<em class="m warn" title="' + esc('최소 전투력 ' + Core.fmtGold(entry.minCp) + ' · 현재 ' + Core.fmtNum(entry.cp)) + '">전투력 부족</em>' : '') +
+        (opt ? '<em class="m opt" title="골드 상위 2종 밖 · 체크해도 골드 합계에 들어가지 않아요">안 돌아도 됨</em>' : '') +
       '</span></button>';
   }
 
@@ -4168,10 +4213,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var entry = planFor(s.nick).filter(function (x) { return x.raid.id === s.raid; })[0];
     if (!c || !entry) return '';
     var raid = entry.raid;
-    var diffs = Core.eligibleDiffs(raid, Number(c.item_level) || 0);
+    var ilvlN = Number(c.item_level) || 0;
+    var diffs = Core.eligibleDiffs(raid, ilvlN);
     var cpNow = Core.combatPowerOf(c);
+    // v1224a: 자동 = 입장 레벨 + 최소 전투력을 모두 충족하는 가장 높은 난이도 (전부 미달이면 가장 낮은 난이도)
+    var autoD = Core.autoDiff(raid, ilvlN, entry.mode || '공팟', cpNow);
+    var autoShort = autoD ? Core.cpShortOf(autoD, c) : 0;
+    var autoChip = autoD ? '<button type="button" class="ov-opt ov-diff ov-auto' + (entry.diffAuto ? ' on' : '') + (autoShort ? ' warn' : '') + '" data-act="ovdiff" ' +
+        'data-char="' + esc(s.nick) + '" data-raid="' + esc(s.raid) + '" data-diff="" ' +
+        'aria-pressed="' + (entry.diffAuto ? 'true' : 'false') + '">' +
+        '<span class="od-l">자동 <em class="od-m">' + esc(entry.mode === '솔로' ? '동료' : '파티') + '</em></span>' +
+        '<span class="od-r">' + esc(String(autoD.label || autoD.id).replace('나이트메어', '나메')) + ' · ' + Core.fmtNum(autoD.entry) + ' · 최소 전투력 ' + Core.fmtGold(autoD.min_cp) + '</span>' +
+        '<span class="od-g"><b>' + Core.fmtGold(autoD.total) + 'G</b> <em>입장 레벨·최소 전투력 충족 최고</em></span>' +
+        (autoShort ? '<span class="od-w">전투력 부족 · ' + Core.fmtNum(autoShort) + ' 모자람</span>' : '') +
+      '</button>' : '';
     var diffChips = diffs.map(function (d) {
-      var on = d.id === entry.diff.id;
+      var on = !entry.diffAuto && d.id === entry.diff.id;
       var m = Core.diffMode(d);
       var mLabel = m === 'both' ? '동료·파티' : (m === 'solo' ? '동료' : '파티');
       var shortCp = Core.cpShortOf(d, c);
@@ -4203,12 +4260,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="ovsheet-h"><b>' + esc(s.nick) + ' · ' + esc(raid.short) + '</b>' +
           '<span class="ovsheet-cp">내 전투력 <b>' + Core.fmtNum(cpNow) + '</b></span>' +
           '<button type="button" class="ovsheet-x" data-act="ovsheet-x" aria-label="닫기">✕</button></div>' +
-        '<div class="ovsheet-l">난이도 <span>입장 레벨 · 최소 전투력 · 골드 / 그중 귀속 / 더보기</span></div><div class="ovsheet-opts ov-diffs">' + diffChips + '</div>' +
+        '<div class="ovsheet-l">난이도 <span>입장 레벨 · 최소 전투력 · 골드 / 그중 귀속 / 더보기</span></div><div class="ovsheet-opts ov-diffs">' + autoChip + diffChips + '</div>' +
         '<div class="ovsheet-l">모드 <span>공백이면 배지를 두지 않아요 · 솔로를 고르면 동료 난이도로 자동 선택</span></div>' +
         '<div class="ovsheet-opts">' + modeChips + '</div>' +
         '<div class="ovsheet-l">관문 <span>칸에서 1·2 버튼으로 바로 눌러도 돼요</span></div>' + gates +
         '<div class="ovsheet-note">칩을 누르면 그 레이드를 <b>전부 완료/해제</b>합니다. 난이도를 바꾸면 관문 체크는 새 난이도 기준으로 다시 시작해요.<br>' +
-          '2부 골드는 캐릭터당 <b>주 2회</b> — 이 캐릭터의 이번 주 계획은 <b>' + esc(entry.raid.short + ' ' + entry.diff.label) + '</b> 포함 2종이에요.</div>' +
+          '<b>자동</b>은 입장 레벨과 최소 전투력을 모두 충족하는 가장 높은 난이도를 골라요 — 전부 미달이면 가장 낮은 난이도로 내려가고 <b>전투력 부족</b> 배지가 붙어요. 수동으로 고른 난이도는 그대로 두고 미달이면 배지를 붙여요.<br>' +
+          '2부 골드는 캐릭터당 <b>주 2회</b> — ' + (entry.isGold === false
+            ? '이 레이드는 골드 상위 2종 밖이라 <b>안 돌아도 돼요</b> (체크해도 골드 합계에 더해지지 않아요).'
+            : '이 캐릭터의 이번 주 계획은 <b>' + esc(entry.raid.short + ' ' + entry.diff.label) + '</b> 포함 2종이에요.') + '</div>' +
       '</div></div>';
   }
 
@@ -4315,10 +4375,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '</div>';
   }
 
-  /** 주간 현황 — 아직 다 안 돈(관문이 하나라도 남은) 레이드만 고른다 (v1220a) */
+  /** 주간 현황 — 아직 다 안 돈(관문이 하나라도 남은) 레이드만 고른다 (v1220a)
+   *  v1224a: 엔컨(골드 수급 대상 · isGold)만 — 안 돌아도 됨 레이드는 미완료 집계에서 빠진다 */
   function raidLeftPlan(plan) {
     return (plan || []).filter(function (e) {
-      return !Core.allGatesDone(e.gates, (e.diff.gates || []).length);
+      return e.isGold !== false && !Core.allGatesDone(e.gates, (e.diff.gates || []).length);
     });
   }
 
@@ -4391,7 +4452,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         (leftOnly ? '<span class="cnt">남은 <b>' + left.chars + '캐릭</b> · <b>' + left.raids + '레이드</b> · <b>' + Core.fmtGold(left.gold) + 'G</b></span>' : '') +
       '</div>' +
       (empty || ('<div class="ov-legend"><i class="ov-dot trade"></i>유통 <i class="ov-dot bind"></i>귀속' +
-        ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em> <em class="m warn">전투력 부족</em>' +
+        ' <em class="m">공팟</em> <em class="m">고정</em> <em class="m">솔로</em> <em class="m warn">전투력 부족</em> <em class="m opt">안 돌아도 됨</em>' +
+        '<span class="hint">엔컨 = 골드 상위 2종 · 점선 칩 = 안 돌아도 됨(골드 X) · 합계·통계는 엔컨만</span>' +
         '<span class="hint">2부 주 2회 · 상위 6캐릭 = 유통/귀속 · 7위 이하 = 전액 귀속</span>' +
         '<span class="hint">칩 = 전체 완료 · 1·2 = 관문 · ' + gearSvg('i-gear') + ' = 난이도·모드 · ✎ = 메모</span></div>' +
       rows));
@@ -4410,7 +4472,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var chars = rosterOrder(state.data.characters).filter(function (c) { return keep[c.nickname]; });
     return chars.map(function (c) {
       var plan = planFor(c.nickname);
-      var miss = plan.filter(function (e) { return !partyFor(c.nickname, e.raid.id); });
+      // 파티 미지정은 엔컨(골드 수급 대상) 레이드만 — 안 돌아도 됨 레이드는 파티를 안 잡아도 된다
+      var miss = plan.filter(function (e) { return e.isGold !== false && !partyFor(c.nickname, e.raid.id); });
       return { char: c, miss: miss, split: !!top6[c.nickname] };
     }).filter(function (r) { return r.miss.length; });
   }
@@ -4705,13 +4768,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var next = Core.nextResetAt(Date.now());
     return '<div class="note raid-note">· <b>' + weekLabel(state.week) + '</b> · 다음 초기화 수요일 06:00 (' +
       remainText(next - Date.now()) + ')<br>' +
-      '· <b>2부</b>부터 골드는 캐릭터당 <b>주 2회</b>(골드 상위 2종 레이드)만 받습니다. 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
+      '· <b>2부</b>부터 골드는 캐릭터당 <b>주 2회</b>(골드 상위 2종 = <b>엔컨</b>)만 받습니다. 입장 가능한 레이드(벨가르딘 · 지평의 성당 · 세르카)를 모두 보여 주고, 엔컨 2종만 진하게 · 나머지는 점선 칩 <b>안 돌아도 됨</b>(선택 · 골드 X)으로 표시합니다. 체크해도 합계에 더해지지 않습니다. 위 합계는 이름 앞 <b>체크박스</b>가 켜진 <b>' + picked.length + '/' + state.data.characters.length + '캐릭</b> 기준입니다(다음 초기화와 무관하게 유지).<br>' +
       '· <b>유통/귀속 골드</b>는 템렙 <b>상위 6캐릭</b>만 나뉘고, 7위 이하 캐릭은 어떤 레이드를 가도 <b>전액 귀속</b>으로 잡힙니다(판정은 원정대 전체 기준). 파티 난이도 일부는 귀속 비율이 있습니다.<br>' +
       '· 난이도 — <b>파티</b>: 하드 · 마스터 · 나이트메어 / <b>동료(솔로)</b>: 노말 · 하드 · 마스터. 모드 배지가 <b>솔로</b>면 동료 난이도로 자동 선택합니다.<br>' +
-      '· 최소 전투력을 못 미치는 난이도는 칩에 <b>전투력 부족</b> 배지가 붙습니다. 톱니를 누르면 난이도별 <b>입장 레벨 · 최소 전투력 · 골드(그중 귀속) · 더보기</b>를 볼 수 있어요.<br>' +
+      '· <b>자동</b> 난이도는 입장 레벨과 <b>최소 전투력</b>을 모두 충족하는 가장 높은 난이도를 고릅니다. 전부 미달이면 가장 낮은 난이도로 내려가고, 수동으로 고른 난이도는 그대로 두되 미달이면 칩에 <b>전투력 부족</b> 배지가 붙습니다. 톱니를 누르면 난이도별 <b>입장 레벨 · 최소 전투력 · 골드(그중 귀속) · 더보기</b>를 볼 수 있어요.<br>' +
       '· 체크한 관문의 골드를 <b>획득</b>으로 합산합니다. 칸 아래 <b>1·2</b> 버튼은 그 <b>관문만</b> 체크하고, 칩을 누르면 <b>전체 완료/해제</b>예요.<br>' +
       '· 레이드 칸 밑 <b>✎ 메모</b>에 누구랑 가는지 적어 두면 <b>파티 미지정·민코드 파티</b>에도 함께 보이고, 수요일 06:00 초기화에서도 지워지지 않아요(기기끼리도 같이 보입니다).<br>' +
-      '· <b>미완료만</b>은 통계 대상 캐릭 중 관문이 하나라도 남은 레이드만 보여 줍니다. 괄호 숫자는 남은 레이드 수예요.</div>';
+      '· <b>미완료만</b>은 통계 대상 캐릭 중 <b>엔컨</b> 레이드에 관문이 하나라도 남은 캐릭만 보여 줍니다. 괄호 숫자는 남은 엔컨 레이드 수예요.</div>';
   }
 
   function renderRaid() {
@@ -8348,10 +8411,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       if (ev.stopPropagation) ev.stopPropagation();
       var dNick = el.getAttribute('data-char');
       var dRaid = el.getAttribute('data-raid');
-      var dId = el.getAttribute('data-diff');
+      var dId = el.getAttribute('data-diff') || '';
       setSetting(dNick, dRaid, { diff: dId });
       render();
-      toast('난이도를 바꿨어요');
+      toast(dId ? '난이도를 바꿨어요' : '자동 난이도로 되돌렸어요');
       return;
     }
     if (act === 'ovmode') {
