@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1225d">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225d">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225d">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225d">
+<link rel="manifest" href="./manifest.json?v=1225e">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225e">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225e">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225e">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -1628,9 +1628,12 @@ html.no-select, html.no-select * {
 .party .ph-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
 .party.done .ph .x { opacity: .5; }
 .party .ph .pt { font-size: 12.5px; font-weight: 800; }
-/* 완료 ✓ 파티 자동 접기 (v1225d) — 완료하면 한 줄 헤더만 남기고 접는다. 헤더·화살표를 탭하면 잠깐 펼쳐 보고, 완료를 풀면 바로 펼쳐진다 */
-.party.done.collapsed .pbody { display: none; }
+/* 파티 접기 (v1225d → 모든 파티로 확장 v1225e) — 완료 ✓ 파티는 기본 접힘, 미완료 파티는 기본 펼침.
+   헤더(파티명·판정·화살표)를 탭하면 접기↔펼치기. 완료 버튼·✕ 삭제 버튼은 각자 동작만 한다 */
+.party.collapsed .pbody { display: none; }
+.party .ph[data-act] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .party .ph-main[data-act] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.party .ph .pt, .party .ph .verdict, .party .ph .pcount { white-space: nowrap; }
 .party .ph .pcount { font-size: 10.5px; font-weight: 800; color: var(--dim); padding: 1px 7px; border-radius: 999px; background: #18202e; border: 1px solid #2b3a52; white-space: nowrap; }
 .party .ph .chev { flex: none; width: 24px; height: 24px; padding: 4px; color: var(--dim); background: transparent; border: 0; border-radius: 8px; transition: transform .15s ease; }
 .party .ph .chev svg { display: block; width: 16px; height: 16px; }
@@ -4248,11 +4251,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1225d" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1225e" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1225d</b></p></div>' +
+            ' <b class="ver">v1225e</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -5549,7 +5552,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     notice: '',
     showAll: {},       // 난이도 입구 레벨 무시하고 전체 보기 (카드별)
     showPool: {},      // 캐릭터 풀 펼치기 (카드별 · 기본 접힘)
-    doneOpen: {},      // 완료 ✓ 파티를 탭으로 잠깐 펼쳐 둔 상태 (boardId/partyId → true · 기본은 접힘 · v1225d)
+    partyFold: {},     // 파티 접힘 상태 명시값 (boardId/partyId → true=펼침 · false=접힘 · 없으면 완료=true 접힘, 미완료=펼침 · v1225e)
     slotPick: null,    // 자리 선택 시트 {boardId, partyId, idx, filter}
     sheet: null,       // 이 화면에서 열어 둔 시트 {kind, args}
     otherRooms: {},    // code → {at, t, data, title} — 기억된 다른 공대방의 최신 배치 (읽기 전용)
@@ -5899,7 +5902,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         return cpPut('/' + key + '.json', payload).then(function () {
           cpUI.rep = name;
           cpUI.room = { code: code, pin: pin, key: key, name: name };
-          cpUI.doneOpen = {};
+          cpUI.partyFold = {};
           cpUI.data = payload;
           cpTouchRoom({ code: code, name: name, title: (opts && opts.title) || '', pin: pin, hasPin: !!pin });
           cpStoreSave();
@@ -5923,7 +5926,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var need = (d.meta && d.meta.pin) ? String(d.meta.pin) : '';
       if (need && need !== pin) throw new Error('비밀번호가 맞지 않아요.');
       cpUI.room = { code: code, pin: pin, key: key, name: name };
-      cpUI.doneOpen = {};
+      cpUI.partyFold = {};
       cpUI.rep = name;
       cpUI.data = d;
       cpRollDoneWeek();     // 지난 주차 완료면 들어오자마자 끈다
@@ -5965,7 +5968,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var code = cpUI.room.code;
     cpDisconnect();
     cpUI.room = null;
-    cpUI.doneOpen = {};
+    cpUI.partyFold = {};
     cpUI.data = null;
     cpUI.dataSig = '';
     cpUI.sheet = null;
@@ -6258,11 +6261,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
   }
   function cpBoardOf(boardId) { return (cpUI.data && cpUI.data.boards || {})[boardId]; }
+  /* 파티 접기·펼치기 (v1225e) — 완료 ✓ 파티는 기본 접힘, 미완료 파티는 기본 펼침.
+     헤더(파티명·판정·화살표)를 탭하면 접기↔펼치기. 명시값이 없으면 done 에서 기본값을 정한다. */
+  function cpPartyFoldOpen(party, key) {
+    if (cpUI.partyFold && cpUI.partyFold.hasOwnProperty(key)) return !!cpUI.partyFold[key];
+    return !(party && party.done);
+  }
+  function cpSetPartyFoldOpen(key, open) {
+    if (!cpUI.partyFold) cpUI.partyFold = {};
+    cpUI.partyFold[key] = !!open;
+  }
   function cpSetPartyField(boardId, partyId, patch) {
     var board = cpBoardOf(boardId);
     if (!board || !board.parties[partyId]) return Promise.resolve();
     board.parties[partyId] = Object.assign({}, board.parties[partyId], patch);
-    if (patch && patch.done !== undefined) cpMarkDoneWeek();
+    if (patch && patch.done !== undefined) {
+      if (cpUI.partyFold) delete cpUI.partyFold[boardId + '/' + partyId];   // 완료→접힘 / 완료 풀면→펼침 (기본값으로)
+      cpMarkDoneWeek();
+    }
     return cpSaveBoard(boardId);
   }
   /** 완료 체크를 지금 주차 것임을 적어 둔다 — 주차가 바뀌면 이 완료만 꺼진다 */
@@ -6295,7 +6311,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
       if (touched) { b.updatedAt = cpNowIso(); changed.push(bid); }
     });
-    if (changed.length) cpUI.doneOpen = {};   // 완료가 풀린 파티는 다시 펼쳐진 상태로 (v1225d)
+    if (changed.length) cpUI.partyFold = {};   // 완료가 풀린 파티는 다시 펼쳐진 상태로 (v1225e)
     meta.doneWeek = wk;
     cpPut('/' + cpUI.room.key + '/meta/doneWeek.json', wk).catch(function () {});
     changed.forEach(function (bid) {
@@ -6438,115 +6454,235 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return score;
   }
 
+  /* ------------------------------ 파티 자리 정리 (v1225e) ------------------------------
+     · 서폿은 항상 각 4인 파티의 4번 자리(index 3) — 8칸 파티는 1파티 4번(3) · 2파티 8번(7)
+     · 8칸 파티(민코드 반영)는 그 파티 안의 멤버를 1파티(0~3) · 2파티(4~7)로 나눠
+       두 4인 파티의 시너지 판정이 가장 좋게 나오는 조합을 고른다 (파티 밖으로는 내보내지 않는다)
+     · 자동 조율의 빈 자리 채우기는 화면에 보이는 판정(✨ 황금 / ⚠️ 무난 / ❌ 비추천) 점수가
+       가장 많이 오르는 (파티 · 캐릭터) 짝으로 고른다 */
+  function cpVerdictScoreOf(key, n) {
+    if (!n) return 4;
+    if (key === 'best') return 100;
+    if (key === 'ok') return 60;
+    if (key === 'bad') return -80;
+    return 20 + Math.min(n, 4) * 4;          // 채우는 중 — 자리가 찰수록 조금 더
+  }
+  /** 이 파티의 판정 점수 — 화면의 cpPartyVerdict 와 같은 기준 (5인 이상은 5인+ 판정) */
+  function cpPartyVerdictScore(chars) {
+    var list = chars || [];
+    var n = list.length;
+    if (!n) return 4;
+    var styled = [];
+    list.forEach(function (c) { var k = c ? cpSynKeyOf(c) : null; if (k) styled.push(k); });
+    var calc = synPartyCalc(styled);
+    var key;
+    if (n > SYN_PARTY_MAX) {
+      var j = partyJudge(calc, n);
+      key = String((j && j.cls) || '').replace('v-', '') || 'fill';
+    } else {
+      key = synVerdict(calc, n).key;
+    }
+    return cpVerdictScoreOf(key, n);
+  }
+  /** 4칸 파티 자리 — 서폿은 4번(3), 나머지는 0·1·2번 (서폿이 없으면 0~3번) */
+  function cpArrange4Slots(chars) {
+    var sups = [], rest = [];
+    (chars || []).forEach(function (c) { (c && cpCharIsSup(c) ? sups : rest).push(c); });
+    var out = {};
+    var free = [0, 1, 2];
+    if (sups.length) out['3'] = sups[0].key; else free.push(3);
+    var others = rest.concat(sups.slice(1));
+    others.forEach(function (c, i) { if (i < free.length) out[String(free[i])] = c.key; });
+    return out;
+  }
+  /** 8칸 파티 자리 — 서폿은 4번(3)·8번(7), 나머지는 1파티(0~3)·2파티(4~7)로 시너지 최적 분배 */
+  function cpArrange8Slots(chars) {
+    var sups = [], rest = [];
+    (chars || []).forEach(function (c) { (c && cpCharIsSup(c) ? sups : rest).push(c); });
+    var s3 = sups[0] || null, s7 = sups[1] || null;
+    var rem = rest.concat(sups.slice(2));
+    var freeA = s3 ? [0, 1, 2] : [0, 1, 2, 3];
+    var freeB = s7 ? [4, 5, 6] : [4, 5, 6, 7];
+    var n = rem.length;
+    var bestA = [], bestB = [], bestScore = -Infinity, bestTie = -Infinity;
+    var limit = 1 << n;
+    for (var mask = 0; mask < limit; mask++) {
+      var a = [], b = [];
+      for (var i = 0; i < n; i++) { if (mask & (1 << i)) a.push(rem[i]); else b.push(rem[i]); }
+      if (a.length > freeA.length || b.length > freeB.length) continue;
+      var teamA = s3 ? [s3].concat(a) : a;
+      var teamB = s7 ? [s7].concat(b) : b;
+      var score = cpPartyVerdictScore(teamA) + cpPartyVerdictScore(teamB);
+      // 같은 점수면 두 파티가 고르게 나뉜 쪽 (1파티를 살짝 우선)
+      var tie = -Math.abs(a.length - b.length) * 0.01 + a.length * 0.0001;
+      if (score > bestScore + 1e-9 || (Math.abs(score - bestScore) <= 1e-9 && tie > bestTie)) {
+        bestScore = score; bestTie = tie; bestA = a; bestB = b;
+      }
+    }
+    var out = {};
+    bestA.forEach(function (c, i) { out[String(freeA[i])] = c.key; });
+    if (s3) out['3'] = s3.key;
+    bestB.forEach(function (c, i) { out[String(freeB[i])] = c.key; });
+    if (s7) out['7'] = s7.key;
+    return out;
+  }
+  function cpArrangeSlotsFromChars(chars, per) {
+    return (Number(per) > 4) ? cpArrange8Slots(chars || []) : cpArrange4Slots(chars || []);
+  }
+  /** 캐릭터 키 목록 → 파티 자리 {index: key} (민코드 반영·자동 조율이 같이 쓴다) */
+  function cpArrangePartySlots(keys, per) {
+    var chars = [];
+    (keys || []).forEach(function (k) {
+      if (k && typeof k === 'object') { chars.push(k); return; }
+      var c = cpCharByKey(k);
+      chars.push(c || { key: k, cls: '', engraving: '' });
+    });
+    return cpArrangeSlotsFromChars(chars, per);
+  }
+
   function cpAutoArrange(boardId) {
     var board = cpBoardOf(boardId);
     if (!board || !board.parties) return Promise.resolve({ ok: false, placed: 0 });
     var pids = Object.keys(board.parties).sort();
     var entry = cpBoardEntry(board);
-    var inThis = {};
-    pids.forEach(function (pid) {
-      var sl = board.parties[pid].slots || {};
-      Object.keys(sl).forEach(function (i) { if (sl[i]) inThis[sl[i]] = true; });
-    });
-    var elsewhere = cpPlacedInRaid(board.raidId);
-    var away = cpOtherRaidAssignments(board.raidId);
-    var mc = cpMincodeAssignments(board.raidId);
-
-    var wide = cpOwnerScopeWide(board);
     var per = cpBoardSlotCount(board);
-    var slots = {};
-    var usedChar = {};
-    var ownerUsed = {};
-    var doneSeated = {};
-    var doneParties = 0, doneChars = 0;
-    function scopeOf(pid) { return wide ? '*' : pid; }
-    function put(c, pid, i) {
-      var s = scopeOf(pid);
-      slots[pid][String(i)] = c.key;
-      usedChar[c.key] = true;
-      (ownerUsed[s] = ownerUsed[s] || {})[cpOwnerKey(c)] = true;
-    }
-    function matesOf(pid) { return Object.keys(slots[pid]).map(function (k) { return slots[pid][k]; }); }
+    var halves = Math.max(1, Math.floor(per / 4));
+    var wide = cpOwnerScopeWide(board);
 
-    // 완료 ✓ 파티는 자리·메모를 그대로 두고 건드리지 않는다 (v1225a)
+    // 0) 캐릭터 빠른 조회 — cpAllChars 를 한 번만 만든다
+    var cmap = {};
+    cpAllChars().forEach(function (c) { if (!cmap[c.key]) cmap[c.key] = c; });
+    function lookup(k) {
+      if (cmap[k]) return cmap[k];
+      var parts = cpSplitKey(k);
+      return { key: k, cls: '', engraving: '', nick: parts[1] || String(k), memberId: parts[0] || '',
+        ownerKey: 'm:' + String(parts[0] || k).toLowerCase() };
+    }
+
+    // 1) 지금 카드에 앉아 있는 사람 — 완료 ✓ 파티는 그대로, 미완료 파티는 '소속 유지' (v1225e)
+    var seated = {};
+    var members = {};          // pid → [char] (완료 파티 포함, 자리 순서대로)
+    var doneParties = 0, doneChars = 0;
     pids.forEach(function (pid) {
       var p = board.parties[pid] || {};
-      slots[pid] = {};
-      if (!p.done) return;
-      doneParties++;
-      Object.keys(p.slots || {}).forEach(function (i) {
+      members[pid] = [];
+      Object.keys(p.slots || {}).sort(function (a, b) { return Number(a) - Number(b); }).forEach(function (i) {
         var k = p.slots[i];
         if (!k) return;
-        slots[pid][i] = k;
-        usedChar[k] = true;
-        doneSeated[k] = true; doneChars++;
-        var c = cpCharByKey(k);
-        if (c) (ownerUsed[scopeOf(pid)] = ownerUsed[scopeOf(pid)] || {})[cpOwnerKey(c)] = true;
+        seated[k] = true;
+        members[pid].push(lookup(k));
+        if (p.done) doneChars++;
+      });
+      if (p.done) doneParties++;
+    });
+
+    // 같은 사람(소유자) 사용 여부 — 앉아 있는 사람 전부를 먼저 차지해 둔다
+    var ownerUsed = {};
+    function scopeOf(pid) { return wide ? '*' : pid; }
+    pids.forEach(function (pid) {
+      var s = scopeOf(pid);
+      members[pid].forEach(function (c) {
+        if (!c || !c.key) return;
+        (ownerUsed[s] = ownerUsed[s] || {})[cpOwnerKey(c)] = true;
       });
     });
 
-    var cands = cpAllChars().filter(function (c) {
-      if (doneSeated[c.key]) return false;
-      if (elsewhere[c.key] && !inThis[c.key]) return false;
-      if (away[cpNickLower(c.nick)]) return false;
-      if (!cpUI.includeMincode && mc[cpNickLower(c.nick)]) return false;     // 민코드에 이미 이 레이드 파티가 있으면 빼고 (v1216r · 포함 토글이면 넣는다 v1225a)
+    // 2) 빈 자리를 채울 후보 — 이 카드에 이미 앉은 사람은 그 파티에 그대로 두므로 풀에서 뺀다
+    var elsewhere = cpPlacedInRaid(board.raidId);
+    var away = cpOtherRaidAssignments(board.raidId);
+    var mc = cpMincodeAssignments(board.raidId);
+    var pool = cpAllChars().filter(function (c) {
+      if (seated[c.key]) return false;                       // 이 카드의 파티 소속 유지
+      if (elsewhere[c.key]) return false;                    // 같은 레이드 다른 카드
+      if (away[cpNickLower(c.nick)]) return false;           // 다른 공대방
+      if (!cpUI.includeMincode && mc[cpNickLower(c.nick)]) return false;
       if (!cpUI.showAll[boardId] && entry && c.lv < entry - 1e-6) return false;
       return true;
     }).sort(function (a, b) { return (b.lv - a.lv); });
 
+    function countOf(pid) { return members[pid].length; }
+    function isDone(pid) { return !!(board.parties[pid] && board.parties[pid].done); }
     function canUse(c, pid) {
-      if (board.parties[pid] && board.parties[pid].done) return false;
+      if (isDone(pid) || countOf(pid) >= per) return false;
       var s = scopeOf(pid);
-      return !usedChar[c.key] && !(ownerUsed[s] && ownerUsed[s][cpOwnerKey(c)]);
+      return !(ownerUsed[s] && ownerUsed[s][cpOwnerKey(c)]);
+    }
+    function addTo(pid, c) {
+      var s = scopeOf(pid);
+      members[pid].push(c);
+      (ownerUsed[s] = ownerUsed[s] || {})[cpOwnerKey(c)] = true;
+    }
+    function supCountOf(pid) {
+      var n = 0;
+      members[pid].forEach(function (c) { if (cpCharIsSup(c)) n++; });
+      return n;
+    }
+    function gainOf(pid, c) {
+      var before = cpPartyVerdictScore(members[pid]);
+      members[pid].push(c);
+      var after = cpPartyVerdictScore(members[pid]);
+      members[pid].pop();
+      return after - before;
     }
 
-    // 1) 서폿 — 4칸 파티는 4번 자리(3), 8칸 파티는 4번·8번 자리(3·7)에 한 명씩
-    var sups = cands.filter(cpCharIsSup);
-    var halves = Math.max(1, Math.floor(per / 4));
-    pids.forEach(function (pid) {
-      if (board.parties[pid] && board.parties[pid].done) return;
-      for (var h = 0; h < halves; h++) {
-        var seat = h * 4 + 3;
-        if (slots[pid][String(seat)]) continue;
-        var pick = sups.filter(function (c) { return canUse(c, pid); })[0];
-        if (pick) put(pick, pid, seat);
-      }
-    });
-    var rest = cands.filter(function (c) { return !cpCharIsSup(c); });
+    var placedNew = 0;
 
-    // 2) 나머지 — 원정대·같은 사람(ownerKey)이 겹치지 않게, 시너지가 덜 겹치는 자리로 골고루
-    var capacity = pids.length * per;
-    var count = doneChars;
-    rest.forEach(function (c) {
-      if (count >= capacity) return;
-      var best = null, bestLoad = 99, bestFit = -1e9;
+    // 3) 서폿 자리부터 — 각 4인 파티(8칸은 1·2파티)에 서폿 한 명씩. 판정 점수가 가장 많이 오르는 짝으로
+    while (true) {
+      var pickPid = null, pickSup = null, pickGain = -Infinity;
       pids.forEach(function (pid) {
-        if (!canUse(c, pid)) return;
-        var mates = matesOf(pid);
-        if (mates.length >= per) return;
-        var fit = cpFitScore(c, mates);
-        if (mates.length < bestLoad || (mates.length === bestLoad && fit > bestFit)) {
-          bestLoad = mates.length; bestFit = fit; best = pid;
-        }
+        if (isDone(pid) || supCountOf(pid) >= halves || countOf(pid) >= per) return;
+        pool.forEach(function (c) {
+          if (!cpCharIsSup(c) || !canUse(c, pid)) return;
+          var gain = gainOf(pid, c);
+          if (gain > pickGain + 1e-9 || (Math.abs(gain - pickGain) <= 1e-9 && pickSup && c.lv > pickSup.lv)) {
+            pickGain = gain; pickPid = pid; pickSup = c;
+          }
+        });
       });
-      if (best) {
-        var idx = 0;
-        while (idx < per && slots[best][String(idx)]) idx++;
-        if (idx < per) { put(c, best, idx); count++; }
-      }
+      if (!pickSup) break;
+      addTo(pickPid, pickSup);
+      pool.splice(pool.indexOf(pickSup), 1);
+      placedNew++;
+    }
+
+    // 4) 남은 빈 자리 — 남은 서폿(한 파티에 둘 이상일 때)과 딜러를 판정 점수가 가장 많이 오르는 짝으로
+    while (pool.length) {
+      var fillPid = null, fillC = null, fillGain = -Infinity;
+      pids.forEach(function (pid) {
+        if (isDone(pid) || countOf(pid) >= per) return;
+        pool.forEach(function (c) {
+          if (!canUse(c, pid)) return;
+          var gain = gainOf(pid, c);
+          if (gain > fillGain + 1e-9 || (Math.abs(gain - fillGain) <= 1e-9 && fillC && (
+              (cpCharIsSup(fillC) && !cpCharIsSup(c)) ||
+              (cpCharIsSup(fillC) === cpCharIsSup(c) &&
+                (countOf(pid) < countOf(fillPid) || (countOf(pid) === countOf(fillPid) && c.lv > fillC.lv)))))) {
+            fillGain = gain; fillPid = pid; fillC = c;
+          }
+        });
+      });
+      if (!fillC) break;
+      addTo(fillPid, fillC);
+      pool.splice(pool.indexOf(fillC), 1);
+      placedNew++;
+    }
+
+    // 5) 파티별 자리 정리 — 서폿 4번(8칸 4·8번), 8칸은 1·2파티 시너지 배치 (완료 파티는 그대로)
+    pids.forEach(function (pid) {
+      if (isDone(pid)) return;
+      board.parties[pid].slots = cpArrangeSlotsFromChars(members[pid], per);
     });
 
-    pids.forEach(function (pid) {
-      if (board.parties[pid] && board.parties[pid].done) return;   // 완료 파티 자리·메모는 그대로
-      board.parties[pid].slots = slots[pid];
-    });
+    var total = 0;
+    pids.forEach(function (pid) { total += countOf(pid); });
     board.updatedAt = cpNowIso();
     cpInvalidate();
     return cpPut('/' + cpUI.room.key + '/boards/' + boardId + '.json', board).then(function () {
       if (cpUI.data) { cpUI.data.boards = cpUI.data.boards || {}; cpUI.data.boards[boardId] = board; }
       cpCacheAssignments();
       cpLive();
-      return { ok: true, placed: count - doneChars, total: count, doneParties: doneParties };
+      return { ok: true, placed: placedNew, total: total, doneParties: doneParties };
     });
   }
 
@@ -6986,7 +7122,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       chain = chain.then(function () { return cpDelete('/' + key + '/boards/' + bid + '.json'); });
     });
 
-    // 4) 새 민코드 카드 — 레이드별 하나, 파티 p1..pN, 민코드 목록 순서 그대로 자리
+    // 4) 새 민코드 카드 — 레이드별 하나, 파티 p1..pN. 민코드 목록의 멤버는 그 파티 안에서
+    //    시너지 자리로 정리한다 — 서폿은 4번(8칸은 4·8번) 자리, 8칸은 1파티(0~3)·2파티(4~7)로 나눔 (v1225e)
     var wk = Core.weekKeyAt(Date.now());
     var stamp = Date.now().toString(36);
     var newBoards = plans.map(function (pl, bi) {
@@ -6998,13 +7135,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       for (var num = 1; num <= pl.maxN; num++) {
         var list = pl.byParty[num] || pl.byParty[String(num)] || [];
         if (list.length > per) skipped += list.length - per;
-        var slots = {};
         var ok = [];
         list.forEach(function (x) {
           var k2 = nickToKey[cpNickLower(x.nick)];
           if (k2 && ok.indexOf(k2) < 0) ok.push(k2);
         });
-        ok.slice(0, per).forEach(function (k2, i) { slots[String(i)] = k2; });
+        var slots = cpArrangePartySlots(ok.slice(0, per), per);
         parties['p' + num] = { slots: slots, memo: partyMemo(pl.g, num) || '', done: pl.doneNums.indexOf(num) >= 0 };
       }
       return { id: 'b' + stamp + bi, name: pl.name, raidId: pl.raidId,
@@ -7607,7 +7743,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       }).join('') + '</div>' +
       '<div class="hint2">레이드를 고르면 1파티가 생겨요. 8인 레이드는 1·2파티로 나눠서 짜세요. (시너지는 4인 단위)</div>' +
       '<div class="filter-row" style="margin-top:8px"><button type="button" class="btn sm gold" data-act="pt-autoall" aria-label="레이드별로 자동 조율">✨ 자동 조율</button></div>' +
-      '<div class="hint2"><b>✨ 자동 조율</b>을 누르면 입장 가능한 레이드(<b>벨가르딘 · 세르카 · 지평의 성당</b>) 카드를 알아서 만들고, 공대원 캐릭터를 서폿 4번 자리·같은 사람 1명 규칙으로 배치해요. 이미 만든 카드는 빈 자리만 채우고 완료 ✓ 파티·메모는 그대로 둬요.</div></div>';
+      '<div class="hint2"><b>✨ 자동 조율</b>을 누르면 입장 가능한 레이드(<b>벨가르딘 · 세르카 · 지평의 성당</b>) 카드를 알아서 만들고, 공대원 캐릭터를 서폿 4번 자리(8칸은 4·8번)·같은 사람 1명 규칙으로 배치해요. 이미 만든 카드는 <b>각 파티에 들어간 사람은 그대로 두고</b> 시너지 자리·서폿 자리를 다시 맞추고 빈 자리만 채우며, 완료 ✓ 파티·메모는 그대로 둬요.<br>· <b>파티 헤더를 탭하면 접기/펼치기</b> 돼요 (완료 ✓ 파티는 기본 접힘).</div></div>';
 
     if (!bs.length) return picker;
 
@@ -7748,16 +7884,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         var chips = pv.calc.order.map(function (t) {
           return synChipHtml(t, (pv.calc.byType[t] || []).length > 1 ? '×' + pv.calc.byType[t].length : '');
         }).join('');
-        /* 완료 ✓ 파티 자동 접기 (v1225d) — done 이면 한 줄 헤더만 남긴다. 헤더·화살표를 탭하면 잠깐 펼치고, 완료를 풀면 바로 펼쳐진다 */
+        /* 파티 헤더 접기 (v1225e — 모든 파티) — 완료 ✓ 파티는 기본 접힘, 미완료 파티는 기본 펼침.
+           헤더(파티명·판정·화살표)를 탭하면 접기↔펼치기. 완료 버튼·✕ 삭제 버튼은 각자 동작만 한다 */
         var pKey = b.id + '/' + p.id;
-        var collapsed = !!p.done && !cpUI.doneOpen[pKey];
+        var collapsed = !cpPartyFoldOpen(p, pKey);
         var filledN = Object.keys(p.slots || {}).filter(function (k) { return p.slots[k]; }).length;
-        var pcount = p.done ? '<span class="pcount">' + filledN + '명</span>' : '';
-        var headAct = p.done ? ' data-act="pt-donehead" data-board="' + b.id + '" data-party="' + p.id + '" role="button" tabindex="0" aria-expanded="' + (!collapsed) + '"' : '';
-        var chev = p.done ? '<button type="button" class="chev" data-act="pt-donehead" data-board="' + b.id + '" data-party="' + p.id + '" aria-expanded="' + (!collapsed) + '" aria-label="' + (collapsed ? '완료 파티 펼치기' : '완료 파티 접기') + '">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>' : '';
+        var pcount = '<span class="pcount">' + filledN + '명</span>';
+        var foldAttrs = ' data-act="pt-donehead" data-board="' + b.id + '" data-party="' + p.id + '" aria-expanded="' + (!collapsed) + '"';
+        var headAct = foldAttrs + ' role="button" tabindex="0"';
+        var chev = '<button type="button" class="chev"' + foldAttrs + ' aria-label="' + (p.done ? '완료 파티 ' : '') + (collapsed ? '펼치기' : '접기') + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>';
         return '<div class="party ' + (p.done ? 'done' : '') + (collapsed ? ' collapsed' : '') + '" data-party-no="' + no + '">' +
-          '<div class="ph"><span class="ph-main"' + headAct + '><span class="pt">' + no + '파티</span>' +
+          '<div class="ph"' + foldAttrs + '><span class="ph-main"' + headAct + '><span class="pt">' + no + '파티</span>' +
             '<span class="verdict ' + pv.verdict.key + '">' + (pv.verdict.mark ? pv.verdict.mark + ' ' : '') + esc(collapsed ? String(pv.verdict.text || '').split(' — ')[0] : pv.verdict.text) + '</span>' + pcount + '</span>' +
             '<div class="grow"></div>' +
             '<button type="button" class="done-btn ' + (p.done ? 'on' : '') + '" data-act="pt-done" data-board="' + b.id + '" data-party="' + p.id + '">' +
@@ -10145,17 +10283,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
     if (act === 'pt-donehead') {
-      // 완료 ✓ 파티 헤더·화살표 탭 — 잠깐 펼침/접힘 (v1225d)
-      var cpHeadKey = el.getAttribute('data-board') + '/' + el.getAttribute('data-party');
-      if (cpUI.doneOpen[cpHeadKey]) delete cpUI.doneOpen[cpHeadKey]; else cpUI.doneOpen[cpHeadKey] = true;
+      // 모든 파티 헤더·화살표 탭 — 접기↔펼치기 (v1225e)
+      var cpHeadB = el.getAttribute('data-board'), cpHeadP = el.getAttribute('data-party');
+      var cpHeadKey = cpHeadB + '/' + cpHeadP;
+      var cpHeadBoard = cpBoardOf(cpHeadB);
+      var cpHeadParty = cpHeadBoard && cpHeadBoard.parties && cpHeadBoard.parties[cpHeadP];
+      cpSetPartyFoldOpen(cpHeadKey, !cpPartyFoldOpen(cpHeadParty, cpHeadKey));
       render();
       return;
     }
     if (act === 'pt-done') {
       var cpDoneB = cpBoardOf(el.getAttribute('data-board'));
       var cpDoneP = cpDoneB && cpDoneB.parties[el.getAttribute('data-party')];
-      // 완료를 누르면 접힌 한 줄로, 완료를 풀면 바로 펼쳐진 상태로 (v1225d)
-      delete cpUI.doneOpen[el.getAttribute('data-board') + '/' + el.getAttribute('data-party')];
+      // 완료를 누르면 접힌 한 줄로, 완료를 풀면 바로 펼쳐진 상태로 (기본값으로 되돌린다 · v1225e)
+      if (cpUI.partyFold) delete cpUI.partyFold[el.getAttribute('data-board') + '/' + el.getAttribute('data-party')];
       cpSetPartyField(el.getAttribute('data-board'), el.getAttribute('data-party'), { done: !(cpDoneP && cpDoneP.done) });
       toast(cpDoneP && cpDoneP.done ? '완료를 풀었어요' : '이 파티 완료 ✓');
       return;
