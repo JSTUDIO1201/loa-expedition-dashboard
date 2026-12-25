@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1225c">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225c">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225c">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225c">
+<link rel="manifest" href="./manifest.json?v=1225d">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225d">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225d">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225d">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -1628,6 +1628,14 @@ html.no-select, html.no-select * {
 .party .ph-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
 .party.done .ph .x { opacity: .5; }
 .party .ph .pt { font-size: 12.5px; font-weight: 800; }
+/* 완료 ✓ 파티 자동 접기 (v1225d) — 완료하면 한 줄 헤더만 남기고 접는다. 헤더·화살표를 탭하면 잠깐 펼쳐 보고, 완료를 풀면 바로 펼쳐진다 */
+.party.done.collapsed .pbody { display: none; }
+.party .ph-main[data-act] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.party .ph .pcount { font-size: 10.5px; font-weight: 800; color: var(--dim); padding: 1px 7px; border-radius: 999px; background: #18202e; border: 1px solid #2b3a52; white-space: nowrap; }
+.party .ph .chev { flex: none; width: 24px; height: 24px; padding: 4px; color: var(--dim); background: transparent; border: 0; border-radius: 8px; transition: transform .15s ease; }
+.party .ph .chev svg { display: block; width: 16px; height: 16px; }
+.party .ph .chev[aria-expanded="false"] { transform: rotate(-90deg); }
+.party .ph .chev:active { background: #26324a; }
 .party .ph .x { color: var(--dim2); font-size: 14px; padding: 0 3px; }
 .party .psyn { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; padding-top: 0; border-top: 0; }
 .party .verdict { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 900; white-space: nowrap; }
@@ -2107,6 +2115,9 @@ html[data-theme="light"] body { background: radial-gradient(120% 60% at 50% -10%
 :root[data-theme="light"] .board.tone3 { border-color: rgba(18, 138, 99, 0.35); }
 :root[data-theme="light"] .party { background: #f5f7fb; border: 1px solid #a9b8ce; }
 :root[data-theme="light"] .party.done { border-color: var(--done-line); }
+:root[data-theme="light"] .party .ph .pcount { color: #3f4e67; background: #f0f4f9; border-color: #9aacc5; }
+:root[data-theme="light"] .party .ph .chev { color: #5a6b85; }
+:root[data-theme="light"] .party .ph .chev:active { background: #e8eef6; }
 :root[data-theme="light"] .party .verdict.v-fill { background: #f0f4f9; border: 1px solid #9aacc5; }
 :root[data-theme="light"] .done-btn { border: 1px solid #9aacc5; background: #f0f4f9; }
 :root[data-theme="light"] .done-btn.on { color: #0b6b4c; border-color: rgba(11, 122, 87, .62); }
@@ -2183,6 +2194,10 @@ html[data-theme="light"] body { background: radial-gradient(120% 60% at 50% -10%
   color: #075740; background: #d9f3e8; border: 1.5px solid rgba(11, 122, 87, .72);
   box-shadow: 0 0 0 1px rgba(11, 122, 87, .14);
 }
+
+/* =====================================================================
+ * v1225d — 완료 ✓ 파티 자동 접기 (한 줄 헤더 · 헤더 탭으로 잠깐 펼침)
+ * ===================================================================== */
 
 /* 레이드 필터 칩 바 — 전체 | 벨가르딘 | 지평의 성당 | 세르카 … */
 .raid-filter { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 10px; }
@@ -4233,11 +4248,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1225c" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1225d" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1225c</b></p></div>' +
+            ' <b class="ver">v1225d</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -5534,6 +5549,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     notice: '',
     showAll: {},       // 난이도 입구 레벨 무시하고 전체 보기 (카드별)
     showPool: {},      // 캐릭터 풀 펼치기 (카드별 · 기본 접힘)
+    doneOpen: {},      // 완료 ✓ 파티를 탭으로 잠깐 펼쳐 둔 상태 (boardId/partyId → true · 기본은 접힘 · v1225d)
     slotPick: null,    // 자리 선택 시트 {boardId, partyId, idx, filter}
     sheet: null,       // 이 화면에서 열어 둔 시트 {kind, args}
     otherRooms: {},    // code → {at, t, data, title} — 기억된 다른 공대방의 최신 배치 (읽기 전용)
@@ -5883,6 +5899,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         return cpPut('/' + key + '.json', payload).then(function () {
           cpUI.rep = name;
           cpUI.room = { code: code, pin: pin, key: key, name: name };
+          cpUI.doneOpen = {};
           cpUI.data = payload;
           cpTouchRoom({ code: code, name: name, title: (opts && opts.title) || '', pin: pin, hasPin: !!pin });
           cpStoreSave();
@@ -5906,6 +5923,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var need = (d.meta && d.meta.pin) ? String(d.meta.pin) : '';
       if (need && need !== pin) throw new Error('비밀번호가 맞지 않아요.');
       cpUI.room = { code: code, pin: pin, key: key, name: name };
+      cpUI.doneOpen = {};
       cpUI.rep = name;
       cpUI.data = d;
       cpRollDoneWeek();     // 지난 주차 완료면 들어오자마자 끈다
@@ -5947,6 +5965,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var code = cpUI.room.code;
     cpDisconnect();
     cpUI.room = null;
+    cpUI.doneOpen = {};
     cpUI.data = null;
     cpUI.dataSig = '';
     cpUI.sheet = null;
@@ -6276,6 +6295,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
       if (touched) { b.updatedAt = cpNowIso(); changed.push(bid); }
     });
+    if (changed.length) cpUI.doneOpen = {};   // 완료가 풀린 파티는 다시 펼쳐진 상태로 (v1225d)
     meta.doneWeek = wk;
     cpPut('/' + cpUI.room.key + '/meta/doneWeek.json', wk).catch(function () {});
     changed.forEach(function (bid) {
@@ -7728,13 +7748,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         var chips = pv.calc.order.map(function (t) {
           return synChipHtml(t, (pv.calc.byType[t] || []).length > 1 ? '×' + pv.calc.byType[t].length : '');
         }).join('');
-        return '<div class="party ' + (p.done ? 'done' : '') + '" data-party-no="' + no + '">' +
-          '<div class="ph"><span class="ph-main"><span class="pt">' + no + '파티</span>' +
-            '<span class="verdict ' + pv.verdict.key + '">' + (pv.verdict.mark ? pv.verdict.mark + ' ' : '') + esc(pv.verdict.text) + '</span></span>' +
+        /* 완료 ✓ 파티 자동 접기 (v1225d) — done 이면 한 줄 헤더만 남긴다. 헤더·화살표를 탭하면 잠깐 펼치고, 완료를 풀면 바로 펼쳐진다 */
+        var pKey = b.id + '/' + p.id;
+        var collapsed = !!p.done && !cpUI.doneOpen[pKey];
+        var filledN = Object.keys(p.slots || {}).filter(function (k) { return p.slots[k]; }).length;
+        var pcount = p.done ? '<span class="pcount">' + filledN + '명</span>' : '';
+        var headAct = p.done ? ' data-act="pt-donehead" data-board="' + b.id + '" data-party="' + p.id + '" role="button" tabindex="0" aria-expanded="' + (!collapsed) + '"' : '';
+        var chev = p.done ? '<button type="button" class="chev" data-act="pt-donehead" data-board="' + b.id + '" data-party="' + p.id + '" aria-expanded="' + (!collapsed) + '" aria-label="' + (collapsed ? '완료 파티 펼치기' : '완료 파티 접기') + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>' : '';
+        return '<div class="party ' + (p.done ? 'done' : '') + (collapsed ? ' collapsed' : '') + '" data-party-no="' + no + '">' +
+          '<div class="ph"><span class="ph-main"' + headAct + '><span class="pt">' + no + '파티</span>' +
+            '<span class="verdict ' + pv.verdict.key + '">' + (pv.verdict.mark ? pv.verdict.mark + ' ' : '') + esc(collapsed ? String(pv.verdict.text || '').split(' — ')[0] : pv.verdict.text) + '</span>' + pcount + '</span>' +
             '<div class="grow"></div>' +
             '<button type="button" class="done-btn ' + (p.done ? 'on' : '') + '" data-act="pt-done" data-board="' + b.id + '" data-party="' + p.id + '">' +
               (p.done ? '완료 ✓' : '완료') + '</button>' +
             (b.parties.length > 1 ? '<button type="button" class="x" data-act="pt-delparty" data-board="' + b.id + '" data-party="' + p.id + '" aria-label="파티 삭제">✕</button>' : '') +
+            chev +
           '</div>' +
           '<div class="pbody">' +
             (chips ? '<div class="psyn">' + chips + '</div>' : '') +
@@ -10115,9 +10144,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       if (cpConfirm('‘' + el.getAttribute('data-name') + '’ 레이드와 파티 배치를 지울까요?')) cpDelBoard(el.getAttribute('data-board'));
       return;
     }
+    if (act === 'pt-donehead') {
+      // 완료 ✓ 파티 헤더·화살표 탭 — 잠깐 펼침/접힘 (v1225d)
+      var cpHeadKey = el.getAttribute('data-board') + '/' + el.getAttribute('data-party');
+      if (cpUI.doneOpen[cpHeadKey]) delete cpUI.doneOpen[cpHeadKey]; else cpUI.doneOpen[cpHeadKey] = true;
+      render();
+      return;
+    }
     if (act === 'pt-done') {
       var cpDoneB = cpBoardOf(el.getAttribute('data-board'));
       var cpDoneP = cpDoneB && cpDoneB.parties[el.getAttribute('data-party')];
+      // 완료를 누르면 접힌 한 줄로, 완료를 풀면 바로 펼쳐진 상태로 (v1225d)
+      delete cpUI.doneOpen[el.getAttribute('data-board') + '/' + el.getAttribute('data-party')];
       cpSetPartyField(el.getAttribute('data-board'), el.getAttribute('data-party'), { done: !(cpDoneP && cpDoneP.done) });
       toast(cpDoneP && cpDoneP.done ? '완료를 풀었어요' : '이 파티 완료 ✓');
       return;
