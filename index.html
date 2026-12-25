@@ -6,16 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="EeeJey 원정대 15캐릭터의 로펙·전투력 최고 기록과 주간 레이드 골드 관리">
 <meta name="theme-color" content="#0a0d15">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1224a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1224a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1224a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1224a">
+<link rel="manifest" href="./manifest.json?v=1225a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225a">
+<script>
+/* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
+(function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
 <style>
 /* 로아 원정대 · 레이드 대시보드 — iOS PWA 다크 테마 */
 :root {
@@ -1707,6 +1711,396 @@ html.no-select, html.no-select * {
 /* UI 크롬 꾹 누름 방지 (2026-12-22) */
 .topbar,.topbar *,.tabbar,.tabbar *,.seg,.seg *,.ov-chips,.ov-chips *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .topbar img,.topbar svg,.tabbar img,.tabbar svg,.seg img,.seg svg,.ov-chips img,.ov-chips svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+
+
+/* --------------------------- 같은 사람(소유자) 묶기 · 민코드 반영 · 테마 버튼 (v1225a) --------------------------- */
+.ver { color: #8b86ff; font-size: 9px; }
+.theme-btn .ic-moon { display: none; }
+.theme-btn .ic-sun { display: block; }
+:root[data-theme="light"] .theme-btn .ic-moon { display: block; }
+:root[data-theme="light"] .theme-btn .ic-sun { display: none; }
+.own-tag { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; color: var(--violet); background: var(--violet-soft); border: 1px solid rgba(167, 139, 250, .4); }
+.own-tag.sm { font-size: 9.5px; padding: 0 5px; }
+.own-group { display: flex; align-items: center; gap: 6px; margin: 9px 0 1px; }
+.own-group:first-child { margin-top: 0; }
+.own-group .own-sub { font-size: 10px; font-weight: 700; color: var(--dim2); white-space: nowrap; }
+.own-group .own-line { flex: 1; height: 1px; background: var(--line); }
+.btn.own-edit { flex: none; padding: 4px 8px; font-size: 10.5px; border-radius: 8px; color: var(--dim); white-space: nowrap; }
+.slot-sec-h .own-tag { align-self: center; }
+/* 민코드 포함/제외 토글 + 민코드 반영 버튼 */
+.mcbar { padding: 11px 13px; }
+.mcbar-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mcbar-h > b { font-size: 12.5px; font-weight: 800; }
+.mctog { display: inline-flex; margin-left: auto; padding: 2px; border-radius: 999px; background: #10151f; border: 1px solid #1f2937; }
+.mctog button { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--dim2); }
+.mctog button.on { background: #26324a; color: #fff; }
+.mcbar-apply { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #1f2937; }
+.mcbar-apply .mcap { flex: none; gap: 5px; }
+.mcbar-apply .mcap svg { display: block; }
+.mcbar-apply .hint2 { flex: 1 1 180px; margin-top: 0; }
+.mc-tag { display: inline-flex; align-items: center; padding: 0 4px; border-radius: 5px; font-size: 9px; font-weight: 800; line-height: 1.5; white-space: nowrap; color: #ffc98a; background: rgba(240, 165, 58, .14); border: 1px solid rgba(240, 165, 58, .4); }
+.pchip .r2 .mc-tag { margin-left: auto; }
+.slot-pick .sp-top .mc-tag { flex: none; margin-left: 2px; }
+.slotbox .cmc { display: block; line-height: 1.3; }
+.slotbox .cmc .mc-tag { font-size: 8px; padding: 0 3px; }
+.hint2.mincode.on { color: #ffd9a6; }
+.chip.mc-chip { background: rgba(240, 165, 58, .14); border-color: rgba(240, 165, 58, .42); color: #ffc98a; }
+
+/* =====================================================================
+ * 라이트 테마 (2026-12-25) — <html data-theme="light"> 일 때만 켜진다.
+ *   기본 다크 색은 위에서 그대로 두고, 여기서 변수와 하드코딩 색을 라이트로 바꾼다.
+ * ===================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f4f9;
+  --bg2: #e9eef6;
+  --card: #ffffff;
+  --card2: #eef2f8;
+  --card3: #dde5f0;
+  --line: #d7e0ec;
+  --line2: #c3cfe0;
+  --txt: #172033;
+  --dim: #47566f;
+  --dim2: #5f6d85;
+  --gold: #8f6200;
+  --gold-soft: rgba(196, 140, 10, .16);
+  --violet: #5b3fd0;
+  --violet-soft: rgba(109, 79, 214, .12);
+  --mint: #0b7a57;
+  --mint-soft: rgba(18, 138, 99, .12);
+  --rose: #b3253f;
+  --rose-soft: rgba(201, 57, 79, .10);
+  --sky: #1a5a9c;
+  --Gold: #8a5200;
+}
+html[data-theme="light"] body { background: radial-gradient(120% 60% at 50% -10%, #e8eef6 0%, rgba(10, 13, 21, 0) 60%),
+    var(--bg); }
+:root[data-theme="light"] .topbar { background: #ffffff; border-bottom: 1px solid rgba(15, 30, 60, .10); }
+:root[data-theme="light"] .topbar .logo { background: linear-gradient(160deg, #dfe8f3, #f0f4f9); border: 1px solid #b6c5d9; }
+:root[data-theme="light"] .card { background: linear-gradient(180deg, var(--card) 0%, #f0f4f9 100%); }
+:root[data-theme="light"] .b-trade { border-color: rgba(190, 140, 15, 0.35); }
+:root[data-theme="light"] .b-bind { border-color: rgba(109, 79, 214, 0.35); }
+:root[data-theme="light"] .b-mint { border-color: rgba(18, 138, 99, 0.35); }
+:root[data-theme="light"] .b-plain { background: #e8eef6; }
+:root[data-theme="light"] .chip { background: #e8eef6; }
+:root[data-theme="light"] .chip.on { background: #dfe8f3; border-color: #a8b8d0; }
+:root[data-theme="light"] .summary.gold3 .box.total .v { color: #1a5a9c; }
+:root[data-theme="light"] .sortbar { background: #ffffff; border-bottom: 1px solid rgba(15, 30, 60, .10); }
+:root[data-theme="light"] .sortbar button.on { background: #dfe8f3; border-color: #a8b8d0; }
+:root[data-theme="light"] .char .rank { background: #e8eef6; }
+:root[data-theme="light"] .char .ilvl { color: #1a5a9c; background: #e8eef6; }
+:root[data-theme="light"] .char .engrave { color: #1a5a9c; background: #e8eef6; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .metric { background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .metric.lopec .v { color: #5637ba; }
+:root[data-theme="light"] .metric.cp .v { color: #0b6b4c; }
+:root[data-theme="light"] .acc-toggle { background: #f0f4f9; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .acc-toggle:active { background: #f0f4f9; }
+:root[data-theme="light"] .acc-list { border-top: 1px dashed #cfd9e8; }
+:root[data-theme="light"] .acc-row { border-bottom: 1px solid #d9e2ee; }
+:root[data-theme="light"] .acc-row li { color: #303e56; }
+:root[data-theme="light"] .ark-none { background: #f0f4f9; border: 1px dashed #cfd9e8; }
+:root[data-theme="light"] .ark-panel { border-top: 1px dashed #cfd9e8; }
+:root[data-theme="light"] .res-sec { border-top: 1px dashed #cfd9e8; }
+:root[data-theme="light"] .res-chip { background: #f5f7fb; border: 1px solid #cfd9e8; color: #1a5a9c; }
+:root[data-theme="light"] .res-chip b { color: #1a5a9c; }
+:root[data-theme="light"] .res-chip.gem b { color: #1a5a9c; }
+:root[data-theme="light"] .res-eq-row { color: #1a5a9c; background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .res-eq-row .s { color: #4d5d77; }
+:root[data-theme="light"] .ark-eff { background: #f0f4f9; border: 1px solid #cfd9e8; color: #303e56; }
+:root[data-theme="light"] .ark-eff b { color: #1a5a9c; }
+:root[data-theme="light"] .ark-core { background: #f5f7fb; border: 1px solid #cfd9e8; border-left: 3px solid #b6c5d9; }
+:root[data-theme="light"] .ark-core-n { color: #1a5a9c; }
+:root[data-theme="light"] .ark-gr { background: #e8eef6; color: #3f4e67; }
+:root[data-theme="light"] .ark-core.g-ancient .ark-gr { color: #96450f; }
+:root[data-theme="light"] .ark-core.g-relic .ark-gr { color: #96450f; }
+:root[data-theme="light"] .ark-core.g-legend .ark-gr { color: #926400; }
+:root[data-theme="light"] .ark-core-p .next { color: #3f4e67; }
+:root[data-theme="light"] .ark-bar { background: #e8eef6; }
+:root[data-theme="light"] .ark-gem { background: #f0f4f9; border: 1px solid #c5d1e2; color: #3f4e67; }
+:root[data-theme="light"] .ark-gem i { background: #c8d6e8; }
+:root[data-theme="light"] .ark-gem.g-ancient { border-color: rgba(190, 100, 40, 0.45); color: #96450f; }
+:root[data-theme="light"] .ark-gem.g-relic { border-color: rgba(190, 100, 40, 0.45); color: #96450f; }
+:root[data-theme="light"] .ark-gem.g-legend { border-color: rgba(190, 140, 15, 0.45); color: #926400; }
+:root[data-theme="light"] .ark-recos { border: 1px solid rgba(190, 140, 15, 0.35); }
+:root[data-theme="light"] .ark-recos-h span { color: #4d5d77; }
+:root[data-theme="light"] .ark-reco { border-top: 1px solid rgba(15, 30, 60, .10); color: #303e56; }
+:root[data-theme="light"] .ark-reco-t b { color: #1a5a9c; }
+:root[data-theme="light"] .ark-reco-t .fromto { color: #926400; }
+:root[data-theme="light"] .ark-reco-g { color: #303e56; }
+:root[data-theme="light"] .ark-reco-g b { color: #1a5a9c; }
+:root[data-theme="light"] .ark-reco-e { color: #4d5d77; }
+:root[data-theme="light"] .ark-more { color: #4d5d77; }
+:root[data-theme="light"] .ark-recos-note { color: #5a6a83; }
+:root[data-theme="light"] .charstrip button.on { background: #dfe8f3; border-color: #a8b8d0; color: #172033; }
+:root[data-theme="light"] .raid { border-left: 3px solid #c5d1e2; }
+:root[data-theme="light"] .gate { background: #f0f4f9; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .gate .box { border: 1.5px solid #b6c5d9; }
+:root[data-theme="light"] .gate .n { color: #1a5a9c; }
+:root[data-theme="light"] .gate.on { background: #e7f6ef; border-color: #c5d1e2; }
+:root[data-theme="light"] .gate.on .n { color: #0b6b4c; }
+:root[data-theme="light"] .seg { background: #f0f4f9; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .seg button.on { background: #dfe8f3; color: #172033; }
+:root[data-theme="light"] .diff-sel { background: #f0f4f9; border: 1px solid #cfd9e8; color: #1a5a9c; }
+:root[data-theme="light"] .memo { background: #f5f7fb; border: 1px solid #cfd9e8; color: #1a5a9c; }
+:root[data-theme="light"] .progress-line { background: #e8eef6; }
+:root[data-theme="light"] .viewseg { background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .viewseg button.on { background: #dfe8f3; color: #172033; }
+:root[data-theme="light"] .ov-cap span b { color: #243149; }
+:root[data-theme="light"] .ov-dot { background: #9aa7bb; }
+:root[data-theme="light"] .ov-legend em.m, :root[data-theme="light"] .ov-chip em.m { background: #dfe8f3; color: #1a5a9c; }
+:root[data-theme="light"] .ov-row { background: linear-gradient(180deg, var(--card) 0%, #f0f4f9 100%); border-left: 3px solid #c5d1e2; }
+:root[data-theme="light"] .ov-row.top6 { border-left-color: rgba(190, 140, 15, 0.65); }
+:root[data-theme="light"] .ov-rank { background: #e8eef6; }
+:root[data-theme="light"] .ov-prog { background: #e8eef6; }
+:root[data-theme="light"] .ov-chip { background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .ov-chip:active { background: #e8eef6; }
+:root[data-theme="light"] .ov-chip.done { border-color: rgba(18, 138, 99, 0.55); box-shadow: inset 0 0 0 1px rgba(18, 138, 99, 0.12); }
+:root[data-theme="light"] .ov-chip .t { color: #1a5a9c; }
+:root[data-theme="light"] .ov-chip .b b { color: #1a5a9c; }
+:root[data-theme="light"] .ov-chip em.m.warn, :root[data-theme="light"] .ov-legend em.m.warn { color: #a32542; }
+:root[data-theme="light"] .ov-chip.cp-short { border-color: rgba(201, 57, 79, 0.42); }
+:root[data-theme="light"] .ov-chip.cp-short.done { border-color: rgba(18, 138, 99, 0.55); }
+:root[data-theme="light"] .ov-chip.cp-short.done em.m.warn { color: #a32542; }
+:root[data-theme="light"] .ov-chip.opt { background: #f5f7fb; border: 1px dashed #c5d1e2; color: #4d5d77; }
+:root[data-theme="light"] .ov-chip.opt .t { color: #4d5d77; }
+:root[data-theme="light"] .ov-chip.opt .b b { color: #3f4e67; }
+:root[data-theme="light"] .ov-chip.opt.done { border-color: rgba(18, 138, 99, 0.35); }
+:root[data-theme="light"] .ov-chip.opt.done .t, :root[data-theme="light"] .ov-chip.opt.done .b b { color: #0b6b4c; }
+:root[data-theme="light"] .ov-chip.opt.cp-short, :root[data-theme="light"] .ov-chip.opt.cp-short.done { border-color: rgba(201, 57, 79, 0.42); }
+:root[data-theme="light"] .ov-chip em.m.opt, :root[data-theme="light"] .ov-legend em.m.opt { color: #303e56; }
+:root[data-theme="light"] .ov-gate { background: #f5f7fb; border: 1px solid #c5d1e2; color: #4d5d77; }
+:root[data-theme="light"] .ov-gate.on { border-color: rgba(18, 138, 99, 0.55); }
+:root[data-theme="light"] .ov-gear { background: #f0f4f9; border: 1px solid #c5d1e2; color: #3f4e67; }
+:root[data-theme="light"] .ov-gear:active { background: #e8eef6; }
+:root[data-theme="light"] .ov-legend svg.i-gear { color: #4d5d77; }
+:root[data-theme="light"] .ovsheet-in { box-shadow: 0 -10px 34px rgba(20, 35, 70, .16); }
+:root[data-theme="light"] .ovsheet-cp b { color: #1a5a9c; }
+:root[data-theme="light"] .ovsheet-x, :root[data-theme="light"] .ovsheet-h .ovsheet-x { background: #e8eef6; border: 1px solid #c5d1e2; color: #303e56; }
+:root[data-theme="light"] .ov-opt { background: #f0f4f9; border: 1px solid #cfd9e8; color: #1a5a9c; }
+:root[data-theme="light"] .ov-opt em { color: #5a6a83; }
+:root[data-theme="light"] .ov-opt.on { background: #dfe8f3; border-color: #a8b8d0; color: #172033; }
+:root[data-theme="light"] .ov-opt.on em { color: #1a5a9c; }
+:root[data-theme="light"] .ov-opt.ov-diff .od-l em.od-m { background: #dfe8f3; color: #1a5a9c; }
+:root[data-theme="light"] .ov-opt.ov-diff .od-r { color: #3f4e67; }
+:root[data-theme="light"] .ov-opt.ov-diff .od-g { color: #3f4e67; }
+:root[data-theme="light"] .ov-opt.ov-diff .od-g em { color: #5637ba; }
+:root[data-theme="light"] .ov-opt.ov-diff .od-w { color: #a32542; }
+:root[data-theme="light"] .ov-opt.ov-diff.warn { border-color: rgba(201, 57, 79, 0.45); }
+:root[data-theme="light"] .ov-opt.ov-diff.on { background: #dfe8f3; border-color: #a8b8d0; }
+:root[data-theme="light"] .ovsheet-note { color: #5a6a83; }
+:root[data-theme="light"] .rwd-open { border: 1px solid rgba(190, 140, 15, 0.42); }
+:root[data-theme="light"] .rwd-close { background: #e8eef6; border: 1px solid #c5d1e2; color: #303e56; }
+:root[data-theme="light"] .rwd-close:active { background: #dfe8f3; }
+:root[data-theme="light"] .rwd-top { color: #303e56; }
+:root[data-theme="light"] .rwd-raid { color: #926400; }
+:root[data-theme="light"] .rwd-raid .no { border: 1px solid rgba(190, 140, 15, 0.40); }
+:root[data-theme="light"] .rwd-raid em { color: #3f4e67; }
+:root[data-theme="light"] .rwd-tbl th { background: #f0f4f9; border-bottom: 1px solid #c5d1e2; color: #3f4e67; }
+:root[data-theme="light"] .rwd-tbl td { border-bottom: 1px solid rgba(15, 30, 60, .10); color: #1a5a9c; }
+:root[data-theme="light"] .rwd-tbl td em { color: #3f4e67; }
+:root[data-theme="light"] .rwd-tbl td.m { color: #3f4e67; }
+:root[data-theme="light"] .rwd-foot { border-top: 1px solid rgba(15, 30, 60, .10); color: #4d5d77; }
+:root[data-theme="light"] .ov-memo { border: 1px solid rgba(190, 140, 15, 0.35); color: #926400; }
+:root[data-theme="light"] .ov-memo.add { background: #f0f4f9; border: 1px dashed #c5d1e2; color: #4d5d77; }
+:root[data-theme="light"] .ov-memo-in { background: #f5f7fb; border: 1px solid #b6c5d9; }
+:root[data-theme="light"] .ov-memo-x { background: #e8eef6; color: #303e56; }
+:root[data-theme="light"] .ov-sep::before, :root[data-theme="light"] .ov-sep::after { background: #e8eef6; }
+:root[data-theme="light"] .praids button.on { border-color: rgba(190, 140, 15, 0.50); }
+:root[data-theme="light"] .pcard.done { border-color: rgba(109, 79, 214, 0.40); }
+:root[data-theme="light"] .pnum { border: 1px solid rgba(190, 140, 15, 0.35); }
+:root[data-theme="light"] .pmemo { border: 1px solid rgba(190, 140, 15, 0.35); color: #926400; }
+:root[data-theme="light"] .pjudge.v-fill { background: #f0f4f9; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .searchbox input { background: #f5f7fb; }
+:root[data-theme="light"] .btn-primary { background: linear-gradient(180deg, #c8d6e8, #d5e0ee); border: 1px solid #a8b8d0; }
+:root[data-theme="light"] .btn-ghost { background: #f0f4f9; color: #1a5a9c; }
+:root[data-theme="light"] .btn-ghost:active { background: #e8eef6; }
+:root[data-theme="light"] .keyline input { background: #f5f7fb; }
+:root[data-theme="light"] .fav { border-bottom: 1px solid #d9e2ee; }
+:root[data-theme="light"] .cicon { background: rgba(15, 30, 60, .10); border: 1px solid rgba(15, 30, 60, .10); color: #243149; }
+:root[data-theme="light"] .cicon.race-shushaire { color: #96450f; border-color: rgba(190, 100, 40, 0.35); }
+:root[data-theme="light"] .cicon.race-anich { color: #926400; border-color: rgba(190, 140, 15, 0.35); }
+:root[data-theme="light"] .cicon.race-ardetain { color: #0b6b4c; border-color: rgba(18, 138, 99, 0.35); }
+:root[data-theme="light"] .cicon.race-sylin { color: #5637ba; border-color: rgba(109, 79, 214, 0.35); }
+:root[data-theme="light"] .cicon.race-delian { color: #a32542; border-color: rgba(201, 57, 79, 0.35); }
+:root[data-theme="light"] .cicon.race-yoz { color: #116a7e; border-color: rgba(20, 130, 160, 0.35); }
+:root[data-theme="light"] .cicon.race-lazenith { color: #926400; border-color: rgba(190, 140, 15, 0.35); }
+:root[data-theme="light"] .race-shushaire { color: #96450f; }
+:root[data-theme="light"] .race-anich { color: #926400; }
+:root[data-theme="light"] .race-ardetain { color: #0b6b4c; }
+:root[data-theme="light"] .race-sylin { color: #5637ba; }
+:root[data-theme="light"] .race-delian { color: #a32542; }
+:root[data-theme="light"] .race-yoz { color: #116a7e; }
+:root[data-theme="light"] .race-lazenith { color: #926400; }
+:root[data-theme="light"] .syn { background: rgba(15, 30, 60, .10); }
+:root[data-theme="light"] .syn-sup { color: #0b6b4c; }
+:root[data-theme="light"] .syn-crit { color: #926400; }
+:root[data-theme="light"] .syn-critdmg { color: #a32542; }
+:root[data-theme="light"] .syn-dmg { color: #96450f; }
+:root[data-theme="light"] .syn-armor { color: #5637ba; }
+:root[data-theme="light"] .syn-back { color: #1a5a9c; }
+:root[data-theme="light"] .syn-atk { color: #1a5a9c; }
+:root[data-theme="light"] .syn-util { color: #303e56; }
+:root[data-theme="light"] .syn-brand { color: #a32542; }
+:root[data-theme="light"] .syn-aden { color: #5637ba; }
+:root[data-theme="light"] .syn-speed { color: #0b6b4c; }
+:root[data-theme="light"] .syn-mana { color: #1a5a9c; }
+:root[data-theme="light"] .syn-cleanse { color: #303e56; }
+:root[data-theme="light"] .syn-reduce { color: #303e56; }
+:root[data-theme="light"] .synfilter button { background: #f0f4f9; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .synfilter button .n { color: #5a6a83; }
+:root[data-theme="light"] .synfilter button.on { background: #dfe8f3; border-color: #b6c5d9; color: #172033; }
+:root[data-theme="light"] .synfilter button.on .n { color: #1a5a9c; }
+:root[data-theme="light"] .syn-mine { color: #0b6b4c; }
+:root[data-theme="light"] .synsearch input { background: #f0f4f9; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .synsearch input:focus { border-color: #b6c5d9; background: #f0f4f9; }
+:root[data-theme="light"] .synsearch .clr { background: #e8eef6; color: #303e56; }
+:root[data-theme="light"] .syn-empty-wrap .btn-clr { background: #e8eef6; border: 1px solid #c5d1e2; color: #1a5a9c; }
+:root[data-theme="light"] .synbuild-h .pcnt { border: 1px solid rgba(190, 140, 15, 0.35); }
+:root[data-theme="light"] .synbuild-h .mini { background: #f0f4f9; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .pslot { border: 1px dashed #cfd9e8; background: #f5f7fb; }
+:root[data-theme="light"] .pslot.on { border-color: #b6c5d9; background: #f0f4f9; }
+:root[data-theme="light"] .pslot .pc-st.sup { color: #0b6b4c; }
+:root[data-theme="light"] .pslot .pc-st.dps { color: #a32542; }
+:root[data-theme="light"] .pslot .pc-x { background: #e8eef6; border: 1px solid #b6c5d9; color: #3f4e67; }
+:root[data-theme="light"] .pwarn { color: #a32542; }
+:root[data-theme="light"] .pwarn b { color: #a32542; }
+:root[data-theme="light"] .prec { color: #1a5a9c; }
+:root[data-theme="light"] .synguide { border-top: 1px solid rgba(15, 30, 60, .10); }
+:root[data-theme="light"] .syn-add { background: #f0f4f9; border: 1px solid #c5d1e2; color: #1a5a9c; }
+:root[data-theme="light"] .syn-add.on { border-color: rgba(190, 140, 15, 0.45); }
+:root[data-theme="light"] .psyn { border-top: 1px dashed rgba(15, 30, 60, .10); }
+:root[data-theme="light"] .psyn-warn { color: #a32542; }
+:root[data-theme="light"] .pmodeseg { background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .pmodeseg button.on { background: #dfe8f3; color: #172033; }
+:root[data-theme="light"] .pgroup { border: 1px solid #cfd9e8; background: linear-gradient(180deg, #f5f7fb 0%, #f5f7fb 100%); }
+:root[data-theme="light"] .pgroup.v-best { border-color: rgba(18, 138, 99, 0.55); }
+:root[data-theme="light"] .pgroup.v-ok { border-color: rgba(190, 140, 15, 0.50); }
+:root[data-theme="light"] .pgroup.v-bad { border-color: rgba(201, 57, 79, 0.55); }
+:root[data-theme="light"] .ptag { background: #f0f4f9; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .ptag.on { background: #dfe8f3; border-color: #a8b8d0; color: #172033; }
+:root[data-theme="light"] .pverdict.v-fill { background: #f0f4f9; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .pgroup .pslot.empty { border-color: #cfd9e8; }
+:root[data-theme="light"] .pslot[data-idx="3"] { border-color: #c5d1e2; }
+:root[data-theme="light"] .pslot.on[data-idx="3"] { border-color: rgba(18, 138, 99, 0.45); }
+:root[data-theme="light"] .pslot.lift { box-shadow: 0 10px 22px rgba(20, 35, 70, .16); background: #e8eef6; }
+:root[data-theme="light"] .tabbar { background: #ffffff; border-top: 1px solid rgba(15, 30, 60, .10); }
+:root[data-theme="light"] .tabbar button.on { color: #172033; }
+:root[data-theme="light"] .tabbar button.on .ic { text-shadow: 0 0 8px rgba(60, 110, 200, .32); }
+:root[data-theme="light"] .now-btn { background: linear-gradient(160deg, #dfe8f3, #e8eef6); border: 1px solid #a8b8d0; }
+:root[data-theme="light"] .ov-row.unset-row { border-left-color: rgba(190, 140, 15, 0.55); }
+:root[data-theme="light"] .ov-row.unset-row .ov-rank { color: #926400; }
+:root[data-theme="light"] .ov-prog.unset { color: #926400; }
+:root[data-theme="light"] .ov-chip.unset-chip { background: #f5f7fb; border: 1px dashed #b6c5d9; }
+:root[data-theme="light"] .ov-chip.unset-chip:active { background: #e8eef6; }
+:root[data-theme="light"] .ov-chip.unset-chip .t { color: #303e56; }
+:root[data-theme="light"] .ov-chip.unset-chip .b b { color: #926400; }
+:root[data-theme="light"] .ov-chip.unset-chip.done { border: 1px solid rgba(18, 138, 99, 0.55); }
+:root[data-theme="light"] .hw-expo-btn { background: #f5f7fb; border: 1px solid #cfd9e8; color: #1a5a9c; }
+:root[data-theme="light"] .hw-expo-btn .bx { background: #f0f4f9; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .hw-expo-btn.on { border-color: rgba(18, 138, 99, 0.55); }
+:root[data-theme="light"] .hw-expo-btn.on .bx { border-color: rgba(18, 138, 99, 0.60); }
+:root[data-theme="light"] .hw-btn.hw-quest.part { border-color: rgba(190, 140, 15, 0.50); }
+:root[data-theme="light"] .summary button.box.done { border-color: rgba(18, 138, 99, 0.55); }
+:root[data-theme="light"] .hw-row { background: linear-gradient(180deg, var(--card) 0%, #f0f4f9 100%); }
+:root[data-theme="light"] .hw-btn { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .hw-btn.on { border-color: rgba(18, 138, 99, 0.60); }
+:root[data-theme="light"] .chk { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .chk.on { border-color: rgba(18, 138, 99, 0.62); }
+:root[data-theme="light"] .hw-all { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .hw-row.off { background: #f5f7fb; border-color: #cfd9e8; }
+:root[data-theme="light"] .ov-row.off { background: #f5f7fb; border-color: #cfd9e8; }
+:root[data-theme="light"] .live-dot.on { box-shadow: 0 0 0 3px rgba(18, 138, 99, 0.12); }
+:root[data-theme="light"] .member-row { border-bottom: 1px dashed #cfd9e8; }
+:root[data-theme="light"] .member-row.room-row .go { background: #e8eef6; }
+:root[data-theme="light"] .cnt-badge { background: #e8eef6; color: #1a5a9c; }
+:root[data-theme="light"] .fld input, :root[data-theme="light"] .fld select, :root[data-theme="light"] .diff-row select { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .fld input:focus, :root[data-theme="light"] .fld select:focus, :root[data-theme="light"] .diff-row select:focus { box-shadow: 0 0 0 3px rgba(109, 79, 214, 0.12); }
+:root[data-theme="light"] .btn { background: #f0f4f9; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .btn.violet { border-color: rgba(109, 79, 214, 0.45); color: #5637ba; }
+:root[data-theme="light"] .btn.rose { border-color: rgba(201, 57, 79, 0.42); color: #a32542; }
+:root[data-theme="light"] .btn.gold { border-color: rgba(190, 140, 15, 0.50); color: #926400; }
+:root[data-theme="light"] .btn.on { border-color: rgba(109, 79, 214, 0.50); color: #5637ba; }
+:root[data-theme="light"] .hint2 { color: #5a6a83; }
+:root[data-theme="light"] .hint2.away { color: #5637ba; }
+:root[data-theme="light"] .hint2.mincode { color: #96450f; }
+:root[data-theme="light"] .status.info { color: #5637ba; }
+:root[data-theme="light"] .status.err { color: #a32542; }
+:root[data-theme="light"] .filter-row button { background: #f5f7fb; border: 1px solid #c5d1e2; color: #303e56; }
+:root[data-theme="light"] .filter-row button:active { background: #e8eef6; }
+:root[data-theme="light"] .pool-toggle { background: #f5f7fb; border: 1px dashed #c5d1e2; }
+:root[data-theme="light"] .pchip { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .pchip .placed-tag { color: #5637ba; }
+:root[data-theme="light"] .pchip.sup { border-color: rgba(18, 138, 99, 0.50); }
+:root[data-theme="light"] .pchip.sel { box-shadow: 0 0 0 2px rgba(190, 140, 15, 0.12); }
+:root[data-theme="light"] .pchip.ghost { box-shadow: 0 10px 26px rgba(20, 35, 70, .16); }
+:root[data-theme="light"] .raid-group::after { background: #e8eef6; }
+:root[data-theme="light"] .chip.diff.tone0 { color: #a32542; border-color: rgba(201, 57, 79, 0.50); }
+:root[data-theme="light"] .chip.diff.tone1 { color: #5637ba; border-color: rgba(109, 79, 214, 0.50); }
+:root[data-theme="light"] .chip.diff.tone2 { color: #1a5a9c; border-color: rgba(40, 120, 200, 0.45); }
+:root[data-theme="light"] .chip.diff.tone3 { color: #0b6b4c; border-color: rgba(18, 138, 99, 0.45); }
+:root[data-theme="light"] .chip.diff.tone4 { color: #303e56; }
+:root[data-theme="light"] .board { border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .board.tone0 { border-color: rgba(201, 57, 79, 0.38); }
+:root[data-theme="light"] .board.tone1 { border-color: rgba(109, 79, 214, 0.38); }
+:root[data-theme="light"] .board.tone2 { border-color: rgba(40, 120, 200, 0.35); }
+:root[data-theme="light"] .board.tone3 { border-color: rgba(18, 138, 99, 0.35); }
+:root[data-theme="light"] .party { background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .party.done { border-color: rgba(18, 138, 99, 0.40); }
+:root[data-theme="light"] .party .verdict.v-fill { background: #f0f4f9; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .done-btn { border: 1px solid #c5d1e2; background: #f0f4f9; }
+:root[data-theme="light"] .done-btn.on { color: #0b6b4c; border-color: rgba(18, 138, 99, 0.50); }
+:root[data-theme="light"] .slotbox { border: 1px dashed #c5d1e2; }
+:root[data-theme="light"] .slotbox.filled { background: #f0f4f9; }
+:root[data-theme="light"] .slotbox .cown { color: #303e56; }
+:root[data-theme="light"] .slotbox .swap, :root[data-theme="light"] .slotbox .rm { background: rgba(30, 50, 90, .08); }
+:root[data-theme="light"] .slotbox.sup { border-color: rgba(18, 138, 99, 0.45); }
+:root[data-theme="light"] .slotbox.ghost { box-shadow: 0 10px 26px rgba(20, 35, 70, .16); }
+:root[data-theme="light"] .pmemo input { background: #f5f7fb; border: 1px solid #cfd9e8; color: #1a5a9c; }
+:root[data-theme="light"] .sheet { border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .mfilter { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .mfilter.on { border-color: rgba(190, 140, 15, 0.50); }
+:root[data-theme="light"] .slot-pick { background: #f5f7fb; border: 1px solid #c5d1e2; }
+:root[data-theme="light"] .slot-pick:active { background: #e8eef6; }
+:root[data-theme="light"] .slot-pick.sup { border-color: rgba(18, 138, 99, 0.50); }
+:root[data-theme="light"] .ov-chip em.m.cp { color: #5637ba; }
+:root[data-theme="light"] .synbuild-hint { color: #5a6a83; }
+:root[data-theme="light"] .pgroup .pslot.sel { box-shadow: 0 0 0 2px rgba(190, 140, 15, 0.12); }
+:root[data-theme="light"] .pgold.fill { color: #5637ba; }
+:root[data-theme="light"] .ver { color: #1a5a9c; }
+:root[data-theme="light"] .own-tag { border: 1px solid rgba(109, 79, 214, 0.40); }
+:root[data-theme="light"] .mctog { background: #f5f7fb; border: 1px solid #cfd9e8; }
+:root[data-theme="light"] .mctog button.on { background: #dfe8f3; color: #172033; }
+:root[data-theme="light"] .mcbar-apply { border-top: 1px dashed #cfd9e8; }
+:root[data-theme="light"] .mc-tag { color: #96450f; border: 1px solid rgba(190, 140, 15, 0.40); }
+:root[data-theme="light"] .hint2.mincode.on { color: #96450f; }
+:root[data-theme="light"] .chip.mc-chip { border-color: rgba(190, 140, 15, 0.42); color: #96450f; }
+/* ---------- 라이트 테마 수동 보정 (2026-12-25) ---------- */
+:root[data-theme="light"] .toast { background: #1f2838; border-color: #3a4a66; color: #f2f5fb; }
+/* 공식 직업 엠블럼(실버 #dfe7f4 PNG)이 흰 배경에 묻히지 않게 — 배지 타일을 어두운 네이비로 (다크와 같은 은색 엠블럼 유지) */
+:root[data-theme="light"] .cicon { background: #2c3d5a !important; border-color: #3d5175 !important; color: #e7edf8 !important; }
+:root[data-theme="light"] .cicon img { opacity: 1; }
+:root[data-theme="light"] .sheet-wrap { background: rgba(20, 32, 55, .45); }
+:root[data-theme="light"] .ovsheet-bg { background: rgba(20, 32, 55, .45); }
+:root[data-theme="light"] .own-tag { color: #4a34b0; background: rgba(109, 79, 214, .12); border-color: rgba(109, 79, 214, .42); }
+:root[data-theme="light"] .mctog button.on { background: #ffffff; color: #172033; box-shadow: 0 1px 4px rgba(20, 35, 70, .18); }
+:root[data-theme="light"] .mc-tag { color: #8a5200; background: rgba(240, 165, 58, .18); border-color: rgba(190, 120, 20, .45); }
+:root[data-theme="light"] .hint2.mincode.on { color: #8a5200; }
+:root[data-theme="light"] .chip.mc-chip { background: rgba(240, 165, 58, .18); border-color: rgba(190, 120, 20, .45); color: #8a5200; }
+:root[data-theme="light"] .ver { color: #5b4fd6; }
+:root[data-theme="light"] .theme-btn { color: var(--dim); }
+:root[data-theme="light"] .btn.primary { color: #241a03; }
+:root[data-theme="light"] .member-row.room-row:active { background: rgba(20, 40, 80, .06); }
+:root[data-theme="light"] .ov-row.off, :root[data-theme="light"] .hw-row.off { background: #f7f9fc; border-color: #d7e0ec; }
+
+
+/* ---------- 전투력 표시 · 드래그 강조 (v1225a) ---------- */
+.slotbox .ccp { flex: none; font-size: 9.5px; font-weight: 800; color: var(--mint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pchip .r2 .cp { color: var(--mint); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slot-pick .sp-cp { flex: none; margin-left: auto; font-size: 10px; font-weight: 800; color: var(--mint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slot-pick .sp-cp + .sp-meta { margin-left: 0; }
+.pchip, .slotbox.filled { cursor: grab; }
+.pool.over { box-shadow: inset 0 0 0 2px var(--gold); border-radius: 12px; }
+.slotbox.over { box-shadow: inset 0 0 0 1px var(--gold); }
 </style>
 </head>
 <body>
@@ -2123,6 +2517,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   var API_BASE = 'https://developer-lostark.game.onstove.com';
   var STORE_KEY = 'loa.dashboard.v1';
   var KST = 9 * 3600 * 1000;
+
+  /* ------------------------------ 라이트 / 다크 테마 (2026-12-25) ------------------------------
+     · 기본은 지금까지의 다크. 토글은 이 기기에만 저장(localStorage loa.dash.theme.v1).
+     · <head> 의 작은 스크립트가 그리기 전에 <html data-theme> 를 정해 첫 화면 깜빡임을 막는다.
+     · 색은 스타일 맨 아래 :root[data-theme="light"] 에서 바꾼다. */
+  var THEME_KEY = 'loa.dash.theme.v1';
+  function curTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function applyTheme(t, persist) {
+    t = t === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'light' ? '#eef2f8' : '#0a0d15');
+    var btns = document.querySelectorAll('[data-act="theme"]');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+  }
+  function toggleTheme() {
+    var next = curTheme() === 'light' ? 'dark' : 'light';
+    applyTheme(next, true);
+    toast(next === 'light' ? '라이트 모드로 바꿨어요' : '다크 모드로 바꿨어요');
+  }
 
   var state = {
     tab: 'roster',
@@ -3532,12 +3947,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1224a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1225a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b style="color:#8b86ff;font-size:9px">v1224a</b></p></div>' +
+            ' <b class="ver">v1225a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
+        '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
+          '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
+          '<svg class="ic-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.7M10 16.1v1.7M2.2 10h1.7M16.1 10h1.7M4.5 4.5l1.2 1.2M14.3 14.3l1.2 1.2M15.5 4.5l-1.2 1.2M5.7 14.3l-1.2 1.2"/></svg>' +
+        '</button>' +
         '<button class="icon-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침">↻</button>' +
       '</header>';
   }
@@ -4834,6 +5253,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     partyMap: {},      // 캐릭터×레이드 마지막 배정 (방을 나가도 남는 사본)
     dataSig: '',       // 방 데이터 지문 — 폴링이 같은 값을 다시 그리지 않게
     rep: '',           // 공대에서 보일 내 대표 캐릭터명
+    includeMincode: false, // 민코드 파티 배정 캐릭터도 후보·자동 조율에 포함할지 (v1225a · 기본 제외)
     loading: false
   };
 
@@ -4847,6 +5267,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpUI.roomScan = o.roomScan || null;
       cpUI.partyMap = (o.partyMap && typeof o.partyMap === 'object') ? o.partyMap : {};
       cpUI.rep = o.rep || '';
+      cpUI.includeMincode = !!o.includeMincode;
       cpUI.room = (o.room && o.room.code) ? o.room : null;
     } catch (e) { /* 저장값이 깨졌으면 처음부터 */ }
   }
@@ -4857,7 +5278,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       try {
         localStorage.setItem(COOP_STORE, JSON.stringify({
           rooms: cpUI.rooms, roomScan: cpUI.roomScan, partyMap: cpUI.partyMap,
-          rep: cpUI.rep, room: cpUI.room
+          rep: cpUI.rep, room: cpUI.room, includeMincode: !!cpUI.includeMincode
         }));
       } catch (e) { /* 사생활 모드 · 용량 초과 */ }
     }, 120);
@@ -4875,6 +5296,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function cpShortMember(n) {
     var s = String(n || '');
     return s.length > 8 ? s.slice(0, 7) + '…' : s;
+  }
+  /* 같은 사람 키 (2026-12-25) — 한 사람이 계정(원정대)을 여러 개 쓸 수 있어서
+     공대원 원정대에 '소유자(owner)'를 적어 두면 같은 ownerKey 로 묶는다.
+       · owner 있으면: 'u:' + owner.trim().toLowerCase()
+       · 없으면: 그 원정대(계정) 혼자 — 'm:' + 멤버 id/대표캐 (예전과 똑같이 계정 단독)
+     앞의 u:/m: 은 소유자 이름이 우연히 다른 원정대 대표캐와 같아도 섞이지 않게 하는 구분자다. */
+  function cpOwnerKey(m) {
+    if (!m) return '';
+    if (m.ownerKey) return m.ownerKey;
+    var o = String(m.owner || '').trim();
+    if (o) return 'u:' + o.toLowerCase();
+    return 'm:' + String(m.id || m.memberId || m.rep || m.name || '').trim().toLowerCase();
+  }
+  function cpOwnerNameOf(m) {
+    var o = String((m && m.owner) || '').trim();
+    return o || String((m && (m.member || m.name || m.rep)) || '');
+  }
+  function cpMcTag(info) {
+    if (!info) return '';
+    return '<span class="mc-tag" title="민코드 파티 배정">민코드' + (info.party ? ' ' + esc(info.party) : '') + '</span>';
   }
   function cpPathKey(code) { return String(code || '').trim().toUpperCase(); }
   function cpNowIso() { return new Date().toISOString(); }
@@ -4958,20 +5399,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     cpMyChars().forEach(function (c) {
       out[cpSanitize(c.nickname)] = {
         n: c.nickname, c: c['class'] || '', l: Number(c.item_level) || 0,
-        s: c.server || '', e: c.engraving || ''
+        s: c.server || '', e: c.engraving || '',
+        bp: Number(c.best_combat_power) || Number(c.current_combat_power) || 0,   // 전투력 최고치 (v1225a)
+        cp: Number(c.current_combat_power) || 0
       };
     });
     return out;
   }
+  /** 캐릭터 전투력 — 최고치 기준, 없으면 현재값. 0/없음이면 '' */
+  function cpCharCp(c) { return (c && (Number(c.bp) || Number(c.cp))) || 0; }
+  function cpFmtCp(v) { return (Number(v) > 0) ? Core.fmtNum(Number(v), 2) : ''; }
   /** 이 대시보드의 내 캐릭터 — 방에서 불러오지 않고 바로 쓴다 */
   function cpLocalChars() {
     var rep = cpRepName();
     var mid = cpMid(rep);
+    var ownRec = (cpUI.data && cpUI.data.members && cpUI.data.members[mid]) || {};
+    var ownOwner = String(ownRec.owner || '').trim();
+    var ownKey = cpOwnerKey({ owner: ownOwner, id: mid });
     return cpMyChars().map(function (c) {
       return {
         key: cpKey(mid, c.nickname), nick: c.nickname, cls: c['class'] || '',
         lv: Number(c.item_level) || 0, server: c.server || '', engraving: c.engraving || '',
-        member: rep, memberId: mid
+        bp: Number(c.best_combat_power) || Number(c.current_combat_power) || 0,
+        cp: Number(c.current_combat_power) || 0,
+        member: rep, memberId: mid, owner: ownOwner, ownerKey: ownKey
       };
     }).sort(function (a, b) { return b.lv - a.lv; });
   }
@@ -4980,13 +5431,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var m = (cpUI.data && cpUI.data.members) || {};
     return Object.keys(m).map(function (k) {
       var v = m[k] || {};
+      var owner = String(v.owner || '').trim();
+      var oKey = cpOwnerKey({ owner: owner, id: k });
+      var synth = !!v.synthetic;      // 민코드 반영용 '미등록 공대원' — 캐릭터마다 다른 사람으로 본다
       return {
         id: k, name: v.name || v.rep || k, at: v.at, joinedAt: v.joinedAt,
+        owner: owner, ownerKey: oKey, synthetic: synth,
         chars: Object.keys(v.chars || {}).map(function (nick) {
           var c = v.chars[nick] || {};
           return {
             key: cpKey(k, nick), nick: c.n || nick, cls: c.c || '', lv: Number(c.l) || 0,
-            server: c.s || '', engraving: c.e || '', member: v.name || v.rep || k, memberId: k
+            server: c.s || '', engraving: c.e || '', member: v.name || v.rep || k, memberId: k,
+            bp: Number(c.bp) || 0, cp: Number(c.cp) || 0,
+            owner: owner, ownerKey: synth ? ('c:' + cpNickLower(nick)) : oKey, synthetic: synth
           };
         }).sort(function (a, b) { return b.lv - a.lv; })
       };
@@ -5047,6 +5504,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function cpConnect() {
     cpDisconnect();
     if (!cpUI.room) return;
+    cpRollDoneWeek();       // 불러온 방의 완료가 지난 주차 것이면 여기서 끈다
     cpUI.status = 'connecting';
     cpPolling(true);
     cpOtherStart();
@@ -5093,6 +5551,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (sig === cpUI.dataSig) return false;
     cpUI.data = d;
     cpUI.dataSig = sig;
+    if (d && typeof d === 'object') {
+      cpRollDoneWeek();     // 수요일 06:00 KST 주차가 바뀌었으면 완료 체크만 끈다 (v1225a)
+      try { cpUI.dataSig = JSON.stringify(cpUI.data || null); } catch (e) {}
+    }
     return true;
   }
 
@@ -5122,7 +5584,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         if (exists) throw new Error('방 코드를 만들지 못했어요. 다시 시도해 주세요.');
         var me = cpMid(name);
         var payload = {
-          meta: { code: code, pin: pin || '', title: (opts && opts.title) || '', createdAt: cpNowIso(), updatedAt: cpNowIso(), by: me },
+          meta: { code: code, pin: pin || '', title: (opts && opts.title) || '', createdAt: cpNowIso(), updatedAt: cpNowIso(), by: me, doneWeek: Core.weekKeyAt(Date.now()) },
           members: {}, boards: {}
         };
         payload.members[me] = { name: name, rep: name, joinedAt: cpNowIso(), at: cpNowIso(), chars: cpMyCharsPayload() };
@@ -5154,6 +5616,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpUI.room = { code: code, pin: pin, key: key, name: name };
       cpUI.rep = name;
       cpUI.data = d;
+      cpRollDoneWeek();     // 지난 주차 완료면 들어오자마자 끈다
+      try { cpUI.dataSig = JSON.stringify(cpUI.data || null); } catch (e) {}
       cpTouchRoom({ code: code, name: name, title: (d.meta && d.meta.title) || '', pin: pin, hasPin: !!need });
       cpStoreSave();
       return cpUpsertMe(name).then(function () {
@@ -5176,6 +5640,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       name: nm, rep: nm, joinedAt: prev.joinedAt || cpNowIso(), at: cpNowIso(),
       chars: Object.assign({}, prev.chars || {}, cpMyCharsPayload())
     };
+    if (String(prev.owner || '').trim()) rec.owner = String(prev.owner).trim();   // 소유자(같은 사람 묶기)는 새 원정대 동기화에도 유지
     cpUI.data = cpUI.data || {};
     cpUI.data.members = cpUI.data.members || {};
     cpUI.data.members[me] = rec;
@@ -5211,8 +5676,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ------------------------------ 공대원 · 캐릭터 ------------------------------ */
-  function cpAddMember(repName) {
+  function cpAddMember(repName, owner) {
     if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
+    var own = String(owner || '').trim();
     var key = state.apiKey;
     if (!key) return Promise.reject(new Error('공대원 원정대를 불러오려면 이 대시보드에 로스트아크 Open API 키가 있어야 해요. (검색 탭의 키 입력칸)'));
     return fetch(API_BASE + '/characters/' + encodeURIComponent(repName) + '/siblings', {
@@ -5241,12 +5707,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         name: repName, rep: repName, joinedAt: prev.joinedAt || cpNowIso(), at: cpNowIso(),
         chars: Object.assign({}, prev.chars || {}, chars)
       };
+      if (own) rec.owner = own;
+      else if (String(prev.owner || '').trim()) rec.owner = String(prev.owner).trim();
       cpUI.data.members = cpUI.data.members || {};
       cpUI.data.members[me] = rec;
       return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(me) + '.json', rec).then(function () {
-        toast(repName + ' 원정대 ' + roster.length + '캐릭터를 풀에 넣었어요');
+        toast(repName + ' 원정대 ' + roster.length + '캐릭터를 풀에 넣었어요' + (rec.owner ? ' · 소유자 ' + rec.owner : ''));
         cpLive();
       });
+    });
+  }
+
+  /** 이미 등록된 공대원 원정대의 소유자(같은 사람 묶기)를 지정·변경·해제한다 */
+  function cpSetMemberOwner(memberId, owner) {
+    if (!cpUI.room || !cpUI.data || !cpUI.data.members || !cpUI.data.members[memberId]) return Promise.resolve();
+    var rec = cpUI.data.members[memberId] || {};
+    var nm = rec.name || rec.rep || memberId;
+    var o = String(owner || '').trim();
+    var next = {
+      name: nm, rep: rec.rep || nm, joinedAt: rec.joinedAt || cpNowIso(), at: rec.at || cpNowIso(),
+      chars: rec.chars || {}
+    };
+    if (o) next.owner = o;
+    cpUI.data.members[memberId] = next;
+    return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(memberId) + '.json', next).then(function () {
+      cpInvalidate();
+      cpLive();
+      toast(o ? nm + ' · 소유자 ' + o + ' 로 묶었어요' : nm + ' · 소유자 묶기를 풀었어요');
     });
   }
 
@@ -5324,6 +5811,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return (raid && raid.difficulties && raid.difficulties[0] && Number(raid.difficulties[0].party)) || 4;
   }
   function cpBoardIs8(board) { return cpBoardSizeOf(board) > 4; }
+  /* 민코드 반영(8인 레이드) 카드 — 파티 하나에 8칸. 일반 카드는 예전처럼 4칸 (v1225a) */
+  function cpBoardSlotCount(board) { return Number(board && board.slotSize) || 4; }
+  function cpSlotIndexes(board) {
+    var nSlots = cpBoardSlotCount(board), out = [];
+    for (var i = 0; i < nSlots; i++) out.push(i);
+    return out;
+  }
+  /** 같은 사람(소유자) 중복을 카드 전체에서 볼지(기본 8인 카드) · 민코드 반영 카드는 파티마다 따로 */
+  function cpOwnerScopeWide(board) { return cpBoardIs8(board) && !(board && board.ownerScope === 'party'); }
 
   /** 카드 순서: 레이드 종류별로 모으고 → 같은 레이드 안에서는 높은 난이도부터 */
   function cpBoards() {
@@ -5334,11 +5830,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var v = b[id] || {};
       return {
         id: id, name: v.name || '레이드', raidId: v.raidId || '', diffId: v.diffId || '',
+        slotSize: Number(v.slotSize) || 0, mincode: !!v.mincode, ownerScope: v.ownerScope || '',
         parties: Object.keys(v.parties || {}).sort().map(function (pid) {
           var p = v.parties[pid] || {};
           return { id: pid, slots: p.slots || {}, memo: p.memo || '', done: !!p.done };
         }),
-        createdAt: v.createdAt || ''
+        createdAt: v.createdAt || '', updatedAt: v.updatedAt || ''
       };
     });
     list.sort(function (x, y) {
@@ -5454,7 +5951,45 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var board = cpBoardOf(boardId);
     if (!board || !board.parties[partyId]) return Promise.resolve();
     board.parties[partyId] = Object.assign({}, board.parties[partyId], patch);
+    if (patch && patch.done !== undefined) cpMarkDoneWeek();
     return cpSaveBoard(boardId);
+  }
+  /** 완료 체크를 지금 주차 것임을 적어 둔다 — 주차가 바뀌면 이 완료만 꺼진다 */
+  function cpMarkDoneWeek(nowMs) {
+    if (!cpUI.room || !cpUI.data) return '';
+    var wk = Core.weekKeyAt(nowMs || Date.now());
+    cpUI.data.meta = cpUI.data.meta || {};
+    if (cpUI.data.meta.doneWeek === wk) return wk;
+    cpUI.data.meta.doneWeek = wk;
+    cpPut('/' + cpUI.room.key + '/meta/doneWeek.json', wk).catch(function () {});
+    return wk;
+  }
+  /** 파티 완료 체크만 주간 리셋 — 매주 수요일 06:00 KST (Core.weekKeyAt) 이 바뀌면 모든 파티의 done 을 끈다.
+      · 자리·파티명·메모·공대원 목록은 그대로 둔다.
+      · 예전 방(meta.doneWeek 없음)은 지금 찍힌 완료를 이번 주차 것으로 인정하고 주차만 적어 둔다. */
+  function cpRollDoneWeek(nowMs) {
+    if (!cpUI.room || !cpUI.data) return false;
+    var wk = Core.weekKeyAt(nowMs || Date.now());
+    var meta = cpUI.data.meta || (cpUI.data.meta = {});
+    var was = String(meta.doneWeek || '');
+    if (!was) { cpMarkDoneWeek(nowMs); return false; }
+    if (was === wk) return false;
+    var changed = [];
+    var boards = cpUI.data.boards || {};
+    Object.keys(boards).forEach(function (bid) {
+      var b = boards[bid] || {}, touched = false;
+      Object.keys(b.parties || {}).forEach(function (pid) {
+        var p = b.parties[pid];
+        if (p && p.done) { p.done = false; touched = true; }
+      });
+      if (touched) { b.updatedAt = cpNowIso(); changed.push(bid); }
+    });
+    meta.doneWeek = wk;
+    cpPut('/' + cpUI.room.key + '/meta/doneWeek.json', wk).catch(function () {});
+    changed.forEach(function (bid) {
+      cpPut('/' + cpUI.room.key + '/boards/' + bid + '.json', boards[bid]).catch(function () {});
+    });
+    return changed.length > 0;
   }
   function cpSetBoardDiff(boardId, diffId) {
     var board = cpBoardOf(boardId);
@@ -5473,24 +6008,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
     return out;
   }
+  /** snap 안에서 key 캐릭터와 같은 소유자(없으면 같은 원정대) 캐릭터가 이미 앉아 있는지 (소유자 묶기 v1225a) */
   function cpOwnerConflictOf(board, snap, partyId, key) {
     var c = cpCharByKey(key);
     if (!c) return null;
-    var pids = cpBoardIs8(board) ? Object.keys(snap) : [partyId];
+    var pids = cpOwnerScopeWide(board) ? Object.keys(snap) : [partyId];
     for (var a = 0; a < pids.length; a++) {
       var sl = snap[pids[a]] || {};
       for (var i in sl) {
         var k2 = sl[i];
         if (!k2 || k2 === key) continue;
         var o = cpCharByKey(k2);
-        if (o && o.memberId === c.memberId) return { key: k2, nick: o.nick, member: o.member };
+        if (o && cpOwnerKey(o) === cpOwnerKey(c)) {
+          return { key: k2, nick: o.nick, member: o.member, owner: String(c.owner || '').trim() };
+        }
       }
     }
     return null;
   }
   function cpClashText(board, clash) {
-    return '같은 ' + (cpBoardIs8(board) ? '8인 카드' : '파티') + '에 이미 ' + clash.nick + ' (' + cpShortMember(clash.member) +
+    var where = cpOwnerScopeWide(board) ? '8인 카드' : '파티';
+    if (clash && clash.owner) {
+      return '같은 ' + where + '에 이미 ' + clash.nick + ' (같은 사람 · ' + clash.owner +
+        ') 캐릭터가 있어요 · 같은 사람은 1캐릭터만 넣을 수 있어요';
+    }
+    return '같은 ' + where + '에 이미 ' + clash.nick + ' (' + cpShortMember(clash.member) +
       ' 원정대) 캐릭터가 있어요 · 한 원정대는 1캐릭터만 넣을 수 있어요';
+  }
+  /** 자리 선택 시트의 사유 문구 — 소유자로 묶인 다른 계정이면 '같은 사람(은진) 배정됨' */
+  function cpOwnerClashWhy(board, cl) {
+    if (!cl) return '';
+    if (cl.owner) {
+      return '같은 사람(' + cl.owner + ') 배정됨 · ' + cl.nick + ' 캐릭터가 이미 이 ' +
+        (cpOwnerScopeWide(board) ? '8인 카드' : '파티') + '에 있어요';
+    }
+    return (cpOwnerScopeWide(board) ? '이 8인 카드에 이미 ' : '이 파티에 이미 ') + cl.nick +
+      ' (' + cpShortMember(cl.member) + ' 원정대)이 있어요';
   }
 
   /** 캐릭터 옮기기 — target {boardId, partyId, idx} 또는 {boardId, partyId:null}(풀로) */
@@ -5516,11 +6069,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       cpLive();
       return Promise.resolve({ ok: false, blockedElsewhere: away });
     }
-    var mc = cpMincodeOf(board.raidId, cpSplitKey(key)[1] || key);
-    if (mc) {
-      toast('민코드 ' + mc.party + '에 이미 배정된 캐릭터예요 · 같은 레이드는 민코드와 겹치지 않게');
-      cpLive();
-      return Promise.resolve({ ok: false, blockedMincode: mc });
+    if (!cpUI.includeMincode) {
+      var mc = cpMincodeOf(board.raidId, cpSplitKey(key)[1] || key);
+      if (mc) {
+        toast('민코드 ' + mc.party + '에 이미 배정된 캐릭터예요 · 같은 레이드는 민코드와 겹치지 않게');
+        cpLive();
+        return Promise.resolve({ ok: false, blockedMincode: mc });
+      }
     }
     party.slots = party.slots || {};
     var idx = String(target.idx);
@@ -5584,52 +6139,79 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var elsewhere = cpPlacedInRaid(board.raidId);
     var away = cpOtherRaidAssignments(board.raidId);
     var mc = cpMincodeAssignments(board.raidId);
-    var cands = cpAllChars().filter(function (c) {
-      if (elsewhere[c.key] && !inThis[c.key]) return false;
-      if (away[cpNickLower(c.nick)]) return false;
-      if (mc[cpNickLower(c.nick)]) return false;     // 민코드에 이미 이 레이드 파티가 있으면 빼고 (v1216r)
-      if (!cpUI.showAll[boardId] && entry && c.lv < entry - 1e-6) return false;
-      return true;
-    }).sort(function (a, b) { return (b.lv - a.lv); });
 
+    var wide = cpOwnerScopeWide(board);
+    var per = cpBoardSlotCount(board);
     var slots = {};
-    pids.forEach(function (pid) { slots[pid] = {}; });
-
-    var wide = cpBoardIs8(board);
     var usedChar = {};
     var ownerUsed = {};
+    var doneSeated = {};
+    var doneParties = 0, doneChars = 0;
     function scopeOf(pid) { return wide ? '*' : pid; }
-    function canUse(c, pid) {
-      var s = scopeOf(pid);
-      return !usedChar[c.key] && !(ownerUsed[s] && ownerUsed[s][c.memberId]);
-    }
     function put(c, pid, i) {
       var s = scopeOf(pid);
       slots[pid][String(i)] = c.key;
       usedChar[c.key] = true;
-      (ownerUsed[s] = ownerUsed[s] || {})[c.memberId] = true;
+      (ownerUsed[s] = ownerUsed[s] || {})[cpOwnerKey(c)] = true;
     }
     function matesOf(pid) { return Object.keys(slots[pid]).map(function (k) { return slots[pid][k]; }); }
 
-    // 1) 서폿 — 각 파티 4번 자리에 한 명씩
-    var sups = cands.filter(cpCharIsSup);
+    // 완료 ✓ 파티는 자리·메모를 그대로 두고 건드리지 않는다 (v1225a)
     pids.forEach(function (pid) {
-      var pick = sups.filter(function (c) { return canUse(c, pid); })[0];
-      if (pick && !slots[pid]['3']) put(pick, pid, 3);
+      var p = board.parties[pid] || {};
+      slots[pid] = {};
+      if (!p.done) return;
+      doneParties++;
+      Object.keys(p.slots || {}).forEach(function (i) {
+        var k = p.slots[i];
+        if (!k) return;
+        slots[pid][i] = k;
+        usedChar[k] = true;
+        doneSeated[k] = true; doneChars++;
+        var c = cpCharByKey(k);
+        if (c) (ownerUsed[scopeOf(pid)] = ownerUsed[scopeOf(pid)] || {})[cpOwnerKey(c)] = true;
+      });
+    });
+
+    var cands = cpAllChars().filter(function (c) {
+      if (doneSeated[c.key]) return false;
+      if (elsewhere[c.key] && !inThis[c.key]) return false;
+      if (away[cpNickLower(c.nick)]) return false;
+      if (!cpUI.includeMincode && mc[cpNickLower(c.nick)]) return false;     // 민코드에 이미 이 레이드 파티가 있으면 빼고 (v1216r · 포함 토글이면 넣는다 v1225a)
+      if (!cpUI.showAll[boardId] && entry && c.lv < entry - 1e-6) return false;
+      return true;
+    }).sort(function (a, b) { return (b.lv - a.lv); });
+
+    function canUse(c, pid) {
+      if (board.parties[pid] && board.parties[pid].done) return false;
+      var s = scopeOf(pid);
+      return !usedChar[c.key] && !(ownerUsed[s] && ownerUsed[s][cpOwnerKey(c)]);
+    }
+
+    // 1) 서폿 — 4칸 파티는 4번 자리(3), 8칸 파티는 4번·8번 자리(3·7)에 한 명씩
+    var sups = cands.filter(cpCharIsSup);
+    var halves = Math.max(1, Math.floor(per / 4));
+    pids.forEach(function (pid) {
+      if (board.parties[pid] && board.parties[pid].done) return;
+      for (var h = 0; h < halves; h++) {
+        var seat = h * 4 + 3;
+        if (slots[pid][String(seat)]) continue;
+        var pick = sups.filter(function (c) { return canUse(c, pid); })[0];
+        if (pick) put(pick, pid, seat);
+      }
     });
     var rest = cands.filter(function (c) { return !cpCharIsSup(c); });
 
-    // 2) 나머지 — 원정대가 겹치지 않게, 시너지가 덜 겹치는 자리로 골고루
-    var capacity = pids.length * 4;
-    var count = 0;
-    pids.forEach(function (pid) { count += Object.keys(slots[pid]).length; });
+    // 2) 나머지 — 원정대·같은 사람(ownerKey)이 겹치지 않게, 시너지가 덜 겹치는 자리로 골고루
+    var capacity = pids.length * per;
+    var count = doneChars;
     rest.forEach(function (c) {
       if (count >= capacity) return;
       var best = null, bestLoad = 99, bestFit = -1e9;
       pids.forEach(function (pid) {
         if (!canUse(c, pid)) return;
         var mates = matesOf(pid);
-        if (mates.length >= 4) return;
+        if (mates.length >= per) return;
         var fit = cpFitScore(c, mates);
         if (mates.length < bestLoad || (mates.length === bestLoad && fit > bestFit)) {
           bestLoad = mates.length; bestFit = fit; best = pid;
@@ -5637,19 +6219,110 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
       if (best) {
         var idx = 0;
-        while (idx < 4 && slots[best][String(idx)]) idx++;
-        if (idx < 4) { put(c, best, idx); count++; }
+        while (idx < per && slots[best][String(idx)]) idx++;
+        if (idx < per) { put(c, best, idx); count++; }
       }
     });
 
-    pids.forEach(function (pid) { board.parties[pid].slots = slots[pid]; });
+    pids.forEach(function (pid) {
+      if (board.parties[pid] && board.parties[pid].done) return;   // 완료 파티 자리·메모는 그대로
+      board.parties[pid].slots = slots[pid];
+    });
     board.updatedAt = cpNowIso();
     cpInvalidate();
     return cpPut('/' + cpUI.room.key + '/boards/' + boardId + '.json', board).then(function () {
       if (cpUI.data) { cpUI.data.boards = cpUI.data.boards || {}; cpUI.data.boards[boardId] = board; }
       cpCacheAssignments();
       cpLive();
-      return { ok: true, placed: count };
+      return { ok: true, placed: count - doneChars, total: count, doneParties: doneParties };
+    });
+  }
+
+  /** 레이드에서 파티로 입장 가능한 가장 낮은 레벨 (동료·솔로 난이도 제외) */
+  function cpRaidMinPartyEntry(raid) {
+    var min = 0;
+    ((raid && raid.difficulties) || []).forEach(function (d) {
+      if (Core.diffMode(d) === 'solo') return;
+      var e = Number(d.entry) || 0;
+      if (e && (!min || e < min)) min = e;
+    });
+    return min;
+  }
+  /** 그 레이드에서 가장 낮은 파티 난이도 id — 자동으로 만든 카드가 모든 입장 가능 캐릭터를 받도록 */
+  function cpRaidLowestPartyDiff(raid) {
+    var list = ((raid && raid.difficulties) || []).filter(function (d) { return Core.diffMode(d) !== 'solo' && (Number(d.entry) || 0) > 0; });
+    list.sort(function (a, b) { return (Number(a.entry) || 0) - (Number(b.entry) || 0); });
+    return list.length ? list[0].id : '';
+  }
+
+  /** ✨ 자동 조율 — 레이드별로 알아서 카드를 만들고 배치한다 (v1225a)
+      · 카드가 없는 레이드: 입장 가능한 공대원 캐릭터가 있으면 그 레이드 카드를 자동으로 만들고 배치
+        (8인 레이드는 파티 하나에 8칸 · 파티마다 같은 사람 중복 금지)
+      · 이미 카드가 있는 레이드: 그 카드들을 비운 자리만 채운다 — 완료 ✓ 파티와 메모는 그대로 둔다
+      · 민코드 포함 토글(제외/포함)·다른 공대방·같은 사람(ownerKey) 규칙 모두 그대로 따른다 */
+  function cpAutoAll() {
+    if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
+    cpUI.data = cpUI.data || {};
+    cpUI.data.boards = cpUI.data.boards || {};
+    var raids = (state.raids && state.raids.raids) || [];
+    var created = [], skippedRaids = 0;
+    var totalBoards = Object.keys(cpUI.data.boards).length;
+    var stamp = Date.now().toString(36);
+    var chain = Promise.resolve();
+    raids.forEach(function (raid, ri) {
+      if (!raid || !raid.id) return;
+      var hasBoard = Object.keys(cpUI.data.boards).some(function (bid) { return (cpUI.data.boards[bid] || {}).raidId === raid.id; });
+      if (hasBoard) return;                       // 이미 카드가 있으면 그 카드를 채운다
+      var minEntry = cpRaidMinPartyEntry(raid);
+      if (!minEntry) return;
+      var placed = cpPlacedInRaid(raid.id);
+      var away = cpOtherRaidAssignments(raid.id);
+      var mc = cpMincodeAssignments(raid.id);
+      var cands = cpAllChars().filter(function (c) {
+        if (placed[c.key]) return false;
+        if (away[cpNickLower(c.nick)]) return false;
+        if (!cpUI.includeMincode && mc[cpNickLower(c.nick)]) return false;
+        if (c.lv < minEntry - 1e-6) return false;
+        return true;
+      });
+      if (!cands.length) { skippedRaids++; return; }
+      if (totalBoards >= 6) return;               // 방 카드 한도는 6개
+      var size = (raid.difficulties && raid.difficulties[0] && Number(raid.difficulties[0].party)) || 4;
+      var per = size > 4 ? 8 : 4;
+      var nParties = Math.min(6, Math.max(1, Math.ceil(cands.length / per)));
+      var parties = {};
+      for (var i = 1; i <= nParties; i++) parties['p' + i] = { slots: {}, memo: '', done: false };
+      var bid = 'b' + stamp + ri;
+      var board = { id: bid, name: raid.short || raid.name || raid.id, raidId: raid.id,
+        diffId: cpRaidLowestPartyDiff(raid), createdAt: cpNowIso(), updatedAt: cpNowIso(),
+        auto: true, parties: parties };
+      if (per > 4) { board.slotSize = 8; board.ownerScope = 'party'; }
+      cpUI.data.boards[bid] = board;
+      totalBoards++;
+      created.push({ id: bid, name: board.name, parties: nParties, per: per });
+      chain = chain.then(function () { return cpPut('/' + cpUI.room.key + '/boards/' + bid + '.json', board); });
+    });
+    var ids = Object.keys(cpUI.data.boards);
+    var doneParties = 0, added = 0;
+    ids.forEach(function (bid) {
+      chain = chain.then(function () {
+        return cpAutoArrange(bid).then(function (r) {
+          if (r && r.doneParties) doneParties += r.doneParties;
+          if (r && r.placed) added += r.placed;
+          return r;
+        }, function () { return null; });
+      });
+    });
+    return chain.then(function () {
+      cpInvalidate();
+      var placedN = 0;
+      ids.forEach(function (bid) { placedN += Object.keys(cpPlacedKeys(bid)).length; });
+      var msg = '✨ 자동 조율 · ';
+      if (created.length) msg += created.map(function (x) { return x.name + ' ' + x.parties + '파티'; }).join(' · ') + ' 새로 만들고 ';
+      msg += '총 ' + placedN + '명 배치';
+      if (doneParties) msg += ' · 완료 파티 ' + doneParties + '개는 그대로';
+      toast(msg);
+      return { ok: true, created: created.length, placed: placedN, added: added, doneParties: doneParties };
     });
   }
 
@@ -5677,18 +6350,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return out;
   }
 
-  /** 풀에 보일 캐릭터 — 입장 레벨에 맞고, 같은 레이드 다른 카드·다른 공대방·민코드 파티에도 없는 캐릭터 */
+  /** 풀에 보일 캐릭터 — 입장 레벨에 맞고, 같은 레이드 다른 카드·다른 공대방·민코드 파티에도 없는 캐릭터
+      (v1225a · cpUI.includeMincode 가 켜지면 민코드 배정 캐릭터도 넣고 mc 정보를 붙여 작은 배지로 구분한다) */
   function cpPoolChars(board, showAll) {
     var entry = cpBoardEntry(board);
     var placed = cpPlacedInRaid(board && board.raidId);
     var away = cpOtherRaidAssignments(board && board.raidId);
     var mc = cpMincodeAssignments(board && board.raidId);
+    var inc = !!cpUI.includeMincode;
     return cpAllChars()
       .filter(function (c) { return !placed[c.key]; })
       .filter(function (c) { return !away[cpNickLower(c.nick)]; })
-      .filter(function (c) { return !mc[cpNickLower(c.nick)]; })   // 민코드 같은 레이드 파티는 빼고
+      .filter(function (c) { return inc || !mc[cpNickLower(c.nick)]; })   // 민코드 같은 레이드 파티는 '제외'일 때만 빼고
       .filter(function (c) { return showAll || !entry || c.lv >= entry - 1e-6; })
-      .map(function (c) { return Object.assign({}, c, { placed: '' }); });
+      .map(function (c) {
+        var info = mc[cpNickLower(c.nick)] || null;
+        return Object.assign({}, c, { placed: '', mc: (inc && info) ? info : null });
+      });
   }
 
   /* ------------------------------ 여러 공대방 배치 읽기 (읽기 전용) ------------------------------ */
@@ -5868,6 +6546,191 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       out.push({ key: c.key, nick: c.nick, info: info, why: info.party });
     });
     return out;
+  }
+
+  /* ------------------------------ 민코드 반영 (v1225a) ------------------------------
+     민코드 탭(state.party.assign / done / memos)의 파티 배정을 이 방의 파티 조율 카드로 그대로 옮긴다.
+       · 레이드명 = 민코드 그룹 이름(세르카 · 지평의 성당 · 벨가르딘)
+       · 파티 번호 = 민코드 N파티 → 이 카드의 N파티 (1..최대번호, 빈 번호는 빈 파티로)
+       · 자리 = 민코드 목록 순서 그대로 slot 0..   (8인 레이드는 파티 하나에 8칸: slotSize=8)
+       · 파티 메모 = 민코드 파티 메모(partyMemo)
+       · 완료 = 민코드 done 에 찍힌 파티 — 이번 주차 스냅샷일 때만 (partyFresh)
+     공대원에 아직 없는 민코드 캐릭터는 '미등록 공대원'(synthetic) 한 명으로 묶어 자리를 채운다.
+     같은 레이드의 기존 카드는 민코드 카드로 바뀌고, 다른 레이드 카드는 그대로 둔다. */
+  var CP_GUEST_ID = 'guest_mc';
+  var CP_GUEST_NAME = '미등록 공대원';
+
+  /** 민코드 모드(NIGHTMARE·HARD·THIRD…) → 이 레이드 카드의 난이도 id (파티 난이도 우선) */
+  function cpModeDiffId(raidId, mode) {
+    var m = String(mode || '').toUpperCase();
+    var map = { NIGHTMARE: 'nightmare', HARD: 'hard', MASTER: 'master', NORMAL: 'normal', THIRD: 'master' };
+    var want = map[m] || '';
+    if (!want) return '';
+    var raid = cpRaidById(raidId);
+    var ds = (raid && raid.difficulties) || [];
+    var hit = '';
+    ds.forEach(function (d) {
+      if (Core.diffMode(d) === 'solo') return;
+      if (!hit && partyDiffMatches(want, d.id)) hit = d.id;
+    });
+    return hit;
+  }
+
+  /** 민코드 탭 배정을 레이드별로 정리 — 반영할 카드 계획 */
+  function cpMincodePlan() {
+    var assign = (state.party && state.party.assign) || {};
+    var doneMap = (state.party && state.party.done) || {};
+    var fresh = partyFresh();
+    var byRaid = {};
+    Object.keys(assign).forEach(function (nick) {
+      var a = assign[nick];
+      if (!a || typeof a !== 'object') return;
+      Object.keys(a).forEach(function (g) {
+        var e = a[g];
+        if (!e) return;
+        var p = (typeof e === 'number') ? e : e.p;
+        if (!p) return;
+        if (!byRaid[g]) byRaid[g] = {};
+        if (!byRaid[g][p]) byRaid[g][p] = [];
+        byRaid[g][p].push({ nick: nick, mode: (typeof e === 'object' && e.m) ? String(e.m) : '' });
+      });
+    });
+    var out = [];
+    PARTY_TAB_ORDER.forEach(function (g) {
+      var parties = byRaid[g];
+      if (!parties) return;
+      var raidId = PARTY_RAID[g] || '';
+      if (!raidId || !cpRaidById(raidId)) return;
+      var nums = Object.keys(parties).map(Number).filter(function (x) { return x > 0; }).sort(function (a, b) { return a - b; });
+      if (!nums.length) return;
+      var modes = {};
+      nums.forEach(function (num) { parties[num].forEach(function (x) { if (x.mode) modes[x.mode] = (modes[x.mode] || 0) + 1; }); });
+      var topMode = Object.keys(modes).sort(function (a, b) { return modes[b] - modes[a]; })[0] || '';
+      var doneNums = fresh ? (doneMap[g] || []).map(Number) : [];
+      out.push({
+        g: g, raidId: raidId,
+        name: PARTY_TAB_NAME[g] || (state.party.groups && state.party.groups[g]) || g,
+        maxN: nums[nums.length - 1], byParty: parties, topMode: topMode, doneNums: doneNums
+      });
+    });
+    return out;
+  }
+
+  function cpApplyMincode() {
+    if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
+    if (!state.party || !state.party.assign) return Promise.reject(new Error('민코드 파티 정보가 아직 없어요. 지금·↻ 로 받아 온 뒤 다시 눌러 주세요.'));
+    var plans = cpMincodePlan();
+    if (!plans.length) return Promise.reject(new Error('민코드에 반영할 파티가 없어요.'));
+
+    cpUI.data = cpUI.data || {};
+    cpUI.data.members = cpUI.data.members || {};
+    cpUI.data.boards = cpUI.data.boards || {};
+    var key = cpUI.room.key;
+
+    // 1) 캐릭터 키 맞추기 — 방 공대원 캐릭터(미등록 공대원 제외)와 닉네임으로 맞춘다
+    var nickToKey = {};
+    cpAllChars().forEach(function (c) {
+      if (c.synthetic) return;
+      var nl = cpNickLower(c.nick);
+      if (!nickToKey[nl]) nickToKey[nl] = c.key;
+    });
+
+    // 2) 공대원에 없는 민코드 캐릭터 → '미등록 공대원' 한 명으로 묶는다 (없으면 지운다)
+    var guestChars = {};
+    var guestNicks = [];
+    plans.forEach(function (pl) {
+      Object.keys(pl.byParty).forEach(function (num) {
+        pl.byParty[num].forEach(function (x) {
+          var nl = cpNickLower(x.nick);
+          if (nickToKey[nl]) return;
+          guestChars[cpSanitize(x.nick)] = { n: x.nick, c: classFor(x.nick) || '', l: 0, s: '', e: '' };
+          nickToKey[nl] = cpKey(CP_GUEST_ID, x.nick);
+          guestNicks.push(x.nick);
+        });
+      });
+    });
+    var guestN = Object.keys(guestChars).length;
+    var prevGuest = cpUI.data.members[CP_GUEST_ID] || null;
+    var chain = Promise.resolve();
+    if (guestN) {
+      var grec = { name: CP_GUEST_NAME, rep: CP_GUEST_NAME, synthetic: true,
+        joinedAt: (prevGuest && prevGuest.joinedAt) || cpNowIso(), at: cpNowIso(), chars: guestChars };
+      cpUI.data.members[CP_GUEST_ID] = grec;
+      chain = chain.then(function () { return cpPut('/' + key + '/members/' + encodeURIComponent(CP_GUEST_ID) + '.json', grec); });
+    } else if (prevGuest) {
+      delete cpUI.data.members[CP_GUEST_ID];
+      chain = chain.then(function () { return cpDelete('/' + key + '/members/' + encodeURIComponent(CP_GUEST_ID) + '.json'); });
+    }
+
+    // 3) 같은 레이드의 기존 카드는 민코드 카드로 교체 (다른 레이드 카드는 그대로)
+    var raidIds = {};
+    plans.forEach(function (pl) { raidIds[pl.raidId] = 1; });
+    var oldIds = Object.keys(cpUI.data.boards).filter(function (bid) {
+      var b = cpUI.data.boards[bid] || {};
+      return !!raidIds[b.raidId || ''];
+    });
+    oldIds.forEach(function (bid) {
+      delete cpUI.data.boards[bid];
+      chain = chain.then(function () { return cpDelete('/' + key + '/boards/' + bid + '.json'); });
+    });
+
+    // 4) 새 민코드 카드 — 레이드별 하나, 파티 p1..pN, 민코드 목록 순서 그대로 자리
+    var wk = Core.weekKeyAt(Date.now());
+    var stamp = Date.now().toString(36);
+    var newBoards = plans.map(function (pl, bi) {
+      var raid = cpRaidById(pl.raidId);
+      var size = (raid && raid.difficulties && raid.difficulties[0] && Number(raid.difficulties[0].party)) || 4;
+      var per = size > 4 ? 8 : 4;
+      var parties = {};
+      var skipped = 0;
+      for (var num = 1; num <= pl.maxN; num++) {
+        var list = pl.byParty[num] || pl.byParty[String(num)] || [];
+        if (list.length > per) skipped += list.length - per;
+        var slots = {};
+        var ok = [];
+        list.forEach(function (x) {
+          var k2 = nickToKey[cpNickLower(x.nick)];
+          if (k2 && ok.indexOf(k2) < 0) ok.push(k2);
+        });
+        ok.slice(0, per).forEach(function (k2, i) { slots[String(i)] = k2; });
+        parties['p' + num] = { slots: slots, memo: partyMemo(pl.g, num) || '', done: pl.doneNums.indexOf(num) >= 0 };
+      }
+      return { id: 'b' + stamp + bi, name: pl.name, raidId: pl.raidId,
+        diffId: cpModeDiffId(pl.raidId, pl.topMode), createdAt: cpNowIso(), updatedAt: cpNowIso(),
+        mincode: true, slotSize: (per > 4 ? per : 0), ownerScope: 'party', parties: parties, _skipped: skipped };
+    });
+    newBoards.forEach(function (b) {
+      var clean = Object.assign({}, b);
+      delete clean._skipped;
+      cpUI.data.boards[b.id] = clean;
+      chain = chain.then(function () { return cpPut('/' + key + '/boards/' + b.id + '.json', clean); });
+    });
+
+    // 5) 완료 체크 주차 기록
+    cpUI.data.meta = cpUI.data.meta || {};
+    cpUI.data.meta.doneWeek = wk;
+    chain = chain.then(function () { return cpPut('/' + key + '/meta/doneWeek.json', wk); });
+
+    return chain.then(function () {
+      cpInvalidate();
+      try { cpUI.dataSig = JSON.stringify(cpUI.data || null); } catch (e) { cpUI.dataSig = ''; }
+      cpCacheAssignments();
+      cpLive();
+      var placedN = 0, doneN = 0, skippedN = 0;
+      newBoards.forEach(function (b) {
+        skippedN += b._skipped || 0;
+        Object.keys(b.parties).forEach(function (pid) {
+          var p = b.parties[pid];
+          placedN += Object.keys(p.slots).length;
+          if (p.done) doneN++;
+        });
+      });
+      toast('민코드 반영 · 레이드 ' + newBoards.length + '개 · ' + placedN + '자리' +
+        (doneN ? ' · 완료 ' + doneN + '파티' : '') +
+        (guestN ? ' · 미등록 ' + guestN + '명' : '') +
+        (skippedN ? ' · 자리 초과 ' + skippedN + '명' : ''));
+      return { ok: true, boards: newBoards.length, placed: placedN, done: doneN, guest: guestN, skipped: skippedN };
+    });
   }
 
   /* ------------------------------ 레이드 탭 배지 ------------------------------
@@ -6258,16 +7121,59 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<button type="button" class="btn sm" data-act="pt-addchar">+ 캐릭터 직접</button>' +
         '<button type="button" class="btn sm ghost" data-act="pt-leave" style="margin-left:auto">나가기</button>' +
       '</div>' +
-      '<div style="margin-top:9px">' +
-        mlist.map(function (m) {
-          return '<div class="member-row"><span class="cnt-badge">' + m.chars.length + '</span>' +
-            '<div style="min-width:0"><div class="mnm">' + esc(m.name) + (m.id === me ? ' <span class="chip">나</span>' : '') + '</div>' +
-              '<div class="sub2">' + m.chars.length + '캐릭터 · ' + (m.at ? fmtDateTime(m.at) + ' 접속' : '') + '</div></div>' +
-            (m.id === me ? '' : '<button type="button" class="x" data-act="pt-delmem" data-mid="' + esc(m.id) + '" aria-label="' + esc(m.name + ' 내보내기') + '">✕</button>') +
-          '</div>';
-        }).join('') +
-      '</div>' +
-      '<div class="hint2">내 원정대는 이 대시보드의 <b>data.json</b> 캐릭터예요. 다른 사람 원정대는 <b>+ 공대원 원정대</b>에 대표 캐릭명을 넣으면 이 기기의 API 키로 불러와 풀에 담깁니다.</div>' +
+      '<div style="margin-top:9px">' + cpMemberRowsHtml(mlist, me) + '</div>' +
+      '<div class="hint2">내 원정대는 이 대시보드의 <b>data.json</b> 캐릭터예요. 다른 사람 원정대는 <b>+ 공대원 원정대</b>에 대표 캐릭명을 넣으면 이 기기의 API 키로 불러와 풀에 담깁니다.<br>' +
+        '· 한 사람이 계정을 여러 개 쓰면 각 원정대의 <b>소유자</b>를 같은 이름으로 묶어 주세요 — 같은 소유자 캐릭터는 한 파티(8인은 카드 전체)에 한 명만 들어갑니다.</div>' +
+    '</div>';
+  }
+
+  /** 공대원 목록 — 같은 소유자(owner)끼리 묶어 그룹 머리 + 소유자 배지 + [소유자] 버튼 (v1225a) */
+  function cpMemberRowsHtml(mlist, me) {
+    var groups = [], map = {};
+    mlist.forEach(function (m) {
+      var k = cpOwnerKey(m);
+      if (!map[k]) { map[k] = { key: k, owner: m.owner || '', members: [] }; groups.push(map[k]); }
+      map[k].members.push(m);
+    });
+    groups.sort(function (a, b) {
+      if (!!a.owner !== !!b.owner) return a.owner ? -1 : 1;       // 소유자로 묶인 원정대를 먼저
+      var an = a.owner || a.members[0].name, bn = b.owner || b.members[0].name;
+      return String(an).localeCompare(String(bn));
+    });
+    return groups.map(function (g) {
+      var head = (g.owner && g.members.length > 1)
+        ? '<div class="own-group"><span class="own-tag sm">' + esc(g.owner) + '</span>' +
+            '<span class="own-sub">같은 사람 · ' + g.members.length + '계정</span><span class="own-line"></span></div>'
+        : '';
+      return head + g.members.map(function (m) {
+        return '<div class="member-row"><span class="cnt-badge">' + m.chars.length + '</span>' +
+          '<div style="min-width:0;flex:1"><div class="mnm">' + esc(m.name) + (m.id === me ? ' <span class="chip">나</span>' : '') +
+            (m.owner ? ' <span class="own-tag">' + esc(m.owner) + '</span>' : '') + '</div>' +
+            '<div class="sub2">' + m.chars.length + '캐릭터 · ' + (m.at ? fmtDateTime(m.at) + ' 접속' : '') + '</div></div>' +
+          '<button type="button" class="btn sm ghost own-edit" data-act="pt-owner" data-mid="' + esc(m.id) + '" ' +
+            'aria-label="' + esc(m.name + ' 소유자 설정') + '">소유자</button>' +
+          (m.id === me ? '' : '<button type="button" class="x" data-act="pt-delmem" data-mid="' + esc(m.id) + '" aria-label="' + esc(m.name + ' 내보내기') + '">✕</button>') +
+        '</div>';
+      }).join('');
+    }).join('');
+  }
+
+  /** 민코드 파티 배정 캐릭터 — 제외(기본) / 포함 토글 (v1225a) */
+  function cpMincodeBar() {
+    var inc = !!cpUI.includeMincode;
+    return '<div class="card mcbar">' +
+      '<div class="mcbar-h"><b>민코드 파티 배정 캐릭터</b>' +
+        '<div class="mctog" role="group" aria-label="민코드 배정 캐릭터 포함 여부">' +
+          '<button type="button" class="' + (!inc ? 'on' : '') + '" data-act="pt-mc" data-on="0" aria-pressed="' + (!inc) + '">민코드 제외</button>' +
+          '<button type="button" class="' + (inc ? 'on' : '') + '" data-act="pt-mc" data-on="1" aria-pressed="' + inc + '">민코드 포함</button>' +
+        '</div></div>' +
+      '<div class="hint2">' + (inc
+        ? '지금은 <b>민코드에 이미 이 레이드 파티가 있는 캐릭터도</b> 후보·자리 고르기·✨ 자동 조율에 나와요. 헷갈리지 않게 작은 <span class="mc-tag">민코드</span> 배지로 구분해요.'
+        : '지금은 민코드 파티에 이미 배정된 캐릭터를 후보·자리 고르기·✨ 자동 조율에서 <b>빼고</b> 있어요. 포함으로 바꾸면 다시 나와요.') + '</div>' +
+      '<div class="mcbar-apply"><button type="button" class="btn sm primary mcap" data-act="pt-mcapply" aria-label="민코드 파티를 이 방의 파티 조율에 반영">' +
+        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 20h16"/></svg>' +
+        '민코드 반영</button>' +
+        '<span class="hint2">민코드 탭의 <b>레이드명·파티 번호·자리 순서·파티 메모</b>를 그대로 이 방 카드로 옮기고, 민코드에 <b>COMPLETED</b> 찍힌 파티는 완료 ✓ 처리해요.</span></div>' +
     '</div>';
   }
 
@@ -6277,29 +7183,38 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return '<div class="pchip ' + (sup ? 'sup' : '') + ' ' + (cpUI.sel === c.key ? 'sel' : '') +
       (c.placed ? ' placed' : '') + '" data-drag="' + esc(c.key) + '" ' +
       'data-board="' + esc(opts.boardId || '') + '" tabindex="0" role="button" ' +
-      'aria-label="' + esc(c.nick + ' ' + c.cls + ' ' + Core.fmtNum(c.lv) + (c.placed ? ' · ' + c.placed + ' 배정됨' : '') + ' · 끌어서 옮기거나 눌러서 선택') + '">' +
+      'aria-label="' + esc(c.nick + ' ' + c.cls + ' ' + Core.fmtNum(c.lv) + (c.placed ? ' · ' + c.placed + ' 배정됨' : '') + (c.mc ? ' · 민코드 ' + c.mc.party + ' 배정' : '') + ' · 끌어서 옮기거나 눌러서 선택') + '">' +
       '<div class="r1">' + classBadge(c.cls, 'sm') + '<span class="mini">' + esc(c.nick) + '</span>' +
         '<span class="lv">' + Core.fmtNum(c.lv, 0) + '</span></div>' +
       '<div class="r2">' + esc(c.cls) +
-        (opts.multiOwner ? '<span class="sep">·</span><span class="own">' + esc(cpShortMember(c.member)) + '</span>' : '') +
+        (cpFmtCp(cpCharCp(c)) ? '<span class="sep">·</span><span class="cp">' + esc(cpFmtCp(cpCharCp(c))) + '</span>' : '') +
+        (opts.multiOwner ? '<span class="sep">·</span><span class="own">' + esc(cpShortMember(cpOwnerNameOf(c))) + '</span>' : '') +
+        (c.mc ? cpMcTag(c.mc) : '') +
         (c.placed ? '<span class="placed-tag">' + esc(c.placed) + '</span>' : '') + '</div>' +
       '<div class="r3">' + synChips(c.cls, c.engraving) + '</div>' +
     '</div>';
   }
 
-  function cpSlotKeys(party) {
+  function cpSlotKeys(party, board) {
     var out = [];
-    for (var i = 0; i < 4; i++) out.push((party.slots || {})[String(i)] || null);
+    var nSlots = board ? cpBoardSlotCount(board) : 4;
+    for (var i = 0; i < nSlots; i++) out.push((party.slots || {})[String(i)] || null);
     return out;
   }
-  function cpPartyVerdict(party) {
-    var keys = cpSlotKeys(party).filter(Boolean);
+  function cpPartyVerdict(party, board) {
+    var keys = cpSlotKeys(party, board).filter(Boolean);
     var keys2 = keys.map(function (k) {
       var c = cpCharByKey(k);
       return c ? cpSynKeyOf(c) : null;
     }).filter(Boolean);
     var calc = synPartyCalc(keys2);
-    return { verdict: synVerdict(calc, keys.length), calc: calc, n: keys.length };
+    var n = keys.length;
+    if (n > SYN_PARTY_MAX) {              // 8칸 파티(민코드 반영) — 민코드 탭과 같은 5인 이상 판정
+      var j = partyJudge(calc, n);
+      var key = j ? String(j.cls || '').replace('v-', '') : 'fill';
+      return { verdict: { key: key || 'fill', mark: j ? j.mark : '', text: j ? j.text : '' }, calc: calc, n: n };
+    }
+    return { verdict: synVerdict(calc, n), calc: calc, n: n };
   }
 
   function cpSlotHtml(boardId, party, partyId, idx, showOwner) {
@@ -6312,6 +7227,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
     var sup = cpCharIsSup(c);
     var showOwn = showOwner && c.memberId !== cpMyMemberId();
+    var mcInfo = cpUI.includeMincode ? cpMincodeOf((cpBoardOf(boardId) || {}).raidId, c.nick) : null;
     return '<div class="slotbox filled ' + (sup ? 'sup' : '') + ' ' +
       (cpUI.drag && cpUI.drag.key === key && cpUI.drag.started ? 'dragging' : '') + '" ' +
       base + ' data-drag="' + esc(key) + '" role="button" ' +
@@ -6319,9 +7235,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<span class="chi">' + classBadge(c.cls, 'sm') +
         '<span class="cmeta">' +
           '<span class="cline"><span class="cn">' + esc(c.nick) + '</span>' +
-            '<span class="clv">' + Core.fmtNum(c.lv, 0) + '</span></span>' +
+            '<span class="clv">' + Core.fmtNum(c.lv, 0) + '</span>' +
+            (cpFmtCp(cpCharCp(c)) ? '<span class="ccp">' + esc(cpFmtCp(cpCharCp(c))) + '</span>' : '') + '</span>' +
           '<span class="cc">' + esc(c.cls) + (c.engraving ? ' · ' + esc(c.engraving) : '') + '</span>' +
-          (showOwn ? '<span class="cown">' + esc(cpShortMember(c.member)) + '</span>' : '') +
+          (showOwn ? '<span class="cown">' + esc(cpShortMember(cpOwnerNameOf(c))) + (c.owner ? ' · 같은 사람' : '') + '</span>' : '') +
+          (mcInfo ? '<span class="cmc">' + cpMcTag(mcInfo) + '</span>' : '') +
           '<span class="csyn">' + synChips(c.cls, c.engraving) + '</span>' +
         '</span></span>' +
       '<span class="cbtns">' +
@@ -6342,7 +7260,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         return '<button type="button" data-act="pt-addboard" data-raid="' + r.id + '" data-name="' + esc(r.short) + '" data-size="' + size + '">+ ' + esc(r.short) +
           (size > 4 ? ' (8인)' : '') + '</button>';
       }).join('') + '</div>' +
-      '<div class="hint2">레이드를 고르면 1파티가 생겨요. 8인 레이드는 1·2파티로 나눠서 짜세요. (시너지는 4인 단위)</div></div>';
+      '<div class="hint2">레이드를 고르면 1파티가 생겨요. 8인 레이드는 1·2파티로 나눠서 짜세요. (시너지는 4인 단위)</div>' +
+      '<div class="filter-row" style="margin-top:8px"><button type="button" class="btn sm gold" data-act="pt-autoall" aria-label="레이드별로 자동 조율">✨ 자동 조율</button></div>' +
+      '<div class="hint2"><b>✨ 자동 조율</b>을 누르면 입장 가능한 레이드(<b>벨가르딘 · 세르카 · 지평의 성당</b>) 카드를 알아서 만들고, 공대원 캐릭터를 서폿 4번 자리·같은 사람 1명 규칙으로 배치해요. 이미 만든 카드는 빈 자리만 채우고 완료 ✓ 파티·메모는 그대로 둬요.</div></div>';
 
     if (!bs.length) return picker;
 
@@ -6374,6 +7294,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         (b.raidId ? '' : '<div class="bt">⚔️ ' + esc(b.name) + '</div>') +
         '<span class="chip diff' + tone + '">' + esc(dLabel) + '</span>' +
         '<span class="chip">' + (size > 4 ? '8인' : '4인') + '</span>' +
+        (b.mincode ? '<span class="chip mc-chip">민코드 반영</span>' : '') +
         '<span class="chip">파티 ' + b.parties.length + '</span>' +
         '<div class="grow"></div>' +
         '<button type="button" class="btn sm gold" data-act="pt-autoboard" data-board="' + b.id + '" aria-label="' + esc(b.name + ' 시너지 자동 조율') + '">✨ 자동 조율</button>' +
@@ -6397,14 +7318,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var away = cpElsewhereChars(b);
       var awaySet = {};
       away.forEach(function (x) { awaySet[cpNickLower(x.nick)] = 1; });
-      // 민코드(party.txt)에 이미 이 레이드 파티로 들어가 있는 캐릭터 — 후보·자동 조율에서 뺀다 (v1216r)
-      var mcOut = cpMincodeOut(b, !!cpUI.showAll[b.id]).filter(function (x) { return !awaySet[cpNickLower(x.nick)]; });
-      var mcHtml = mcOut.length
-        ? '<div class="hint2 mincode">📋 민코드에 이미 배정돼 후보에서 뺐어요 · ' +
-            esc(mcOut.slice(0, 3).map(function (x) { return x.nick + ' (' + x.info.party + ')'; }).join(', ')) +
-            (mcOut.length > 3 ? ' 외 ' + (mcOut.length - 3) + '명' : '') +
-            ' <span class="hint2">· 같은 레이드는 민코드와 겹치지 않게</span></div>'
-        : '';
+      // 민코드(party.txt)에 이미 이 레이드 파티로 들어가 있는 캐릭터 — 기본은 빼고(제외), 포함 토글이면 배지로 구분해 넣는다 (v1216r · v1225a)
+      var mcInc = !!cpUI.includeMincode;
+      var mcInList = mcInc ? pool.filter(function (c) { return c.mc; }) : [];
+      var mcOut = mcInc ? [] : cpMincodeOut(b, !!cpUI.showAll[b.id]).filter(function (x) { return !awaySet[cpNickLower(x.nick)]; });
+      var mcHtml = mcInc
+        ? (mcInList.length
+            ? '<div class="hint2 mincode on">📋 민코드 배정 포함 중 · ' +
+                esc(mcInList.slice(0, 3).map(function (x) { return x.nick + ' (' + x.mc.party + ')'; }).join(', ')) +
+                (mcInList.length > 3 ? ' 외 ' + (mcInList.length - 3) + '명' : '') +
+                ' <span class="hint2">· 작은 민코드 배지로 구분해요</span></div>'
+            : '')
+        : (mcOut.length
+            ? '<div class="hint2 mincode">📋 민코드에 이미 배정돼 후보에서 뺐어요 · ' +
+                esc(mcOut.slice(0, 3).map(function (x) { return x.nick + ' (' + x.info.party + ')'; }).join(', ')) +
+                (mcOut.length > 3 ? ' 외 ' + (mcOut.length - 3) + '명' : '') +
+                ' <span class="hint2">· 같은 레이드는 민코드와 겹치지 않게</span></div>'
+            : '');
       var awayHtml = away.length
         ? '<div class="hint2 away">🔗 다른 공대에 이미 배정돼 후보에서 뺐어요 · ' +
             esc(away.slice(0, 3).map(function (x) { return x.nick + ' (' + x.why + ')'; }).join(', ')) +
@@ -6424,8 +7354,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '</div>' : '') +
       '</div>';
 
+      var slotIdxs = cpSlotIndexes(b);
       var parties = '<div class="parties">' + b.parties.map(function (p, i) {
-        var pv = cpPartyVerdict(p);
+        var pv = cpPartyVerdict(p, b);
         var no = (offs[b.id] || 0) + i + 1;      // 같은 레이드 카드가 이어지면 2파티·3파티 …
         var chips = pv.calc.order.map(function (t) {
           return synChipHtml(t, (pv.calc.byType[t] || []).length > 1 ? '×' + pv.calc.byType[t].length : '');
@@ -6439,7 +7370,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             (b.parties.length > 1 ? '<button type="button" class="x" data-act="pt-delparty" data-board="' + b.id + '" data-party="' + p.id + '" aria-label="파티 삭제">✕</button>' : '') +
           '</div>' +
           (chips ? '<div class="psyn">' + chips + '</div>' : '') +
-          '<div class="slots4">' + [0, 1, 2, 3].map(function (idx) { return cpSlotHtml(b.id, p, p.id, idx, multiOwner); }).join('') + '</div>' +
+          '<div class="slots4">' + slotIdxs.map(function (idx) { return cpSlotHtml(b.id, p, p.id, idx, multiOwner); }).join('') + '</div>' +
           '<div class="pmemo"><input type="text" placeholder="파티 메모 (예) 2관문 서폿 교대)" value="' + esc(p.memo) + '" ' +
             'data-act="pt-pmemo" data-board="' + b.id + '" data-party="' + p.id + '" autocomplete="off"></div>' +
         '</div>';
@@ -6457,12 +7388,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function cpRenderView() {
     if (!cpUI.room) return cpJoinPanel();
-    return cpSummary() + cpRoomCard() +
+    return cpSummary() + cpRoomCard() + cpMincodeBar() +
       (cpUI.notice ? '<div class="status info">' + esc(cpUI.notice) + '</div>' : '') +
       cpMyRoomsCard() + cpBoardArea() +
       '<div class="note">· 캐릭터를 <b>끌어다</b> 파티 자리에 놓으면 됩니다. (아이폰·아이패드는 <b>꾹 눌러 끌기</b>, 그냥 <b>톡 눌러 선택 → 자리 톡</b> 도 돼요)<br>' +
         '· 각 파티 위에 <b>4인 시너지 판정</b>(✨ 황금 / ⚠️ 무난 / ❌ 비추천)과 시너지 배지가 실시간으로 붙습니다.<br>' +
-        '· <b>민코드 파티에 이미 들어가 있는 캐릭터</b>는 같은 레이드 후보·자리 고르기·✨ 자동 조율에서 빠집니다(사유: 민코드 N파티). 다른 레이드면 그대로 나와요.<br>' +
+        '· <b>민코드 파티에 이미 들어가 있는 캐릭터</b>는 기본(제외)에서는 같은 레이드 후보·자리 고르기·✨ 자동 조율에서 빠집니다(사유: 민코드 N파티). 위의 <b>민코드 포함</b>을 누르면 다시 나오고 작은 민코드 배지로 구분돼요.<br>' +
+        '· 같은 <b>소유자</b>로 묶인 다른 계정 캐릭터는 한 파티(8인은 카드 전체)에 함께 넣을 수 없어요.<br>' +
         '· 이 탭만 Firebase에 저장돼요. 원정대·숙제·레이드 같은 개인 기록은 올라가지 않습니다.</div>';
   }
 
@@ -6483,8 +7415,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     else if (s.kind === 'addmem') {
       inner = '<h3>공대원 원정대 추가</h3>' +
         '<label class="fld"><span>대표 캐릭터명</span><input id="pt-newrep" type="text" placeholder="예) 그 사람 대표 캐릭터 닉네임" autocomplete="off"></label>' +
-        '<div class="note">그 사람의 <b>원정대 전체</b>를 로스트아크 Open API로 불러와 풀에 담아요. (이 대시보드에 저장된 내 API 키 사용)</div>' +
+        '<label class="fld"><span>소유자 (같은 사람 묶기 · 선택)</span><input id="pt-newowner" type="text" placeholder="예) 은진 — 비우면 이 원정대만" autocomplete="off"></label>' +
+        '<div class="note">그 사람의 <b>원정대 전체</b>를 로스트아크 Open API로 불러와 풀에 담아요. (이 대시보드에 저장된 내 API 키 사용)<br>' +
+          '한 사람이 계정을 여러 개 쓰면 두 원정대에 <b>같은 소유자</b>를 적어 주세요. 이미 등록된 원정대의 소유자도 목록의 <b>소유자</b> 버튼에서 바꿀 수 있어요.</div>' +
         '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-doaddmem">불러오기</button>' +
+        '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
+    } else if (s.kind === 'owner') {
+      var omid = (s.args && s.args.mid) || '';
+      var orec = ((cpUI.data && cpUI.data.members) || {})[omid] || {};
+      var onm = orec.name || orec.rep || omid;
+      inner = '<h3>소유자 (같은 사람 묶기)</h3>' +
+        '<div class="hint2"><b>' + esc(onm) + '</b> 원정대를 다른 계정과 같은 사람으로 묶어요. 같은 소유자의 캐릭터는 한 파티(8인 카드는 카드 전체)에 한 명만 들어갑니다. 비워 두면 이 원정대 혼자예요.</div>' +
+        '<label class="fld"><span>소유자 이름</span><input id="pt-owner-in" type="text" value="' + esc(orec.owner || '') + '" placeholder="예) 은진" autocomplete="off"></label>' +
+        '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-doowner" data-mid="' + esc(omid) + '">저장</button>' +
+        (orec.owner ? '<button type="button" class="btn" data-act="pt-clearowner" data-mid="' + esc(omid) + '">묶기 해제</button>' : '') +
         '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
     } else if (s.kind === 'addchar') {
       inner = '<h3>캐릭터 직접 추가</h3>' +
@@ -6534,14 +7478,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       (s.kind === 'slot' ? ' slot-sheet' : '') + '">' + inner + '</div></div>';
   }
 
-  /** 자리 선택 시트에 보일 캐릭터 — 같은 레이드 카드 전체 + 다른 공대방·민코드 파티에서 이미 앉은 캐릭터 제외 */
+  /** 자리 선택 시트에 보일 캐릭터 — 같은 레이드 카드 전체 + 다른 공대방에서 이미 앉은 캐릭터 제외
+      (민코드 배정 캐릭터는 '제외'일 때 빼고, '포함'이면 mc 정보를 붙여 작은 배지로 구분한다 · v1225a) */
   function cpSlotPickList() {
-    if (!cpUI.slotPick) return { list: [], entry: 0, all: [], elsewhere: [], mincode: [] };
+    if (!cpUI.slotPick) return { list: [], entry: 0, all: [], elsewhere: [], mincode: [], mcIn: [] };
     var sp = cpUI.slotPick;
     var board = cpBoardOf(sp.boardId);
     var placed = cpPlacedInRaid(board && board.raidId);
     var away = cpOtherRaidAssignments(board && board.raidId);
     var mc = cpMincodeAssignments(board && board.raidId);
+    var inc = !!cpUI.includeMincode;
     var cur = ((cpBoardOf(sp.boardId) || {}).parties || {})[sp.partyId];
     var curKey = (cur && cur.slots && cur.slots[String(sp.idx)]) || null;
     var entry = cpBoardEntry(board);
@@ -6556,11 +7502,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     });
     var list = all
       .filter(function (c) { return !away[cpNickLower(c.nick)]; })
-      .filter(function (c) { return c.key === curKey || !mc[cpNickLower(c.nick)]; })
+      .filter(function (c) { return c.key === curKey || inc || !mc[cpNickLower(c.nick)]; })
       .filter(function (c) { return !entry || c.lv >= entry - 1e-6; }).map(function (c) {
-        return Object.assign({}, c, { ownerClash: board ? cpOwnerConflictOf(board, snap, sp.partyId, c.key) : null });
+        var info = mc[cpNickLower(c.nick)] || null;
+        return Object.assign({}, c, {
+          ownerClash: board ? cpOwnerConflictOf(board, snap, sp.partyId, c.key) : null,
+          mc: (inc && info) ? info : null
+        });
       });
-    return { list: list, entry: entry, all: all, curKey: curKey, elsewhere: cpElsewhereChars(board), mincode: mcChars };
+    return { list: list, entry: entry, all: all, curKey: curKey, elsewhere: cpElsewhereChars(board),
+      mincode: inc ? [] : mcChars, mcIn: inc ? mcChars : [] };
   }
 
   function cpSlotPickerHtml() {
@@ -6589,13 +7540,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     function pickBtn(c) {
       var sup = cpCharIsSup(c);
       var cl = c.ownerClash;
+      var why = cpOwnerClashWhy(board, cl);
       return '<button type="button" class="slot-pick' + (sup ? ' sup' : '') + (cl ? ' blocked' : '') + '" data-act="pt-place" data-key="' + esc(c.key) + '" ' +
-        'aria-label="' + esc(c.nick + ' ' + c.cls + ' ' + Core.fmtNum(c.lv) + (cl ? ' · 이미 같은 원정대 캐릭터가 있어 넣을 수 없어요' : ' 이 자리에 넣기')) + '">' +
+        'aria-label="' + esc(c.nick + ' ' + c.cls + ' ' + Core.fmtNum(c.lv) + (cl ? ' · ' + why : ' 이 자리에 넣기')) + '">' +
         '<span class="sp-top">' + classBadge(c.cls, 'sm') +
           '<span class="sp-nm">' + esc(c.nick) + '</span>' +
+          (c.mc ? cpMcTag(c.mc) : '') +
+          (cpFmtCp(cpCharCp(c)) ? '<span class="sp-cp">전투력 ' + esc(cpFmtCp(cpCharCp(c))) + '</span>' : '') +
           '<span class="sp-meta">' + esc(c.cls) + ' · ' + Core.fmtNum(c.lv, 0) + '</span></span>' +
         '<span class="sp-syn">' + synChips(c.cls, c.engraving) + '</span>' +
-        (cl ? '<span class="sp-why">' + esc((cpBoardIs8(board) ? '이 8인 카드에 이미 ' : '이 파티에 이미 ') + cl.nick + ' (' + cpShortMember(cl.member) + ' 원정대)이 있어요') + '</span>' : '') +
+        (cl ? '<span class="sp-why">' + esc(why) + '</span>' : '') +
       '</button>';
     }
 
@@ -6604,6 +7558,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       if (!mine.length) return '';
       return '<div class="slot-sec">' +
         '<div class="slot-sec-h"><span class="mnm">' + esc(m.name) + '</span>' +
+          (m.owner ? '<span class="own-tag sm">' + esc(m.owner) + '</span>' : '') +
           '<span class="sub2">' + mine.length + '캐릭</span></div>' +
         mine.map(pickBtn).join('') +
       '</div>';
@@ -6611,6 +7566,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     var away = picks.elsewhere || [];
     var mcOut = picks.mincode || [];
+    var mcIn = picks.mcIn || [];
     var empty = !pool.length
       ? '<div class="empty" style="padding:18px 6px">' +
           (away.length && !picks.list.length
@@ -6635,11 +7591,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         (cur ? '<button type="button" class="btn rose grow" data-act="pt-slotclear">이 자리 비우기</button>' : '') +
         '<button type="button" class="btn ' + (cur ? '' : 'grow') + '" data-act="pt-close">닫기</button></div>' +
       '<div class="hint2">· 캐릭터를 톡 누르면 그 자리에 바로 앉아요. (같은 레이드 다른 카드에 앉은 캐릭터는 여기 안 보여요)<br>' +
-        '· 한 원정대(계정)는 ' + (cpBoardIs8(board) ? '8인 카드 전체에서' : '한 파티에') + ' 1캐릭터만 넣을 수 있어요.<br>' +
-        '· 민코드에 이미 이 레이드 파티로 들어가 있는 캐릭터는 여기 안 보여요(같은 레이드는 겹치지 않게).</div>' +
+        '· 한 원정대(계정)는 ' + (cpBoardIs8(board) ? '8인 카드 전체에서' : '한 파티에') + ' 1캐릭터만 넣을 수 있어요. 같은 <b>소유자</b>로 묶인 다른 계정의 캐릭터도 함께 막혀요.<br>' +
+        (cpUI.includeMincode
+          ? '· 지금은 <b>민코드 배정 캐릭터 포함</b> — 작은 민코드 배지로 구분해요.'
+          : '· 민코드에 이미 이 레이드 파티로 들어가 있는 캐릭터는 여기 안 보여요(같은 레이드는 겹치지 않게).') + '</div>' +
       (mcOut.length ? '<div class="hint2 mincode">📋 민코드에 이미 배정돼 후보에서 뺐어요 · ' +
         esc(mcOut.slice(0, 4).map(function (x) { return x.nick + ' (' + x.info.party + ')'; }).join(', ')) +
         (mcOut.length > 4 ? ' 외 ' + (mcOut.length - 4) + '명' : '') + '</div>' : '') +
+      (mcIn.length ? '<div class="hint2 mincode on">📋 민코드 배정 포함 중 · ' +
+        esc(mcIn.slice(0, 4).map(function (x) { return x.nick + ' (' + x.info.party + ')'; }).join(', ')) +
+        (mcIn.length > 4 ? ' 외 ' + (mcIn.length - 4) + '명' : '') + ' <span class="hint2">· 작은 민코드 배지로 구분해요</span></div>' : '') +
       (away.length ? '<div class="hint2 away">🔗 다른 공대에 이미 배정돼 후보에서 뺐어요 · ' +
         esc(away.slice(0, 4).map(function (x) { return x.nick + ' (' + x.why + ')'; }).join(', ')) +
         (away.length > 4 ? ' 외 ' + (away.length - 4) + '명' : '') + '</div>' : '');
@@ -6841,6 +7802,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     document.body.style.cursor = '';
     if (d.started) { cpJustDraggedAt = Date.now(); render(); }
   }
+  /* 파티 조율 칸 끌어서 옮기기 — 마우스(PC)도 누른 채 끌면 바로 드래그, 터치는 0.25초 꾹 누르면 드래그 (v1225a) */
+  document.addEventListener('pointerdown', function (ev) {
+    if (state.tab === 'raid' && cpViewOn() && !cpUI.sheet) cpPointerDown(ev);
+  });
+  document.addEventListener('pointermove', function (ev) {
+    if (cpUI.drag) cpPointerMove(ev);
+  }, { passive: false });
+  document.addEventListener('pointerup', function (ev) { if (cpUI.drag) cpPointerUp(ev); });
+  document.addEventListener('pointercancel', function (ev) { if (cpUI.drag) cpCancelDrag(ev); });
   document.addEventListener('touchmove', function (ev) {
     if (cpUI.drag && cpUI.drag.started && ev.cancelable) ev.preventDefault();
   }, { passive: false });
@@ -7947,15 +8917,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /* ---------------- 주차 롤오버 ---------------- */
   function checkWeekRollover() {
     var wk = Core.weekKeyAt(Date.now());
+    var changed = false;
     if (wk !== state.week) {
       state.week = wk;
       state.clears = {};    // 클리어 체크만 초기화 (settings 는 보존)
       state.homework = {};  // 숙제 체크도 같이 초기화
       state.expoHw = {};    // 원정대 공용 숙제도 같이 초기화
       saveStore();
-      return true;
+      changed = true;
     }
-    return false;
+    // 파티 조율의 완료 체크(민코드 반영분 포함)도 수요일 06:00 KST 주차가 바뀌면 끈다 (v1225a)
+    if (cpUI.room && cpUI.data && String((cpUI.data.meta || {}).doneWeek || '') && (cpUI.data.meta || {}).doneWeek !== wk) {
+      if (cpRollDoneWeek()) { cpInvalidate(); changed = true; }
+    }
+    return changed;
   }
 
   // 같은 곳을 짧은 사이에 두 번 눌렀을 때 두 번째를 무시한다.
@@ -8028,6 +9003,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     else if (state.tab === 'search') html = renderSearch();
     else html = renderRoster();
     root.innerHTML = html;
+    applyTheme(curTheme(), false);
     renderCount++;
 
     // 검색어/키 입력값 복원 (렌더로 사라지므로)
@@ -8066,6 +9042,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                  (el.getAttribute('data-key') || '') + '|' +
                  (el.getAttribute('data-code') || '') + '|' +
                  (el.getAttribute('data-mid') || '') + '|' +
+                 (el.getAttribute('data-on') || '') + '|' +
                  (el.getAttribute('data-n') || ''))) return;
 
     if (act === 'tab') {
@@ -8079,6 +9056,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
     if (act === 'refresh') { loadData(true); return; }
+    if (act === 'theme') { toggleTheme(); return; }
 
     if (act === 'now') {
       var nb = el;
@@ -8454,10 +9432,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       render();
       return;
     }
-    if (act === 'pt-autoboard') {
-      cpAutoArrange(el.getAttribute('data-board')).then(function (r) {
-        toast(r && r.ok ? '시너지가 덜 겹치게 ' + r.placed + '명 배치했어요' : '자동 조율할 카드가 없어요');
-      }).catch(function (e) { toast(e.message); });
+    if (act === 'pt-autoboard' || act === 'pt-autoall') {
+      cpAutoAll().catch(function (e) { toast(e.message); });
       return;
     }
     if (act === 'pt-addboard') {
@@ -8523,11 +9499,43 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (act === 'pt-syncme') { cpSyncMyChars().catch(function (e) { toast(e.message); }); return; }
     if (act === 'pt-addmem') { cpOpenSheet('addmem'); return; }
     if (act === 'pt-addchar') { cpOpenSheet('addchar'); return; }
+    if (act === 'pt-mcapply') {
+      if (cpConfirm('민코드 파티를 이 방의 파티 조율에 반영할까요?\n\n· 레이드명(세르카 · 지평의 성당 · 벨가르딘)대로 카드를 만들고\n· 파티 번호 · 자리 순서 · 파티 메모를 민코드와 똑같이 넣어요\n· COMPLETED 파티는 완료 ✓ 로 표시해요\n(같은 레이드의 기존 카드는 민코드 카드로 바뀌고, 다른 레이드 카드는 그대로예요)')) {
+        cpApplyMincode().catch(function (e) { toast(e.message); });
+      }
+      return;
+    }
+    if (act === 'pt-mc') {
+      cpUI.includeMincode = el.getAttribute('data-on') === '1';
+      cpStoreSave();
+      cpInvalidate();
+      render();
+      toast(cpUI.includeMincode ? '민코드 배정 캐릭터도 포함해서 보여요' : '민코드 배정 캐릭터는 빼고 보여요');
+      return;
+    }
+    if (act === 'pt-owner') { cpOpenSheet('owner', { mid: el.getAttribute('data-mid') }); return; }
+    if (act === 'pt-doowner') {
+      var cpOm = el.getAttribute('data-mid');
+      cpSetMemberOwner(cpOm, cpVal('pt-owner-in')).then(function () {
+        cpUI.sheet = null;
+        render();
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
+    if (act === 'pt-clearowner') {
+      var cpOm2 = el.getAttribute('data-mid');
+      cpSetMemberOwner(cpOm2, '').then(function () {
+        cpUI.sheet = null;
+        render();
+      }).catch(function (e) { toast(e.message); });
+      return;
+    }
     if (act === 'pt-doaddmem') {
       var cpRep2 = cpVal('pt-newrep');
+      var cpOwn2 = cpVal('pt-newowner');
       if (!cpRep2) { toast('대표 캐릭터명을 넣어 주세요'); return; }
       toast(cpRep2 + ' 원정대 불러오는 중…');
-      cpAddMember(cpRep2).then(function () {
+      cpAddMember(cpRep2, cpOwn2).then(function () {
         cpUI.sheet = null;
         render();
       }).catch(function (e) { toast(e.message); });
@@ -8763,11 +9771,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
     if (ev.key === 'Enter' && ev.target && ev.target.id &&
-        (/^ptj-(code|pin|name)$/.test(ev.target.id) || /^pt-(name|pin|title|code|pin2|name2|newrep|cn|cl)$/.test(ev.target.id))) {
+        (/^ptj-(code|pin|name)$/.test(ev.target.id) || /^pt-(name|pin|title|code|pin2|name2|newrep|newowner|cn|cl|owner-in)$/.test(ev.target.id))) {
       ev.preventDefault();
       if (/^ptj-/.test(ev.target.id) || ev.target.id === 'pt-code' || ev.target.id === 'pt-pin2' || ev.target.id === 'pt-name2') cpJoinFromForm();
       else if (ev.target.id === 'pt-name' || ev.target.id === 'pt-pin' || ev.target.id === 'pt-title') cpCreateFromForm();
-      else if (ev.target.id === 'pt-newrep') cpAddMemberFromForm();
+      else if (ev.target.id === 'pt-newrep' || ev.target.id === 'pt-newowner') cpAddMemberFromForm();
+      else if (ev.target.id === 'pt-owner-in') { var cpoBtn = document.querySelector('[data-act="pt-doowner"]'); if (cpoBtn) cpoBtn.click(); }
       else if (ev.target.id === 'pt-cn' || ev.target.id === 'pt-cl') cpAddCharFromForm();
       return;
     }
@@ -8789,9 +9798,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function cpJoinFromForm() { cpJoinSubmit(); }   // 시트(ptj-*)·패널(pt-*) 어느 칸에서 엔터해도 같은 길 (v1216s)
   function cpAddMemberFromForm() {
     var rep = cpVal('pt-newrep');
+    var own = cpVal('pt-newowner');
     if (!rep) { toast('대표 캐릭터명을 넣어 주세요'); return; }
     toast(rep + ' 원정대 불러오는 중…');
-    cpAddMember(rep).then(function () { cpUI.sheet = null; render(); }).catch(function (e) { toast(e.message); });
+    cpAddMember(rep, own).then(function () { cpUI.sheet = null; render(); }).catch(function (e) { toast(e.message); });
   }
   function cpAddCharFromForm() {
     var cn = cpVal('pt-cn');
@@ -8812,6 +9822,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     }
   } catch (e) { /* 서비스 워커 없는 환경 */ }
 
+  applyTheme(curTheme(), false);
   emblemCacheLoad();
   initState();
   syncPull().then(function (changed) {
@@ -8879,7 +9890,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     chip: cpClickChip, slot: cpClickSlot, badge: cpBadge,
     assignment: cpAssignmentFor, syncOther: cpSyncOtherRooms, scan: cpScanRooms,
     members: cpMembers, allChars: cpAllChars, myChars: cpLocalChars,
+    ownerKey: cpOwnerKey, ownerName: cpOwnerNameOf, setMemberOwner: cpSetMemberOwner,
+    mincodePlan: cpMincodePlan, applyMincode: cpApplyMincode,
+    rollDoneWeek: cpRollDoneWeek, doneWeekKey: function (ts) { return Core.weekKeyAt(ts || Date.now()); },
+    autoAll: cpAutoAll, autoBoard: cpAutoArrange,
+    slotCount: cpBoardSlotCount, ownerScopeWide: cpOwnerScopeWide, partyVerdict: cpPartyVerdict,
     mincode: cpMincodeAssignments, mincodeOf: cpMincodeOf, mincodeOut: cpMincodeOut,
+    includeMincode: function (v) { if (v === undefined) return !!cpUI.includeMincode; cpUI.includeMincode = !!v; cpStoreSave(); cpInvalidate(); render(); },
+    theme: applyTheme, toggleTheme: toggleTheme,
     url: cpUrlFor, rep: cpRepName, status: function () { return cpUI.status; },
     refresh: cpRefresh, dataSig: function () { return cpUI.dataSig; }
   };
