@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1225b">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225b">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225b">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225b">
+<link rel="manifest" href="./manifest.json?v=1225c">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225c">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225c">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225c">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -1207,7 +1207,9 @@ table.rwd-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   font-size: 10.5px; font-weight: 700; color: var(--dim2);
 }
-.tabbar button .ic { font-size: 18px; line-height: 1; }
+.tabbar button .ic { font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; height: 18px; }
+/* 라인 SVG 아이콘(일정 탭) — 이모지 아이콘과 같은 높이로 놓는다 (v1225c) */
+.tabbar button .ic svg { width: 18px; height: 18px; display: block; }
 .tabbar button.on { color: #fff; }
 .tabbar button.on .ic { text-shadow: 0 0 8px rgba(140, 180, 255, .45); }
 
@@ -1281,10 +1283,17 @@ table.rwd-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-
   .syn-cards { column-gap: 14px; }
 }
 
-/* 탭이 5개(원정대·숙제·레이드·시너지·검색) — 좁은 폰에서는 글자를 조금 줄인다 */
+/* 탭이 6개(원정대·숙제·레이드·일정·시너지·검색) — 좁은 폰(390px)에서도 글자가 겹치거나 잘리지 않게 줄인다 (v1225c) */
 @media (max-width: 420px) {
-  .tabbar button { font-size: 9.5px; }
-  .tabbar button .ic { font-size: 16px; }
+  .tabbar { padding-left: 4px; padding-right: 4px; }
+  .tabbar button { font-size: 9.5px; padding: 7px 0 5px; letter-spacing: -.2px; }
+  .tabbar button .ic { font-size: 16px; height: 16px; }
+  .tabbar button .ic svg { width: 16px; height: 16px; }
+}
+@media (max-width: 340px) {
+  .tabbar button { font-size: 8.5px; }
+  .tabbar button .ic { height: 15px; }
+  .tabbar button .ic svg { width: 15px; height: 15px; }
 }
 
 /* ---------- 지금 갱신 버튼 ---------- */
@@ -2208,6 +2217,150 @@ html[data-theme="light"] body { background: radial-gradient(120% 60% at 50% -10%
 :root[data-theme="light"] .raid-head:active { background: #e8eef6; }
 :root[data-theme="light"] .raid-head .rsum .rd { border-color: rgba(11, 122, 87, .55); }
 :root[data-theme="light"] .raid-head .rsum .rd.all-done { color: #ffffff; }
+
+/* =====================================================================
+ * v1225c — 일정 탭 (민코드 홈 캘린더 스케줄)
+ * ===================================================================== */
+.sc-sum .box.rose .v { color: var(--rose); }
+.summary.sc-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.summary.sc-sum .box.upd { grid-column: 1 / -1; }
+.summary.sc-sum .box.upd .v { font-size: 16.5px; letter-spacing: -.2px; }
+
+.sc-filterbar { display: flex; align-items: center; gap: 8px; margin: 0 2px 8px; }
+.sc-filterbar .seg { flex: none; }
+.sc-filterbar .seg button { padding: 6px 12px; font-size: 12px; }
+.sc-filterbar .seg button .n { font-size: 10px; font-weight: 800; margin-left: 4px; color: var(--dim2); }
+.sc-filterbar .seg button.on .n { color: #cbd5e1; }
+.sc-filterbar .cnt { margin-left: auto; font-size: 11px; color: var(--dim2); white-space: nowrap; }
+.sc-filterbar .cnt b { color: var(--txt); font-weight: 800; }
+
+.sc-mem { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 1px 12px; }
+.sc-mchip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px;
+  background: #121824; border: 1px solid #26303f; font-size: 11.5px; font-weight: 700; color: var(--dim); white-space: nowrap; }
+.sc-mchip .n { font-size: 9.5px; font-weight: 800; color: #6f7c92; }
+.sc-mchip.on { background: #2b3852; border-color: #3a4a66; color: #fff; }
+.sc-mchip.on .n { color: #a9b9d6; }
+.sc-mchip:active { background: #1b2434; }
+
+.sc-main { margin-bottom: 2px; }
+.sc-cal { background: linear-gradient(180deg, var(--card) 0%, #121723 100%); border: 1px solid var(--line); border-radius: 16px; padding: 11px 11px 9px; margin-bottom: 10px; }
+.sc-cal-h { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.sc-month { flex: 1; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+.sc-nav { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+  background: #121824; border: 1px solid #1f2937; color: var(--dim); }
+.sc-nav:active { background: #1b2434; }
+.sc-nav svg { width: 16px; height: 16px; display: block; }
+.sc-todaybtn { flex: none; padding: 5px 10px; border-radius: 999px; background: var(--gold-soft); border: 1px solid rgba(246, 199, 91, .45);
+  color: var(--gold); font-size: 11px; font-weight: 800; }
+.sc-wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 10.5px; font-weight: 700; color: var(--dim2); padding: 0 0 4px; }
+.sc-wd .sun { color: var(--rose); }
+.sc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.sc-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 0; height: 44px; padding: 0; border-radius: 11px; border: 1px solid transparent;
+  color: var(--txt); font-variant-numeric: tabular-nums; }
+.sc-day .dn { font-size: 12.5px; font-weight: 700; line-height: 1; }
+.sc-day.out .dn { color: var(--dim2); opacity: .55; }
+.sc-day.today { border-color: var(--gold); background: var(--gold-soft); }
+.sc-day.today .dn { color: var(--gold); font-weight: 800; }
+.sc-day.sel { background: #26324a; border-color: #41547a; }
+.sc-day.sel .dn { color: #fff; }
+.sc-day.today.sel { border-color: var(--gold); background: var(--gold-soft); }
+.sc-day.today.sel .dn { color: var(--gold); }
+.sc-day:active { background: #1f2a3f; }
+.sc-dots { display: flex; align-items: center; justify-content: center; gap: 2px; height: 6px; }
+.sc-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; flex: none; }
+.sc-dot.s { background: var(--mint); }
+.sc-dot.u { background: #8d99ae; }
+.sc-more { font-size: 8px; font-weight: 800; color: var(--dim2); line-height: 1; }
+.sc-legend { display: flex; align-items: center; gap: 10px; padding: 8px 3px 0; font-size: 10.5px; color: var(--dim2); }
+.sc-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.sc-legend .sc-fnote { margin-left: auto; color: var(--gold); font-weight: 700; }
+
+.sc-detail { background: linear-gradient(180deg, var(--card) 0%, #121723 100%); border: 1px solid var(--line); border-radius: 16px; padding: 11px 12px 6px; margin-bottom: 10px; }
+.sc-detail-h { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; }
+.sc-detail-h b { font-size: 13px; font-weight: 800; }
+.sc-detail-h .sc-tag { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(246, 199, 91, .45); }
+.sc-detail-h .sc-dc { margin-left: auto; font-size: 11px; color: var(--dim2); font-weight: 700; }
+.sc-item { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px dashed #26303f; }
+.sc-item:last-child { border-bottom: none; }
+.sc-badge { flex: none; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; line-height: 1.4; white-space: nowrap; }
+.sc-badge.meet { background: var(--mint-soft); color: var(--mint); border: 1px solid rgba(79, 214, 164, .45); }
+.sc-badge.away { background: #232d3d; color: #cbd5e1; border: 1px solid #3a4a66; }
+.sc-tx { font-size: 12.5px; font-weight: 700; min-width: 0; }
+.sc-item .sc-sub { margin-left: auto; font-size: 10.5px; color: var(--dim2); white-space: nowrap; }
+.sc-none { font-size: 12px; color: var(--dim2); padding: 10px 0 12px; text-align: center; }
+
+.sc-sec { display: flex; align-items: baseline; gap: 6px; margin: 12px 3px 7px; }
+.sc-sec b { font-size: 13px; font-weight: 800; }
+.sc-sec .n { margin-left: auto; font-size: 11px; color: var(--dim2); font-weight: 700; }
+
+.sc-list { margin-bottom: 2px; }
+.sc-row { display: flex; align-items: center; gap: 10px; padding: 9px 11px; margin-bottom: 6px;
+  background: linear-gradient(180deg, var(--card) 0%, #121723 100%); border: 1px solid var(--line); border-radius: 13px; }
+.sc-date { flex: none; width: 40px; text-align: center; line-height: 1.15; }
+.sc-date b { display: block; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.2px; }
+.sc-date span { display: block; font-size: 10px; font-weight: 700; color: var(--dim2); }
+.sc-date.today b { color: var(--gold); }
+.sc-info { min-width: 0; flex: 1; }
+.sc-rowt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sc-rowt b { font-size: 12.5px; font-weight: 700; }
+.sc-rows { margin-top: 2px; font-size: 10.5px; color: var(--dim2); }
+.sc-when { flex: none; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  background: #232d3d; color: #cbd5e1; border: 1px solid #3a4a66; }
+.sc-when.today { background: var(--gold-soft); color: var(--gold); border-color: rgba(246, 199, 91, .45); }
+.sc-when.past { background: transparent; border-color: transparent; color: var(--dim2); }
+
+.sc-pastbtn { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 9px 10px; margin: 4px 0 8px;
+  border-radius: 12px; border: 1px dashed #33405a; background: transparent; color: var(--dim); font-size: 12px; font-weight: 700; }
+.sc-pastbtn svg { width: 13px; height: 13px; transition: transform .15s ease; }
+.sc-pastbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sc-retry { margin-top: 10px; }
+.sc-stale { display: flex; align-items: center; gap: 8px; justify-content: space-between; margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(255, 128, 147, .4); background: rgba(255, 128, 147, .08); color: var(--rose); font-size: 11px; }
+.sc-stale button { flex: none; padding: 4px 9px; border-radius: 8px; border: 1px solid currentColor; color: inherit; font-size: 11px; font-weight: 800; }
+
+@media (min-width: 680px) {
+  .summary.sc-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary.sc-sum .box.upd { grid-column: auto; }
+  .sc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
+  .sc-list .sc-row { margin-bottom: 0; }
+}
+@media (min-width: 900px) {
+  .sc-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 14px; align-items: start; }
+  .sc-main .sc-cal, .sc-main .sc-detail { margin-bottom: 0; }
+}
+
+/* 라이트 모드 보정 (v1225c) */
+:root[data-theme="light"] .summary.sc-sum .box.upd .v { color: #1a5a9c; }
+:root[data-theme="light"] .sc-mchip { background: #f5f7fb; border-color: #9aacc5; color: #3f4e67; }
+:root[data-theme="light"] .sc-mchip .n { color: #5f6d85; }
+:root[data-theme="light"] .sc-mchip.on { background: #dfe8f3; border-color: #7f93b1; color: #172033; }
+:root[data-theme="light"] .sc-mchip.on .n { color: #1a5a9c; }
+:root[data-theme="light"] .sc-mchip:active { background: #e8eef6; }
+:root[data-theme="light"] .sc-cal, :root[data-theme="light"] .sc-detail, :root[data-theme="light"] .sc-row { background: linear-gradient(180deg, var(--card) 0%, #f0f4f9 100%); }
+:root[data-theme="light"] .sc-nav { background: #f0f4f9; border-color: #9aacc5; color: #3f4e67; }
+:root[data-theme="light"] .sc-nav:active { background: #e8eef6; }
+:root[data-theme="light"] .sc-day { color: #172033; }
+:root[data-theme="light"] .sc-day.out .dn { color: #7d8ba1; }
+:root[data-theme="light"] .sc-day.today { border-color: #b8860b; background: rgba(196, 140, 10, .14); }
+:root[data-theme="light"] .sc-day.today .dn { color: #8f6200; }
+:root[data-theme="light"] .sc-day.sel { background: #dfe8f3; border-color: #7f93b1; }
+:root[data-theme="light"] .sc-day.sel .dn { color: #172033; }
+:root[data-theme="light"] .sc-day.today.sel { border-color: #b8860b; background: rgba(196, 140, 10, .16); }
+:root[data-theme="light"] .sc-day.today.sel .dn { color: #8f6200; }
+:root[data-theme="light"] .sc-day:active { background: #e8eef6; }
+:root[data-theme="light"] .sc-dot.u { background: #7b8aa3; }
+:root[data-theme="light"] .sc-item { border-bottom-color: #b8c6d9; }
+:root[data-theme="light"] .sc-badge.meet { border-color: rgba(11, 122, 87, .5); }
+:root[data-theme="light"] .sc-badge.away { background: #e8eef6; color: #303e56; border-color: #9aacc5; }
+:root[data-theme="light"] .sc-todaybtn { border-color: rgba(190, 140, 15, .55); }
+:root[data-theme="light"] .sc-when { background: #e8eef6; color: #303e56; border-color: #9aacc5; }
+:root[data-theme="light"] .sc-when.today { background: rgba(196, 140, 10, .16); color: #8f6200; border-color: rgba(190, 140, 15, .55); }
+:root[data-theme="light"] .sc-pastbtn { border-color: #9aacc5; color: #47566f; }
+:root[data-theme="light"] .sc-filterbar .seg button.on .n { color: #1a5a9c; }
+:root[data-theme="light"] .sc-filterbar .cnt b { color: #172033; }
+:root[data-theme="light"] .sc-stale { color: #a32542; border-color: rgba(201, 57, 79, .45); background: rgba(201, 57, 79, .07); }
+:root[data-theme="light"] .sc-legend .sc-fnote { color: #8f6200; }
 </style>
 </head>
 <body>
@@ -2652,6 +2805,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     raids: null,
     party: null,      // 민코드 파티 배정 스냅샷 (my-loa/party.txt)
     mincodeMemos: null, // 민코드 파티 메모 (pages/mincode_memos.json) — 갱신 때 함께 새로 받음
+    schedule: null,     // 민코드 홈 일정 (pages/mincode_schedule.json) — 갱신 때 함께 새로 받음 (v1225c)
+    scheduleErr: '',    // 마지막 일정 불러오기 실패 메시지 (있으면 안내를 띄운다)
+    schedType: 'all',   // 일정 탭 유형 필터: 'all' | 'SCHEDULED'(모임) | 'UNAVAILABLE'(불참)
+    schedMember: 'all', // 일정 탭 멤버 필터: 'all' | 닉네임
+    schedMonth: '',     // 일정 탭 달력이 보고 있는 달 'YYYY-MM' (빈값이면 이번 달)
+    schedDay: '',       // 일정 탭에서 고른 날짜 'YYYY-MM-DD' (그날 상세)
+    schedPast: false,   // 지난 일정 펼침
     week: '',
     sort: { key: 'lopec', dir: -1 },
     selChar: null,
@@ -3584,6 +3744,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       .catch(function () { return state.mincodeMemos; });
   }
 
+  /* 민코드 홈 일정(캘린더) — 갱신(07:15·15:15·23:15)때 pages/mincode_schedule.json 으로 함께 올린다 (v1225c).
+     캐시 정책은 mincode_memos.json 과 같다 — 항상 최신 JSON(network, cache no-store/reload)을 받는다. */
+  var SCHED_URL = './mincode_schedule.json';
+  function fetchSchedule(hard) {
+    return fetch(SCHED_URL + '?t=' + Date.now(), { cache: hard ? 'reload' : 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('SCHEDULE ' + r.status);
+        return r.json();
+      })
+      .then(function (o) {
+        if (o && Array.isArray(o.items)) { state.schedule = o; state.scheduleErr = ''; }
+        return state.schedule;
+      })
+      .catch(function (e) {
+        state.scheduleErr = (e && e.message) ? e.message : 'fetch error';
+        return state.schedule;   // 이미 받아 둔 일정은 유지한다
+      });
+  }
+
   /** 캐릭터·레이드의 민코드 파티 배정 {p, m} 또는 null */
   function partyFor(nick, raidId) {
     if (!state.party || !state.party.assign) return null;
@@ -3700,7 +3879,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function loadData(showToast) {
     var btn = document.getElementById('btnRefresh');
     if (btn) btn.classList.add('spin');
-    return Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true), fetchMincodeMemos(true)])
+    return Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true), fetchMincodeMemos(true), fetchSchedule(true)])
       .then(function (res) {
         state.data = res[0];
         state.raids = res[1];
@@ -4054,11 +4233,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1225b" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1225c" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1225b</b></p></div>' +
+            ' <b class="ver">v1225c</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -4068,8 +4247,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</header>';
   }
 
+  /* 일정 탭 아이콘 — 라인 SVG 달력 (v1225c) */
+  var TAB_CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>' +
+    '<path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/></svg>';
+
   function tabbar() {
     var tabs = [['roster', '🛡', '원정대'], ['homework', '📋', '숙제'], ['raid', '⚔', '레이드'],
+                ['schedule', TAB_CAL_SVG, '일정'],
                 ['synergy', '✨', '시너지'], ['search', '🔎', '검색']];
     return '<nav class="tabbar">' + tabs.map(function (t) {
       return '<button data-act="tab" data-tab="' + t[0] + '" class="' + (state.tab === t[0] ? 'on' : '') + '">' +
@@ -9101,6 +9286,251 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '</div>' + tabbar();
   }
 
+  /* ---------------- 일정 탭 (민코드 홈 캘린더 스케줄, v1225c) ----------------
+     lostark.mincode.kr 홈 캘린더의 모임(SCHEDULED, 초록) · 불참(UNAVAILABLE, 회색) 일정을
+     갱신(07:15·15:15·23:15) 때 pages/mincode_schedule.json 으로 받아 와 보여 준다.
+       { updated, source, range:{start,end}, items:[{type,name,startDate,endDate,startTime}] }
+     날짜는 모두 KST 기준 'YYYY-MM-DD' 다. */
+  var SCHED_WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var SCHED_LABEL = { SCHEDULED: '모임', UNAVAILABLE: '불참' };
+
+  function schedTodayKey() {
+    var p = kstParts(Date.now());
+    return p.y + '-' + two(p.m) + '-' + two(p.d);
+  }
+  function schedMs(key) {
+    var a = String(key || '').split('-');
+    return Date.UTC(Number(a[0]), Number(a[1]) - 1, Number(a[2]));
+  }
+  function schedKey(ms) { return new Date(ms).toISOString().slice(0, 10); }
+  function schedAdd(key, n) { return schedKey(schedMs(key) + n * 86400000); }
+  function schedWd(key) { return new Date(schedMs(key)).getUTCDay(); }
+  function schedMD(key) { var a = String(key).split('-'); return Number(a[1]) + '/' + Number(a[2]); }
+  function schedDays(a, b) { return Math.round((schedMs(b) - schedMs(a)) / 86400000) + 1; }
+  function schedOnDate(it, key) { return it.startDate <= key && key <= (it.endDate || it.startDate); }
+  function schedWeekOf(key) {
+    var wd = schedWd(key);
+    return { start: schedAdd(key, -wd), end: schedAdd(key, 6 - wd) };
+  }
+  function schedShiftMonth(ym, dir) {
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) + dir;
+    if (m < 1) { m = 12; y--; }
+    if (m > 12) { m = 1; y++; }
+    return y + '-' + two(m);
+  }
+  function schedItems() {
+    return (state.schedule && Array.isArray(state.schedule.items)) ? state.schedule.items : [];
+  }
+  /** 불참 일정에 나오는 멤버 — 많이 나온 순, 같으면 이름순 */
+  function schedMembers(items) {
+    var cnt = {};
+    items.forEach(function (it) {
+      if (it && it.type === 'UNAVAILABLE' && it.name) cnt[it.name] = (cnt[it.name] || 0) + 1;
+    });
+    return Object.keys(cnt).sort(function (a, b) {
+      if (cnt[b] !== cnt[a]) return cnt[b] - cnt[a];
+      return a.localeCompare(b, 'ko');
+    }).map(function (n) { return { name: n, n: cnt[n] }; });
+  }
+  function schedSortAsc(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.startDate !== b.startDate) return a.startDate < b.startDate ? -1 : 1;
+      var at = a.startTime || '', bt = b.startTime || '';
+      if (at !== bt) return at < bt ? -1 : 1;
+      var an = a.type === 'SCHEDULED' ? '' : (a.name || '');
+      var bn = b.type === 'SCHEDULED' ? '' : (b.name || '');
+      return an < bn ? -1 : (an > bn ? 1 : 0);
+    });
+  }
+  function schedTitle(it) {
+    if (it.type === 'SCHEDULED') return it.startTime ? ('모임 ' + it.startTime) : '모임';
+    return (it.name || '') + ' 불참';
+  }
+  function schedRangeText(it) {
+    var ed = it.endDate || it.startDate;
+    if (ed === it.startDate) return '';
+    return schedMD(it.startDate) + ' ~ ' + schedMD(ed) + ' (' + schedDays(it.startDate, ed) + '일)';
+  }
+  function schedBadge(it) {
+    return '<span class="sc-badge ' + (it.type === 'SCHEDULED' ? 'meet' : 'away') + '">' + SCHED_LABEL[it.type] + '</span>';
+  }
+  function schedChev(dir) {
+    var d = dir === 'prev' ? 'M15 5l-7 7 7 7' : (dir === 'next' ? 'M9 5l7 7-7 7' : 'M5 9l7 7 7-7');
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>';
+  }
+  /** 달력 칸의 도트 — 최대 2개 + 나머지는 +N */
+  function schedDots(evs) {
+    if (!evs.length) return '';
+    var out = '', max = evs.length > 2 ? 2 : evs.length;
+    for (var i = 0; i < max; i++) out += '<i class="sc-dot ' + (evs[i].type === 'SCHEDULED' ? 's' : 'u') + '"></i>';
+    if (evs.length > 2) out += '<span class="sc-more">+' + (evs.length - 2) + '</span>';
+    return out;
+  }
+  function schedTypeBtn(id, label, n, cur) {
+    return '<button type="button" data-act="schedtype" data-filter="' + id + '" class="' + (cur === id ? 'on' : '') + '" ' +
+      'aria-pressed="' + (cur === id ? 'true' : 'false') + '">' + label + '<span class="n">' + n + '</span></button>';
+  }
+  function schedMemBtn(id, label, n, cur) {
+    return '<button type="button" class="sc-mchip' + (cur === id ? ' on' : '') + '" data-act="schedmember" data-member="' + esc(id) + '" ' +
+      'aria-pressed="' + (cur === id ? 'true' : 'false') + '">' + esc(label) + '<span class="n">' + n + '</span></button>';
+  }
+  function schedItemRow(it) {
+    var rg = schedRangeText(it);
+    return '<div class="sc-item">' + schedBadge(it) +
+      '<span class="sc-tx">' + esc(schedTitle(it)) + '</span>' +
+      (rg ? '<span class="sc-sub">' + esc(rg) + '</span>' : '') + '</div>';
+  }
+  function schedRow(it, today) {
+    var wd = SCHED_WD[schedWd(it.startDate)];
+    var ed = it.endDate || it.startDate;
+    var when = '';
+    if (ed >= today) {
+      if (schedOnDate(it, today)) when = '<span class="sc-when today">오늘</span>';
+      else {
+        var dn = Math.round((schedMs(it.startDate) - schedMs(today)) / 86400000);
+        when = '<span class="sc-when">' + (dn === 1 ? '내일' : 'D-' + dn) + '</span>';
+      }
+    }
+    var sub = '';
+    if (ed !== it.startDate) sub = schedRangeText(it) + (ed >= today && it.startDate < today ? ' · 진행 중' : '');
+    return '<div class="sc-row">' +
+      '<div class="sc-date' + (schedOnDate(it, today) ? ' today' : '') + '"><b>' + schedMD(it.startDate) + '</b><span>' + wd + '</span></div>' +
+      '<div class="sc-info"><div class="sc-rowt">' + schedBadge(it) + '<b>' + esc(schedTitle(it)) + '</b></div>' +
+        (sub ? '<div class="sc-rows">' + esc(sub) + '</div>' : '') + '</div>' + when + '</div>';
+  }
+
+  function renderSchedule() {
+    var head = topbar();
+    var today = schedTodayKey();
+    if (!state.schedMonth) state.schedMonth = today.slice(0, 7);
+    if (!state.schedDay) state.schedDay = today;
+
+    var s = state.schedule;
+    if (!s || !Array.isArray(s.items)) {
+      return head + '<div class="wrap">' +
+        '<div class="card empty"><b>민코드 일정을 불러오지 못했어요.</b><br>' +
+          '인터넷 연결을 확인한 뒤 다시 불러와 주세요.' +
+          '<div class="sc-retry"><button type="button" class="btn" data-act="schedreload">다시 불러오기</button></div></div>' +
+        '<div class="note">· 민코드 홈(lostark.mincode.kr) 캘린더의 모임·불참 일정을 하루 3회(07:15·15:15·23:15) 갱신 때 받아 와요.</div>' +
+        '</div>' + tabbar();
+    }
+
+    var all = schedItems();
+    var type = (state.schedType === 'SCHEDULED' || state.schedType === 'UNAVAILABLE') ? state.schedType : 'all';
+    var members = schedMembers(all);
+    var member = state.schedMember;
+    if (member !== 'all' && !members.some(function (m) { return m.name === member; })) { member = 'all'; state.schedMember = 'all'; }
+    var filtered = schedSortAsc(all.filter(function (it) {
+      return (type === 'all' || it.type === type) && (member === 'all' || it.name === member);
+    }));
+    var filterOn = type !== 'all' || member !== 'all';
+
+    // 오늘 불참 · 이번 주(일~토) 모임·불참
+    var todayAway = all.filter(function (it) { return it.type === 'UNAVAILABLE' && schedOnDate(it, today); });
+    var wk = schedWeekOf(today);
+    var wkItems = all.filter(function (it) { return it.startDate <= wk.end && (it.endDate || it.startDate) >= wk.start; });
+    var wkMeet = 0, wkAway = 0;
+    wkItems.forEach(function (it) { if (it.type === 'SCHEDULED') wkMeet++; else wkAway++; });
+    var nMeet = all.filter(function (it) { return it.type === 'SCHEDULED'; }).length;
+    var nAway = all.filter(function (it) { return it.type === 'UNAVAILABLE'; }).length;
+
+    var summary =
+      '<div class="summary sc-sum">' +
+        '<div class="box' + (todayAway.length ? ' rose' : '') + '"><div class="k">오늘 불참</div>' +
+          '<div class="v">' + todayAway.length + '<small>명</small></div>' +
+          '<div class="s">' + (todayAway.length ? esc(todayAway.map(function (it) { return it.name; }).join(' · ')) : '오늘 불참 없음') + '</div></div>' +
+        '<div class="box"><div class="k">이번 주 모임·불참</div>' +
+          '<div class="v">' + wkItems.length + '<small>건</small></div>' +
+          '<div class="s">모임 ' + wkMeet + ' · 불참 ' + wkAway + ' · ' + schedMD(wk.start) + '~' + schedMD(wk.end) + '</div></div>' +
+        '<div class="box upd"><div class="k">마지막 갱신</div>' +
+          '<div class="v">' + esc(fmtDateTime(s.updated)) + '</div>' +
+          '<div class="s">하루 3회(07:15·15:15·23:15) 갱신</div></div>' +
+      '</div>' +
+      (state.scheduleErr ? '<div class="sc-stale"><span>최신 일정을 못 받아 마지막으로 받은 일정을 보여요</span>' +
+        '<button type="button" data-act="schedreload">다시</button></div>' : '');
+
+    var filterHtml =
+      '<div class="sc-filterbar">' +
+        '<div class="seg sc-type">' + schedTypeBtn('all', '전체', all.length, type) +
+          schedTypeBtn('SCHEDULED', '모임', nMeet, type) + schedTypeBtn('UNAVAILABLE', '불참', nAway, type) + '</div>' +
+        '<span class="cnt">' + (filterOn ? '표시 <b>' + filtered.length + '</b>/' + all.length : '전체 <b>' + all.length + '</b>') + '건</span>' +
+      '</div>' +
+      '<div class="sc-mem">' + schedMemBtn('all', '전체', all.length, member) +
+        members.map(function (m) { return schedMemBtn(m.name, m.name, m.n, member); }).join('') + '</div>';
+
+    // 달력 그리드 (일요일 시작)
+    var ym = /^\d{4}-\d{2}$/.test(state.schedMonth) ? state.schedMonth : today.slice(0, 7);
+    state.schedMonth = ym;
+    var vy = Number(ym.slice(0, 4)), vm = Number(ym.slice(5, 7));
+    var firstMs = Date.UTC(vy, vm - 1, 1);
+    var gridStartMs = firstMs - new Date(firstMs).getUTCDay() * 86400000;
+    var lastMs = Date.UTC(vy, vm, 0);
+    var gridDays = Math.ceil(((lastMs - gridStartMs) / 86400000 + 1) / 7) * 7;
+    var cells = '';
+    for (var i = 0; i < gridDays; i++) {
+      var key = schedKey(gridStartMs + i * 86400000);
+      var outM = Number(key.slice(5, 7)) !== vm;
+      var evs = filtered.filter(function (it) { return schedOnDate(it, key); });
+      var evDot = evs.slice().sort(function (a, b) { return (a.type === 'SCHEDULED' ? 0 : 1) - (b.type === 'SCHEDULED' ? 0 : 1); });
+      var lbl = Number(key.slice(5, 7)) + '월 ' + Number(key.slice(8, 10)) + '일 ' + SCHED_WD[schedWd(key)] + '요일' + (evs.length ? ' · ' + evs.length + '건' : '');
+      var isSel = key === state.schedDay;
+      cells += '<button type="button" class="sc-day' + (outM ? ' out' : '') + (key === today ? ' today' : '') + (isSel ? ' sel' : '') + '" ' +
+        'data-act="sday" data-date="' + key + '" aria-label="' + esc(lbl) + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+        '<span class="dn">' + Number(key.slice(8, 10)) + '</span>' +
+        '<span class="sc-dots">' + schedDots(evDot) + '</span></button>';
+    }
+    var calHtml =
+      '<div class="sc-cal">' +
+        '<div class="sc-cal-h">' +
+          '<button type="button" class="sc-nav" data-act="smonth" data-dir="-1" aria-label="이전 달">' + schedChev('prev') + '</button>' +
+          '<div class="sc-month">' + vy + '년 ' + vm + '월</div>' +
+          '<button type="button" class="sc-nav" data-act="smonth" data-dir="1" aria-label="다음 달">' + schedChev('next') + '</button>' +
+          (ym !== today.slice(0, 7) ? '<button type="button" class="sc-todaybtn" data-act="schedtoday">오늘</button>' : '') +
+        '</div>' +
+        '<div class="sc-wd">' + SCHED_WD.map(function (w, idx) { return '<span class="' + (idx === 0 ? 'sun' : '') + '">' + w + '</span>'; }).join('') + '</div>' +
+        '<div class="sc-grid">' + cells + '</div>' +
+        '<div class="sc-legend"><span><i class="sc-dot s"></i>모임</span><span><i class="sc-dot u"></i>불참</span>' +
+          (filterOn ? '<span class="sc-fnote">필터 적용 중</span>' : '') + '</div>' +
+      '</div>';
+
+    // 고른 날 상세 — 그 달 안의 날짜를 골랐을 때만
+    var selInMonth = state.schedDay && state.schedDay.slice(0, 7) === ym;
+    var detailHtml;
+    if (selInMonth) {
+      var selEvs = schedSortAsc(filtered.filter(function (it) { return schedOnDate(it, state.schedDay); }));
+      detailHtml = '<div class="sc-detail">' +
+        '<div class="sc-detail-h"><b>' + schedMD(state.schedDay) + ' (' + SCHED_WD[schedWd(state.schedDay)] + ')</b>' +
+          (state.schedDay === today ? '<span class="sc-tag">오늘</span>' : '') +
+          '<span class="sc-dc">' + selEvs.length + '건' + (filterOn ? ' · 필터' : '') + '</span></div>' +
+        (selEvs.length ? selEvs.map(schedItemRow).join('') :
+          '<div class="sc-none">' + (filterOn ? '이 날은 필터에 맞는 일정이 없어요' : '이 날은 일정이 없어요') + '</div>') +
+      '</div>';
+    } else {
+      detailHtml = '<div class="sc-detail"><div class="sc-none">달력에서 날짜를 누르면<br>그날 일정이 여기 나와요</div></div>';
+    }
+
+    // 다가오는 일정(오늘부터) · 지난 일정(접힘)
+    var upcoming = filtered.filter(function (it) { return (it.endDate || it.startDate) >= today; });
+    var past = filtered.filter(function (it) { return (it.endDate || it.startDate) < today; }).slice().reverse();
+    var upHtml = '<div class="sc-sec"><b>다가오는 일정</b><span class="n">' + upcoming.length + '건</span></div>' +
+      (upcoming.length ? '<div class="sc-list">' + upcoming.map(function (it) { return schedRow(it, today); }).join('') + '</div>'
+        : '<div class="card empty">다가오는 일정이 없어요.</div>');
+    var pastHtml = past.length ?
+      '<button type="button" class="sc-pastbtn" data-act="schedpast" aria-expanded="' + (state.schedPast ? 'true' : 'false') + '">지난 일정 ' + past.length + '건 ' + (state.schedPast ? '접기' : '보기') + schedChev('down') + '</button>' +
+      (state.schedPast ? '<div class="sc-list">' + past.map(function (it) { return schedRow(it, today); }).join('') + '</div>' : '') : '';
+
+    var rgTxt = (s.range && s.range.start && s.range.end) ? (' · 받아 둔 범위 <b>' + esc(schedMD(s.range.start) + ' ~ ' + schedMD(s.range.end)) + '</b>') : '';
+    var note = '<div class="note">· 민코드 홈(<b>lostark.mincode.kr</b>) 캘린더의 모임·불참 일정을 <b>하루 3회(07:15·15:15·23:15)</b> 갱신할 때 받아 와요' + rgTxt + '.<br>' +
+      '· 날짜를 누르면 그날 상세가 달력 아래에 나와요. <b>초록 점</b>은 모임, <b>회색 점</b>은 불참이에요.</div>';
+
+    return head +
+      '<div class="wrap">' +
+        summary + filterHtml +
+        '<div class="sc-main">' + calHtml + detailHtml + '</div>' +
+        upHtml + pastHtml + note +
+      '</div>' + tabbar();
+  }
+
   /* ---------------- 주차 롤오버 ---------------- */
   function checkWeekRollover() {
     var wk = Core.weekKeyAt(Date.now());
@@ -9186,6 +9616,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var html;
     if (state.tab === 'raid') html = renderRaid();
     else if (state.tab === 'homework') html = renderHomework();
+    else if (state.tab === 'schedule') html = renderSchedule();
     else if (state.tab === 'synergy') html = renderSynergy();
     else if (state.tab === 'search') html = renderSearch();
     else html = renderRoster();
@@ -9230,10 +9661,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                  (el.getAttribute('data-code') || '') + '|' +
                  (el.getAttribute('data-mid') || '') + '|' +
                  (el.getAttribute('data-on') || '') + '|' +
-                 (el.getAttribute('data-n') || ''))) return;
+                 (el.getAttribute('data-n') || '') + '|' +
+                 (el.getAttribute('data-dir') || '') + '|' +
+                 (el.getAttribute('data-date') || '') + '|' +
+                 (el.getAttribute('data-member') || ''))) return;
 
     if (act === 'tab') {
       state.tab = el.getAttribute('data-tab');
+      if (state.tab === 'schedule') {
+        if (!state.schedMonth) state.schedMonth = schedTodayKey().slice(0, 7);
+        if (!state.schedDay) state.schedDay = schedTodayKey();
+      }
       state.memoEdit = null;
       state.ovSheet = null;
       state.rewardSheet = false;
@@ -9249,7 +9687,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var nb = el;
       nb.disabled = true;
       nb.textContent = '…';
-      Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true), fetchMincodeMemos(true)])
+      Promise.all([fetchJSON('./data.json'), fetchJSON('./raids.json'), fetchParty(true), fetchMincodeMemos(true), fetchSchedule(true)])
         .then(function (res) {
           state.data = res[0]; state.raids = res[1];
           render();
@@ -9286,6 +9724,44 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       state.partyRaid = (pg === 'all' || PARTY_TAB_ORDER.indexOf(pg) >= 0) ? pg : 'all';
       state.memoEdit = null;
       saveStore(); render(); return;
+    }
+
+    // 일정 탭: 유형(전체·모임·불참) / 멤버 필터 / 달 이동 / 날짜 선택 / 지난 일정 / 다시 불러오기 (v1225c)
+    if (act === 'schedtype') {
+      var stv = el.getAttribute('data-filter') || 'all';
+      state.schedType = (stv === 'SCHEDULED' || stv === 'UNAVAILABLE') ? stv : 'all';
+      render(); return;
+    }
+    if (act === 'schedmember') {
+      state.schedMember = el.getAttribute('data-member') || 'all';
+      render(); return;
+    }
+    if (act === 'smonth') {
+      var sdir = el.getAttribute('data-dir') === '-1' ? -1 : 1;
+      state.schedMonth = schedShiftMonth(state.schedMonth || schedTodayKey().slice(0, 7), sdir);
+      render(); return;
+    }
+    if (act === 'schedtoday') {
+      var tk = schedTodayKey();
+      state.schedMonth = tk.slice(0, 7);
+      state.schedDay = tk;
+      render(); return;
+    }
+    if (act === 'sday') {
+      var dk = el.getAttribute('data-date') || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dk)) {
+        state.schedDay = dk;
+        state.schedMonth = dk.slice(0, 7);
+      }
+      render(); return;
+    }
+    if (act === 'schedpast') { state.schedPast = !state.schedPast; render(); return; }
+    if (act === 'schedreload') {
+      fetchSchedule(true).then(function () {
+        render();
+        toast(state.schedule ? '일정을 불러왔어요' : '일정을 불러오지 못했어요');
+      });
+      return;
     }
 
     // 시너지 탭: 종류별 거르기
@@ -10070,6 +10546,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
                      move: synMoveSlot, verdict: synVerdict, pick: synPickOf,
                      combo8: synSlot8Keys, add8: synAdd8, remove8: synRemove8,
                      arrange8: synArrange8, save8: synSlot8Save };  // 점검용 — 시너지 파티 계산 (8칸)
+  window.LOA_SCHED = {   // 점검용 — 일정 탭
+    items: schedItems, today: schedTodayKey, week: schedWeekOf,
+    members: function () { return schedMembers(schedItems()); },
+    filtered: function () {
+      var t = state.schedType, m = state.schedMember;
+      return schedSortAsc(schedItems().filter(function (it) {
+        return (t === 'all' || it.type === t) && (m === 'all' || it.name === m);
+      }));
+    },
+    refresh: fetchSchedule
+  };
   window.LOA_COOP = {   // 점검용 — 파티 조율
     ui: cpUI,
     create: cpCreateRoom, join: cpJoinRoom, leave: cpLeaveRoom,
