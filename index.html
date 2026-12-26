@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1225f">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1225f">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1225f">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1225f">
+<link rel="manifest" href="./manifest.json?v=1226a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1226a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1226a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1226a">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -243,6 +243,8 @@ button { cursor: pointer; border: none; background: none; }
   background: #1a2333; border: 1px solid #26314a;
   border-radius: 8px; padding: 2px 8px;
 }
+/* 각인 배지(절실한 구원 등)는 종족·시너지 배지와 같은 줄에 (v1226a) */
+.char .meta.badges .engrave { margin-top: 0; font-size: 10.5px; padding: 1px 7px; border-radius: 7px; line-height: 1.6; }
 .char .metrics {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
   margin-top: 10px;
@@ -1283,6 +1285,20 @@ table.rwd-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-
   .syn-cards { column-gap: 14px; }
 }
 
+/* ---------- PC 넓은 화면(1000px~) — 시원하고 또렷하게 (v1226a) ----------
+   · #app·탭바를 1360px까지 넓히고 원정대 탭은 3열 카드 그리드 · 정렬 바는 컴팩트하게 */
+@media (min-width: 1000px) {
+  #app, .tabbar { max-width: 1360px; }
+  .wrap { padding: 20px 26px 16px; column-gap: 16px; row-gap: 12px; }
+  .summary .box { padding: 13px 15px; }
+  .summary .k { font-size: 11.5px; }
+  .summary .v { font-size: 21px; letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
+  .summary .s { font-size: 11px; }
+  .wrap.roster { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 12px; }
+  .sortbar { justify-content: flex-start; }
+  .sortbar button { flex: 0 0 auto; padding: 8px 20px; }
+}
+
 /* 탭이 6개(원정대·숙제·레이드·일정·시너지·검색) — 좁은 폰(390px)에서도 글자가 겹치거나 잘리지 않게 줄인다 (v1225c) */
 @media (max-width: 420px) {
   .tabbar { padding-left: 4px; padding-right: 4px; }
@@ -1547,6 +1563,7 @@ label.fld > span { display: block; font-size: 11px; font-weight: 700; color: var
 .filter-row button:active { background: #1b2434; }
 .diff-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
 .diff-row select { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 8px 10px; }
+.diff-row .btn { flex: 0 0 auto; white-space: nowrap; }   /* '전체 보기' 가 '전체 보 / 기' 로 꺾이지 않게 (v1226a) */
 
 /* 캐릭터 풀 */
 .pool { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -1652,15 +1669,22 @@ html.no-select, html.no-select * {
 /* 자리 4칸 — 폰은 2×2, 넓은 화면은 한 줄 */
 .slots4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
 @media (min-width: 700px) { .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* 태블릿·아이패드(720px~) — 1파티·2파티 카드를 한 줄에 2개씩.
-   1파티·2파티 사이 간격을 넓혀 두 카드가 또렷이 나뉘게 (v1225b) */
+/* 태블릿 세로(720px~999px) — 1파티·2파티 카드를 한 줄에 2개씩, 자리는 2×2.
+   카드가 반 폭일 때 4칸을 한 줄에 넣으면 닉네임이 1글자로 잘려서 2×2 로 둔다 (v1226a) */
 .parties { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .parties > .party { margin-top: 0; }
-@media (min-width: 720px) {
+@media (min-width: 720px) and (max-width: 999.98px) {
   .parties { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
   .parties > .party:only-child { grid-column: 1 / -1; }
-  .parties > .party:only-child .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .parties .slots4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parties .psub .slots4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parties > .party:only-child .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .parties > .party:only-child .psub .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* PC(1000px~) — 파티 카드 1열 풀폭, 자리 4칸 한 줄 (자리마다 최소 ~220px 확보 → 닉네임·템렙·전투력이 시원하게) */
+@media (min-width: 1000px) {
+  .parties { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .parties .slots4, .parties .psub .slots4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 /* 8칸 파티 한 장 — 안쪽 1파티(1~4번)·2파티(5~8번)를 라벨 + 묶음 박스로 나눈다 (v1225b) */
 .psubs { display: grid; gap: 8px; margin-top: 8px; }
@@ -1686,18 +1710,30 @@ html.no-select, html.no-select * {
 }
 .slotbox .chi { display: flex; flex-direction: row; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; }
 .slotbox .cmeta { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
-.slotbox .cline { display: flex; flex-direction: row; align-items: baseline; gap: 4px; min-width: 0; }
-.slotbox .cn { font-size: 11.5px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 닉네임 줄 — 템렙·전투력(줄바꿈 안 함)이 자리를 다 먹으면 닉네임이 0px 로 줄어 안 보이던 문제(v1226a).
+   좁으면 템렙·전투력이 다음 줄로 내려가고 닉네임은 ellipsis 로 남긴다 */
+.slotbox .cline { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 1px 4px; min-width: 0; }
+.slotbox .cn { flex: 0 1 auto; max-width: 100%; font-size: 11.5px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slotbox .clv { flex: none; font-size: 10px; font-weight: 800; color: var(--gold); white-space: nowrap; }
 .slotbox .cc { display: block; min-width: 0; font-size: 9.5px; color: var(--dim2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slotbox .cown { display: block; min-width: 0; font-size: 9px; font-weight: 700; color: #b9c3d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slotbox .csyn { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
-.slotbox .csyn .syn { padding: 1px 4px; border-radius: 5px; font-size: 8.5px; font-weight: 700; line-height: 1.3; }
+.slotbox .csyn .syn { padding: 1px 4px; border-radius: 5px; font-size: 8.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .slotbox .cbtns { display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: none; }
 .slotbox .swap, .slotbox .rm { width: 20px; height: 20px; border-radius: 6px;
   display: grid; place-items: center; font-size: 10px; line-height: 1; color: var(--dim2); background: rgba(10, 13, 21, .55); }
 .slotbox .swap:active { color: var(--gold); background: var(--gold-soft); }
 .slotbox .rm:active { color: var(--rose); background: rgba(255, 128, 147, .16); }
+/* 좁은 화면(폰·태블릿 세로, ~999px) — 자리 4칸이 2×2 로 좁으니 엠블럼·버튼을 살짝 줄여 긴 닉네임까지 들어가게 (v1226a) */
+@media (max-width: 999.98px) {
+  .slotbox.filled { padding: 5px 2px 5px 5px; gap: 4px; }
+  .slotbox .chi { gap: 4px; }
+  .slotbox .chi .cicon.sm { width: 15px; height: 15px; flex-basis: 15px; }
+  .slotbox .chi .cicon.sm img { width: 12px; height: 12px; }
+  .slotbox .chi .cicon.sm svg { width: 10px; height: 10px; }
+  .slotbox .cbtns { gap: 1px; }
+  .slotbox .swap, .slotbox .rm { width: 18px; height: 18px; font-size: 9.5px; }
+}
 .slotbox.sup {
   border-color: var(--sup-line); border-left: 4px solid var(--sup);
   background: linear-gradient(90deg, var(--sup-soft) 0%, #16202e 72%);
@@ -4106,7 +4142,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
   function synChip(type, val) { return synChipHtml(type, val); }
   function synChips(cls, engraving, max) {
-    return synPick(cls, engraving, max).map(function (t) { return synChipHtml(t[0], t[1]); }).join('');
+    var picked = synPick(cls, engraving, max);
+    /* 서폿 캐릭터는 공이속·마나 회복·정화·피감을 길게 나열하지 않고 '서폿' 배지 하나만 (v1226a).
+       시너지 데이터(SYN_DATA)와 파티 판정·도감은 그대로 둔다 */
+    if (picked.some(function (t) { return t[0] === 'sup'; })) return synChipHtml('sup', '');
+    return picked.map(function (t) { return synChipHtml(t[0], t[1]); }).join('');
   }
   /** 줄 안의 가운뎃점 — 배지 옆에서 붙어 보이지 않게 CSS(.sep)로 좌우 여백을 준다 */
   function sep() { return '<span class="sep">·</span>'; }
@@ -4261,11 +4301,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1225f" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1226a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1225f</b></p></div>' +
+            ' <b class="ver">v1226a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -4525,7 +4565,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var meta1 = esc(c.server || '') + sep() + esc(c.class || '');
     if (rank) meta1 += sep() + '<span class="nw">전체 ' + Core.fmtGold(rank) + '위' +
       (pct ? ' (' + pct + '%)' : '') + '</span>';
-    var meta2 = raceChip(c.class) + synChips(c.class, c.engraving);
+    var meta2 = raceChip(c.class) + synChips(c.class, c.engraving) +
+      (c.engraving ? '<span class="engrave">' + esc(c.engraving) + '</span>' : '');
     var picked = pickOn(state.hwChars, c.nickname);
     return '<div class="card char ' + (idx === 0 ? 'top1' : '') + (picked ? '' : ' off') + '">' +
       '<div class="head">' +
@@ -4537,7 +4578,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '</div>' +
         '<div class="ilvl">' + Core.fmtNum(c.item_level) + '</div>' +
       '</div>' +
-      (c.engraving ? '<span class="engrave">' + esc(c.engraving) + '</span>' : '') +
       '<div class="metrics">' +
         metricBlock('로펙', c.best_lopec_score, c.current_lopec_score, 'lopec', c.best_lopec_score_at, c.stale) +
         metricBlock('전투력', c.best_combat_power, c.current_combat_power, 'cp', c.best_combat_power_at, c.stale) +
@@ -4564,7 +4604,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     };
 
     return topbar() +
-      '<div class="wrap">' +
+      '<div class="wrap roster">' +
         '<div class="summary">' +
           '<div class="box"><div class="k">캐릭터</div><div class="v">' + n + '<small>명</small></div></div>' +
           '<div class="box"><div class="k">로펙 최고</div><div class="v">' + Core.fmtNum(bestLopec) + '</div></div>' +
