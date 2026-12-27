@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1227a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1227a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1227a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1227a">
+<link rel="manifest" href="./manifest.json?v=1227b">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1227b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1227b">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1227b">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -1544,6 +1544,8 @@ label.fld > span { display: block; font-size: 11px; font-weight: 700; color: var
 .btn.gold { background: var(--gold-soft); border-color: rgba(246, 199, 91, .5); color: #ffe0a3; }
 .btn.block { width: 100%; }
 .btn.on { background: rgba(167, 139, 250, .16); border-color: rgba(167, 139, 250, .5); color: #ddd2ff; }
+.btn:disabled, .btn[disabled] { opacity: .55; cursor: default; }
+.btn:disabled:active, .btn[disabled]:active { transform: none; }
 .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
 .btn-row .grow { flex: 1 1 auto; }
 .hint2 { font-size: 10.5px; line-height: 1.6; color: #6f7c92; margin-top: 7px; }
@@ -4301,11 +4303,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1227a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1227b" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1227a</b></p></div>' +
+            ' <b class="ver">v1227b</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -5615,7 +5617,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     dataSig: '',       // 방 데이터 지문 — 폴링이 같은 값을 다시 그리지 않게
     rep: '',           // 공대에서 보일 내 대표 캐릭터명
     includeMincode: false, // 민코드 파티 배정 캐릭터도 후보·자동 조율에 포함할지 (v1225a · 기본 제외)
-    loading: false
+    loading: false,
+    joining: '',        // 참여 버튼을 누른 방 코드 — 받아 오는 동안 버튼을 '불러오는 중…' 으로 (v1227b)
+    opening: '',        // 내 공대방 행을 눌러 여는 중인 방 코드 (v1227b)
+    joinDraft: null     // 참여 패널에 입력해 둔 값 — 다시 그려도 유지 (v1227b)
   };
 
   /* ------------------------------ 기기에만 기억 ------------------------------ */
@@ -5862,13 +5867,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       clearInterval(cpUI.poll); cpUI.poll = null;
     }
   }
-  function cpConnect() {
+  function cpConnect(opts) {
     cpDisconnect();
     if (!cpUI.room) return;
+    if (!cpUI.room.key) cpUI.room.key = cpPathKey(cpUI.room.code);   // 코드만 있어도 바로 받아 온다 (v1227b)
     cpRollDoneWeek();       // 불러온 방의 완료가 지난 주차 것이면 여기서 끈다
     cpUI.status = 'connecting';
     cpPolling(true);
-    cpOtherStart();
+    // EventSource·4초 폴링을 기다리지 않고 즉시 1회 받아 온다 (v1227b).
+    // 방금 cpJoinRoom/cpCreateRoom 에서 받아 온 데이터가 있으면(fresh) 중복 요청은 건너뛴다.
+    if (!(opts && opts.fresh)) cpRefresh().catch(function () {});
+    // 다른 공대방 배치는 지금 방 요청·첫 화면 뒤에 (v1227b)
+    setTimeout(function () { if (cpUI.room) cpOtherStart(); }, 0);
     try {
       cpUI.es = new EventSource(cpApi('/' + cpUI.room.key + '.json'));
       cpUI.es.onopen = function () { cpUI.status = 'live'; cpLive(); };
@@ -5884,20 +5894,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           cpLive();
         } catch (e) { /* 무시 */ }
       };
-      cpUI.es.onerror = function () { cpUI.status = 'polling'; cpPolling(true); cpLive(); };
+      cpUI.es.onerror = function () {
+        if (!cpUI.data) {
+          // 아직 방 데이터를 못 받았으면 '동기화 중'이 아니라 오류 + 다시 불러오기로 (v1227b)
+          if (cpUI.status !== 'error') { cpUI.status = 'error'; cpLive(); }
+        } else {
+          cpUI.status = 'polling'; cpLive();
+        }
+        cpPolling(true);
+      };
     } catch (e) {
-      cpUI.status = 'polling';
+      cpUI.status = cpUI.data ? 'polling' : 'error';
       cpPolling(true);
     }
     cpLive();
   }
   function cpRefresh() {
     if (!cpUI.room) return Promise.resolve();
+    if (!cpUI.room.key) cpUI.room.key = cpPathKey(cpUI.room.code);
     if (document.hidden) return Promise.resolve();   // 가려진 동안은 서버에 묻지 않는다
     return cpGet('/' + cpUI.room.key + '.json').then(function (d) {
       if (!d) return;
+      var wasErr = cpUI.status === 'error';
       if (cpUI.status !== 'live') cpUI.status = 'polling';
-      if (!cpSetData(d)) return;                     // 같은 내용이면 화면을 다시 그리지 않는다
+      if (!cpSetData(d)) { if (wasErr) cpLive(); return; }   // 같은 내용이면 화면을 다시 그리지 않는다
       cpInvalidate();
       cpCacheAssignments();
       cpLive();
@@ -5956,7 +5976,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           cpUI.data = payload;
           cpTouchRoom({ code: code, name: name, title: (opts && opts.title) || '', pin: pin, hasPin: !!pin });
           cpStoreSave();
-          cpConnect();
+          cpConnect({ fresh: true });
           toast('방을 만들었어요 · 코드 ' + code);
           return cpUI.room;
         });
@@ -5971,31 +5991,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!code) return Promise.reject(new Error('방 코드를 입력해 주세요.'));
     var key = cpPathKey(code);
     var name = String((opts && opts.name) || '').trim() || cpRepName();
-    return cpGet('/' + key + '.json').then(function (d) {
+    var pre = (opts && opts.prefetched) || null;   // cpRoomMeta 가 이미 받아 둔 방 데이터 (v1227b)
+    if (!cpUI.data) cpUI.status = 'connecting';    // 첫 화면부터 '불러오는 중' (v1227b)
+    return (pre ? Promise.resolve(pre) : cpGet('/' + key + '.json')).then(function (d) {
       if (!d) throw new Error('방 ' + code + ' 을(를) 찾지 못했어요. 코드를 확인해 주세요.');
       var need = (d.meta && d.meta.pin) ? String(d.meta.pin) : '';
       if (need && need !== pin) throw new Error('비밀번호가 맞지 않아요.');
       cpUI.room = { code: code, pin: pin, key: key, name: name };
       cpUI.partyFold = {};
       cpUI.rep = name;
-      cpUI.data = d;
+      cpSetData(d);     // 방 데이터를 먼저 세팅 — 화면을 바로 그린다 (v1227b)
       cpRollDoneWeek();     // 지난 주차 완료면 들어오자마자 끈다
-      try { cpUI.dataSig = JSON.stringify(cpUI.data || null); } catch (e) {}
       cpTouchRoom({ code: code, name: name, title: (d.meta && d.meta.title) || '', pin: pin, hasPin: !!need });
       cpStoreSave();
-      return cpUpsertMe(name).then(function () {
-        cpConnect();
-        return cpUI.room;
-      }, function () {
-        cpConnect();
-        return cpUI.room;
-      });
+      // 받아 온 방 데이터로 즉시 연결·렌더 — 내 원정대 올리기(PUT) 완료를 기다리지 않는다 (v1227b)
+      cpConnect({ fresh: true });
+      cpLive();
+      // 내 원정대 기록은 백그라운드로 — 서버의 소유자(owner)·기존 캐릭터(prev.chars)는 cpUpsertMe 가 보존한다
+      cpUpsertMe(name).then(function () {
+        if (cpUI.room && cpUI.room.key === key) { cpInvalidate(); cpCacheAssignments(); cpLive(); }
+      }, function () {});
+      return cpUI.room;
+    }, function (e) {
+      if (!cpUI.room) cpUI.status = 'idle';
+      throw e;
     });
   }
 
   /** 방 안의 내 멤버 기록을 지금 원정대(data.json)로 맞춘다 */
   function cpUpsertMe(name) {
     if (!cpUI.room) return Promise.resolve(null);
+    var key = cpUI.room.key;
     var nm = name || cpUI.room.name || cpRepName();
     var me = cpMid(nm);
     var prev = (cpUI.data && cpUI.data.members && cpUI.data.members[me]) || {};
@@ -6007,8 +6033,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     cpUI.data = cpUI.data || {};
     cpUI.data.members = cpUI.data.members || {};
     cpUI.data.members[me] = rec;
-    return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(me) + '.json', rec).then(
-      function (r) { return r; },
+    return cpPut('/' + key + '/members/' + encodeURIComponent(me) + '.json', rec).then(
+      function (r) {
+        // PUT 을 기다리는 사이 들어온 실시간 데이터에 내 기록이 빠졌으면 다시 끼워 둔다 (v1227b)
+        if (cpUI.room && cpUI.room.key === key && cpUI.data) {
+          cpUI.data.members = cpUI.data.members || {};
+          cpUI.data.members[me] = rec;
+        }
+        return r;
+      },
       function (e) { return null; }
     );
   }
@@ -6023,6 +6056,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     cpUI.dataSig = '';
     cpUI.sheet = null;
     cpUI.slotPick = null;
+    cpUI.joining = '';
+    cpUI.opening = '';
+    cpUI.joinDraft = null;
     cpUI.notice = '방에서 나왔어요. 코드와 비밀번호를 넣으면 다시 들어올 수 있어요.';
     for (var i = 0; i < cpUI.rooms.length; i++) {
       if (cpUI.rooms[i].code === code) { cpUI.rooms[i].at = cpNowIso(); break; }
@@ -7120,6 +7156,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function cpApplyMincode() {
     if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
+    if (!cpUI.data) return Promise.reject(new Error('방 데이터를 아직 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'));
     if (!state.party || !state.party.assign) return Promise.reject(new Error('민코드 파티 정보가 아직 없어요. 지금·↻ 로 받아 온 뒤 다시 눌러 주세요.'));
     var plans = cpMincodePlan();
     if (!plans.length) return Promise.reject(new Error('민코드에 반영할 파티가 없어요.'));
@@ -7411,11 +7448,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     } };
     render();
   }
-  /** 방 메타만 읽어 비밀번호가 걸려 있는지 확인 (비밀번호 값은 읽지도 쓰지도 않는다) */
+  /** 비밀번호가 걸려 있는지 확인 — 방 전체를 한 번만 받아 그대로 넘긴다 (메타 따로 + 방 전체 다시 받기 없음 · v1227b) */
   function cpRoomMeta(code) {
-    return cpGet('/' + cpPathKey(code) + '/meta.json').then(function (m) {
-      if (m === null || m === undefined) return { exists: false, hasPin: false };
-      return { exists: true, hasPin: !!(m && m.pin) };
+    return cpGet('/' + cpPathKey(code) + '.json').then(function (d) {
+      if (d === null || d === undefined) return { exists: false, hasPin: false, data: null };
+      var m = (d && d.meta) || d;
+      return { exists: true, hasPin: !!(m && m.pin), data: d };
     });
   }
   /** 방 열기 — 기억된 비밀번호 · 공개 방은 누르면 바로 전환, 모르는 비밀번호일 때만 비번만 묻는다 (v1216u) */
@@ -7429,11 +7467,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var rec = cpRoomRec(code);
     var name = cpRepName() || (rec && rec.name) || '';
     cpUI.notice = '';   // 예전 실패 안내가 새 시트에 남지 않게 (v1216s)
-    function withPin(pin) {
-      return cpJoinRoom({ code: code, pin: pin, name: (rec && rec.name) || name }).then(function () {
+    cpUI.opening = code;
+    render();           // 누른 행을 '여는 중…' 으로 바로 표시 (v1227b)
+    function clear() { if (cpUI.opening === code) cpUI.opening = ''; }
+    function withPin(pin, prefetched) {
+      return cpJoinRoom({ code: code, pin: pin, name: (rec && rec.name) || name, prefetched: prefetched || null }).then(function () {
+        clear();
         cpUI.sheet = null;
         return { ok: true };
       }, function (e) {
+        clear();
         var msg = String((e && e.message) || '');
         if (msg.indexOf('비밀번호') >= 0) {
           if (rec) { rec.pin = ''; rec.hasPin = true; cpStoreSave(); }
@@ -7446,17 +7489,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (rec && rec.pin) return withPin(rec.pin);                 // 기억된 비밀번호 → 팝업 없이 바로
     if (rec && rec.hasPin === false) return withPin('');        // 공개 방(방 찾기·참여로 확인) → 팝업 없이 바로
     if (rec && rec.hasPin === true) {
+      clear();
       cpPinSheet(code, { name: name });                         // 비번 걸린 방, 기억은 없음 → 비번만 묻는다
       return Promise.resolve({ ok: false, needPin: true });
     }
-    // 비번 여부를 모르는 예전 기록 — 방 메타만 확인한다
+    // 비번 여부를 모르는 예전 기록 — 방을 한 번만 받아 확인하고, 그 데이터로 바로 참여한다 (v1227b)
     return cpRoomMeta(code).then(function (m) {
-      if (!m.exists) throw new Error('방 ' + code + ' 을(를) 찾지 못했어요. 코드를 확인해 주세요.');
+      if (!m.exists) { clear(); throw new Error('방 ' + code + ' 을(를) 찾지 못했어요. 코드를 확인해 주세요.'); }
       if (rec) { rec.hasPin = m.hasPin; cpStoreSave(); }
-      if (!m.hasPin) return withPin('');
+      if (!m.hasPin) return withPin('', m.data);
+      clear();
       cpPinSheet(code, { name: name });
       return { ok: false, needPin: true };
-    });
+    }, function (e) { clear(); throw e; });
   }
   function cpAutoRejoin() {
     var saved = cpUI.room;
@@ -7473,6 +7518,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         cpStoreSave();
       } else if (msg.indexOf('찾지 못했') >= 0) {
         cpUI.notice = '방 ' + saved.code + ' 이(가) 없어졌어요. (방이 지워졌거나 코드가 바뀜)';
+      } else if (cpUI.room && cpUI.room.code === saved.code) {
+        // 네트워크 등으로 못 받음 — 연결·폴링을 켜서 '불러오는 중 / 다시 불러오기' 로 이어 간다 (v1227b)
+        cpConnect();
       }
       return { ok: false, reason: msg };
     });
@@ -7488,6 +7536,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   function cpSummary() {
+    var code = cpUI.room ? (cpUI.room.code || cpUI.room.key || '-') : '-';
+    // 방 데이터를 아직 못 받았을 때 '0명 · 레이드 0개' 처럼 빈 방으로 보이지 않게 (v1227b)
+    if (cpUI.room && !cpUI.data) {
+      var err = cpUI.status === 'error';
+      var sub = err ? '불러오지 못함' : '불러오는 중';
+      var mark = err ? '—' : '…';
+      return '<div class="summary three">' +
+          '<div class="box"><div class="k">공대원</div><div class="v">' + mark + '</div><div class="s">' + sub + '</div></div>' +
+          '<div class="box"><div class="k">레이드 카드</div><div class="v">' + mark + '</div><div class="s">' + sub + '</div></div>' +
+          '<div class="box violet"><div class="k">방</div><div class="v" style="font-size:13px">' +
+            esc(code) + '</div><div class="s">' + cpStatusText() + '</div></div>' +
+        '</div>';
+    }
     var chars = cpAllChars().length;
     var mems = cpMembers().length;
     var bs = cpBoards();
@@ -7499,7 +7560,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="box"><div class="k">레이드 카드</div><div class="v">' + bs.length + '<small>개</small></div>' +
           '<div class="s">배정 ' + placed + '명</div></div>' +
         '<div class="box violet"><div class="k">방</div><div class="v" style="font-size:13px">' +
-          esc(cpUI.room ? cpUI.room.code : '-') + '</div><div class="s">' + cpStatusText() + '</div></div>' +
+          esc(code) + '</div><div class="s">' + cpStatusText() + '</div></div>' +
       '</div>';
   }
 
@@ -7525,24 +7586,44 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         code: f.code || '', pin: f.pin || '', name: f.name || cpRepName(), err: msg,
         pinOnly: !!prev.pinOnly, title: prev.title || ''
       } };
+    } else {
+      cpUI.joinDraft = { code: f.code || '', pin: f.pin || '', name: f.name || cpRepName() };
     }
     render();
     toast(msg);
   }
   /** 코드로 참여 — 시트의 [참여하기] 와 입력칸 엔터가 같은 길을 쓴다 */
   function cpJoinSubmit() {
+    if (cpUI.joining) return;            // 두 번 눌러도 한 번만 (v1227b)
     var f = cpJoinForm();
     if (!f.code) { cpJoinError('방 코드를 넣어 주세요', f); return; }
     var code = cpPathKey(f.code);
+    cpUI.joining = code;
+    cpUI.joinDraft = { code: f.code, pin: f.pin, name: f.name || cpRepName() };
+    if (cpJoinSheetOn()) {
+      var prev = (cpUI.sheet && cpUI.sheet.args) || {};
+      cpUI.sheet = { kind: 'join', args: {
+        code: f.code, pin: f.pin, name: f.name || cpRepName(),
+        pinOnly: !!prev.pinOnly, title: prev.title || ''
+      } };
+    }
+    render();   // 버튼을 '불러오는 중…' 으로 즉시 바꾼다 (v1227b)
     cpJoinRoom({ code: code, pin: f.pin, name: f.name || cpRepName() }).then(function () {
+      cpUI.joining = '';
+      cpUI.joinDraft = null;
       cpUI.notice = '';
       cpUI.sheet = null;
       render();
       toast('방에 들어왔어요 · ' + code);
-    }).catch(function (e) { cpJoinError(e.message, f); });
+    }).catch(function (e) {
+      cpUI.joining = '';
+      cpJoinError(e.message, f);
+    });
   }
 
   function cpJoinPanel() {
+    var dr = cpUI.joinDraft || {};
+    var joinBusy = !!cpUI.joining;
     return (cpUI.notice ? '<div class="status info">' + esc(cpUI.notice) + '</div>' : '') +
       cpMyRoomsCard() +
       '<div class="card">' +
@@ -7560,13 +7641,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       '<div class="card">' +
         '<div class="sec-title" style="margin-top:0">코드로 참여하기</div>' +
         '<label class="fld"><span>방 코드</span>' +
-          '<input id="pt-code" type="text" placeholder="예) K7QW2M" autocapitalize="characters" autocomplete="off" spellcheck="false" ' +
+          '<input id="pt-code" type="text" placeholder="예) K7QW2M" value="' + esc(dr.code || '') + '" autocapitalize="characters" autocomplete="off" spellcheck="false" ' +
           'style="letter-spacing:3px;font-weight:800;text-transform:uppercase"></label>' +
         '<label class="fld"><span>비밀번호 (있으면)</span>' +
-          '<input id="pt-pin2" type="text" inputmode="numeric" placeholder="방 비밀번호" autocomplete="off"></label>' +
+          '<input id="pt-pin2" type="text" inputmode="numeric" placeholder="방 비밀번호" value="' + esc(dr.pin || '') + '" autocomplete="off"></label>' +
         '<label class="fld"><span>내 대표 캐릭터명</span>' +
-          '<input id="pt-name2" type="text" placeholder="공대에서 보일 내 이름" value="' + esc(cpRepName()) + '" autocomplete="off"></label>' +
-        '<button type="button" class="btn violet block" data-act="pt-join">참여하기</button>' +
+          '<input id="pt-name2" type="text" placeholder="공대에서 보일 내 이름" value="' + esc(dr.name || cpRepName()) + '" autocomplete="off"></label>' +
+        '<button type="button" class="btn violet block" data-act="pt-join"' +
+          (joinBusy ? ' disabled aria-busy="true"' : '') + '>' + (joinBusy ? '불러오는 중…' : '참여하기') + '</button>' +
       '</div>';
   }
 
@@ -7587,7 +7669,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             (r.pin ? ' · 🔒 기억됨' : (r.hasPin ? ' · 비밀번호 필요' : '')) +
           '</div>' +
         '</div>' +
-        (r.current ? '' : '<span class="go">열기</span>') +
+        (r.current ? '' : '<span class="go">' + (cpUI.opening === r.code ? '여는 중…' : '열기') + '</span>') +
         '<button type="button" class="x" data-act="pt-forget" data-code="' + esc(r.code) + '" aria-label="목록에서 지우기">✕</button>' +
       '</div>';
     }).join('');
@@ -7607,6 +7689,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function cpRoomCard() {
     var me = cpMyMemberId();
+    // 방 데이터를 아직 못 받았을 때 — 공대원 0명처럼 그리지 않고 방 코드·상태·나가기만 (v1227b)
+    if (!cpUI.data) {
+      var err = cpUI.status === 'error';
+      return '<div class="card">' +
+        '<div class="room-head">' +
+          '<span class="room-code">' + esc(cpUI.room.code || cpUI.room.key || '') + '</span>' +
+          (cpUI.room.pin ? '<span class="chip">🔒 비밀번호</span>' : '<span class="chip">공개 코드</span>') +
+          '<span class="chip">' + cpStatusText() + '</span>' +
+          '<button type="button" class="btn sm" data-act="pt-copy" style="margin-left:auto">🔗 링크 복사</button>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn sm ghost" data-act="pt-leave" style="margin-left:auto">나가기</button>' +
+        '</div>' +
+        '<div class="hint2" role="status" aria-live="polite">' +
+          (err ? '서버에 저장된 공대원·파티는 그대로예요. <b>다시 불러오기</b>를 누르면 다시 받아 와요.'
+               : '공대원과 파티 정보를 서버에서 불러오는 중이에요…') +
+        '</div>' +
+      '</div>';
+    }
     var myRec = (cpUI.data && cpUI.data.members || {})[me];
     var lastAt = myRec && myRec.at ? fmtDateTime(myRec.at) : '-';
     var mlist = cpMembers();
@@ -7786,19 +7887,42 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     return cpRaidUI.filter;
   }
 
+  /** 방 데이터를 아직 받지 못했을 때 안내 카드 — '불러오는 중' / 실패+다시 불러오기 (v1227b) */
+  function cpPendingNoticeHtml() {
+    if (cpUI.status === 'error') {
+      return '<div class="card cp-pending" role="status" aria-live="polite">' +
+        '<div class="sec-title" style="margin-top:0">방 데이터</div>' +
+        '<div class="status err" style="font-size:12.5px">방 데이터를 불러오지 못했어요. 서버 데이터는 그대로 있어요.</div>' +
+        '<div class="btn-row"><button type="button" class="btn primary" data-act="pt-retry">다시 불러오기</button></div>' +
+        '<div class="hint2">서버(Firebase)에 저장된 공대원·레이드·파티 배치는 그대로예요. 인터넷 연결을 확인한 뒤 다시 불러와 주세요.</div>' +
+      '</div>';
+    }
+    return '<div class="card cp-pending" role="status" aria-live="polite">' +
+      '<div class="sec-title" style="margin-top:0">방 데이터</div>' +
+      '<div class="status info" style="font-size:12.5px">⏳ 서버에서 방 데이터를 불러오는 중이에요…</div>' +
+      '<div class="hint2">잠시만 기다려 주세요. 보통 1초 안에 불러와요.</div>' +
+    '</div>';
+  }
+
   function cpBoardArea() {
     var bs = cpBoards();
     var raids = (state.raids && state.raids.raids) || [];
+    var pending = !!(cpUI.room && !cpUI.data);
+    var pendingErr = pending && cpUI.status === 'error';
+    var dis = pending ? ' disabled aria-disabled="true"' : '';
     var picker = '<div class="card"><div class="sec-title" style="margin-top:0">레이드 파티 짜기</div>' +
       '<div class="filter-row">' + raids.map(function (r) {
         var size = (r.difficulties && r.difficulties[0] && r.difficulties[0].party) || 4;
-        return '<button type="button" data-act="pt-addboard" data-raid="' + r.id + '" data-name="' + esc(r.short) + '" data-size="' + size + '">+ ' + esc(r.short) +
+        return '<button type="button" data-act="pt-addboard" data-raid="' + r.id + '" data-name="' + esc(r.short) + '" data-size="' + size + '"' + dis + '>+ ' + esc(r.short) +
           (size > 4 ? ' (8인)' : '') + '</button>';
       }).join('') + '</div>' +
-      '<div class="hint2">레이드를 고르면 1파티가 생겨요. 8인 레이드는 1·2파티로 나눠서 짜세요. (시너지는 4인 단위)</div>' +
-      '<div class="filter-row" style="margin-top:8px"><button type="button" class="btn sm gold" data-act="pt-autoall" aria-label="레이드별로 자동 조율">✨ 자동 조율</button></div>' +
-      '<div class="hint2"><b>✨ 자동 조율</b>을 누르면 입장 가능한 레이드(<b>벨가르딘 · 세르카 · 지평의 성당</b>) 카드를 알아서 만들고, 공대원 캐릭터를 서폿 4번 자리(8칸은 4·8번)·같은 사람 1명 규칙으로 배치해요. 이미 만든 카드는 <b>각 파티에 들어간 사람은 그대로 두고</b> 시너지 자리·서폿 자리를 다시 맞추고 빈 자리만 채우며, 완료 ✓ 파티·메모는 그대로 둬요.<br>· <b>파티 헤더를 탭하면 접기/펼치기</b> 돼요 (완료 ✓ 파티는 기본 접힘).</div></div>';
+      (pending
+        ? '<div class="hint2">' + (pendingErr ? '방 데이터를 다시 불러오면 레이드를 추가할 수 있어요.' : '방 데이터를 불러오는 동안에는 레이드를 추가할 수 없어요 — 불러오면 바로 열려요.') + '</div>'
+        : '<div class="hint2">레이드를 고르면 1파티가 생겨요. 8인 레이드는 1·2파티로 나눠서 짜세요. (시너지는 4인 단위)</div>') +
+      '<div class="filter-row" style="margin-top:8px"><button type="button" class="btn sm gold" data-act="pt-autoall" aria-label="레이드별로 자동 조율"' + dis + '>✨ 자동 조율</button></div>' +
+      (pending ? '' : '<div class="hint2"><b>✨ 자동 조율</b>을 누르면 입장 가능한 레이드(<b>벨가르딘 · 세르카 · 지평의 성당</b>) 카드를 알아서 만들고, 공대원 캐릭터를 서폿 4번 자리(8칸은 4·8번)·같은 사람 1명 규칙으로 배치해요. 이미 만든 카드는 <b>각 파티에 들어간 사람은 그대로 두고</b> 시너지 자리·서폿 자리를 다시 맞추고 빈 자리만 채우며, 완료 ✓ 파티·메모는 그대로 둬요.<br>· <b>파티 헤더를 탭하면 접기/펼치기</b> 돼요 (완료 ✓ 파티는 기본 접힘).</div>') + '</div>';
 
+    if (pending) return cpPendingNoticeHtml() + picker;
     if (!bs.length) return picker;
 
     var mlist = cpMembers();
@@ -7981,7 +8105,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function cpRenderView() {
     if (!cpUI.room) return cpJoinPanel();
-    return cpSummary() + cpRoomCard() + cpMincodeBar() +
+    return cpSummary() + cpRoomCard() + (cpUI.data ? cpMincodeBar() : '') +
       (cpUI.notice ? '<div class="status info">' + esc(cpUI.notice) + '</div>' : '') +
       cpMyRoomsCard() + cpBoardArea() +
       '<div class="note">· 캐릭터를 <b>끌어다</b> 파티 자리에 놓으면 됩니다. (아이폰·아이패드는 <b>꾹 눌러 끌기</b>, 그냥 <b>톡 눌러 선택 → 자리 톡</b> 도 돼요)<br>' +
@@ -8054,7 +8178,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             ' — 이 기기에 기억되지 않은 비밀번호예요. 한 번 넣으면 다음부터는 바로 들어갑니다.</div>' +
           '<label class="fld"><span>비밀번호</span><input id="ptj-pin" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호" autocomplete="off"></label>' +
           (args.err ? '<div class="status err">' + esc(args.err) + '</div>' : '') +
-          '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
+          '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join"' +
+            (cpUI.joining ? ' disabled aria-busy="true"' : '') + '>' + (cpUI.joining ? '불러오는 중…' : '참여하기') + '</button>' +
           '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
       } else {
         inner = '<h3>공대방에 참여</h3>' +
@@ -8062,7 +8187,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           '<label class="fld"><span>비밀번호 (있으면)</span><input id="ptj-pin" type="text" inputmode="numeric" value="' + esc(args.pin || '') + '" placeholder="방 비밀번호" autocomplete="off"></label>' +
           '<label class="fld"><span>내 대표 캐릭터명</span><input id="ptj-name" type="text" value="' + esc(args.name || cpRepName()) + '" autocomplete="off"></label>' +
           (cpUI.notice ? '<div class="status err">' + esc(cpUI.notice) + '</div>' : '') +
-          '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join">참여하기</button>' +
+          '<div class="btn-row"><button type="button" class="btn primary grow" data-act="pt-join"' +
+            (cpUI.joining ? ' disabled aria-busy="true"' : '') + '>' + (cpUI.joining ? '불러오는 중…' : '참여하기') + '</button>' +
           '<button type="button" class="btn" data-act="pt-close">닫기</button></div>';
       }
     }
@@ -10377,6 +10503,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return;
     }
     if (act === 'pt-join') { cpJoinSubmit(); return; }
+    if (act === 'pt-retry') {
+      // 방 데이터를 못 받았을 때 — EventSource·4초 폴링을 기다리지 않고 즉시 다시 받아 온다 (v1227b)
+      if (!cpUI.room) return;
+      cpUI.notice = '';
+      cpConnect();
+      toast('방 데이터를 다시 불러오는 중이에요');
+      return;
+    }
     if (act === 'pt-open') {
       cpOpenRoom(el.getAttribute('data-code')).then(function (r) {
         if (r && r.ok) { render(); toast('방 ' + el.getAttribute('data-code') + ' 에 들어왔어요'); }
