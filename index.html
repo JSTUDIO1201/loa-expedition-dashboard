@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1226a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1226a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1226a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1226a">
+<link rel="manifest" href="./manifest.json?v=1227a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1227a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1227a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1227a">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -4301,11 +4301,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1226a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1227a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1226a</b></p></div>' +
+            ' <b class="ver">v1227a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -6056,7 +6056,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var roster = Array.isArray(list) ? list : [];
       if (!roster.length) throw new Error('그 사람의 원정대 캐릭터를 찾지 못했어요.');
       var me = cpMid(repName);
-      var prev = (cpUI.data.members && cpUI.data.members[me]) || {};
+      var prev = (cpUI.data && cpUI.data.members && cpUI.data.members[me]) || {};
       var chars = {};
       roster.forEach(function (s) {
         var nick = s.CharacterName || '';
@@ -6073,6 +6073,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       };
       if (own) rec.owner = own;
       else if (String(prev.owner || '').trim()) rec.owner = String(prev.owner).trim();
+      cpUI.data = cpUI.data || {};
       cpUI.data.members = cpUI.data.members || {};
       cpUI.data.members[me] = rec;
       return cpPut('/' + cpUI.room.key + '/members/' + encodeURIComponent(me) + '.json', rec).then(function () {
@@ -6102,7 +6103,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   function cpRemoveMember(memberId) {
-    if (!cpUI.room) return Promise.resolve();
+    if (!cpUI.room || !cpUI.data || !cpUI.data.members) return Promise.resolve();
     delete cpUI.data.members[memberId];
     var boardIds = Object.keys(cpUI.data.boards || {});
     var chain = cpDelete('/' + cpUI.room.key + '/members/' + encodeURIComponent(memberId) + '.json');
@@ -6124,6 +6125,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (!cpUI.room) return Promise.reject(new Error('방에 먼저 들어와 주세요.'));
     if (!nick) return Promise.reject(new Error('캐릭터명을 넣어 주세요.'));
     var me = cpMid(cpUI.room.name);
+    cpUI.data = cpUI.data || {};
+    cpUI.data.members = cpUI.data.members || {};
     var rec = cpUI.data.members[me] || { name: cpUI.room.name, rep: cpUI.room.name, joinedAt: cpNowIso(), chars: {} };
     rec.chars = rec.chars || {};
     rec.chars[cpSanitize(nick)] = { n: nick, c: cls || '', l: Number(lv) || 0, s: '', e: '' };
@@ -6262,6 +6265,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function cpAddBoard(name, raidId, size) {
     if (!cpUI.room) return Promise.resolve();
+    cpUI.data = cpUI.data || {};   // 방 데이터를 아직 못 받은 순간에도 누를 수 있다 (v1227a)
     if (Object.keys(cpUI.data.boards || {}).length >= 6) return Promise.reject(new Error('레이드는 6개까지 만들 수 있어요.'));
     var id = 'b' + Date.now().toString(36);
     var parties = {};
@@ -7603,7 +7607,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
   function cpRoomCard() {
     var me = cpMyMemberId();
-    var myRec = (cpUI.data.members || {})[me];
+    var myRec = (cpUI.data && cpUI.data.members || {})[me];
     var lastAt = myRec && myRec.at ? fmtDateTime(myRec.at) : '-';
     var mlist = cpMembers();
     return '<div class="card">' +
