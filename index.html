@@ -6255,50 +6255,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /**
-   * 같은 레이드 카드가 여러 개면 파티 번호를 이어서 센다 (은진 님 요청 2026-12-16)
-   *   · 벨가르딘 카드1(4인)=1파티 → 카드2=2파티 → 카드3(8인)=3·4파티
-   *   · 다른 레이드(세르카·지평의 성당)는 각각 1파티부터 따로
-   *   · 카드/파티가 지워지면 남은 순서대로 다시 1부터 매긴다 (저장된 번호가 아니라 그릴 때마다 계산)
-   *   · 저장 데이터(파티 id·슬롯·비밀번호)는 그대로 — 화면에 쓰는 번호만 누적한다
-   *   반환: { boardId: offset }  →  카드의 i번째 파티 표시 번호 = offset + i + 1
+   * 파티 번호는 보드(레이드 카드)마다 1파티부터 다시 매긴다 (은진 님 지시 2026-12-28, v1228b)
+   *   · 예전(2026-12-16~12-28)에는 같은 레이드 카드끼리 번호를 이어 세서 마스터 카드가 3~7파티·9~10파티로 보였다
+   *   · 지금은 벨가르딘 나메 1·2파티 / 벨가르딘 마스터 1~5파티 / 세르카 나메 1~8파티 / 세르카 마스터 1·2파티
+   *   · 저장 데이터(파티 id p1·p2…·슬롯·비밀번호)는 그대로 — 화면 번호는 그릴 때마다 p1부터 숫자순으로 센다
    */
-  function cpPartyOffsets(bObj) {
-    bObj = bObj || {};
-    var order = {};
-    ((state.raids && state.raids.raids) || []).forEach(function (r, i) { order[r.id] = i; });
-    var list = Object.keys(bObj).map(function (id) {
-      var v = bObj[id] || {};
-      return {
-        id: id, raidId: v.raidId || '', diffId: v.diffId || '', createdAt: v.createdAt || '',
-        n: Object.keys(v.parties || {}).length
-      };
-    });
-    list.sort(function (x, y) {
-      var ox = order.hasOwnProperty(x.raidId) ? order[x.raidId] : 999;
-      var oy = order.hasOwnProperty(y.raidId) ? order[y.raidId] : 999;
-      if (ox !== oy) return ox - oy;
-      var dx = cpDiffSortVal(x), dy = cpDiffSortVal(y);
-      if (dx !== dy) return dy - dx;
-      return String(x.createdAt).localeCompare(String(y.createdAt));
-    });
-    var run = {}, out = {};
-    list.forEach(function (b) {
-      var base = run[b.raidId] || 0;
-      out[b.id] = base;
-      run[b.raidId] = base + b.n;
-    });
-    return out;
-  }
-
-  /** 카드 안 파티 하나의 표시 이름 — 같은 레이드 카드가 이어지면 2파티·3파티 … (2026-12-16) */
+  /** 카드 안 파티 하나의 표시 이름 — 보드마다 1파티부터 (2026-12-28) */
   function cpPartyLabelOf(board, partyId) {
     var b = board;
     if (!b || !b.parties) return '1파티';
     var ids = Object.keys(b.parties).sort(cpPartyKeyCmp);
     var i = ids.indexOf(partyId);
     if (i < 0) i = 0;
-    var offs = cpPartyOffsets((cpUI.data && cpUI.data.boards) || {});
-    return ((offs[b.id] || 0) + i + 1) + '파티';
+    return (i + 1) + '파티';
   }
 
   function cpAddBoard(name, raidId, size) {
@@ -6992,7 +6961,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       var rec = cpUI.otherRooms[code], d = rec && rec.data;
       if (!d) return;
       var bs = d.boards || {};
-      var offs = cpPartyOffsets(bs);      // 그 방도 같은 레이드 카드끼리 이어서 세는 번호 (2026-12-16)
       Object.keys(bs).forEach(function (bid) {
         var b = bs[bid] || {};
         if (String(b.raidId || '') !== String(raidId || '')) return;
@@ -7006,7 +6974,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
             if (!nl || out[nl]) return;
             out[nl] = {
               nick: nick, room: code, roomLabel: labels[code] || code,
-              party: ((offs[bid] || 0) + i + 1) + '파티', partyNo: (offs[bid] || 0) + i + 1,
+              party: (i + 1) + '파티', partyNo: i + 1,
               board: b.name || ''
             };
           });
@@ -7286,7 +7254,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var mine = cpMineNickSet();
     var myMember = cpMid((cpUI.room && code === cpUI.room.code) ? (cpUI.room.name || cpRepName()) : cpRepName());
     var bs = (d && d.boards) || {};
-    var offs = cpPartyOffsets(bs);      // 주간 현황 배지도 이어진 번호 (2026-12-16)
     Object.keys(bs).forEach(function (bid) {
       var b = bs[bid] || {};
       Object.keys(b.parties || {}).sort(cpPartyKeyCmp).forEach(function (pid, i) {
@@ -7299,7 +7266,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           if (!mine[cpNickLower(nick)] && !(myMember && parts[0] === myMember)) return;
           roomsHit[code] = labels[code] || title || code;
           map[cpNickLower(nick) + '|' + (b.raidId || '')] = {
-            party: ((offs[bid] || 0) + i + 1) + '파티', partyNo: (offs[bid] || 0) + i + 1, board: b.name || '',
+            party: (i + 1) + '파티', partyNo: i + 1, board: b.name || '',
             room: code, roomTitle: title || '', roomLabel: labels[code] || code
           };
         });
@@ -7929,7 +7896,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
 
     var mlist = cpMembers();
     var multiOwner = mlist.length > 1;
-    var offs = cpPartyOffsets((cpUI.data && cpUI.data.boards) || {});
 
     /* 레이드 섹션 (v1225b) — 같은 레이드 카드를 한 덩어리로 묶는다. 섹션 머리를 탭하면 접기/펼치기. */
     var groups = [], gmap = {};
@@ -8060,7 +8026,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       };
       var parties = '<div class="parties">' + b.parties.map(function (p, i) {
         var pv = cpPartyVerdict(p, b);
-        var no = (offs[b.id] || 0) + i + 1;      // 같은 레이드 카드가 이어지면 2파티·3파티 …
+        var no = i + 1;      // 보드마다 1파티부터 다시 매긴다 (2026-12-28)
         var chips = pv.calc.order.map(function (t) {
           return synChipHtml(t, (pv.calc.byType[t] || []).length > 1 ? '×' + pv.calc.byType[t].length : '');
         }).join('');
