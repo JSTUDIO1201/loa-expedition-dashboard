@@ -6175,6 +6175,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   }
 
   /* ------------------------------ 보드(레이드) · 파티 ------------------------------ */
+  /** 파티 키(p1·p2·…·p10) 숫자 오름차순 — 문자열 정렬이면 p1, p10, p2… 가 된다 (v1228a) */
+  function cpPartyKeyCmp(a, b) { return Number(a.slice(1)) - Number(b.slice(1)); }
   function cpRaidById(raidId) {
     var list = (state.raids && state.raids.raids) || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === raidId) return list[i];
@@ -6234,7 +6236,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       return {
         id: id, name: v.name || '레이드', raidId: v.raidId || '', diffId: v.diffId || '',
         slotSize: Number(v.slotSize) || 0, mincode: !!v.mincode, ownerScope: v.ownerScope || '',
-        parties: Object.keys(v.parties || {}).sort().map(function (pid) {
+        parties: Object.keys(v.parties || {}).sort(cpPartyKeyCmp).map(function (pid) {
           var p = v.parties[pid] || {};
           return { id: pid, slots: p.slots || {}, memo: p.memo || '', done: !!p.done };
         }),
@@ -6292,7 +6294,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function cpPartyLabelOf(board, partyId) {
     var b = board;
     if (!b || !b.parties) return '1파티';
-    var ids = Object.keys(b.parties).sort();
+    var ids = Object.keys(b.parties).sort(cpPartyKeyCmp);
     var i = ids.indexOf(partyId);
     if (i < 0) i = 0;
     var offs = cpPartyOffsets((cpUI.data && cpUI.data.boards) || {});
@@ -6328,7 +6330,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var board = cpUI.data.boards[boardId];
     if (!board) return Promise.resolve();
     delete board.parties[partyId];
-    var list = Object.keys(board.parties).sort();
+    var list = Object.keys(board.parties).sort(cpPartyKeyCmp);
     var next = {};
     list.forEach(function (pid, i) { next['p' + (i + 1)] = board.parties[pid]; });
     board.parties = next;
@@ -6633,7 +6635,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   function cpAutoArrange(boardId) {
     var board = cpBoardOf(boardId);
     if (!board || !board.parties) return Promise.resolve({ ok: false, placed: 0 });
-    var pids = Object.keys(board.parties).sort();
+    var pids = Object.keys(board.parties).sort(cpPartyKeyCmp);
     var entry = cpBoardEntry(board);
     var per = cpBoardSlotCount(board);
     var halves = Math.max(1, Math.floor(per / 4));
@@ -6994,7 +6996,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       Object.keys(bs).forEach(function (bid) {
         var b = bs[bid] || {};
         if (String(b.raidId || '') !== String(raidId || '')) return;
-        Object.keys(b.parties || {}).sort().forEach(function (pid, i) {
+        Object.keys(b.parties || {}).sort(cpPartyKeyCmp).forEach(function (pid, i) {
           var slots = (b.parties[pid] || {}).slots || {};
           Object.keys(slots).forEach(function (idx) {
             var key = slots[idx];
@@ -7287,7 +7289,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var offs = cpPartyOffsets(bs);      // 주간 현황 배지도 이어진 번호 (2026-12-16)
     Object.keys(bs).forEach(function (bid) {
       var b = bs[bid] || {};
-      Object.keys(b.parties || {}).sort().forEach(function (pid, i) {
+      Object.keys(b.parties || {}).sort(cpPartyKeyCmp).forEach(function (pid, i) {
         var slots = (b.parties[pid] || {}).slots || {};
         Object.keys(slots).forEach(function (idx) {
           var key = slots[idx];
