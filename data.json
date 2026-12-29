@@ -1,12 +1,12 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · 전투력·순위(lopec.kr) + 상세 스펙(Lost Ark Open API V11, 카드 제외)",
  "schema": 1,
- "updated_at": "2026-12-29T15:21:27+09:00",
+ "updated_at": "2026-12-29T23:21:33+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
   "server": "아만",
-  "level": 342,
+  "level": 343,
   "guild": "티키웨이",
   "verified_same_expedition": true
  },
@@ -18,7 +18,7 @@
    "engraving": "절실한 구원",
    "item_level": 1818.75,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
@@ -27,7 +27,7 @@
     "class": 344,
     "class_percent": 2.331
    },
-   "current_combat_power": 15277.32,
+   "current_combat_power": 15289.85,
    "current_lopec_score": 15277.32,
    "accessories": [
     {
@@ -110,17 +110,11 @@
      ]
     }
    ],
-   "best_combat_power": 15277.32,
-   "best_combat_power_at": "2026-12-27T23:20:21+09:00",
+   "best_combat_power": 15289.85,
+   "best_combat_power_at": "2026-12-29T23:21:33+09:00",
    "best_lopec_score": 15277.32,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 6373.17,
-     "lopec": 9768.2,
-     "ilvl": 1800.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 6373.18,
@@ -351,12 +345,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 15277.32,
      "ilvl": 1818.75
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 15289.85,
+     "ilvl": 1818.75
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -1267,7 +1266,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -1307,7 +1306,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -1389,14 +1388,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 681,
     "overall_percent": 1.549,
     "class": 344,
     "class_percent": 2.331,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 641,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -1414,10 +1413,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 6075,
-    "overall_percent": 13.821,
-    "class": 2749,
-    "class_percent": 18.631
+    "overall": 6683,
+    "overall_percent": 12.618,
+    "class": 3018,
+    "class_percent": 17.371
    },
    "current_combat_power": 10795.72,
    "current_lopec_score": 10756.89,
@@ -1507,12 +1506,6 @@
    "best_lopec_score": 10756.89,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 5632.08,
-     "lopec": 8129.91,
-     "ilvl": 1783.33
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 5632.1,
@@ -1743,12 +1736,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 10795.72,
      "ilvl": 1805.62
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 10795.72,
+     "ilvl": 1805.62
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -2664,7 +2662,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -2704,7 +2702,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -2786,14 +2784,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 6075,
     "overall_percent": 13.821,
     "class": 2749,
     "class_percent": 18.631,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 5690,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -2903,12 +2901,6 @@
    "best_lopec_score": 9252.65,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 4874.87,
-     "lopec": 6359.74,
-     "ilvl": 1780.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 4874.88,
@@ -3139,12 +3131,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 9252.65,
      "ilvl": 1797.81
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 9252.65,
+     "ilvl": 1797.81
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -4060,7 +4057,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -4100,7 +4097,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -4182,14 +4179,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 9055,
     "overall_percent": 20.6,
     "class": 3212,
     "class_percent": 20.278,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 8347,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -4300,12 +4297,6 @@
    "best_lopec_score": 8492.59,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 5201.89,
-     "lopec": 5561.63,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 5201.89,
@@ -4536,12 +4527,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 8492.59,
      "ilvl": 1790.31
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 8492.59,
+     "ilvl": 1790.31
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -5452,7 +5448,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -5492,7 +5488,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -5574,14 +5570,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 11612,
     "overall_percent": 26.417,
     "class": 1320,
     "class_percent": 22.472,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 10719,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -5599,10 +5595,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 11660,
-    "overall_percent": 26.527,
-    "class": 4833,
-    "class_percent": 32.755
+    "overall": 13234,
+    "overall_percent": 24.987,
+    "class": 5441,
+    "class_percent": 31.317
    },
    "current_combat_power": 8490.01,
    "current_lopec_score": 8478.62,
@@ -5692,12 +5688,6 @@
    "best_lopec_score": 8478.62,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 4635.81,
-     "lopec": 6876.34,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 4635.81,
@@ -5928,12 +5918,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 8490.01,
      "ilvl": 1789.68
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 8490.01,
+     "ilvl": 1789.68
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -6849,7 +6844,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -6889,7 +6884,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -6971,14 +6966,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 11660,
     "overall_percent": 26.527,
     "class": 4833,
     "class_percent": 32.755,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 10764,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -7089,12 +7084,6 @@
    "best_lopec_score": 7489.87,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 4252.67,
-     "lopec": 5217.73,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 4252.67,
@@ -7325,12 +7314,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 7489.87,
      "ilvl": 1792.5
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 7489.87,
+     "ilvl": 1792.5
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -8241,7 +8235,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -8281,7 +8275,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -8363,14 +8357,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 16400,
     "overall_percent": 37.31,
     "class": 5798,
     "class_percent": 36.604,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 15117,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -8481,12 +8475,6 @@
    "best_lopec_score": 7299.34,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 4155.44,
-     "lopec": 5221.78,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 4155.44,
@@ -8717,12 +8705,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 7299.34,
      "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 7299.34,
+     "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -9638,7 +9631,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -9678,7 +9671,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -9760,14 +9753,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 17418,
     "overall_percent": 39.626,
     "class": 2358,
     "class_percent": 31.495,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 16062,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -9878,12 +9871,6 @@
    "best_lopec_score": 7446.29,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 4231.59,
-     "lopec": 5437.61,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 4231.6,
@@ -10114,12 +10101,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 7446.29,
      "ilvl": 1779.37
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 7446.29,
+     "ilvl": 1779.37
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -11030,7 +11022,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -11070,7 +11062,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -11152,14 +11144,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 16639,
     "overall_percent": 37.854,
     "class": 2226,
     "class_percent": 29.732,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 15372,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -11270,12 +11262,6 @@
    "best_lopec_score": 5023.09,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 4183.19,
-     "lopec": 3832.73,
-     "ilvl": 1750.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 4183.19,
@@ -11506,12 +11492,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 5023.09,
      "ilvl": 1757.5
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 5023.09,
+     "ilvl": 1757.5
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -12422,7 +12413,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -12462,7 +12453,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -12544,14 +12535,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 106222,
     "overall_percent": 43.904,
     "class": 4817,
     "class_percent": 28.837,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 96838,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -12569,10 +12560,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 206052,
-    "overall_percent": 85.166,
-    "class": 10420,
-    "class_percent": 85.277
+    "overall": 242415,
+    "overall_percent": 83.503,
+    "class": 12439,
+    "class_percent": 83.41
    },
    "current_combat_power": 1782.87,
    "current_lopec_score": 1725.85,
@@ -12661,12 +12652,6 @@
    "best_lopec_score": 1725.85,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 1171.5,
-     "lopec": 1101.99,
-     "ilvl": 1675.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 1179.18,
@@ -12897,12 +12882,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 1782.87,
      "ilvl": 1705.0
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 1782.87,
+     "ilvl": 1705.0
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -13078,7 +13068,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -13118,7 +13108,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -13200,14 +13190,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 206052,
     "overall_percent": 85.166,
     "class": 10420,
     "class_percent": 85.277,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 190258,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -13225,10 +13215,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 204776,
-    "overall_percent": 84.639,
-    "class": 5830,
-    "class_percent": 84.285
+    "overall": 238737,
+    "overall_percent": 82.236,
+    "class": 6734,
+    "class_percent": 81.575
    },
    "current_combat_power": 1826.5,
    "current_lopec_score": 1749.91,
@@ -13317,12 +13307,6 @@
    "best_lopec_score": 1749.91,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 1135.53,
-     "lopec": 856.95,
-     "ilvl": 1666.66
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 1154.81,
@@ -13553,12 +13537,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 1826.5,
      "ilvl": 1707.5
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 1826.5,
+     "ilvl": 1707.5
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -13758,7 +13747,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -13791,7 +13780,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -13873,14 +13862,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 204776,
     "overall_percent": 84.639,
     "class": 5830,
     "class_percent": 84.285,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 190074,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -13990,12 +13979,6 @@
    "best_lopec_score": 1449.63,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 988.14,
-     "lopec": 905.73,
-     "ilvl": 1663.66
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 1006.31,
@@ -14226,9 +14209,14 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 1449.63,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 1449.63,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -14323,7 +14311,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 10,
@@ -14356,7 +14344,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -14438,14 +14426,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 213614,
     "overall_percent": 88.292,
     "class": 11865,
     "class_percent": 92.27,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 190943,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -14463,10 +14451,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 206230,
-    "overall_percent": 85.24,
-    "class": 9347,
-    "class_percent": 86.699
+    "overall": 240637,
+    "overall_percent": 82.89,
+    "class": 10855,
+    "class_percent": 84.488
    },
    "current_combat_power": 1804.96,
    "current_lopec_score": 1721.88,
@@ -14555,12 +14543,6 @@
    "best_lopec_score": 1721.88,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 844.25,
-     "lopec": 823.2,
-     "ilvl": 1642.5
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 849.79,
@@ -14791,12 +14773,17 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 1804.96,
      "ilvl": 1707.5
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 1804.96,
+     "ilvl": 1707.5
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T15:21:27+09:00",
+    "updated_at": "2026-12-29T23:21:33+09:00",
     "slots": [
      {
       "index": 0,
@@ -15007,7 +14994,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -15047,7 +15034,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -15129,14 +15116,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 206230,
     "overall_percent": 85.24,
     "class": 9347,
     "class_percent": 86.699,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 190354,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -15236,12 +15223,6 @@
    "best_lopec_score": 1432.59,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 554.25,
-     "lopec": 610.7,
-     "ilvl": 1610.83
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 587.48,
@@ -15472,9 +15453,14 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 1432.59,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 1432.59,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -15569,7 +15555,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -15609,7 +15595,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -15691,14 +15677,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 213896,
     "overall_percent": 88.408,
     "class": 3557,
     "class_percent": 85.608,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 191176,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -15800,12 +15786,6 @@
    "best_lopec_score": 894.52,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-21T23:17:42+09:00",
-     "cp": 397.36,
-     "lopec": 422.45,
-     "ilvl": 1600.0
-    },
     {
      "at": "2026-12-22T07:17:42+09:00",
      "cp": 399.89,
@@ -16036,9 +16016,14 @@
      "at": "2026-12-29T15:21:27+09:00",
      "cp": 894.52,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-29T23:21:33+09:00",
+     "cp": 894.52,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-29T15:21:27+09:00",
+   "updated_at": "2026-12-29T23:21:33+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -16133,7 +16118,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "gems": {
     "count": 11,
@@ -16173,7 +16158,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "engravings": [
     {
@@ -16255,14 +16240,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T15:21:27+09:00"
+    "updated_at": "2026-12-29T23:21:33+09:00"
    },
    "prev_rank": {
     "overall": 227670,
     "overall_percent": 94.101,
     "class": 8281,
     "class_percent": 88.237,
-    "at": "2026-12-29T07:22:10+09:00"
+    "at": "2026-12-29T15:21:27+09:00"
    },
    "best_rank_overall": 203467,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -16271,5 +16256,5 @@
   }
  ],
  "spec_source": "Lost Ark Open API V11.0.0 /armories/characters/{name} (장비·보석·각인·아크패시브 · 카드 제외)",
- "spec_synced_at": "2026-12-29T15:21:27+09:00"
+ "spec_synced_at": "2026-12-29T23:21:33+09:00"
 }
