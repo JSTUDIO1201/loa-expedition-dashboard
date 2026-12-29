@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1228c">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1228c">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1228c">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1228c">
+<link rel="manifest" href="./manifest.json?v=1230a">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1230a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1230a">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1230a">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -4424,11 +4424,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1228c" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1230a" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1228c</b></p></div>' +
+            ' <b class="ver">v1230a</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -5737,6 +5737,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       });
     });
 
+    /* party.txt 의 parties — 민코드 화면에 있는 파티 칸(빈 파티 포함, 난이도 m).
+       assign 에는 멤버가 있는 파티만 나오므로, 빈 파티도 민코드처럼 '아직 비어 있음' 카드로 보여 준다 (v1230a). */
+    if (party && party.parties && typeof party.parties === 'object') {
+      Object.keys(party.parties).forEach(function (g) {
+        var list = party.parties[g];
+        if (!Array.isArray(list)) return;
+        if (!byRaid[g]) byRaid[g] = {};
+        list.forEach(function (it) {
+          var p = (it && typeof it === 'object') ? Number(it.p) : Number(it);
+          if (p > 0 && !byRaid[g][p]) byRaid[g][p] = [];
+        });
+      });
+    }
+
     /* 레이드 종류별로 미리 세어 둔다 — 탭(칩)의 건수와 전체/레이드 요약이 같은 값을 쓴다 (v1217c) */
     var present = [];   // 지금 파티가 있는 레이드 (최신 레이드 순서 = PARTY_TAB_ORDER)
     var stat = {};      // g → {nums, doneArr, parties, done}
@@ -5786,7 +5800,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
               esc(pm) + '</span></div>' : '') +
             '<div class="pmem">' + mem + '</div>' +
             partyMemberMemos(g, parties[n]) +
-            partySynLine(parties[n]) + '</div>';
+            (parties[n].length ? partySynLine(parties[n]) : '') + '</div>';
         }).join('') +
         '</div></div>';
     });
