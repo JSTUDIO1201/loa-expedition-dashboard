@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · 전투력·순위(lopec.kr) + 상세 스펙(Lost Ark Open API V11, 카드 제외)",
  "schema": 1,
- "updated_at": "2026-12-30T07:21:25+09:00",
+ "updated_at": "2026-12-30T13:24:13+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -16,18 +16,18 @@
    "server": "아만",
    "class": "바드",
    "engraving": "절실한 구원",
-   "item_level": 1818.75,
+   "item_level": 1819.68,
    "character_level": 70,
    "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 681,
-    "overall_percent": 1.549,
-    "class": 344,
-    "class_percent": 2.331
+    "overall": 775,
+    "overall_percent": 1.386,
+    "class": 389,
+    "class_percent": 2.136
    },
-   "current_combat_power": 15289.85,
+   "current_combat_power": 15498.37,
    "current_lopec_score": 15277.32,
    "accessories": [
     {
@@ -110,23 +110,11 @@
      ]
     }
    ],
-   "best_combat_power": 15289.85,
-   "best_combat_power_at": "2026-12-29T23:21:33+09:00",
+   "best_combat_power": 15498.37,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 15277.32,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 6373.18,
-     "lopec": 9768.2,
-     "ilvl": 1800.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 6373.18,
-     "lopec": 9768.2,
-     "ilvl": 1800.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 6373.2,
@@ -350,12 +338,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 15289.85,
      "ilvl": 1818.75
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 15498.37,
+     "ilvl": 1819.68
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 15498.37,
+     "ilvl": 1819.68
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -1184,9 +1182,9 @@
       "slot": "무기",
       "name": "운명의 라이너 하프",
       "grade": "고대",
-      "item_level": 1815.0,
+      "item_level": 1820.0,
       "enhance": 25,
-      "polish": 3,
+      "polish": 4,
       "enchant": 0,
       "quality": null
      },
@@ -1262,11 +1260,11 @@
      }
     ],
     "avg_enhance": 24.38,
-    "avg_polish": 3.75,
+    "avg_polish": 3.88,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -1306,7 +1304,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -1388,39 +1386,405 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 681,
-    "overall_percent": 1.549,
-    "class": 344,
-    "class_percent": 2.331,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 775,
+    "overall_percent": 1.386,
+    "class": 389,
+    "class_percent": 2.136,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 641,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 317,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "소나티네",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_26.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "음표 낙인"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "선율 증가"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "빛의 광시곡",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_22.png",
+      "level": 10,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "안정된 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "빛의 보호"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "윈드 오브 뮤직",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_6.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "선율 증가"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호의 바람"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "음파 진동",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_13.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "광휘의 음파"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "넓은 공격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "리듬 벅샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_9.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "선율 증가"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "날렵한 시전"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "사운드 홀릭",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_11.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "마나 치유"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "지속력 강화"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "선율 증가"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "천상의 연주",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_12.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "용맹의 연주"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "격렬한 연주"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "수호의 연주",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_21.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "끝나지 않는 수호"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호의 바람"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "세레나데 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_19.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "템페스트 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_bd/ark_passive_bd_10.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "아리아",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "풍요의 랩소디"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "비바체",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_30.png",
+      "level": 1,
+      "cast": "홀딩",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "이명"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심포니아",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_23.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심포니 칸타빌레",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_27.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "오라토리오",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "콘체르토",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "C99CAC78BF36A12D9957E2D64120BA35D2B2CFF0639E07C0B98B53B5854C08764C09B1925C638C3EF5C3E9AA77E42C5938D6C65FA9A539962AA438ACEFFB9B22",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:08.907401Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeeJay",
    "server": "아만",
    "class": "바드",
    "engraving": "절실한 구원",
-   "item_level": 1805.62,
+   "item_level": 1806.87,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 6683,
-    "overall_percent": 12.618,
-    "class": 3018,
-    "class_percent": 17.371
+    "overall": 6974,
+    "overall_percent": 11.284,
+    "class": 3152,
+    "class_percent": 15.83
    },
-   "current_combat_power": 10795.72,
+   "current_combat_power": 10901.46,
    "current_lopec_score": 10756.89,
    "accessories": [
     {
@@ -1503,23 +1867,11 @@
      ]
     }
    ],
-   "best_combat_power": 10795.72,
-   "best_combat_power_at": "2026-12-29T15:21:27+09:00",
+   "best_combat_power": 10901.46,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 10756.89,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 5632.1,
-     "lopec": 8129.91,
-     "ilvl": 1783.33
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 5632.1,
-     "lopec": 8129.91,
-     "ilvl": 1783.33
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 5632.1,
@@ -1743,12 +2095,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 10795.72,
      "ilvl": 1805.62
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 10901.46,
+     "ilvl": 1806.87
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 10901.46,
+     "ilvl": 1806.87
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -2612,9 +2974,9 @@
       "slot": "하의",
       "name": "운명의 하의",
       "grade": "유물",
-      "item_level": 1790.0,
+      "item_level": 1795.0,
       "enhance": 21,
-      "polish": 3,
+      "polish": 4,
       "enchant": 0,
       "quality": null
      },
@@ -2631,10 +2993,10 @@
      {
       "slot": "견갑",
       "name": "운명의 어깨장식",
-      "grade": "유물",
-      "item_level": 1790.0,
+      "grade": "고대",
+      "item_level": 1805.0,
       "enhance": 21,
-      "polish": 3,
+      "polish": 1,
       "enchant": 0,
       "quality": null
      },
@@ -2660,11 +3022,11 @@
      }
     ],
     "avg_enhance": 20.88,
-    "avg_polish": 3.43,
+    "avg_polish": 3.29,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -2704,7 +3066,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -2786,39 +3148,405 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 6075,
-    "overall_percent": 13.821,
-    "class": 2749,
-    "class_percent": 18.631,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 6974,
+    "overall_percent": 11.284,
+    "class": 3152,
+    "class_percent": 15.83,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 5690,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
    "best_rank_class": 2580,
    "best_rank_class_at": "2026-12-28T23:24:36+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "소나티네",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_26.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "음표 낙인"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "선율 증가"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "빛의 광시곡",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_22.png",
+      "level": 10,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "안정된 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "빛의 보호"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "윈드 오브 뮤직",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_6.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "선율 증가"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호의 바람"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "음파 진동",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_13.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "광휘의 음파"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "넓은 공격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "리듬 벅샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_9.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "선율 증가"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "날렵한 시전"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "사운드 홀릭",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_11.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "마나 치유"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "지속력 강화"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "선율 증가"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "천상의 연주",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_12.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "용맹의 연주"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "격렬한 연주"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "수호의 연주",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_21.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "끝나지 않는 수호"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호의 바람"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "세레나데 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_19.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "템페스트 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_bd/ark_passive_bd_10.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "아리아",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "풍요의 랩소디"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "비바체",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_30.png",
+      "level": 1,
+      "cast": "홀딩",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "이명"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심포니아",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_23.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심포니 칸타빌레",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_27.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "오라토리오",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "콘체르토",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "7965C29A1122FC55F90388E26E0F80DF3FFA6C276CB93D7A739EEFBBA145E1BAAE6323CACCF56D4493A6862652727BDD2D084AB25E4EAE1BA1270C190CB7A008",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:22.1523655Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeeJ2",
    "server": "아만",
    "class": "도화가",
    "engraving": "만개",
-   "item_level": 1797.81,
+   "item_level": 1798.12,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 9055,
-    "overall_percent": 20.6,
-    "class": 3212,
-    "class_percent": 20.278
+    "overall": 10963,
+    "overall_percent": 17.739,
+    "class": 3950,
+    "class_percent": 17.378
    },
-   "current_combat_power": 9252.65,
+   "current_combat_power": 9279.7,
    "current_lopec_score": 9252.65,
    "accessories": [
     {
@@ -2900,23 +3628,11 @@
      ]
     }
    ],
-   "best_combat_power": 9252.65,
-   "best_combat_power_at": "2026-12-27T15:20:36+09:00",
+   "best_combat_power": 9279.7,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 9252.65,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 4874.88,
-     "lopec": 6359.74,
-     "ilvl": 1780.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 4874.88,
-     "lopec": 6359.74,
-     "ilvl": 1780.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 4874.89,
@@ -3140,12 +3856,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 9252.65,
      "ilvl": 1797.81
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 9279.7,
+     "ilvl": 1798.12
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 9279.7,
+     "ilvl": 1798.12
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -4029,9 +4755,9 @@
       "slot": "견갑",
       "name": "운명의 어깨장식",
       "grade": "유물",
-      "item_level": 1795.0,
+      "item_level": 1800.0,
       "enhance": 21,
-      "polish": 4,
+      "polish": 5,
       "enchant": 0,
       "quality": null
      },
@@ -4057,11 +4783,11 @@
      }
     ],
     "avg_enhance": 21.25,
-    "avg_polish": 4.2,
+    "avg_polish": 4.4,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -4101,7 +4827,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -4183,39 +4909,395 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 9055,
-    "overall_percent": 20.6,
-    "class": 3212,
-    "class_percent": 20.278,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 10963,
+    "overall_percent": 17.739,
+    "class": 3950,
+    "class_percent": 17.378,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 8347,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 2960,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "필법 : 콩콩이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_6.png",
+      "level": 14,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "기운 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "노란색 먹물"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "먹물 강화"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 난치기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_11.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "날렵한 필력"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "먹물 낙인"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "먼길 떠나는"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 범가르기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_18.png",
+      "level": 7,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "무력화 강화"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 미리내",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_14.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "넓은 공격"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "푸른 별빛"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 환영의 문",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_7.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "정신 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "정화"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "공간 중첩"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 해우물",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_10.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "마나 회복"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "발산"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "필법 : 올려치기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_20.png",
+      "level": 8,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "기운 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "강인함"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 해그리기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_9.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "날렵한 필력"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "공격 강화"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "음양 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_yy/ark_passive_yy_18.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "떠오르는 달",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_yy/ark_passive_yy_8.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "묵법 : 소떼몰이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_23.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "땅 울리기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "묵법 : 미르 새김",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "여의주"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "절기 : 진경산수",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신수도 : 봉황",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_26.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "절기 : 몽유도원",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_22.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "몽중백화원",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "20377D4C1CD7A679BD066F501D37910C7721DE88895EBAB4987071E1B417B21363A16E6E78BB9C4D3A0A4DE397AB6F5DF755C734B04077B4D4A0D02A1FE40993",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:26.825303Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeeeJey",
    "server": "아만",
    "class": "홀리나이트",
    "engraving": "축복의 오라",
-   "item_level": 1790.31,
+   "item_level": 1790.93,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 11612,
-    "overall_percent": 26.417,
-    "class": 1320,
-    "class_percent": 22.472
+    "overall": 14155,
+    "overall_percent": 22.903,
+    "class": 1642,
+    "class_percent": 19.771
    },
-   "current_combat_power": 8492.59,
+   "current_combat_power": 8565.07,
    "current_lopec_score": 8492.59,
    "accessories": [
     {
@@ -4298,23 +5380,11 @@
      ]
     }
    ],
-   "best_combat_power": 8492.59,
-   "best_combat_power_at": "2026-12-27T23:20:21+09:00",
+   "best_combat_power": 8565.07,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 8492.59,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 5201.89,
-     "lopec": 5561.63,
-     "ilvl": 1775.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 5201.89,
-     "lopec": 5561.63,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 5201.9,
@@ -4538,12 +5608,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 8492.59,
      "ilvl": 1790.31
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 8565.07,
+     "ilvl": 1790.93
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 8565.07,
+     "ilvl": 1790.93
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -5372,9 +6452,9 @@
       "slot": "무기",
       "name": "운명의 한손검",
       "grade": "유물",
-      "item_level": 1785.0,
+      "item_level": 1790.0,
       "enhance": 20,
-      "polish": 2,
+      "polish": 3,
       "enchant": 0,
       "quality": null
      },
@@ -5450,11 +6530,11 @@
      }
     ],
     "avg_enhance": 20.0,
-    "avg_polish": 2.12,
+    "avg_polish": 2.25,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -5494,7 +6574,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -5576,39 +6656,400 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 11612,
-    "overall_percent": 26.417,
-    "class": 1320,
-    "class_percent": 22.472,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 14155,
+    "overall_percent": 22.903,
+    "class": 1642,
+    "class_percent": 19.771,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 10719,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 1219,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "집행자의 검",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_13.png",
+      "level": 10,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "집행자"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "힘의 방출"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "넓게 베기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "신성검",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_16.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "집행자"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "빛의 분출"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "빛의 해방"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "빛의 충격",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_2.png",
+      "level": 7,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "재빠른 손놀림"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "빛의 흔적"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "심판의 빛",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_3.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "재빠른 손놀림"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "신앙심"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "정의의 빛"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "신의 율법",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_12.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빛의 방패"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "가호"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "신의 분노",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_14.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "신앙심"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "분노 표출"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "신성한 보호",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_11.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "가벼운 발걸음"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "정화"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "빛의 서약"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "천상의 축복",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_17.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "신앙심"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "용맹"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "완전한 축복"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "심판자 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_20.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신앙 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "판결 집행",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "즉결 심판"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신성한 정의",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "정의의 빛"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "알리사노스의 빛",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_19.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "알리사노스의 격노",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_26.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "알리사노스의 심판",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_18.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "알리사노스의 헌신",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hk_skill/hk_skill_01_27.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "4C2A53B9177826BE10646204510D6A55FB8344B2A2EE45826F8E55937FA2EBA2FA824410C152951C265E9111214AE4F0E022AC99D25B5687524CEF628675F074",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:31.8086758Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeeZey",
    "server": "아만",
    "class": "바드",
    "engraving": "절실한 구원",
-   "item_level": 1789.68,
+   "item_level": 1790.31,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 13234,
-    "overall_percent": 24.987,
-    "class": 5441,
-    "class_percent": 31.317
+    "overall": 14169,
+    "overall_percent": 22.926,
+    "class": 5798,
+    "class_percent": 29.12
    },
-   "current_combat_power": 8490.01,
+   "current_combat_power": 8562.14,
    "current_lopec_score": 8478.62,
    "accessories": [
     {
@@ -5691,23 +7132,11 @@
      ]
     }
    ],
-   "best_combat_power": 8490.01,
-   "best_combat_power_at": "2026-12-29T15:21:27+09:00",
+   "best_combat_power": 8562.14,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 8478.62,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 4635.81,
-     "lopec": 6876.34,
-     "ilvl": 1775.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 4635.81,
-     "lopec": 6876.34,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 4635.83,
@@ -5931,12 +7360,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 8490.01,
      "ilvl": 1789.68
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 8562.14,
+     "ilvl": 1790.31
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 8562.14,
+     "ilvl": 1790.31
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -6770,9 +8209,9 @@
       "slot": "무기",
       "name": "운명의 라이너 하프",
       "grade": "유물",
-      "item_level": 1790.0,
+      "item_level": 1795.0,
       "enhance": 21,
-      "polish": 3,
+      "polish": 4,
       "enchant": 0,
       "quality": null
      },
@@ -6830,9 +8269,9 @@
       "slot": "완갑",
       "name": "운명의 완갑",
       "grade": "유물",
-      "item_level": 1790.0,
+      "item_level": 1795.0,
       "enhance": 21,
-      "polish": 3,
+      "polish": 4,
       "enchant": 0,
       "quality": null
      },
@@ -6848,11 +8287,11 @@
      }
     ],
     "avg_enhance": 20.25,
-    "avg_polish": 2.25,
+    "avg_polish": 2.5,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -6892,7 +8331,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -6974,21 +8413,387 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 11660,
-    "overall_percent": 26.527,
-    "class": 4833,
-    "class_percent": 32.755,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 14169,
+    "overall_percent": 22.926,
+    "class": 5798,
+    "class_percent": 29.12,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 10764,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 4460,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "소나티네",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_26.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "음표 낙인"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "선율 증가"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "빛의 광시곡",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_22.png",
+      "level": 10,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "안정된 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "빛의 보호"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "윈드 오브 뮤직",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_6.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "선율 증가"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호의 바람"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "음파 진동",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_13.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "광휘의 음파"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "넓은 공격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "리듬 벅샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_9.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "선율 증가"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "날렵한 시전"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "사운드 홀릭",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_11.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "마나 치유"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "지속력 강화"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "선율 증가"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "천상의 연주",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_12.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "용맹의 연주"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "격렬한 연주"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "수호의 연주",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_21.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "끝나지 않는 수호"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호의 바람"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "세레나데 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_19.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "템페스트 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_bd/ark_passive_bd_10.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "아리아",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "풍요의 랩소디"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "비바체",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_30.png",
+      "level": 1,
+      "cast": "홀딩",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "이명"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심포니아",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_23.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심포니 칸타빌레",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_27.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "오라토리오",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "콘체르토",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bd_skill/bd_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "C11AEBBE32A3538C7E41BF4902EEC98BD0A800C1BDE52EED5203283E1D7F44A0C7D0F136BB4BF1F64136134572605FA3FE577E5C7652CEFFC2B3CA3ED39F44F7",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:36.5760084Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeeJE",
@@ -6997,16 +8802,16 @@
    "engraving": "만개",
    "item_level": 1792.5,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 16400,
-    "overall_percent": 37.31,
-    "class": 5798,
-    "class_percent": 36.604
+    "overall": 20039,
+    "overall_percent": 32.423,
+    "class": 7168,
+    "class_percent": 31.535
    },
-   "current_combat_power": 7489.87,
+   "current_combat_power": 7502.35,
    "current_lopec_score": 7489.87,
    "accessories": [
     {
@@ -7089,23 +8894,11 @@
      ]
     }
    ],
-   "best_combat_power": 7489.87,
-   "best_combat_power_at": "2026-12-27T23:20:21+09:00",
+   "best_combat_power": 7502.35,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 7489.87,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 4252.67,
-     "lopec": 5217.73,
-     "ilvl": 1775.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 4252.67,
-     "lopec": 5217.73,
-     "ilvl": 1775.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 4252.68,
@@ -7329,12 +9122,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 7489.87,
      "ilvl": 1792.5
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 7502.35,
+     "ilvl": 1792.5
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 7502.35,
+     "ilvl": 1792.5
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -8245,7 +10048,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -8285,7 +10088,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -8367,39 +10170,395 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 16400,
-    "overall_percent": 37.31,
-    "class": 5798,
-    "class_percent": 36.604,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 20039,
+    "overall_percent": 32.423,
+    "class": 7168,
+    "class_percent": 31.535,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 15117,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 5351,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "필법 : 콩콩이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_6.png",
+      "level": 14,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "기운 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "노란색 먹물"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "먹물 강화"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 난치기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_11.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "날렵한 필력"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "먹물 낙인"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "먼길 떠나는"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 범가르기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_18.png",
+      "level": 7,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "무력화 강화"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 미리내",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_14.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "넓은 공격"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "푸른 별빛"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 환영의 문",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_7.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "정신 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "정화"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "공간 중첩"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 해우물",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_10.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "마나 회복"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "발산"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "필법 : 올려치기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_20.png",
+      "level": 7,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "기운 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "강인함"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "묵법 : 해그리기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_9.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "날렵한 필력"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "공격 강화"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "음양 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_yy/ark_passive_yy_18.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "떠오르는 달",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_yy/ark_passive_yy_8.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "묵법 : 소떼몰이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_23.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "땅 울리기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "묵법 : 미르 새김",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "여의주"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "절기 : 진경산수",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신수도 : 봉황",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_26.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "절기 : 몽유도원",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_22.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "몽중백화원",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/yy_skill/yy_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "CA7BA5E5248E584D37F44B445ACE67ED812C37CB2CA737FB9C1932E1886EEB9A1D2EF9689DA7BF9F033F709FEE45343955A7DBD2DA05183201C422935BDC1792",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:41.2943583Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "e2je",
    "server": "아만",
    "class": "발키리",
    "engraving": "해방자",
-   "item_level": 1780.0,
+   "item_level": 1780.93,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 17418,
-    "overall_percent": 39.626,
-    "class": 2358,
-    "class_percent": 31.495
+    "overall": 21321,
+    "overall_percent": 34.498,
+    "class": 2885,
+    "class_percent": 26.57
    },
-   "current_combat_power": 7299.34,
+   "current_combat_power": 7353.29,
    "current_lopec_score": 7299.34,
    "accessories": [
     {
@@ -8482,23 +10641,11 @@
      ]
     }
    ],
-   "best_combat_power": 7299.34,
-   "best_combat_power_at": "2026-12-27T15:20:36+09:00",
+   "best_combat_power": 7353.29,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 7299.34,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 4155.44,
-     "lopec": 5221.78,
-     "ilvl": 1770.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 4155.44,
-     "lopec": 5221.78,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 4155.45,
@@ -8722,12 +10869,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 7299.34,
      "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 7353.29,
+     "ilvl": 1780.93
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 7353.29,
+     "ilvl": 1780.93
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -9560,10 +11717,10 @@
      {
       "slot": "무기",
       "name": "운명의 한손검",
-      "grade": "전설",
-      "item_level": 1770.0,
+      "grade": "유물",
+      "item_level": 1775.0,
       "enhance": 19,
-      "polish": 4,
+      "polish": null,
       "enchant": 0,
       "quality": null
      },
@@ -9639,11 +11796,11 @@
      }
     ],
     "avg_enhance": 18.12,
-    "avg_polish": 3.43,
+    "avg_polish": 3.33,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -9683,7 +11840,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -9765,39 +11922,405 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 17418,
-    "overall_percent": 39.626,
-    "class": 2358,
-    "class_percent": 31.495,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 21321,
+    "overall_percent": 34.498,
+    "class": 2885,
+    "class_percent": 26.57,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 16062,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 2160,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "계시의 검",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_9.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "부위파괴 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "신앙심"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "더블 크로스"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "안식의 비",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_13.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "운명의 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "재림의 빛"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "안식의 재",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_14.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "즉결"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "처형"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "진리의 선고",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_15.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "마나 부여"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "빛의 흔적"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "더블 쉴드"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "구원의 터",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_17.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "자세 유지"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "구원의 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호자"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "숭고한 맹세",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_18.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "구원의 빛"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "깊어진 축복"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "돌격 명령"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "구원의 은총",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_19.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "정화의 방패"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "치유의 은총"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "숭고한 도약",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_20.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "마나의 축복"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "깊어진 축복"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "종언의 빛",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신앙 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "개벽",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "신념의 검"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신의 증명",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_26.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "기적"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 의식",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 성역",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_30.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 계시",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_27.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 화신",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "F6C07A39E013DCA6371B7426020946D8227AA355C428B685EE823885E8CF84A8FC3F83FB71ED8F9FFBF43F6F59A4F15E198A2D83DA21394B6F0FAE7800FCEEE1",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:46.1973191Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "e2j",
    "server": "아만",
    "class": "발키리",
    "engraving": "해방자",
-   "item_level": 1779.37,
+   "item_level": 1780.0,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 16639,
-    "overall_percent": 37.854,
-    "class": 2226,
-    "class_percent": 29.732
+    "overall": 19442,
+    "overall_percent": 34.779,
+    "class": 2592,
+    "class_percent": 26.593
    },
-   "current_combat_power": 7446.29,
+   "current_combat_power": 7507.87,
    "current_lopec_score": 7446.29,
    "accessories": [
     {
@@ -9880,23 +12403,11 @@
      ]
     }
    ],
-   "best_combat_power": 7446.29,
-   "best_combat_power_at": "2026-12-28T15:24:44+09:00",
+   "best_combat_power": 7507.87,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 7446.29,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 4231.6,
-     "lopec": 5437.61,
-     "ilvl": 1770.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 4231.6,
-     "lopec": 5437.61,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 4231.6,
@@ -10120,12 +12631,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 7446.29,
      "ilvl": 1779.37
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 7507.87,
+     "ilvl": 1780.0
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 7507.87,
+     "ilvl": 1780.0
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -10953,10 +13474,10 @@
      {
       "slot": "무기",
       "name": "운명의 한손검",
-      "grade": "전설",
+      "grade": "유물",
       "item_level": 1775.0,
       "enhance": 19,
-      "polish": 5,
+      "polish": null,
       "enchant": 0,
       "quality": null
      },
@@ -11032,11 +13553,11 @@
      }
     ],
     "avg_enhance": 17.5,
-    "avg_polish": 4.83,
+    "avg_polish": 4.8,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -11076,7 +13597,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -11158,21 +13679,387 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 16639,
-    "overall_percent": 37.854,
-    "class": 2226,
-    "class_percent": 29.732,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 19442,
+    "overall_percent": 34.779,
+    "class": 2592,
+    "class_percent": 26.593,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 15372,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
    "best_rank_class": 2044,
    "best_rank_class_at": "2026-12-28T23:24:36+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "계시의 검",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_9.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "부위파괴 강화"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "신앙심"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "더블 크로스"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "안식의 비",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_13.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "운명의 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "재림의 빛"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "안식의 재",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_14.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "즉결"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "악의 처단"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "진리의 선고",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_15.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "마나 부여"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "빛의 흔적"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "더블 쉴드"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "구원의 터",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_17.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "자세 유지"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "구원의 빛"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "수호자"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "숭고한 맹세",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_18.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "구원의 빛"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "깊어진 축복"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "돌격 명령"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "구원의 은총",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_19.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "정화의 방패"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "치유의 은총"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "숭고한 도약",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_20.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "마나의 축복"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "깊어진 축복"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      }
+     },
+     {
+      "name": "종언의 빛",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신앙 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "개벽",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "신념의 검"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "신의 증명",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_26.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "기적"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 의식",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 성역",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_30.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 계시",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_27.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브뢴디아의 화신",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hkf_skill/hkf_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "D1F05A112EBFEEE2228BA36FCC3C4558F8BCD8C02E40ABEA9FFC0FB75549FC306F157713D1DFC3992E4D230A862C852BF4378374AF87D69EB3EE22025282A986",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:50.8802625Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeeJ2E",
@@ -11181,16 +14068,16 @@
    "engraving": "공간 검사",
    "item_level": 1757.5,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 106222,
-    "overall_percent": 43.904,
-    "class": 4817,
-    "class_percent": 28.837
+    "overall": 134287,
+    "overall_percent": 39.455,
+    "class": 5827,
+    "class_percent": 23.888
    },
-   "current_combat_power": 5023.09,
+   "current_combat_power": 5031.47,
    "current_lopec_score": 5023.09,
    "accessories": [
     {
@@ -11273,23 +14160,11 @@
      ]
     }
    ],
-   "best_combat_power": 5023.09,
-   "best_combat_power_at": "2026-12-28T15:24:44+09:00",
+   "best_combat_power": 5031.47,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 5023.09,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 4183.19,
-     "lopec": 3832.73,
-     "ilvl": 1750.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 4183.19,
-     "lopec": 3832.73,
-     "ilvl": 1750.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 4183.2,
@@ -11513,12 +14388,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 5023.09,
      "ilvl": 1757.5
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 5031.47,
+     "ilvl": 1757.5
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 5031.47,
+     "ilvl": 1757.5
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -12429,7 +15314,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -12469,7 +15354,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -12551,39 +15436,395 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 106222,
-    "overall_percent": 43.904,
-    "class": 4817,
-    "class_percent": 28.837,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 134287,
+    "overall_percent": 39.455,
+    "class": 5827,
+    "class_percent": 23.888,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 96838,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
    "best_rank_class": 4427,
    "best_rank_class_at": "2026-12-28T23:24:36+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "전방 찌르기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_5.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "갑옷 파괴"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "우직함"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "공간선"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "공간 베기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_6.png",
+      "level": 4,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "역공",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_8.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "시간 응축"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "선제 타격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "너머 베기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_9.png",
+      "level": 13,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "우직함"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "취약 간파"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "가속"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "진공",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_10.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "일그러진 공간"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "공간선"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "공간 절단",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_11.png",
+      "level": 13,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "마력 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "건너뛰기"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "공간선"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "분광",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_12.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "뇌진탕"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "일점 가속"
+       }
+      ],
+      "dmg_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "경계 돌파",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_15.png",
+      "level": 11,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "공간 침투"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "방출"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "공간의 틈"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "시간선 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_di/ark_passive_di_5.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "간섭",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_di/ark_passive_di_7.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "업의 경계",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_17.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "시간 여행"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "일념",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_18.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "차원 검술"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "시간의 굴레",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_19.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "무간의 옥",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "차원 가르기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_20.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "찰나",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/di_skill/di_skill_01_22.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "8C332AC59E2FF4C19074B5021D9B1396076B4124A50249C87CBBECF75A710BE39F2909FD46616475D7A492B09C5D65F978A865F4268F27A4163159A81F4AA3C6",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:55.5272731Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "E2Jey",
    "server": "아만",
    "class": "기상술사",
    "engraving": "이슬비",
-   "item_level": 1705.0,
+   "item_level": 1706.25,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 242415,
-    "overall_percent": 83.503,
-    "class": 12439,
-    "class_percent": 83.41
+    "overall": 255113,
+    "overall_percent": 83.21,
+    "class": 13169,
+    "class_percent": 83.159
    },
-   "current_combat_power": 1782.87,
+   "current_combat_power": 1803.56,
    "current_lopec_score": 1725.85,
    "accessories": [
     {
@@ -12665,23 +15906,11 @@
      ]
     }
    ],
-   "best_combat_power": 1782.87,
-   "best_combat_power_at": "2026-12-29T15:21:27+09:00",
+   "best_combat_power": 1803.56,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 1725.85,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 1179.18,
-     "lopec": 1109.07,
-     "ilvl": 1675.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 1179.18,
-     "lopec": 1109.07,
-     "ilvl": 1675.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 1179.18,
@@ -12905,12 +16134,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 1782.87,
      "ilvl": 1705.0
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 1803.56,
+     "ilvl": 1706.25
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 1803.56,
+     "ilvl": 1706.25
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -13004,9 +16243,9 @@
       "slot": "무기",
       "name": "운명의 우산",
       "grade": "희귀",
-      "item_level": 1700.0,
+      "item_level": 1705.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 1,
       "enchant": 0,
       "quality": null
      },
@@ -13086,7 +16325,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -13126,7 +16365,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -13208,39 +16447,390 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 206052,
-    "overall_percent": 85.166,
-    "class": 10420,
-    "class_percent": 85.277,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 255113,
+    "overall_percent": 83.21,
+    "class": 13169,
+    "class_percent": 83.159,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 190258,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
    "best_rank_class": 9516,
    "best_rank_class_at": "2026-12-28T23:24:36+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 15,
+    "list": [
+     {
+      "name": "펼치기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_4.png",
+      "level": 7,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "급소 노출"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "가벼운 발걸음"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "돌개바람",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_6.png",
+      "level": 11,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "급소 노출"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "회전력 강화"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "부메랑 우산"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "소용돌이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_17.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "증기 획득"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "바람 기둥"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "증기 조절"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "소나기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_13.png",
+      "level": 14,
+      "cast": "캐스팅",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "증기 획득"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "낙뢰주의보"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "국지성 소나기"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "센바람",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_14.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "증기 조절"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "댑바람"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "날아가기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_9.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "성장 공격"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "기류 강화"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "싹쓸바람",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_18.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "소멸"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "증기 조절"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "뙤약볕",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_19.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "증기 조절"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "흑점 폭발"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "여우비",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_22.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "우레바람",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_24.png",
+      "level": 1,
+      "cast": "홀딩",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "완벽한 가르기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "여름 햇살",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_25.png",
+      "level": 1,
+      "cast": "차지",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "햇살의 포옹"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "풍랑주의보",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_20.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "아카샤의 너울",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_26.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "나르가의 칼날",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "칸의 영역",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/wa_skill/wa_skill_01_27.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "668FD38E3B5EDAB89A313B24E9482C60F3EACA63C0CC72324BE556CD55F0C95C039C849F1A796A528EDEADD5F50CA385F022B73AA2D40C55A0A7690BE108A4A5",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:24:59.8870186Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeJeyE",
    "server": "아만",
    "class": "창술사",
    "engraving": "절정",
-   "item_level": 1707.5,
+   "item_level": 1708.43,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 238737,
-    "overall_percent": 82.236,
-    "class": 6734,
-    "class_percent": 81.575
+    "overall": 251261,
+    "overall_percent": 81.953,
+    "class": 7066,
+    "class_percent": 81.424
    },
-   "current_combat_power": 1826.5,
+   "current_combat_power": 1855.32,
    "current_lopec_score": 1749.91,
    "accessories": [
     {
@@ -13322,23 +16912,11 @@
      ]
     }
    ],
-   "best_combat_power": 1826.5,
-   "best_combat_power_at": "2026-12-29T15:21:27+09:00",
+   "best_combat_power": 1855.32,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 1749.91,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 1154.81,
-     "lopec": 864.69,
-     "ilvl": 1666.66
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 1154.81,
-     "lopec": 864.69,
-     "ilvl": 1666.66
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 1154.81,
@@ -13562,12 +17140,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 1826.5,
      "ilvl": 1707.5
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 1855.32,
+     "ilvl": 1708.43
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 1855.32,
+     "ilvl": 1708.43
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -13685,9 +17273,9 @@
       "slot": "무기",
       "name": "운명의 창",
       "grade": "희귀",
-      "item_level": 1700.0,
+      "item_level": 1710.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 2,
       "enchant": 0,
       "quality": null
      },
@@ -13763,11 +17351,11 @@
      }
     ],
     "avg_enhance": 0.0,
-    "avg_polish": 1.67,
+    "avg_polish": 1.75,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -13800,7 +17388,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -13882,21 +17470,389 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 204776,
-    "overall_percent": 84.639,
-    "class": 5830,
-    "class_percent": 84.285,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 251261,
+    "overall_percent": 81.953,
+    "class": 7066,
+    "class_percent": 81.424,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 190074,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
    "best_rank_class": 5410,
    "best_rank_class_at": "2026-12-28T23:24:36+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "연환섬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_13.png",
+      "level": 4,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "급습"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "반월섬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_12.png",
+      "level": 12,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "최후의 판단"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "돌격 베기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "맹룡열파",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_15.png",
+      "level": 12,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "급소 타격"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "추가 베기"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "각성"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "풍진격",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_6.png",
+      "level": 4,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "뇌진탕"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "청룡진",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_18.png",
+      "level": 12,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "약점 공략"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "집중 공략"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "빠른 준비"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "나선창",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_20.png",
+      "level": 4,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "어깨 치기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "사두룡격",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_21.png",
+      "level": 13,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "단단한 갑옷"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "그림자 찌르기"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "약점 포착"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "굉열파",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_22.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "재빠른 손놀림"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "파괴하는 창"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "공파섬"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "유성강천",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_23.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "화력 조절"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "지면 폭발"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "적룡포",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_25.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "반응 속도"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "파괴하는 창"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "약점 포착"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "맹룡난무",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인한 타격"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "적룡필살",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "관통 필살"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "연가창식: 은하유성탄",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_26.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "연가창식: 은하비섬창",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_30.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "연가창식: 적룡질풍격",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_27.png",
+      "level": 1,
+      "cast": "홀딩",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "연가창식: 마룡합일섬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/lm_skill/lm_skill_01_31.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "17159C5976816A41F6D50E325C85454B3C54427C3A4A60AB84827CFF658A694A2B734513D87F64041BE9AB82CBBDAD6AB3F2A907DD8E25097CF4B165DCD9D19B",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:25:04.3969924Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "E2JeyE",
@@ -13909,10 +17865,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 213614,
-    "overall_percent": 88.292,
-    "class": 11865,
-    "class_percent": 92.27
+    "overall": 270571,
+    "overall_percent": 88.251,
+    "class": 14990,
+    "class_percent": 92.229
    },
    "current_combat_power": 1449.63,
    "current_lopec_score": 1449.63,
@@ -14001,18 +17957,6 @@
    "best_lopec_score": 1449.63,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 1006.31,
-     "lopec": 918.59,
-     "ilvl": 1663.66
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 1006.31,
-     "lopec": 918.59,
-     "ilvl": 1663.66
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 1006.31,
@@ -14236,9 +18180,19 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 1449.63,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 1449.63,
+     "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 1449.63,
+     "ilvl": 1675.0
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -14333,7 +18287,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 10,
@@ -14366,7 +18320,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -14448,39 +18402,400 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 213614,
-    "overall_percent": 88.292,
-    "class": 11865,
-    "class_percent": 92.27,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 270571,
+    "overall_percent": 88.251,
+    "class": 14990,
+    "class_percent": 92.229,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 190943,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 10601,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "대쉬 어퍼 파이어",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_8.png",
+      "level": 10,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "탁월한 기동성"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "멈추지 않는 포성"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "방패 밀치기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_22.png",
+      "level": 14,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "약점 노출"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "추가 타격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "배쉬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_1.png",
+      "level": 12,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "약점 노출"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "충격 방패"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "강인함"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "리프 어택",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_5.png",
+      "level": 13,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강화된 일격"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "충격파"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "낮은 충격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "가디언의 낙뢰",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_16.png",
+      "level": 13,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "강인한 일격"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "번개 줄기"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "방패 돌진",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_3.png",
+      "level": 13,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "강화된 일격"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "가벼운 발걸음"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "파괴 전차"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "증오의 함성",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_14.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "방어 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "보호막"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "약점 노출"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "넬라시아의 기운",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_15.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "효과 증대"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "생존"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "전장의 창",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_42.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "전장의 방패",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_33.png",
+      "level": 1,
+      "cast": "토글",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "실드 대시",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_36.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "선봉의 보호"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "풀배럴 캐넌",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_41.png",
+      "level": 1,
+      "cast": "차지",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "거포"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "가디언의 수호",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "수호의 맹세",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_37.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "심판의 창",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_34.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "정의 실현",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_38.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "6EDCB56F8D55DF0C5374A72B93CAC2B8634DA8AC0E400D76D14DE21B5BD3D2C21830278F0F0E05BD16C40628BA6F20011155C31D596424E7F67E7DA90ACFBF43",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:25:08.8893315Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "2EJey",
    "server": "아만",
    "class": "블레이드",
    "engraving": "잔재된 기운",
-   "item_level": 1707.5,
+   "item_level": 1708.75,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 240637,
-    "overall_percent": 82.89,
-    "class": 10855,
-    "class_percent": 84.488
+    "overall": 253244,
+    "overall_percent": 82.6,
+    "class": 11398,
+    "class_percent": 84.075
    },
-   "current_combat_power": 1804.96,
+   "current_combat_power": 1859.7,
    "current_lopec_score": 1721.88,
    "accessories": [
     {
@@ -14562,23 +18877,11 @@
      ]
     }
    ],
-   "best_combat_power": 1804.96,
-   "best_combat_power_at": "2026-12-29T15:21:27+09:00",
+   "best_combat_power": 1859.7,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 1721.88,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 849.79,
-     "lopec": 828.49,
-     "ilvl": 1642.5
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 849.79,
-     "lopec": 828.49,
-     "ilvl": 1642.5
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 849.79,
@@ -14802,12 +19105,22 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 1804.96,
      "ilvl": 1707.5
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 1859.7,
+     "ilvl": 1708.75
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 1859.7,
+     "ilvl": 1708.75
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-29T23:21:33+09:00",
+    "updated_at": "2026-12-30T13:24:13+09:00",
     "slots": [
      {
       "index": 0,
@@ -14936,9 +19249,9 @@
       "slot": "무기",
       "name": "운명의 검",
       "grade": "희귀",
-      "item_level": 1700.0,
+      "item_level": 1705.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 1,
       "enchant": 0,
       "quality": null
      },
@@ -14976,9 +19289,9 @@
       "slot": "장갑",
       "name": "운명의 장갑",
       "grade": "희귀",
-      "item_level": 1705.0,
+      "item_level": 1710.0,
       "enhance": 0,
-      "polish": 1,
+      "polish": 2,
       "enchant": 0,
       "quality": null
      },
@@ -15014,11 +19327,11 @@
      }
     ],
     "avg_enhance": 0.0,
-    "avg_polish": 1.0,
+    "avg_polish": 1.17,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -15058,7 +19371,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -15140,39 +19453,385 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 206230,
-    "overall_percent": 85.24,
-    "class": 9347,
-    "class_percent": 86.699,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 253244,
+    "overall_percent": 82.6,
+    "class": 11398,
+    "class_percent": 84.075,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 190354,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
    "best_rank_class": 8642,
    "best_rank_class_at": "2026-12-28T23:24:36+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 15,
+    "list": [
+     {
+      "name": "스핀 커터",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_8.png",
+      "level": 4,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "재빠른 손놀림"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "소울 앱소버",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_7.png",
+      "level": 14,
+      "cast": "차지",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "재빠른 손놀림"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "암흑 공격"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "반 가르기"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "데스 센텐스",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_4.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "뇌진탕"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "회심의 일격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "트윈 쉐도우",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_5.png",
+      "level": 13,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "오브 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "전진 베기"
+       }
+      ],
+      "dmg_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "어스 슬래쉬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_3.png",
+      "level": 13,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "밀어내기"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "도약 공격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "터닝 슬래쉬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_9.png",
+      "level": 14,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "약점 노출"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "강인함"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "집중 공격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "마엘스톰",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_12.png",
+      "level": 10,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "오브 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "다크 오더"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "퀵 캐스트"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "보이드 스트라이크",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_14.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "오브 조절"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "암흑 공격"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "라이징 슬래쉬"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "블레이드 버스트",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_21.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "브레이킹 문",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_26.png",
+      "level": 1,
+      "cast": "차지",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "섬광 베기"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "데스 슬래쉬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_27.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "악몽의 춤사위"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "플래시 블링크",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_18.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "이터널 플래시",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "블레이드 어설트",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_19.png",
+      "level": 1,
+      "cast": "홀딩",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "카오틱 블레이드",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/bl_skill/bl_skill_01_25.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "3C71A8C951E998ADF1A01CCB3D51C052983F1D683FCFAA5A961FD73D96A9B88D0B3A1E54F82366B2BB47A512FD4FA18B7BFF53342B86D8C25E121392EE89F5B0",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:25:13.3160403Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "2EeJe2",
    "server": "아만",
    "class": "호크아이",
    "engraving": "두 번째 동료",
-   "item_level": 1675.0,
+   "item_level": 1707.18,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 213896,
-    "overall_percent": 88.408,
-    "class": 3557,
-    "class_percent": 85.608
+    "overall": 271065,
+    "overall_percent": 88.413,
+    "class": 4467,
+    "class_percent": 86.469
    },
-   "current_combat_power": 1432.59,
+   "current_combat_power": 1745.19,
    "current_lopec_score": 1432.59,
    "accessories": [
     {
@@ -15244,23 +19903,11 @@
      ]
     }
    ],
-   "best_combat_power": 1432.59,
-   "best_combat_power_at": "2026-12-24T01:23:10+09:00",
+   "best_combat_power": 1745.19,
+   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
    "best_lopec_score": 1432.59,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 587.48,
-     "lopec": 647.64,
-     "ilvl": 1640.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 587.48,
-     "lopec": 647.64,
-     "ilvl": 1640.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 587.48,
@@ -15484,13 +20131,126 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 1432.59,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 1745.19,
+     "ilvl": 1707.18
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 1745.19,
+     "ilvl": 1707.18
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
-    "source": "lostark-api",
-    "updated_at": "2026-12-20T17:57:29+09:00",
-    "slots": [],
+    "source": "lopec",
+    "updated_at": "2026-12-30T13:24:13+09:00",
+    "slots": [
+     {
+      "index": 0,
+      "name": "질서의 해 코어 : TA-64 리퍼 볼트",
+      "coreType": "질서 해",
+      "grade": "영웅",
+      "point": 0,
+      "supplyWillpower": null,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "적에게 주는 피해가 1.5% 증가한다."
+       }
+      ],
+      "gems": []
+     },
+     {
+      "index": 1,
+      "name": "질서의 달 코어 : HSU-99 버드 스톰",
+      "coreType": "질서 달",
+      "grade": "전설",
+      "point": 0,
+      "supplyWillpower": null,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "실버호크 스킬의 피해량이 3.5% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "실버호크 강하 사용 시 '운명'이 발동한다."
+       }
+      ],
+      "gems": []
+     },
+     {
+      "index": 2,
+      "name": "질서의 별 코어 : HSU-57 근력 보조 장갑",
+      "coreType": "질서 별",
+      "grade": "영웅",
+      "point": 0,
+      "supplyWillpower": null,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "차징 샷의 피해량이 8.0% 증가한다."
+       }
+      ],
+      "gems": []
+     },
+     {
+      "index": 3,
+      "name": "혼돈의 해 코어 : 흐르는 마나",
+      "coreType": "혼돈 해",
+      "grade": "전설",
+      "point": 0,
+      "supplyWillpower": null,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "최대 마나가 80 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "이동기, 기상기 및 각성기를 제외한 스킬 재사용 대기시간이 0.40% 감소한다."
+       }
+      ],
+      "gems": []
+     },
+     {
+      "index": 4,
+      "name": "혼돈의 달 코어 : 부수는 일격",
+      "coreType": "혼돈 달",
+      "grade": "영웅",
+      "point": 0,
+      "supplyWillpower": null,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "보스 이상 적에게 공격 적중 시 부위 파괴 레벨 1에 해당하는 공격이 발생한다. 해당 효과는 30.0초에 1회만 발동한다."
+       }
+      ],
+      "gems": []
+     },
+     {
+      "index": 5,
+      "name": "혼돈의 별 코어 : 속도",
+      "coreType": "혼돈 별",
+      "grade": "전설",
+      "point": 0,
+      "supplyWillpower": null,
+      "thresholds": [
+       {
+        "point": 10,
+        "text": "공격 속도가 0.90% 증가한다."
+       },
+       {
+        "point": 14,
+        "text": "이동 속도가 0.90% 증가한다."
+       }
+      ],
+      "gems": []
+     }
+    ],
     "effects": []
    },
    "equipment": {
@@ -15498,18 +20258,18 @@
      {
       "slot": "무기",
       "name": "운명의 활",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1715.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 3,
       "enchant": 0,
       "quality": null
      },
      {
       "slot": "투구",
       "name": "운명의 모자",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -15518,18 +20278,18 @@
      {
       "slot": "상의",
       "name": "운명의 상의",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1710.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 2,
       "enchant": 0,
       "quality": null
      },
      {
       "slot": "하의",
       "name": "운명의 하의",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -15538,8 +20298,8 @@
      {
       "slot": "장갑",
       "name": "운명의 장갑",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -15548,28 +20308,28 @@
      {
       "slot": "견갑",
       "name": "운명의 견갑",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1715.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 3,
       "enchant": 0,
       "quality": null
      },
      {
       "slot": "완갑",
       "name": "운명의 완갑",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1705.0,
       "enhance": 0,
-      "polish": null,
+      "polish": 1,
       "enchant": 0,
       "quality": null
      },
      {
       "slot": "허리띠",
       "name": "운명의 허리띠",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -15577,11 +20337,11 @@
      }
     ],
     "avg_enhance": 0.0,
-    "avg_polish": null,
+    "avg_polish": 2.25,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -15621,7 +20381,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -15703,21 +20463,377 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 213896,
-    "overall_percent": 88.408,
-    "class": 3557,
-    "class_percent": 85.608,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 271065,
+    "overall_percent": 88.413,
+    "class": 4467,
+    "class_percent": 86.469,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 191176,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 3215,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 16,
+    "list": [
+     {
+      "name": "아토믹 애로우",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_3.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "약점 공략"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "화살촉 강화"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "긴 도화선"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "애로우 해일",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_6.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "급소 타격"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "동료"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "웨이브 해일"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "이동 베기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_13.png",
+      "level": 7,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "탁월한 기동성"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "연속 사용"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "샤프 슈터",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_10.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "급소 타격"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "집중 사격"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "차징 샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_8.png",
+      "level": 14,
+      "cast": "차지",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "재빠른 시전"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "동료"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "정조준"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "급소 베기",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_12.png",
+      "level": 7,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "급소 타격"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "상처 악화"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "호크 샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_25.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "뇌진탕"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "수리매"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "협동 전술"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "스나이프",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_18.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "뇌진탕"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "동료"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "실버호크 스킬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_19.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "데들리 애로우",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_32.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "스파이럴 애로우",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_26.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "동료"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "락온",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_27.png",
+      "level": 1,
+      "cast": "지점",
+      "skill_type": 1,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "고속 발사"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "펜리르의 전령",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_22.png",
+      "level": 1,
+      "cast": "차지",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "기간틱 보우 : 펜리르",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_28.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "골든 아이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_24.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "A.A.G.A : 데드 아이",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/he_skill/he_skill_01_29.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 101,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "A7ACC07416A3735178BF17289C427962B2756AC883871CAFAC57161A26A560E03FAEFE982BD7FC0197E88EAB2A094E79D30B7108C9B5F521CB4B49F6974DB530",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:25:17.6488654Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   },
   {
    "nickname": "EeJey",
@@ -15730,10 +20846,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 227670,
-    "overall_percent": 94.101,
-    "class": 8281,
-    "class_percent": 88.237
+    "overall": 289256,
+    "overall_percent": 94.346,
+    "class": 10485,
+    "class_percent": 88.631
    },
    "current_combat_power": 894.52,
    "current_lopec_score": 894.52,
@@ -15814,18 +20930,6 @@
    "best_lopec_score": 894.52,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-22T07:17:42+09:00",
-     "cp": 399.89,
-     "lopec": 425.08,
-     "ilvl": 1600.0
-    },
-    {
-     "at": "2026-12-22T15:16:45+09:00",
-     "cp": 399.89,
-     "lopec": 425.08,
-     "ilvl": 1600.0
-    },
     {
      "at": "2026-12-22T23:19:15+09:00",
      "cp": 399.89,
@@ -16049,9 +21153,19 @@
      "at": "2026-12-29T23:21:33+09:00",
      "cp": 894.52,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-30T13:23:27+09:00",
+     "cp": 894.52,
+     "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-30T13:24:13+09:00",
+     "cp": 894.52,
+     "ilvl": 1600.0
     }
    ],
-   "updated_at": "2026-12-29T23:21:33+09:00",
+   "updated_at": "2026-12-30T13:24:13+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -16146,7 +21260,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "gems": {
     "count": 11,
@@ -16186,7 +21300,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "engravings": [
     {
@@ -16268,23 +21382,350 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-29T23:21:33+09:00"
+    "updated_at": "2026-12-30T13:24:13+09:00"
    },
    "prev_rank": {
-    "overall": 227670,
-    "overall_percent": 94.101,
-    "class": 8281,
-    "class_percent": 88.237,
-    "at": "2026-12-29T15:21:27+09:00"
+    "overall": 289256,
+    "overall_percent": 94.346,
+    "class": 10485,
+    "class_percent": 88.631,
+    "at": "2026-12-30T13:23:27+09:00"
    },
    "best_rank_overall": 203467,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
    "best_rank_class": 7428,
    "best_rank_class_at": "2026-12-28T23:43:49+09:00",
-   "stale": true,
-   "error": "핵심 값(전투력) 파싱 실패"
+   "skills": {
+    "count": 13,
+    "list": [
+     {
+      "name": "나선의 추적자",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_9.png",
+      "level": 4,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "급소 노출"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "퀵 스텝",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_32.png",
+      "level": 7,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "생기 흡수"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "강인함"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "민첩한 사격",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_36.png",
+      "level": 7,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "급소 노출"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "탁월한 기동성"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "피스키퍼",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_34.png",
+      "level": 4,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "탁월한 기동성"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "레인 오브 불릿",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_33.png",
+      "level": 13,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "사면초가"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "속사"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "화염 사격"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "스파이럴 플레임",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_1.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "맹렬한 불꽃"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "빠른 준비"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "후폭풍"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "대재앙",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_12.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "강인함"
+       },
+       {
+        "tier": 2,
+        "slot": 1,
+        "name": "숨통 끊기"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "영원한 재앙"
+       }
+      ],
+      "dmg_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "퍼펙트 샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_26.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "안정된 자세"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "숨통 끊기"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "준비된 사수"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": null
+     },
+     {
+      "name": "포커스 샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_43.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "재빠른 조준"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "마지막 탄환"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "빠른 마무리"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "타겟 다운",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_42.png",
+      "level": 14,
+      "cast": "지점",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "재빠른 조준"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "반자동 라이플"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "천국의 계단"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "로즈 블로섬",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_61.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 102,
+      "tripods": [],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "황혼의 눈",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_44.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "대구경 폭발 탄환",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/dh_skill/dh_skill_01_45.png",
+      "level": 1,
+      "cast": "일반",
+      "skill_type": 100,
+      "tripods": [],
+      "dmg_gem": null,
+      "haste_gem": null
+     }
+    ],
+    "source": "lostark-api",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   },
+   "skill_code": {
+    "code": "EB967BA13D0875D5236FE7A0BBF135DF39F50457E8C737A425C7415B3003F14BB33F9077C7FCA529AF1CDFB188B52B8057B8423CBF8A21EB952B0C3FA91DD357",
+    "source": "kloa.gg (공식 전투정보실 스킬 코드)",
+    "fetched_at": "2026-12-30T04:25:21.8075941Z",
+    "updated_at": "2026-12-30T13:24:13+09:00"
+   }
   }
  ],
- "spec_source": "Lost Ark Open API V11.0.0 /armories/characters/{name} (장비·보석·각인·아크패시브 · 카드 제외)",
- "spec_synced_at": "2026-12-30T07:21:25+09:00"
+ "spec_source": "Lost Ark Open API V11.0.0 /armories/characters/{name} (장비·보석·스킬·각인·아크패시브 · 카드 제외)",
+ "spec_synced_at": "2026-12-30T13:24:13+09:00",
+ "skill_code_source": "kloa.gg 공개 API(api.korlark.com) — 공식 전투정보실 스킬 코드"
 }
