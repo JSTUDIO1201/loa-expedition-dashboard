@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T00:02:13+09:00",
+  "updated": "2026-12-31T07:29:06+09:00",
   "source": "lostark.mincode.kr",
   "range": {
     "start": "2026-11-29",
@@ -89,6 +89,20 @@
       "startDate": "2026-12-26",
       "endDate": "2026-12-26",
       "startTime": null
+    },
+    {
+      "type": "UNAVAILABLE",
+      "name": "하늘",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": null
+    },
+    {
+      "type": "SCHEDULED",
+      "name": null,
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "startTime": "20:00"
     },
     {
       "type": "UNAVAILABLE",
