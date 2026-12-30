@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="로아 원정대">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.json?v=1230a">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1230a">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1230a">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1230a">
+<link rel="manifest" href="./manifest.json?v=1230b">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1230b">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1230b">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1230b">
 <script>
 /* 라이트 / 다크 테마 — 그리기 전에 정해 첫 화면 깜빡임을 막는다 (2026-12-25). 기본은 다크. */
 (function(){try{var t=localStorage.getItem('loa.dash.theme.v1');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -471,6 +471,41 @@ button { cursor: pointer; border: none; background: none; }
 .cxp-acc-h em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--gold); }
 .cxp-acc-h span { color: var(--dim2); font-size: 10px; }
 .cxp-acc-o { margin-top: 2px; font-size: 11px; line-height: 1.5; color: #aebbd1; overflow-wrap: anywhere; }
+/* 스킬 · 트라이포드 · 보석 + 인게임 스킬코드 (2026-12-30 v1230b) */
+.cxp-sk-h { align-items: center; }
+.sk-code-btn { margin-left: auto; flex: 0 0 auto; padding: 5px 9px; border-radius: 8px; background: #1b2a44; border: 1px solid #35507a; color: #cfe2ff; font-size: 10.5px; font-weight: 800; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.sk-code-btn:active { background: #22375a; }
+.sk-code-box { margin-bottom: 7px; padding: 6px 8px; border-radius: 9px; background: #10151f; border: 1px solid #1f2937; }
+.sk-code-t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.5px; line-height: 1.45; color: #9fd0ff; word-break: break-all; -webkit-user-select: all; user-select: all; }
+.sk-code-m { margin-top: 2px; font-size: 9.5px; color: #7c889c; line-height: 1.45; }
+.sk-code-none { margin-bottom: 7px; padding: 6px 8px; border-radius: 9px; background: rgba(246,199,91,.06); border: 1px dashed rgba(246,199,91,.3); font-size: 10px; line-height: 1.5; color: #b9a56f; }
+.sk-list { display: flex; flex-direction: column; gap: 4px; }
+.sk-sub { margin: 6px 0 4px; font-size: 10px; font-weight: 800; color: var(--dim2); }
+.sk-row { display: flex; align-items: flex-start; gap: 7px; padding: 5px 7px; border-radius: 9px; background: #10151f; border: 1px solid #1f2937; }
+.sk-ic { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 7px; object-fit: cover; background: #161f2d; border: 1px solid #2b3a52; display: block; }
+.sk-main { flex: 1 1 auto; min-width: 0; }
+.sk-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 5px; }
+.sk-t .nm { font-size: 12px; font-weight: 800; color: #e6edfb; }
+.sk-t .lv { font-size: 10px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.sk-t .cast { font-size: 9.5px; font-weight: 700; color: #9aa7bd; }
+.sk-ty { font-style: normal; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: #1a2333; color: #9eabc0; }
+.sk-ty.t-id { color: #ffd48a; background: rgba(246,199,91,.12); }
+.sk-ty.t-aw { color: #ff9a9a; background: rgba(255,120,120,.12); }
+.sk-ty.t-saw { color: #e0a3ff; background: rgba(200,140,255,.12); }
+.sk-ty.t-sp { color: #8fd8ff; background: rgba(110,190,255,.12); }
+.sk-tr { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.sk-tp { display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px 1px 2px; border-radius: 6px; background: #131b29; border: 1px solid #223047; font-size: 10px; font-weight: 700; color: #d3deef; }
+.sk-tp i { font-style: normal; display: inline-grid; place-items: center; min-width: 13px; height: 13px; padding: 0 2px; border-radius: 4px; font-size: 8.5px; font-weight: 800; color: #0b1220; }
+.sk-tp.t1 i { background: #7cc4ff; }
+.sk-tp.t2 i { background: #8ee6a8; }
+.sk-tp.t3 i { background: #ffbb63; }
+.sk-gm { display: flex; flex: 0 0 auto; flex-direction: column; gap: 3px; align-items: flex-end; }
+.sk-g { display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border-radius: 6px; font-size: 9.5px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sk-g i { width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; }
+.sk-g.dmg { color: #ffb08a; background: rgba(250,93,0,.1); border: 1px solid rgba(250,93,0,.3); }
+.sk-g.dmg i { background: #ff8a4c; }
+.sk-g.haste { color: #8fd8ff; background: rgba(80,150,255,.1); border: 1px solid rgba(80,150,255,.3); }
+.sk-g.haste i { background: #6cb6ff; }
 @media (min-width: 680px) {
   .wrap > .card.char.cxp-card.open { grid-column: 1 / -1; }
   .cxp-eq-t { max-width: 520px; }
@@ -482,6 +517,7 @@ button { cursor: pointer; border: none; background: none; }
   }
   .cxp-body > .res-sec { margin-top: 0; padding-top: 8px; }
   .cxp-body > .cxp-rank, .cxp-body > .cxp-eq, .cxp-body > .cxp-accs,
+  .cxp-body > .cxp-skills,
   .cxp-body > .ark-panel, .cxp-body > .ark-none { grid-column: 1 / -1; }
   .cxp-body > .cxp-accs { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #24303f; }
 }
@@ -501,6 +537,23 @@ button { cursor: pointer; border: none; background: none; }
 :root[data-theme="light"] .cxp-hint { color: #5a6b84; }
 :root[data-theme="light"] .cxp-delta.same { background: #e8eef6; }
 :root[data-theme="light"] .cxp-body > .cxp-accs { border-top-color: #a9b8ce; }
+:root[data-theme="light"] .sk-row, :root[data-theme="light"] .sk-code-box { background: #f5f7fb; border-color: #a9b8ce; }
+:root[data-theme="light"] .sk-t .nm { color: #1a2a44; }
+:root[data-theme="light"] .sk-tp { background: #e8eef6; border-color: #b7c6da; color: #2a3a55; }
+:root[data-theme="light"] .sk-code-t { color: #1a5a9c; }
+:root[data-theme="light"] .sk-code-m { color: #5a6b84; }
+:root[data-theme="light"] .sk-code-btn { background: #e3edfa; border-color: #9fb8d8; color: #17406f; }
+:root[data-theme="light"] .sk-code-none { color: #7a6220; }
+:root[data-theme="light"] .sk-g.dmg { color: #a8430a; border-color: rgba(250,93,0,.4); }
+:root[data-theme="light"] .sk-g.haste { color: #145a9e; border-color: rgba(80,150,255,.4); }
+:root[data-theme="light"] .sk-ty.t-id { color: #8a5a00; }
+:root[data-theme="light"] .sk-ty.t-aw { color: #a12b2b; }
+:root[data-theme="light"] .sk-ty.t-saw { color: #5b2d8f; }
+:root[data-theme="light"] .sk-ty.t-sp { color: #145a9e; }
+@media (min-width: 1000px) {
+  .sk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sk-sub { grid-column: 1 / -1; }
+}
 
 /* ---------- 레이드 탭 ---------- */
 .charstrip {
@@ -4424,11 +4477,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     var pw = partyWhen();
     return '' +
       '<header class="topbar">' +
-        '<div class="logo"><img src="./logo-180.png?v=1230a" alt=""></div>' +
+        '<div class="logo"><img src="./logo-180.png?v=1230b" alt=""></div>' +
         '<div class="grow"><h1>로아 원정대</h1>' +
           '<p class="sub">EeeJey · 아만 · 갱신 ' + esc(updated) + esc(stale) +
             (pw ? ' · 파티 ' + esc(pw) : '') +
-            ' <b class="ver">v1230a</b></p></div>' +
+            ' <b class="ver">v1230b</b></p></div>' +
         '<button class="now-btn" id="btnNow" data-act="now" aria-label="지금 갱신">지금</button>' +
         '<button class="icon-btn theme-btn" id="btnTheme" data-act="theme" aria-label="라이트 / 다크 모드 전환" title="라이트 / 다크 모드 전환" aria-pressed="false">' +
           '<svg class="ic-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.2 12.3A6.7 6.7 0 0 1 7.7 3.8a6.9 6.9 0 1 0 8.5 8.5Z"/></svg>' +
@@ -4772,6 +4825,136 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     '</div>';
   }
 
+  /* ---------------- 스킬 · 트라이포드 · 보석 + 인게임 스킬코드 (2026-12-30 v1230b) ----------------
+     · 데이터: 내 원정대 = data.json 의 skills·skill_code (Open API combat-skills + 공식 전투정보실 스킬 코드)
+              검색 결과 = Open API combat-skills(실시간) + 클로아 공개 API 의 presetCode(실시간)
+     · API 는 트라이포드 레벨 수치(V8 부터)·룬(V11 부터)을 주지 않아 이름·티어만 보여 준다. */
+  var SKILL_TYPE = { 0: ['일반', ''], 1: ['아이덴티티', 't-id'], 100: ['각성기', 't-aw'], 101: ['초각성기', 't-saw'], 102: ['특수', 't-sp'] };
+
+  /** combat-skills(ArmorySkills) → 실제 쓰는 스킬만 (파이썬 parse_api_skills 와 같은 규칙) */
+  function parseSkillsV11(skills) {
+    var out = [];
+    (skills || []).forEach(function (sk) {
+      if (!sk || !sk.Name) return;
+      var st = Number(sk.SkillType) || 0;
+      var lv = Number(sk.Level) || 0;
+      var tr = (sk.Tripods || []).filter(function (t) { return t && t.IsSelected && t.Name; }).map(function (t) {
+        return { tier: (Number(t.Tier) || 0) + 1, slot: Number(t.Slot) || 0, name: t.Name };
+      }).sort(function (a, b) { return a.tier - b.tier || a.slot - b.slot; });
+      function gm(g) {
+        if (!g || !g.Name) return null;
+        var m = String(g.Level === undefined || g.Level === null ? '' : g.Level).match(/\d+/);
+        var lv2 = m ? m[0] : (String(g.Name).match(/(\d+)\s*레벨/) || [0, 0])[1];
+        return { name: g.Name, level: Number(lv2) || 0 };
+      }
+      var dg = gm(sk.DamageGem), hg = gm(sk.HasteGem);
+      if (lv <= 1 && !tr.length && !dg && !hg && st === 0) return;
+      out.push({ name: sk.Name, icon: sk.Icon || '', level: lv, cast: sk.Type || '', skill_type: st, tripods: tr, dmg_gem: dg, haste_gem: hg });
+    });
+    return out;
+  }
+
+  /** 클로아 공개 API 응답 → 스킬 목록 (공식 combat-skills 가 비었을 때만 쓰는 대체) */
+  function parseKloaSkills(k) {
+    if (!k || !Array.isArray(k.skills)) return [];
+    var CDN = 'https://cdn-lostark.game.onstove.com/';
+    var gemBy = {};
+    (k.jewels || []).forEach(function (j) {
+      if (!j || !j.skill) return;
+      var t = Number(j.type) === 1 ? 'dmg_gem' : 'haste_gem';
+      gemBy[j.skill] = gemBy[j.skill] || {};
+      if (!gemBy[j.skill][t]) gemBy[j.skill][t] = { name: j.name || '', level: Number(j.level) || 0 };
+    });
+    return k.skills.map(function (s) {
+      var tr = (s.tripods || []).map(function (t) { return { tier: Number(t.tier) || 1, slot: Number(t.slot) || 0, name: t.name || '' }; })
+        .filter(function (t) { return t.name; }).sort(function (a, b) { return a.tier - b.tier || a.slot - b.slot; });
+      var gg = gemBy[s.name] || {};
+      return {
+        name: s.name || '', icon: s.icon ? (CDN + s.icon) : '', level: Number(s.level) || 0, cast: s.castType || '',
+        skill_type: Number(s.skillType) || 0, tripods: tr, dmg_gem: gg.dmg_gem || null, haste_gem: gg.haste_gem || null
+      };
+    }).filter(function (s) { return s.name; });
+  }
+
+  /** 보석 짧은 이름 — '11레벨 성휘의 보석' → '성휘 11' */
+  function skillGemShort(g) {
+    var nm = String(g.name || '');
+    var m = nm.match(/([가-힣]+)의\s*보석/);
+    var word = m ? m[1] : nm.replace(/\d+\s*레벨\s*/, '').replace(/\s*보석\s*/, '');
+    return word + ' ' + (g.level || '');
+  }
+
+  function skillRowsHtml(list) {
+    if (!list || !list.length) return '';
+    var norm = list.filter(function (s) { return (Number(s.skill_type) || 0) === 0; });
+    var spec = list.filter(function (s) { return (Number(s.skill_type) || 0) !== 0; });
+    function row(s) {
+      var ty = SKILL_TYPE[Number(s.skill_type) || 0] || ['특수', 't-sp'];
+      var tr = (s.tripods || []).map(function (t) {
+        var ti = Math.max(1, Math.min(3, Number(t.tier) || 1));
+        return '<span class="sk-tp t' + ti + '"><i>' + ti + '</i>' + esc(t.name) + '</span>';
+      }).join('');
+      var gm = '';
+      if (s.dmg_gem) gm += '<span class="sk-g dmg" title="피해 보석 · ' + esc(s.dmg_gem.name) + '"><i></i>' + esc(skillGemShort(s.dmg_gem)) + '</span>';
+      if (s.haste_gem) gm += '<span class="sk-g haste" title="가속 보석 · ' + esc(s.haste_gem.name) + '"><i></i>' + esc(skillGemShort(s.haste_gem)) + '</span>';
+      return '<div class="sk-row">' +
+        (s.icon ? '<img class="sk-ic" src="' + esc(s.icon) + '" alt="" loading="lazy">' : '<span class="sk-ic"></span>') +
+        '<div class="sk-main">' +
+          '<div class="sk-t"><b class="nm">' + esc(s.name) + '</b>' +
+            '<span class="lv">Lv.' + (Number(s.level) || 1) + '</span>' +
+            (s.cast && s.cast !== '일반' ? '<span class="cast">' + esc(s.cast) + '</span>' : '') +
+            '<em class="sk-ty ' + ty[1] + '">' + esc(ty[0]) + '</em></div>' +
+          (tr ? '<div class="sk-tr">' + tr + '</div>' : '') +
+        '</div>' +
+        (gm ? '<div class="sk-gm">' + gm + '</div>' : '') +
+      '</div>';
+    }
+    var html = '';
+    if (norm.length) html += '<div class="sk-list">' + norm.map(row).join('') + '</div>';
+    if (spec.length) html += '<div class="sk-sub">아이덴티티 · 각성 · 특수 스킬</div><div class="sk-list">' + spec.map(row).join('') + '</div>';
+    return html;
+  }
+
+  /** 스킬 섹션 — 내 원정대(아코디언)·검색 결과 공용. code = {code, source, updated_at, fetched_at} | null */
+  function skillsBlockHtml(skills, code, nick) {
+    var list = skills || [];
+    if (!list.length && !(code && code.code)) return '';
+    var codeHtml = '';
+    if (code && code.code) {
+      var when = code.fetched_at ? mdOf(code.fetched_at) : (code.updated_at ? mdOf(code.updated_at) : '');
+      codeHtml = '<div class="sk-code-box">' +
+        '<div class="sk-code-t">' + esc(code.code) + '</div>' +
+        '<div class="sk-code-m">인게임 스킬창 → 스킬 코드 붙여넣기 · 공식 전투정보실 스킬 코드' + (when ? ' (' + esc(when) + ' 기준)' : '') + '</div>' +
+      '</div>';
+    } else if (nick) {
+      codeHtml = '<div class="sk-code-none">스킬 코드를 가져오지 못했어요. ' +
+        '<a href="https://lostark.game.onstove.com/Profile/Character/' + encodeURIComponent(nick) + '" target="_blank" rel="noopener" style="color:#ffd48a;text-decoration:underline">전투정보실</a>에서 ' +
+        '스킬 코드 버튼을 눌러 복사할 수 있어요.</div>';
+    }
+    return '<div class="res-sec cxp-skills">' +
+      '<div class="res-h cxp-sk-h">스킬 <span>' + list.length + '개 · 트라이포드 · 보석</span>' +
+        (code && code.code ? '<button type="button" class="sk-code-btn" data-act="copycode" data-code="' + esc(code.code) + '">스킬코드 복사</button>' : '') +
+      '</div>' + codeHtml + skillRowsHtml(list) +
+    '</div>';
+  }
+
+  /** 스킬 코드 클립보드 복사 (성공 토스트) */
+  function copySkillCode(code) {
+    if (!code) return;
+    var done = function () { toast('스킬 코드를 복사했어요 · 인게임 스킬창에 붙여넣기'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { toast('복사가 막혔어요 · 코드를 길게 눌러 복사해 주세요'); });
+        return;
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); done();
+    } catch (e) { toast('복사가 막혔어요 · 코드를 길게 눌러 복사해 주세요'); }
+  }
+
   /** 각인 (Effects — 이름 · 등급 · 레벨 · 추가 단계) */
   function cxpEngBlock(c) {
     var en = c.engravings;
@@ -4876,7 +5059,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
           'aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(c.nickname + ' 상세 스펙 ' + (open ? '접기' : '펼치기')) + '">' + chev + '</button>' +
       '</div>' +
       (open ? '<div class="cxp-body">' +
-        cxpRankBlock(c) + cxpEquipBlock(c) + cxpGemsBlock(c) + cxpEngBlock(c) + cxpArkPassiveBlock(c) +
+        cxpRankBlock(c) + cxpEquipBlock(c) + cxpGemsBlock(c) +
+        skillsBlockHtml((c.skills && c.skills.list) || [], c.skill_code || null, c.nickname) +
+        cxpEngBlock(c) + cxpArkPassiveBlock(c) +
         cxpBangleBlock(c) + cxpAccBlock(c) +
         (arkHas(c.arkgrid) ? arkPanel(c.arkgrid, true) : (c.arkgrid ? '<div class="ark-none">코어·젬 미개방</div>' : '')) +
       '</div>' : '') +
@@ -4914,7 +5099,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         chars.map(charCard).join('') +
         '<div class="note">· <b>전투력</b>은 역대 최고 기록(High Water Mark)을 크게, 옆 날짜는 ' +
           '그 기록을 처음 확인한 날입니다. 현재 값이 더 낮으면 작게 병기하고, 최고치는 자동 갱신 때 내려가지 않습니다.<br>' +
-          '· 캐릭터를 누르면 <b>펼쳐져서</b> 전체·직업 순위와 변동, 장비 강화·연마·품질, 보석, 각인, 아크패시브, 팔찌 핵심 옵션, 악세서리, 코어·젬(아크 그리드)을 볼 수 있어요.<br>' +
+          '· 캐릭터를 누르면 <b>펼쳐져서</b> 전체·직업 순위와 변동, 장비 강화·연마·품질, 보석, 스킬·트라이포드, 각인, 아크패시브, 팔찌 핵심 옵션, 악세서리, 코어·젬(아크 그리드)을 볼 수 있어요.<br>' +
+          '· <b>스킬코드 복사</b>를 누르면 인게임 스킬창에 바로 붙여넣을 수 있는 스킬 코드가 복사돼요.<br>' +
           '· 순위는 전투력 순위 기준 · 상세 스펙은 로스트아크 공식 Open API(V11) 기준입니다.' +
           ' (악세서리·아크 그리드 포함 · 숨긴 항목 없음)</div>' +
       '</div>' + tabbar();
@@ -9366,6 +9552,37 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   /* ---------------- 검색 & 즐겨찾기 탭 ---------------- */
   function lopecUrl(n) { return 'https://lopec.kr/character/specPoint/' + encodeURIComponent(n); }
   function loawaUrl(n) { return 'https://loawa.com/char/' + encodeURIComponent(n); }
+  function officialUrl(n) { return 'https://lostark.game.onstove.com/Profile/Character/' + encodeURIComponent(n); }
+
+  /* ---------------- 스킬 코드 — 클로아(kloa.gg) 공개 API (2026-12-30 v1230b) ----------------
+     · 로스트아크 공식 전투정보실의 '스킬 코드'와 같은 64바이트 코드(presetCode)를 준다.
+     · api.korlark.com 은 Access-Control-Allow-Origin: * 라서 정적 페이지 브라우저에서 바로 부를 수 있다.
+     · 공식 전투정보실 엔드포인트(/Profile/SkillRecommend)는 CORS 가 막혀 브라우저에서 못 부른다.
+     · 응답 status: 0=Hit, 1=Stale, 2=Miss(방금 새로 읽음). Stale 이면 renew 로 최신을 받는다. */
+  var KLOA_API = 'https://api.korlark.com/lostark/characters/';
+  async function fetchKloaCharacter(name) {
+    function kfetch(url) {
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var tid = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 12000) : 0;
+      return fetch(url, { headers: { accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
+        .finally(function () { if (tid) clearTimeout(tid); });
+    }
+    try {
+      var res = await kfetch(KLOA_API + encodeURIComponent(name));
+      if (!res.ok) return null;
+      var d = await res.json();
+      if (d && d.status === 1) {
+        try {
+          var r2 = await kfetch(KLOA_API + encodeURIComponent(name) + '?renew=true&blocking=true');
+          if (r2.ok) {
+            var d2 = await r2.json();
+            if (d2 && d2.presetCode) d = d2;
+          }
+        } catch (e2) {}
+      }
+      return d;
+    } catch (e) { return null; }
+  }
 
   function stripHtml(s) {
     return String(s || '')
@@ -9700,6 +9917,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     state.searching = true;
     state.status = { kind: 'dim', msg: '조회 중…' };
     render();
+    // 스킬 코드(클로아 공개 API)는 다른 조회와 바로 병렬로 시작한다 — 실패해도 아래 결과는 그대로
+    var kloaP = fetchKloaCharacter(name);
     try {
       var res = await fetch(API_BASE + '/armories/characters/' + encodeURIComponent(name), {
         headers: { authorization: 'bearer ' + state.apiKey }
@@ -9740,6 +9959,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
       } else parsed.stats = [];
       parsed.equipment = parseEquipmentV11(det['equipment'] || j.ArmoryEquipment || []);
       parsed.gems = parseGemsV11(det['combat-skills'] || j.ArmorySkills || []);
+      parsed.skills = parseSkillsV11(det['combat-skills'] || j.ArmorySkills || []);
+      var kloa = await kloaP;
+      if (!parsed.skills.length && kloa && kloa.skills) parsed.skills = parseKloaSkills(kloa);
+      if (kloa && kloa.presetCode && /^[0-9A-Fa-f]{64,}$/.test(String(kloa.presetCode))) {
+        parsed.skill_code = { code: String(kloa.presetCode).toUpperCase(), source: 'kloa.gg', fetched_at: kloa.fetchedAt || '' };
+      }
       parsed.engravings = parseEngravingsV11(det['engravings'] || j.ArmoryEngraving || {});
       parsed.arkpassive = parseArkPassiveV11(det['arkpassive'] || j.ArkPassive || null);
       var sib = [];
@@ -9799,6 +10024,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
               (g.count > 1 ? '<em>×' + g.count + '</em>' : '') + '</span>';
           }).join('') + '</div></div>'
       : (r.gems ? '<div class="res-sec"><div class="res-h">보석 <span>combat-skills</span></div><div class="res-chips"><span class="res-chip"><em>장착한 보석 없음</em></span></div></div>' : '');
+    var skillsHtml = skillsBlockHtml(r.skills || [], r.skill_code || null, r.nickname);
     var engHtml = (r.engravings && r.engravings.length)
       ? '<div class="res-sec"><div class="res-h">각인 <span>Effects</span></div><div class="res-chips">' +
           r.engravings.map(function (e) {
@@ -9847,13 +10073,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '<div class="metric"><div class="k">아이템 레벨</div><div class="v">' +
           Core.fmtNum(r.item_level) + '</div></div>' +
       '</div>' +
-      statsHtml + gemsHtml + engHtml + arkHtml + eqHtml +
+      statsHtml + gemsHtml + skillsHtml + engHtml + arkHtml + eqHtml +
       /* v1217b: 검색 결과 카드에서 악세서리 목록을 뺐다 — 악세 개편으로 값이 곧 무의미해지고,
          카드가 아래로 너무 길어 아이패드에서도 한 화면에 안 들어왔다. (데이터 수집은 그대로)
          v1220b: 그 자리에 코어·젬(아크 그리드)을 간단히 보여 준다. */
       (r.arkgrid ? (arkHas(r.arkgrid) ? arkPanel(r.arkgrid, true) : '<div class="ark-none">코어·젬 미개방</div>') : '') +
       (sib ? '<div class="acc-list"><div class="note" style="padding:0 0 4px">원정대 캐릭터</div>' + sib + '</div>' : '') +
       '<div class="btn-row">' +
+        '<a class="btn-ghost" href="' + officialUrl(r.nickname) + '" target="_blank" rel="noopener">전투정보실</a>' +
         '<a class="btn-ghost" href="' + lopecUrl(r.nickname) + '" target="_blank" rel="noopener">로펙 열기</a>' +
         '<a class="btn-ghost" href="' + loawaUrl(r.nickname) + '" target="_blank" rel="noopener">로아와 열기</a>' +
       '</div>' +
@@ -9907,6 +10134,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
         '</div>' +
         '<div class="note">· 조회에는 본인 API 키가 필요합니다. 키가 없어도 <b>로펙 열기</b> 버튼으로 같은 정보를 볼 수 있어요.<br>' +
           '· <b>2부 Open API V11.0.0</b> 기준입니다 — <b>전투 특성</b>(기량 포함) · <b>장비 16부위</b>(허리띠·인장·성물 + 연마·재련·마력 주입) · <b>각인</b>(Effects) · <b>아크 패시브</b>(Styles·Stats) · <b>보석</b>(combat-skills 의 DamageGem·HasteGem)을 보여 줍니다.<br>' +
+          '· <b>스킬</b>은 combat-skills 의 실제 쓰는 스킬 · 선택한 트라이포드(티어 색) · 연결된 보석을 보여 주고, <b>스킬코드</b>는 클로아(kloa.gg) 공개 API 에서 공식 전투정보실의 스킬 코드를 실시간으로 읽어 옵니다. (못 가져오면 전투정보실 링크로 안내 · 트라이포드 레벨 수치는 API 미제공)<br>' +
           '· <b>코어·젬(아크 그리드)</b>은 Open API <b>arkgrid</b> 응답에서 읽어 표시합니다. 추천은 코어 문턱·젬 포인트 기준 참고용이에요.</div>' +
       '</div>' + tabbar();
   }
@@ -10870,6 +11098,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Core;
     if (act === 'pt-delmem') {
       var cpMidDel = el.getAttribute('data-mid');
       if (cpConfirm('이 공대원과 캐릭터를 방에서 뺄까요?')) cpRemoveMember(cpMidDel);
+      return;
+    }
+
+    // 스킬 코드 복사 — 내 원정대 아코디언 · 검색 결과 공용 (v1230b)
+    if (act === 'copycode') {
+      var scc = el.getAttribute('data-code') || '';
+      if (scc) copySkillCode(scc); else toast('복사할 스킬 코드가 없어요');
       return;
     }
 
