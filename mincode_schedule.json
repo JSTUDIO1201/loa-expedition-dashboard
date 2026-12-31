@@ -1,95 +1,11 @@
 {
-  "updated": "2026-12-31T15:27:04+09:00",
+  "updated": "2027-01-01T07:31:43+09:00",
   "source": "lostark.mincode.kr",
   "range": {
-    "start": "2026-11-29",
-    "end": "2027-02-06"
+    "start": "2026-12-27",
+    "end": "2027-03-06"
   },
   "items": [
-    {
-      "type": "UNAVAILABLE",
-      "name": "제이",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "라운딩",
-      "startDate": "2026-12-04",
-      "endDate": "2026-12-04",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "하늘",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "하늘",
-      "startDate": "2026-12-10",
-      "endDate": "2026-12-10",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "빈",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-11",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "제이",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-12",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "제이",
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "련묘",
-      "startDate": "2026-12-17",
-      "endDate": "2026-12-17",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "흰헤드셋",
-      "startDate": "2026-12-24",
-      "endDate": "2026-12-24",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "하늘",
-      "startDate": "2026-12-25",
-      "endDate": "2026-12-25",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "흰헤드셋",
-      "startDate": "2026-12-25",
-      "endDate": "2026-12-25",
-      "startTime": null
-    },
-    {
-      "type": "UNAVAILABLE",
-      "name": "하늘",
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
-      "startTime": null
-    },
     {
       "type": "UNAVAILABLE",
       "name": "하늘",
