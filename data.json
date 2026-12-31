@@ -1,7 +1,7 @@
 {
  "_comment": "로아 원정대 대시보드 데이터 · 전투력·순위(lopec.kr) + 상세 스펙(Lost Ark Open API V11, 카드 제외)",
  "schema": 1,
- "updated_at": "2026-12-31T07:22:02+09:00",
+ "updated_at": "2026-12-31T15:21:49+09:00",
  "source": "lopec.kr/character/specPoint/{닉네임}",
  "expedition": {
   "name": "EeeJey",
@@ -16,18 +16,18 @@
    "server": "아만",
    "class": "바드",
    "engraving": "절실한 구원",
-   "item_level": 1819.68,
+   "item_level": 1820.0,
    "character_level": 70,
    "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 811,
-    "overall_percent": 1.161,
-    "class": 409,
-    "class_percent": 1.832
+    "overall": 825,
+    "overall_percent": 1.094,
+    "class": 416,
+    "class_percent": 1.732
    },
-   "current_combat_power": 15604.42,
+   "current_combat_power": 15610.99,
    "current_lopec_score": 15277.32,
    "accessories": [
     {
@@ -110,17 +110,11 @@
      ]
     }
    ],
-   "best_combat_power": 15604.42,
-   "best_combat_power_at": "2026-12-31T07:22:02+09:00",
+   "best_combat_power": 15610.99,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 15277.32,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 10760.3,
-     "lopec": 9768.2,
-     "ilvl": 1815.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 13917.13,
@@ -346,12 +340,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 15604.42,
      "ilvl": 1819.68
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 15610.99,
+     "ilvl": 1820.0
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -1200,9 +1199,9 @@
       "slot": "상의",
       "name": "운명의 상의",
       "grade": "고대",
-      "item_level": 1820.0,
+      "item_level": 1825.0,
       "enhance": 25,
-      "polish": 4,
+      "polish": 5,
       "enchant": 0,
       "quality": null
      },
@@ -1258,11 +1257,11 @@
      }
     ],
     "avg_enhance": 24.62,
-    "avg_polish": 3.88,
+    "avg_polish": 4.0,
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -1302,7 +1301,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -1384,14 +1383,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 717,
-    "overall_percent": 1.142,
-    "class": 359,
-    "class_percent": 1.778,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 811,
+    "overall_percent": 1.161,
+    "class": 409,
+    "class_percent": 1.832,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 641,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -1757,13 +1756,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "D50AA1327F2848E969DAC42630BEFB8A4C343B996FD7A49E8B2F6F5DC53F4662DE222F6C26BD86A84119607C3F782DAF5B147BEE6182EFCA27737B220CCB4AEF",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:06.3291871Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:21:53.2338857Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -1777,10 +1776,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 7326,
-    "overall_percent": 10.485,
-    "class": 3300,
-    "class_percent": 14.78
+    "overall": 7481,
+    "overall_percent": 9.918,
+    "class": 3372,
+    "class_percent": 14.038
    },
    "current_combat_power": 10928.66,
    "current_lopec_score": 10756.89,
@@ -1870,12 +1869,6 @@
    "best_lopec_score": 10756.89,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 8408.75,
-     "lopec": 8129.91,
-     "ilvl": 1799.37
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 9844.84,
@@ -2101,12 +2094,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 10928.66,
      "ilvl": 1806.87
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 10928.66,
+     "ilvl": 1806.87
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -3022,7 +3020,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -3062,7 +3060,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -3144,14 +3142,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 6934,
-    "overall_percent": 11.048,
-    "class": 3124,
-    "class_percent": 15.471,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 7326,
+    "overall_percent": 10.485,
+    "class": 3300,
+    "class_percent": 14.78,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 5690,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -3517,13 +3515,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "747280868BFAB43D479CA3590C842622BE2CE575DC100158C7970EE39791419E29F7610681C9E45E84DC241E68EE07C503BB259F239F8327E79272C2BB3FF4F8",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:11.2313466Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:21:58.565958Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -3537,10 +3535,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 11780,
-    "overall_percent": 16.86,
-    "class": 4231,
-    "class_percent": 16.414
+    "overall": 12152,
+    "overall_percent": 16.111,
+    "class": 4372,
+    "class_percent": 15.706
    },
    "current_combat_power": 9302.97,
    "current_lopec_score": 9252.65,
@@ -3629,12 +3627,6 @@
    "best_lopec_score": 9252.65,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 7202.35,
-     "lopec": 6359.74,
-     "ilvl": 1790.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 7932.65,
@@ -3860,12 +3852,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 9302.97,
      "ilvl": 1798.12
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 9302.97,
+     "ilvl": 1798.12
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -4781,7 +4778,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -4821,7 +4818,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -4903,14 +4900,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 11019,
-    "overall_percent": 17.556,
-    "class": 3961,
-    "class_percent": 17.146,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 11780,
+    "overall_percent": 16.86,
+    "class": 4231,
+    "class_percent": 16.414,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 8347,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -5266,13 +5263,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "20377D4C1CD7A679BD066F501D37910C7721DE88895EBAB4987071E1B417B21363A16E6E78BB9C4D3A0A4DE397AB6F5DF755C734B04077B4D4A0D02A1FE40993",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:16.1929518Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:03.5544446Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -5286,10 +5283,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 15160,
-    "overall_percent": 21.698,
-    "class": 1773,
-    "class_percent": 18.993
+    "overall": 15024,
+    "overall_percent": 19.918,
+    "class": 1746,
+    "class_percent": 17.335
    },
    "current_combat_power": 8750.8,
    "current_lopec_score": 8492.59,
@@ -5379,12 +5376,6 @@
    "best_lopec_score": 8492.59,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 7240.08,
-     "lopec": 5561.63,
-     "ilvl": 1785.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 8069.38,
@@ -5610,12 +5601,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 8750.8,
      "ilvl": 1793.43
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 8750.8,
+     "ilvl": 1793.43
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -6526,7 +6522,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -6566,7 +6562,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -6648,14 +6644,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 14052,
-    "overall_percent": 22.389,
-    "class": 1635,
-    "class_percent": 19.388,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 15160,
+    "overall_percent": 21.698,
+    "class": 1773,
+    "class_percent": 18.993,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 10719,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -7016,13 +7012,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "4C2A53B9177826BE10646204510D6A55FB8344B2A2EE45826F8E55937FA2EBA2FA824410C152951C265E9111214AE4F0E022AC99D25B5687524CEF628675F074",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:21.5569759Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:08.800675Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -7036,10 +7032,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 15175,
-    "overall_percent": 21.719,
-    "class": 6181,
-    "class_percent": 27.684
+    "overall": 15049,
+    "overall_percent": 19.951,
+    "class": 6133,
+    "class_percent": 25.531
    },
    "current_combat_power": 8745.27,
    "current_lopec_score": 8478.62,
@@ -7129,12 +7125,6 @@
    "best_lopec_score": 8478.62,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 6731.83,
-     "lopec": 6876.34,
-     "ilvl": 1785.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 7939.78,
@@ -7360,12 +7350,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 8745.27,
      "ilvl": 1793.12
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 8745.27,
+     "ilvl": 1793.12
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -8281,7 +8276,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -8321,7 +8316,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -8403,14 +8398,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 14064,
-    "overall_percent": 22.407,
-    "class": 5750,
-    "class_percent": 28.477,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 15175,
+    "overall_percent": 21.719,
+    "class": 6181,
+    "class_percent": 27.684,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 10764,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -8776,13 +8771,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "527231E252CDB73F9E6230A1745D866DCB42D676764FBD6BFD2EC49475053404AD7BF1C65D992C8C579AECC9E4725E43CCAAC2F732DE40951E55AB90A7431B51",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:27.0547653Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:13.6338672Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -8796,10 +8791,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 21873,
-    "overall_percent": 31.306,
-    "class": 7844,
-    "class_percent": 30.431
+    "overall": 21257,
+    "overall_percent": 28.181,
+    "class": 7630,
+    "class_percent": 27.41
    },
    "current_combat_power": 7687.8,
    "current_lopec_score": 7489.87,
@@ -8889,12 +8884,6 @@
    "best_lopec_score": 7489.87,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 6275.5,
-     "lopec": 5217.73,
-     "ilvl": 1785.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 7068.63,
@@ -9120,12 +9109,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 7687.8,
      "ilvl": 1796.25
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 7687.8,
+     "ilvl": 1796.25
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -10036,7 +10030,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -10076,7 +10070,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -10158,14 +10152,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 20266,
-    "overall_percent": 32.289,
-    "class": 7254,
-    "class_percent": 31.4,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 21873,
+    "overall_percent": 31.306,
+    "class": 7844,
+    "class_percent": 30.431,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 15117,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -10521,13 +10515,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "CA7BA5E5248E584D37F44B445ACE67ED812C37CB2CA737FB9C1932E1886EEB9A1D2EF9689DA7BF9F033F709FEE45343955A7DBD2DA05183201C422935BDC1792",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:32.0106923Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:18.3289309Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -10541,10 +10535,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 22968,
-    "overall_percent": 32.873,
-    "class": 3107,
-    "class_percent": 24.994
+    "overall": 21030,
+    "overall_percent": 27.879,
+    "class": 2751,
+    "class_percent": 20.379
    },
    "current_combat_power": 7718.45,
    "current_lopec_score": 7299.34,
@@ -10634,12 +10628,6 @@
    "best_lopec_score": 7299.34,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 6199.38,
-     "lopec": 5221.78,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 6577.13,
@@ -10865,12 +10853,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 7718.45,
      "ilvl": 1790.0
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 7718.45,
+     "ilvl": 1790.0
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -11786,7 +11779,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -11826,7 +11819,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -11908,14 +11901,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 21277,
-    "overall_percent": 33.899,
-    "class": 2869,
-    "class_percent": 25.992,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 22968,
+    "overall_percent": 32.873,
+    "class": 3107,
+    "class_percent": 24.994,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 16062,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -12281,13 +12274,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "F6C07A39E013DCA6371B7426020946D8227AA355C428B685EE823885E8CF84A8FC3F83FB71ED8F9FFBF43F6F59A4F15E198A2D83DA21394B6F0FAE7800FCEEE1",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:37.1657986Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:23.6621479Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -12301,10 +12294,10 @@
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
-    "overall": 21794,
-    "overall_percent": 31.193,
-    "class": 2907,
-    "class_percent": 23.385
+    "overall": 22245,
+    "overall_percent": 29.49,
+    "class": 2975,
+    "class_percent": 22.039
    },
    "current_combat_power": 7560.99,
    "current_lopec_score": 7446.29,
@@ -12394,12 +12387,6 @@
    "best_lopec_score": 7446.29,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 6291.33,
-     "lopec": 5437.61,
-     "ilvl": 1770.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 6900.07,
@@ -12625,12 +12612,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 7560.99,
      "ilvl": 1780.62
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 7560.99,
+     "ilvl": 1780.62
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -13541,7 +13533,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -13581,7 +13573,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -13663,14 +13655,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 20195,
-    "overall_percent": 32.174,
-    "class": 2683,
-    "class_percent": 24.307,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 21794,
+    "overall_percent": 31.193,
+    "class": 2907,
+    "class_percent": 23.385,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 15372,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -14036,13 +14028,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "D1F05A112EBFEEE2228BA36FCC3C4558F8BCD8C02E40ABEA9FFC0FB75549FC306F157713D1DFC3992E4D230A862C852BF4378374AF87D69EB3EE22025282A986",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:42.3565252Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:28.8408278Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -14061,7 +14053,7 @@
     "class": 6294,
     "class_percent": 22.859
    },
-   "current_combat_power": 5031.47,
+   "current_combat_power": 5044.03,
    "current_lopec_score": 5023.09,
    "accessories": [
     {
@@ -14144,17 +14136,11 @@
      ]
     }
    ],
-   "best_combat_power": 5031.47,
-   "best_combat_power_at": "2026-12-30T13:23:27+09:00",
+   "best_combat_power": 5044.03,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 5023.09,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 4335.89,
-     "lopec": 3832.73,
-     "ilvl": 1750.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 4335.89,
@@ -14380,12 +14366,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 5031.47,
      "ilvl": 1757.5
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 5044.03,
+     "ilvl": 1757.5
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -15296,7 +15287,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -15336,7 +15327,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -15418,14 +15409,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 135775,
-    "overall_percent": 39.313,
-    "class": 5876,
-    "class_percent": 23.735,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 146897,
+    "overall_percent": 38.405,
+    "class": 6294,
+    "class_percent": 22.859,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 96838,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -15781,13 +15772,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "8C332AC59E2FF4C19074B5021D9B1396076B4124A50249C87CBBECF75A710BE39F2909FD46616475D7A492B09C5D65F978A865F4268F27A4163159A81F4AA3C6",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:47.572442Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:33.9713848Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -15806,7 +15797,7 @@
     "class": 16419,
     "class_percent": 81.601
    },
-   "current_combat_power": 1803.81,
+   "current_combat_power": 1808.48,
    "current_lopec_score": 1725.85,
    "accessories": [
     {
@@ -15888,17 +15879,11 @@
      ]
     }
    ],
-   "best_combat_power": 1803.81,
-   "best_combat_power_at": "2026-12-30T15:20:29+09:00",
+   "best_combat_power": 1808.48,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 1725.85,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 1179.18,
-     "lopec": 1109.07,
-     "ilvl": 1675.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 1179.18,
@@ -16124,12 +16109,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 1803.81,
      "ilvl": 1706.25
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 1808.48,
+     "ilvl": 1706.25
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -16305,7 +16295,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -16345,7 +16335,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -16427,14 +16417,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 282607,
-    "overall_percent": 81.827,
-    "class": 14789,
-    "class_percent": 81.838,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 312192,
+    "overall_percent": 81.621,
+    "class": 16419,
+    "class_percent": 81.601,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 190258,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -16783,13 +16773,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "EA038C69DA87192E58B5ADCD40BC4E6FA852E997428A4035D38A624F6CBD7B38EDA8B7D405E353D18B4B4987DB7EC88B2AB5EF9A8C95AE16D8D9C664C5EDA42E",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:52.1001504Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:38.5050359Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -16808,7 +16798,7 @@
     "class": 8514,
     "class_percent": 79.533
    },
-   "current_combat_power": 1856.11,
+   "current_combat_power": 1860.92,
    "current_lopec_score": 1749.91,
    "accessories": [
     {
@@ -16890,17 +16880,11 @@
      ]
     }
    ],
-   "best_combat_power": 1856.11,
-   "best_combat_power_at": "2026-12-30T15:20:29+09:00",
+   "best_combat_power": 1860.92,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 1749.91,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 1154.81,
-     "lopec": 864.69,
-     "ilvl": 1666.67
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 1154.81,
@@ -17126,12 +17110,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 1856.11,
      "ilvl": 1708.43
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 1860.92,
+     "ilvl": 1708.43
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -17331,7 +17320,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -17364,7 +17353,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -17446,14 +17435,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 277423,
-    "overall_percent": 80.325,
-    "class": 7808,
-    "class_percent": 79.698,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 306453,
+    "overall_percent": 80.12,
+    "class": 8514,
+    "class_percent": 79.533,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 190074,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -17821,13 +17810,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "17159C5976816A41F6D50E325C85454B3C54427C3A4A60AB84827CFF658A694A2B734513D87F64041BE9AB82CBBDAD6AB3F2A907DD8E25097CF4B165DCD9D19B",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:22:56.6185368Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:43.4059062Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -17835,9 +17824,9 @@
    "server": "아만",
    "class": "워로드",
    "engraving": "전투 태세",
-   "item_level": 1675.0,
+   "item_level": 1703.12,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
@@ -17846,7 +17835,7 @@
     "class": 18263,
     "class_percent": 91.677
    },
-   "current_combat_power": 1449.63,
+   "current_combat_power": 1776.14,
    "current_lopec_score": 1449.63,
    "accessories": [
     {
@@ -17928,17 +17917,11 @@
      ]
     }
    ],
-   "best_combat_power": 1449.63,
-   "best_combat_power_at": "2026-12-24T01:23:10+09:00",
+   "best_combat_power": 1776.14,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 1449.63,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 1006.31,
-     "lopec": 918.59,
-     "ilvl": 1663.67
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 1006.31,
@@ -18164,9 +18147,14 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 1449.63,
      "ilvl": 1675.0
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 1776.14,
+     "ilvl": 1703.12
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -18178,8 +18166,8 @@
      {
       "slot": "무기",
       "name": "운명의 랜스",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18188,8 +18176,8 @@
      {
       "slot": "투구",
       "name": "운명의 투구",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18198,8 +18186,8 @@
      {
       "slot": "상의",
       "name": "운명의 상의",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18208,8 +18196,8 @@
      {
       "slot": "하의",
       "name": "운명의 하의",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18218,8 +18206,8 @@
      {
       "slot": "장갑",
       "name": "운명의 장갑",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "영웅",
+      "item_level": 1725.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18228,8 +18216,8 @@
      {
       "slot": "견갑",
       "name": "운명의 견갑",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "영웅",
+      "item_level": 1725.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18238,8 +18226,8 @@
      {
       "slot": "완갑",
       "name": "운명의 완갑",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18248,8 +18236,8 @@
      {
       "slot": "허리띠",
       "name": "운명의 허리띠",
-      "grade": "고급",
-      "item_level": 1675.0,
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -18261,19 +18249,19 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
-    "count": 10,
+    "count": 11,
     "max_level": 11,
-    "avg_level": 10.5,
+    "avg_level": 10.45,
     "damage": {
      "count": 5,
      "max_level": 11,
      "avg_level": 11.0
     },
     "haste": {
-     "count": 5,
+     "count": 6,
      "max_level": 10,
      "avg_level": 10.0
     },
@@ -18290,30 +18278,18 @@
       "name": "10레벨 광휘의 보석",
       "level": 10,
       "grade": "고대",
-      "count": 5
+      "count": 6
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
-    {
-     "name": "바리케이드",
-     "grade": "유물",
-     "level": 2,
-     "enhance": 3
-    },
-    {
-     "name": "아드레날린",
-     "grade": "유물",
-     "level": 4,
-     "enhance": 0
-    },
     {
      "name": "원한",
      "grade": "유물",
      "level": 1,
-     "enhance": 0
+     "enhance": 3
     },
     {
      "name": "예리한 둔기",
@@ -18325,6 +18301,18 @@
      "name": "저주받은 인형",
      "grade": "유물",
      "level": 2,
+     "enhance": 0
+    },
+    {
+     "name": "바리케이드",
+     "grade": "유물",
+     "level": 2,
+     "enhance": 0
+    },
+    {
+     "name": "아드레날린",
+     "grade": "유물",
+     "level": 4,
      "enhance": 0
     }
    ],
@@ -18376,14 +18364,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 270571,
-    "overall_percent": 88.251,
-    "class": 14990,
-    "class_percent": 92.229,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 335885,
+    "overall_percent": 87.815,
+    "class": 18263,
+    "class_percent": 91.677,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 190943,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -18393,16 +18381,42 @@
     "count": 16,
     "list": [
      {
-      "name": "대쉬 어퍼 파이어",
-      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_8.png",
+      "name": "파이어 불릿",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_2.png",
       "level": 10,
-      "cast": "콤보",
+      "cast": "일반",
       "skill_type": 0,
       "tripods": [
        {
         "tier": 1,
         "slot": 2,
-        "name": "탁월한 기동성"
+        "name": "행운의 기회"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "약점 노출"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "공격창출"
+       }
+      ],
+      "dmg_gem": null,
+      "haste_gem": null
+     },
+     {
+      "name": "대쉬 어퍼 파이어",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_8.png",
+      "level": 14,
+      "cast": "콤보",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 1,
+        "name": "빠른 준비"
        },
        {
         "tier": 2,
@@ -18421,12 +18435,161 @@
        "grade": "고대",
        "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
       },
-      "haste_gem": null
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "차지 스팅거",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_30.png",
+      "level": 14,
+      "cast": "차지",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "차지 강화"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "라스트 차지"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "카운터 스피어",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_29.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "단단한 갑옷"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 1,
+        "name": "폭격창"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "스피어 샷",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_27.png",
+      "level": 14,
+      "cast": "일반",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 2,
+        "name": "날렵한 움직임"
+       },
+       {
+        "tier": 2,
+        "slot": 2,
+        "name": "약점 포착"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "근접폭발"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
+     },
+     {
+      "name": "버스트 캐넌",
+      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_9.png",
+      "level": 14,
+      "cast": "홀딩",
+      "skill_type": 0,
+      "tripods": [
+       {
+        "tier": 1,
+        "slot": 3,
+        "name": "고폭탄"
+       },
+       {
+        "tier": 2,
+        "slot": 3,
+        "name": "과충전"
+       },
+       {
+        "tier": 3,
+        "slot": 2,
+        "name": "집중포화"
+       }
+      ],
+      "dmg_gem": {
+       "name": "11레벨 성휘의 보석",
+       "level": 11,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
+      },
+      "haste_gem": {
+       "name": "10레벨 광휘의 보석",
+       "level": 10,
+       "grade": "고대",
+       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
+      }
      },
      {
       "name": "방패 밀치기",
       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_22.png",
-      "level": 14,
+      "level": 7,
       "cast": "콤보",
       "skill_type": 0,
       "tripods": [
@@ -18437,151 +18600,12 @@
        },
        {
         "tier": 2,
-        "slot": 3,
-        "name": "약점 포착"
-       },
-       {
-        "tier": 3,
-        "slot": 1,
-        "name": "추가 타격"
-       }
-      ],
-      "dmg_gem": {
-       "name": "11레벨 성휘의 보석",
-       "level": 11,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
-      },
-      "haste_gem": null
-     },
-     {
-      "name": "배쉬",
-      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_1.png",
-      "level": 12,
-      "cast": "일반",
-      "skill_type": 0,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 1,
-        "name": "약점 노출"
-       },
-       {
-        "tier": 2,
-        "slot": 1,
+        "slot": 2,
         "name": "충격 방패"
-       },
-       {
-        "tier": 3,
-        "slot": 1,
-        "name": "강인함"
        }
       ],
       "dmg_gem": null,
       "haste_gem": null
-     },
-     {
-      "name": "리프 어택",
-      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_5.png",
-      "level": 13,
-      "cast": "지점",
-      "skill_type": 0,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 1,
-        "name": "강화된 일격"
-       },
-       {
-        "tier": 2,
-        "slot": 3,
-        "name": "충격파"
-       },
-       {
-        "tier": 3,
-        "slot": 1,
-        "name": "낮은 충격"
-       }
-      ],
-      "dmg_gem": {
-       "name": "11레벨 성휘의 보석",
-       "level": 11,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
-      },
-      "haste_gem": null
-     },
-     {
-      "name": "가디언의 낙뢰",
-      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_16.png",
-      "level": 13,
-      "cast": "일반",
-      "skill_type": 0,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 3,
-        "name": "약점 포착"
-       },
-       {
-        "tier": 2,
-        "slot": 2,
-        "name": "강인한 일격"
-       },
-       {
-        "tier": 3,
-        "slot": 1,
-        "name": "번개 줄기"
-       }
-      ],
-      "dmg_gem": {
-       "name": "11레벨 성휘의 보석",
-       "level": 11,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
-      },
-      "haste_gem": {
-       "name": "10레벨 광휘의 보석",
-       "level": 10,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
-      }
-     },
-     {
-      "name": "방패 돌진",
-      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_3.png",
-      "level": 13,
-      "cast": "홀딩",
-      "skill_type": 0,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 3,
-        "name": "강화된 일격"
-       },
-       {
-        "tier": 2,
-        "slot": 3,
-        "name": "가벼운 발걸음"
-       },
-       {
-        "tier": 3,
-        "slot": 2,
-        "name": "파괴 전차"
-       }
-      ],
-      "dmg_gem": {
-       "name": "11레벨 성휘의 보석",
-       "level": 11,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_15_238.png"
-      },
-      "haste_gem": {
-       "name": "10레벨 광휘의 보석",
-       "level": 10,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
-      }
      },
      {
       "name": "증오의 함성",
@@ -18592,8 +18616,8 @@
       "tripods": [
        {
         "tier": 1,
-        "slot": 3,
-        "name": "방어 준비"
+        "slot": 2,
+        "name": "넓은 타격"
        },
        {
         "tier": 2,
@@ -18604,37 +18628,6 @@
         "tier": 3,
         "slot": 1,
         "name": "약점 노출"
-       }
-      ],
-      "dmg_gem": null,
-      "haste_gem": {
-       "name": "10레벨 광휘의 보석",
-       "level": 10,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
-      }
-     },
-     {
-      "name": "넬라시아의 기운",
-      "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/gl_skill/gl_skill_01_15.png",
-      "level": 10,
-      "cast": "일반",
-      "skill_type": 0,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 3,
-        "name": "빠른 준비"
-       },
-       {
-        "tier": 2,
-        "slot": 1,
-        "name": "효과 증대"
-       },
-       {
-        "tier": 3,
-        "slot": 2,
-        "name": "생존"
        }
       ],
       "dmg_gem": null,
@@ -18663,12 +18656,7 @@
       "skill_type": 102,
       "tripods": [],
       "dmg_gem": null,
-      "haste_gem": {
-       "name": "10레벨 광휘의 보석",
-       "level": 10,
-       "grade": "고대",
-       "icon": "https://cdn-lostark.game.onstove.com/efui_iconatlas/use/use_13_55.png"
-      }
+      "haste_gem": null
      },
      {
       "name": "실드 대시",
@@ -18676,13 +18664,7 @@
       "level": 1,
       "cast": "일반",
       "skill_type": 1,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 2,
-        "name": "선봉의 보호"
-       }
-      ],
+      "tripods": [],
       "dmg_gem": null,
       "haste_gem": null
      },
@@ -18692,13 +18674,7 @@
       "level": 1,
       "cast": "차지",
       "skill_type": 1,
-      "tripods": [
-       {
-        "tier": 1,
-        "slot": 1,
-        "name": "거포"
-       }
-      ],
+      "tripods": [],
       "dmg_gem": null,
       "haste_gem": null
      },
@@ -18744,13 +18720,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
-    "code": "6EDCB56F8D55DF0C5374A72B93CAC2B8634DA8AC0E400D76D14DE21B5BD3D2C21830278F0F0E05BD16C40628BA6F20011155C31D596424E7F67E7DA90ACFBF43",
+    "code": "DB4AF064742786C8D5D700C7FD6876F93ECE9590BDAD937E11EB8B23E104E5B5F496D60E7F31701D3A8B7E271BBE0449A48C2085096C4632E10507207B534147",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:23:02.9631084Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:47.9580625Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -18769,7 +18745,7 @@
     "class": 13695,
     "class_percent": 81.756
    },
-   "current_combat_power": 1860.13,
+   "current_combat_power": 1864.94,
    "current_lopec_score": 1721.88,
    "accessories": [
     {
@@ -18851,17 +18827,11 @@
      ]
     }
    ],
-   "best_combat_power": 1860.13,
-   "best_combat_power_at": "2026-12-30T15:20:29+09:00",
+   "best_combat_power": 1864.94,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 1721.88,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 849.79,
-     "lopec": 828.49,
-     "ilvl": 1642.5
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 849.79,
@@ -19087,12 +19057,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 1860.13,
      "ilvl": 1708.75
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 1864.94,
+     "ilvl": 1708.75
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -19303,7 +19278,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -19343,7 +19318,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -19425,14 +19400,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 277029,
-    "overall_percent": 80.21,
-    "class": 12450,
-    "class_percent": 81.924,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 306050,
+    "overall_percent": 80.015,
+    "class": 13695,
+    "class_percent": 81.756,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 190354,
    "best_rank_overall_at": "2026-12-28T23:24:36+09:00",
@@ -19778,13 +19753,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "3C71A8C951E998ADF1A01CCB3D51C052983F1D683FCFAA5A961FD73D96A9B88D0B3A1E54F82366B2BB47A512FD4FA18B7BFF53342B86D8C25E121392EE89F5B0",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:23:07.3412711Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:52.5030836Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -19803,7 +19778,7 @@
     "class": 5139,
     "class_percent": 81.339
    },
-   "current_combat_power": 1746.31,
+   "current_combat_power": 1750.83,
    "current_lopec_score": 1432.59,
    "accessories": [
     {
@@ -19875,17 +19850,11 @@
      ]
     }
    ],
-   "best_combat_power": 1746.31,
-   "best_combat_power_at": "2026-12-30T15:20:29+09:00",
+   "best_combat_power": 1750.83,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 1432.59,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 587.48,
-     "lopec": 647.64,
-     "ilvl": 1640.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 587.48,
@@ -20111,12 +20080,17 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 1746.31,
      "ilvl": 1707.18
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 1750.83,
+     "ilvl": 1707.18
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lopec",
-    "updated_at": "2026-12-31T07:22:02+09:00",
+    "updated_at": "2026-12-31T15:21:49+09:00",
     "slots": [
      {
       "index": 0,
@@ -20311,7 +20285,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -20351,7 +20325,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -20433,14 +20407,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 287970,
-    "overall_percent": 83.377,
-    "class": 4688,
-    "class_percent": 81.347,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 318004,
+    "overall_percent": 83.14,
+    "class": 5139,
+    "class_percent": 81.339,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 191176,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -20796,13 +20770,13 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "E455C7F6974162A8A673C998B1ED77B4A43B373BBC7DEA2BBE301918B1C44566C1B0C98372C3900D2734B9590C567C3315166A80AA96907BE9812835ED9DDFD3",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:23:11.9938189Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:22:57.1553746Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   },
   {
@@ -20810,9 +20784,9 @@
    "server": "아만",
    "class": "건슬링어",
    "engraving": "사냥의 시간",
-   "item_level": 1600.0,
+   "item_level": 1700.0,
    "character_level": 70,
-   "expedition_level": 342,
+   "expedition_level": 343,
    "guild": "티키웨이",
    "guild_leader": true,
    "rank": {
@@ -20821,7 +20795,7 @@
     "class": 12958,
     "class_percent": 88.451
    },
-   "current_combat_power": 894.52,
+   "current_combat_power": 1687.38,
    "current_lopec_score": 894.52,
    "accessories": [
     {
@@ -20895,17 +20869,11 @@
      ]
     }
    ],
-   "best_combat_power": 894.52,
-   "best_combat_power_at": "2026-12-24T01:23:10+09:00",
+   "best_combat_power": 1687.38,
+   "best_combat_power_at": "2026-12-31T15:21:49+09:00",
    "best_lopec_score": 894.52,
    "best_lopec_score_at": "2026-12-28T23:24:36+09:00",
    "observed": [
-    {
-     "at": "2026-12-23T14:07:29+09:00",
-     "cp": 399.89,
-     "lopec": 425.08,
-     "ilvl": 1600.0
-    },
     {
      "at": "2026-12-23T15:18:38+09:00",
      "cp": 399.89,
@@ -21131,9 +21099,14 @@
      "at": "2026-12-31T07:22:02+09:00",
      "cp": 894.52,
      "ilvl": 1600.0
+    },
+    {
+     "at": "2026-12-31T15:21:49+09:00",
+     "cp": 1687.38,
+     "ilvl": 1700.0
     }
    ],
-   "updated_at": "2026-12-31T07:22:02+09:00",
+   "updated_at": "2026-12-31T15:21:49+09:00",
    "arkgrid": {
     "source": "lostark-api",
     "updated_at": "2026-12-20T17:57:29+09:00",
@@ -21144,9 +21117,9 @@
     "pieces": [
      {
       "slot": "무기",
-      "name": "명예의 총",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 총",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21154,9 +21127,9 @@
      },
      {
       "slot": "투구",
-      "name": "명예의 모자",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 모자",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21164,9 +21137,9 @@
      },
      {
       "slot": "상의",
-      "name": "명예의 상의",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 상의",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21174,9 +21147,9 @@
      },
      {
       "slot": "하의",
-      "name": "명예의 하의",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 하의",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21184,9 +21157,9 @@
      },
      {
       "slot": "장갑",
-      "name": "명예의 장갑",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 장갑",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21194,9 +21167,9 @@
      },
      {
       "slot": "견갑",
-      "name": "명예의 견갑",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 견갑",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21204,9 +21177,9 @@
      },
      {
       "slot": "완갑",
-      "name": "명예의 완갑",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 완갑",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21214,9 +21187,9 @@
      },
      {
       "slot": "허리띠",
-      "name": "명예의 허리띠",
-      "grade": "전설",
-      "item_level": 1600.0,
+      "name": "운명의 허리띠",
+      "grade": "희귀",
+      "item_level": 1700.0,
       "enhance": 0,
       "polish": null,
       "enchant": 0,
@@ -21228,7 +21201,7 @@
     "avg_quality": null,
     "quality_available": false,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "gems": {
     "count": 11,
@@ -21268,7 +21241,7 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "engravings": [
     {
@@ -21350,14 +21323,14 @@
     ],
     "trait_points": 32,
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "prev_rank": {
-    "overall": 289256,
-    "overall_percent": 94.346,
-    "class": 10485,
-    "class_percent": 88.631,
-    "at": "2026-12-30T15:20:29+09:00"
+    "overall": 360412,
+    "overall_percent": 94.227,
+    "class": 12958,
+    "class_percent": 88.451,
+    "at": "2026-12-31T07:22:02+09:00"
    },
    "best_rank_overall": 203467,
    "best_rank_overall_at": "2026-12-28T23:43:49+09:00",
@@ -21683,17 +21656,17 @@
      }
     ],
     "source": "lostark-api",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "updated_at": "2026-12-31T15:21:49+09:00"
    },
    "skill_code": {
     "code": "EB967BA13D0875D5236FE7A0BBF135DF39F50457E8C737A425C7415B3003F14BB33F9077C7FCA529AF1CDFB188B52B8057B8423CBF8A21EB952B0C3FA91DD357",
     "source": "kloa.gg (공식 전투정보실 스킬 코드)",
-    "fetched_at": "2026-12-30T22:23:16.7185254Z",
-    "updated_at": "2026-12-31T07:22:02+09:00"
+    "fetched_at": "2026-12-31T06:23:02.3909151Z",
+    "updated_at": "2026-12-31T15:21:49+09:00"
    }
   }
  ],
  "spec_source": "Lost Ark Open API V11.0.0 /armories/characters/{name} (장비·보석·스킬·각인·아크패시브 · 카드 제외)",
- "spec_synced_at": "2026-12-31T07:22:02+09:00",
+ "spec_synced_at": "2026-12-31T15:21:49+09:00",
  "skill_code_source": "kloa.gg 공개 API(api.korlark.com) — 공식 전투정보실 스킬 코드"
 }
